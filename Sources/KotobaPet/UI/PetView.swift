@@ -8,17 +8,18 @@ import KotobaCore
 struct PetView: NSViewRepresentable {
     let state: PetState
     let since: Date
+    let breed: CatBreed
     var isWalking = false
     var facing: Facing = .right
 
     func makeNSView(context: Context) -> PetLayerView { PetLayerView() }
 
     func updateNSView(_ view: PetLayerView, context: Context) {
-        view.update(state: state, since: since, isWalking: isWalking, facing: facing)
+        view.update(state: state, since: since, breed: breed, isWalking: isWalking, facing: facing)
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, nsView: PetLayerView, context: Context) -> CGSize? {
-        CGSize(width: 64, height: 64)
+        CatSheet.displaySize
     }
 }
 
@@ -30,15 +31,19 @@ final class PetLayerView: NSView {
     private var since = Date()
     private var isWalking = false
     private var facing: Facing = .right
+    private var breed: CatBreed = .orange
+    private var clip = CatAnimator.idle
+    private var clipStart = Date()
     private var fps: Double = 0
+    private var width: CGFloat { CatSheet.displaySize.width }
 
     override init(frame: NSRect) {
-        super.init(frame: NSRect(x: 0, y: 0, width: 64, height: 64))
+        super.init(frame: NSRect(origin: .zero, size: CatSheet.displaySize))
         wantsLayer = true
         layer?.masksToBounds = false
-        sprite.frame = CGRect(x: 0, y: 0, width: 64, height: 64)
-        sprite.anchorPoint = CGPoint(x: 0.5, y: 0) // breathe/hop from the feet
-        sprite.position = CGPoint(x: 32, y: 0)
+        sprite.frame = CGRect(origin: .zero, size: CatSheet.displaySize)
+        sprite.anchorPoint = CGPoint(x: 0.5, y: 0) // hop from the feet
+        sprite.position = CGPoint(x: CatSheet.displaySize.width / 2, y: 0)
         sprite.magnificationFilter = .nearest
         sprite.contentsGravity = .resize
         layer?.addSublayer(sprite)
@@ -62,21 +67,25 @@ final class PetLayerView: NSView {
         if window == nil { timer?.invalidate(); timer = nil; fps = 0 } else { scheduleTimer() }
     }
 
-    func update(state: PetState, since: Date, isWalking: Bool = false, facing: Facing = .right) {
+    func update(state: PetState, since: Date, breed: CatBreed, isWalking: Bool = false, facing: Facing = .right) {
         self.state = state
         self.since = since
+        self.breed = breed
         self.isWalking = isWalking
         self.facing = facing
+        let newClip = CatAnimator.clip(for: state, isWalking: isWalking, facing: facing)
+        if newClip != clip {
+            clip = newClip
+            clipStart = Date()
+        }
         scheduleTimer()
         render()
     }
 
     private func scheduleTimer() {
         guard window != nil else { return }
-        // Walking cycles at 8 fps (12 Hz redraw keeps it even); calm states 5 fps
-        // (pixel-art style); hops and talking need 24 fps.
-        let calm = state == .idle || state == .sleepy
-        let wanted: Double = isWalking ? 12 : (calm ? 5 : 24)
+        // Redraw at the clip's own frame rate; the excited hop needs 24 fps while it lasts.
+        let wanted: Double = state == .excited ? 24 : clip.fps
         guard wanted != fps else { return }
         fps = wanted
         timer?.invalidate()
@@ -92,12 +101,11 @@ final class PetLayerView: NSView {
 
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        sprite.contents = SpriteCache.cgImage(for: PetAnimator.frame(for: state, t: t, isWalking: isWalking))
-        let scaleY = PetAnimator.breathScale(for: state, t: t)
+        let index = CatAnimator.frameIndex(clip, elapsed: now.timeIntervalSince(clipStart))
+        sprite.contents = CatSheet.frame(breed, clip: clip, index: index)
         // Animator offsets are "negative = up" in SwiftUI terms; layers have y up.
-        let hop = -PetAnimator.hopOffset(for: state, elapsed: elapsed, t: t)
-        sprite.transform = CATransform3DConcat(CATransform3DMakeScale(facing == .left ? -1 : 1, scaleY, 1),
-                                               CATransform3DMakeTranslation(0, hop, 0))
+        let hop = isWalking ? 0 : -PetAnimator.hopOffset(for: state, elapsed: elapsed, t: t)
+        sprite.transform = CATransform3DMakeTranslation(0, hop, 0)
         renderParticles(t: t)
         CATransaction.commit()
     }
@@ -117,7 +125,7 @@ final class PetLayerView: NSView {
             let p = (t + phase).truncatingRemainder(dividingBy: period) / period
             layer.isHidden = false
             layer.string = text
-            layer.position = CGPoint(x: 32 + x, y: 50 + 22 * p)
+            layer.position = CGPoint(x: width / 2 + x, y: 46 + 22 * p)
             layer.opacity = Float(1 - p)
         }
     }

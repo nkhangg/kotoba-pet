@@ -38,12 +38,6 @@ final class FloatingPanel: NSPanel {
         super.setFrame(rect, display: flag)
     }
 
-    /// Swaps the SwiftUI content (corner card ↔ walker).
-    func setRoot<Content: View>(_ view: Content) {
-        contentView = DraggableHostingView(rootView: view)
-        contentView?.layoutSubtreeIfNeeded()
-    }
-
     /// Restores a saved origin if it is on a connected screen; otherwise bottom-right of main screen.
     func place(at saved: CGPoint?) {
         contentView?.layoutSubtreeIfNeeded()

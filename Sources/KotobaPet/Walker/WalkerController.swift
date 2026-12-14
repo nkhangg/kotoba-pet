@@ -1,5 +1,7 @@
 import AppKit
 import Observation
+import QuartzCore
+import SwiftUI
 import KotobaCore
 
 @Observable
@@ -9,45 +11,119 @@ final class WalkerState {
     var isExpanded = false
 }
 
-/// Moves the floating panel according to a WalkPlanner (walking modes only).
-/// Hover is detected by polling the mouse, because the panel ignores mouse events while walking.
+/// Transparent, click-through window covering the walking area of one screen. The walker moves
+/// *inside* it with Core Animation: smooth 60 fps at ~0 % app CPU, whereas moving a window
+/// costs CPU on every step (measured: 12 Hz ≈ 2 %, 60 Hz ≈ 5 %).
+final class OverlayPanel: NSPanel {
+    init() {
+        super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
+                   backing: .buffered, defer: false)
+        isFloatingPanel = true
+        level = .floating
+        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+        isOpaque = false
+        backgroundColor = .clear
+        hasShadow = false
+        hidesOnDeactivate = false
+        ignoresMouseEvents = true
+        let root = NSView()
+        root.wantsLayer = true
+        contentView = root
+    }
+
+    override var canBecomeKey: Bool { true }
+}
+
+/// Hosts `WalkerView`, sizes itself to the SwiftUI content and lets the user drag it.
+final class WalkerHostView<Content: View>: NSHostingView<Content> {
+    var onResize: (() -> Void)?
+    var onDrag: ((CGPoint) -> Void)?
+    var onDragEnd: (() -> Void)?
+    private var dragStart: (mouse: CGPoint, origin: CGPoint)?
+    private var dragging = false
+
+    /// Called from the controller's tick: NSHostingView updates `intrinsicContentSize` when the
+    /// SwiftUI content changes, but never calls a subclass's `invalidateIntrinsicContentSize()`.
+    /// The superview is not flipped, so resizing keeps the bottom-left (the cat's feet) in place.
+    func fitToContent() {
+        let size = intrinsicContentSize
+        guard size != frame.size else { return }
+        setFrameSize(size)
+        onResize?()
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        dragStart = (NSEvent.mouseLocation, frame.origin)
+        dragging = false
+        super.mouseDown(with: event)
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard let start = dragStart else { return super.mouseDragged(with: event) }
+        let mouse = NSEvent.mouseLocation
+        let dx = mouse.x - start.mouse.x, dy = mouse.y - start.mouse.y
+        if !dragging && dx * dx + dy * dy < 9 { return super.mouseDragged(with: event) }
+        dragging = true
+        onDrag?(CGPoint(x: start.origin.x + dx, y: start.origin.y + dy))
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        if dragging { onDragEnd?() }
+        dragging = false
+        dragStart = nil
+        super.mouseUp(with: event)
+    }
+}
+
+/// Walking modes: owns the overlay and slides the walker view along WalkPlanner legs.
+/// Hover is detected by polling the mouse, because the overlay ignores mouse events while walking.
 final class WalkerController {
     let state = WalkerState()
 
-    /// Each window move costs ~0.15 % CPU, so the panel moves at 12 Hz — in step with the
-    /// 8 fps walk cycle; ~3 pt per step reads as pixel-art motion. (30 Hz measured ~4.5 %.)
-    private static let movingFPS: Double = 12
+    private static let pollFPS: Double = 15
+    private static let stripHeight: CGFloat = 260
 
-    private let panel: FloatingPanel
     private let model: AppModel
     private let mode: DisplayMode
+    private let overlay = OverlayPanel()
+    private var host: WalkerHostView<WalkerView>!
     private var planner: WalkPlanner!
     private var timer: Timer?
-    private var fps: Double = 0
     private var hidden = false
     private var holding = false
+    private var animatingTo: CGPoint?
     private var collapsedSize: CGSize = .zero
-    private var movingPanel = false
     private var screenObserver: NSObjectProtocol?
 
-    init(panel: FloatingPanel, model: AppModel, mode: DisplayMode) {
-        self.panel = panel
+    init(model: AppModel, mode: DisplayMode) {
         self.model = model
         self.mode = mode
     }
 
-    func start() {
-        collapsedSize = panel.frame.size
-        planner = WalkPlanner(mode: mode, bounds: currentBounds(), start: panel.frame.origin, now: Date())
-        movePanel(to: planner.position)
-        panel.ignoresMouseEvents = true
+    func start(on screen: NSScreen?, visible: Bool) {
+        host = WalkerHostView(rootView: WalkerView(model: model, walker: state))
+        host.wantsLayer = true
+        overlay.contentView?.addSubview(host)
+        host.fitToContent()
+        collapsedSize = host.frame.size
+        host.onResize = { [weak self] in self?.contentResized() }
+        host.onDrag = { [weak self] origin in self?.dragged(to: origin) }
+        host.onDragEnd = { [weak self] in self?.dragEnded() }
+
+        layoutOverlay(on: screen ?? NSScreen.main)
+        let bounds = walkBounds()
+        let start = mode == .wander ? CGPoint(x: bounds.midX, y: bounds.midY) : CGPoint(x: bounds.maxX, y: 0)
+        planner = WalkPlanner(mode: mode, bounds: bounds, start: start, now: Date())
+        host.setFrameOrigin(planner.position)
+
         screenObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
-        ) { [weak self] _ in
-            guard let self else { return }
-            self.planner.updateBounds(self.currentBounds())
-        }
-        schedule(fps: 5)
+        ) { [weak self] _ in self?.screensChanged() }
+
+        setVisible(visible)
+        let t = Timer(timeInterval: 1 / Self.pollFPS, repeats: true) { [weak self] _ in self?.tick() }
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
         tick()
     }
 
@@ -55,48 +131,54 @@ final class WalkerController {
         timer?.invalidate()
         timer = nil
         if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
-        panel.ignoresMouseEvents = false
+        screenObserver = nil
+        overlay.orderOut(nil)
     }
 
-    func setHidden(_ value: Bool) { hidden = value }
-
-    /// Panel moved. Our own moves are ignored; user drags relocate the planner.
-    func panelDidMove() {
-        guard !movingPanel, planner != nil else { return }
-        planner.relocate(to: panel.frame.origin, now: Date())
+    func setVisible(_ visible: Bool) {
+        hidden = !visible
+        if visible { overlay.orderFrontRegardless() } else { overlay.orderOut(nil) }
     }
+
+    // MARK: Loop
 
     private func tick() {
         let now = Date()
-        let mouseInside = panel.isVisible && panel.frame.contains(NSEvent.mouseLocation)
-        if mouseInside != state.isExpanded {
-            state.isExpanded = mouseInside
-            panel.ignoresMouseEvents = !mouseInside
-            if mouseInside { model.userInteracted() }
-        }
+        let mouse = NSEvent.mouseLocation
+        let local = CGPoint(x: mouse.x - overlay.frame.minX, y: mouse.y - overlay.frame.minY)
+        let inside = overlay.isVisible && CGRect(origin: liveOrigin, size: host.frame.size).contains(local)
 
-        let shouldHold = mouseInside || hidden || Self.petHolds(model.petState)
+        let shouldHold = inside || hidden || Self.petHolds(model.petState)
         if shouldHold != holding {
             holding = shouldHold
-            if shouldHold { planner.hold(now: now) } else { planner.release(now: now) }
+            if shouldHold {
+                let here = liveOrigin
+                stopAnimation(at: here)
+                planner.hold(now: now)
+                planner.relocate(to: here, now: now)
+            } else {
+                planner.release(now: now)
+            }
         }
 
-        if !state.isExpanded, panel.frame.size != collapsedSize {
-            collapsedSize = panel.frame.size
-            planner.updateBounds(currentBounds())
+        if inside != state.isExpanded {
+            state.isExpanded = inside
+            overlay.ignoresMouseEvents = !inside
+            if inside {
+                model.userInteracted()
+            } else {
+                planner.relocate(to: host.frame.origin, now: now) // the card may have been clamped
+            }
         }
 
+        host.fitToContent()
         let snap = planner.tick(now: now)
-        if state.isExpanded {
-            keepOnScreen()
-        } else {
-            // Whole points only: avoids sub-pixel window moves (and redundant ones).
-            let target = CGPoint(x: snap.position.x.rounded(), y: snap.position.y.rounded())
-            if panel.frame.origin != target { movePanel(to: target) }
+        if snap.isMoving, let target = planner.target, target != animatingTo {
+            animate(to: target)
         }
         if state.isMoving != snap.isMoving { state.isMoving = snap.isMoving }
         if state.facing != snap.facing { state.facing = snap.facing }
-        schedule(fps: snap.isMoving ? Self.movingFPS : 5)
+        if state.isExpanded { keepInside() }
     }
 
     private static func petHolds(_ state: PetState) -> Bool {
@@ -106,39 +188,97 @@ final class WalkerController {
         }
     }
 
-    private func currentScreen() -> NSScreen? {
-        let centre = CGPoint(x: panel.frame.midX, y: panel.frame.midY)
-        return NSScreen.screens.first { $0.frame.contains(centre) } ?? NSScreen.main
+    // MARK: Motion
+
+    /// Where the walker is drawn right now (mid-animation included), in overlay coordinates.
+    private var liveOrigin: CGPoint {
+        guard let layer = host.layer, let shown = layer.presentation() else { return host.frame.origin }
+        let dx = shown.position.x - layer.position.x, dy = shown.position.y - layer.position.y
+        return CGPoint(x: host.frame.minX + dx, y: host.frame.minY + dy)
     }
 
-    private func currentBounds() -> CGRect {
-        guard let visible = currentScreen()?.visibleFrame else { return .zero }
-        return CGRect(x: visible.minX, y: visible.minY,
-                      width: max(0, visible.width - collapsedSize.width),
-                      height: max(0, visible.height - collapsedSize.height))
+    /// Jumps the view's model frame to the target and lets Core Animation slide the layer there.
+    private func animate(to target: CGPoint) {
+        guard let layer = host.layer else { return }
+        let from = liveOrigin
+        let distance = hypot(target.x - from.x, target.y - from.y)
+        let fromPosition = layer.presentation()?.position ?? layer.position
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        host.setFrameOrigin(target)
+        let slide = CABasicAnimation(keyPath: "position")
+        slide.fromValue = NSValue(point: fromPosition)
+        slide.toValue = NSValue(point: layer.position)
+        slide.duration = Double(distance / WalkPlanner.speed)
+        slide.timingFunction = CAMediaTimingFunction(name: .linear)
+        layer.add(slide, forKey: "walk")
+        CATransaction.commit()
+        animatingTo = target
     }
 
-    /// The expanded card grows up/right from the cat; pull it back if it leaves the screen.
-    private func keepOnScreen() {
-        guard let visible = currentScreen()?.visibleFrame else { return }
-        var origin = panel.frame.origin
-        origin.x = min(origin.x, visible.maxX - panel.frame.width)
-        origin.y = min(origin.y, visible.maxY - panel.frame.height)
-        if origin != panel.frame.origin { movePanel(to: origin) }
+    private func stopAnimation(at point: CGPoint) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        host.layer?.removeAnimation(forKey: "walk")
+        host.setFrameOrigin(point)
+        CATransaction.commit()
+        animatingTo = nil
     }
 
-    private func movePanel(to origin: CGPoint) {
-        movingPanel = true
-        panel.setFrameOrigin(origin)
-        movingPanel = false
+    /// The expanded card grows up and right from the cat; keep it inside the overlay.
+    private func keepInside() {
+        let origin = clamped(host.frame.origin)
+        if origin != host.frame.origin { host.setFrameOrigin(origin) }
     }
 
-    private func schedule(fps wanted: Double) {
-        guard wanted != fps else { return }
-        fps = wanted
-        timer?.invalidate()
-        let t = Timer(timeInterval: 1 / wanted, repeats: true) { [weak self] _ in self?.tick() }
-        RunLoop.main.add(t, forMode: .common)
-        timer = t
+    private func clamped(_ p: CGPoint) -> CGPoint {
+        let area = overlay.frame.size
+        return CGPoint(x: min(max(0, p.x), max(0, area.width - host.frame.width)),
+                       y: min(max(0, p.y), max(0, area.height - host.frame.height)))
+    }
+
+    // MARK: Geometry
+
+    private func layoutOverlay(on screen: NSScreen?) {
+        guard let visible = screen?.visibleFrame else { return }
+        let rect = mode == .wander
+            ? visible
+            : NSRect(x: visible.minX, y: visible.minY, width: visible.width,
+                     height: min(Self.stripHeight, visible.height))
+        overlay.setFrame(rect, display: false)
+    }
+
+    /// Allowed walker origins (overlay coordinates) for the collapsed size.
+    private func walkBounds() -> CGRect {
+        let area = overlay.frame.size
+        return CGRect(x: 0, y: 0,
+                      width: max(0, area.width - collapsedSize.width),
+                      height: mode == .wander ? max(0, area.height - collapsedSize.height) : 0)
+    }
+
+    private func contentResized() {
+        guard !state.isExpanded else { keepInside(); return }
+        collapsedSize = host.frame.size
+        planner.updateBounds(walkBounds())
+    }
+
+    private func screensChanged() {
+        layoutOverlay(on: overlay.screen ?? NSScreen.main)
+        stopAnimation(at: liveOrigin)
+        planner.updateBounds(walkBounds())
+        planner.relocate(to: clamped(host.frame.origin), now: Date())
+        host.setFrameOrigin(planner.position)
+    }
+
+    // MARK: Drag (only possible while hovered, when the overlay takes mouse events)
+
+    private func dragged(to origin: CGPoint) {
+        var p = clamped(origin)
+        if mode == .bottomEdge { p.y = host.frame.minY }
+        host.setFrameOrigin(p)
+    }
+
+    private func dragEnded() {
+        planner.relocate(to: host.frame.origin, now: Date())
     }
 }

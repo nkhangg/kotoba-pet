@@ -17,9 +17,9 @@ struct WalkerView: View {
             } else {
                 sign
             }
-            PetView(state: model.petState, since: model.petStateSince,
+            PetView(state: model.petState, since: model.petStateSince, breed: model.catBreed,
                     isWalking: walker.isMoving, facing: walker.facing)
-                .frame(width: 64, height: 64)
+                .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet() }
         }

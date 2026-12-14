@@ -7,8 +7,8 @@ struct ContentView: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
-            PetView(state: model.petState, since: model.petStateSince)
-                .frame(width: 64, height: 64)
+            PetView(state: model.petState, since: model.petStateSince, breed: model.catBreed)
+                .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet() }
             card

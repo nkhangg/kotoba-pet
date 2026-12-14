@@ -37,6 +37,9 @@ Bắt buộc: `word`, `meaning`. Tuỳ chọn: `reading`, `example`, `exampleMea
 
 Khi mèo đang đi, click xuyên qua được. Rê chuột vào mèo → mèo đứng lại và mở thẻ đầy đủ.
 
+Menu 🐾 › **Mèo**: chọn mèo cam, đen hoặc trắng. Sprite lấy từ pack trong `PACK/`
+(bản dùng trong app nằm ở `Resources/Cats/`, được chép vào `.app` khi build).
+
 ## Điều khiển
 
 - Rê chuột vào ô / mèo: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc

@@ -10,6 +10,11 @@ final class AppSettings {
         set { defaults.set(newValue.rawValue, forKey: "displayMode") }
     }
 
+    var catBreed: CatBreed {
+        get { CatBreed(rawValue: defaults.string(forKey: "catBreed") ?? "") ?? .orange }
+        set { defaults.set(newValue.rawValue, forKey: "catBreed") }
+    }
+
     var interval: TimeInterval {
         get { let v = defaults.double(forKey: "interval"); return v > 0 ? v : 60 }
         set { defaults.set(newValue, forKey: "interval") }

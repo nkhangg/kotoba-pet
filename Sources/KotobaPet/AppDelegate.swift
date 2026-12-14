@@ -22,13 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.place(at: model.settings.panelOrigin)
         panel.onMoved = { [weak self] origin in self?.panelMoved(origin) }
         applyMode(model.settings.displayMode)
-
-        if model.settings.panelVisible {
-            panel.orderFrontRegardless()
-        } else {
-            model.setPanelVisible(false)
-            walker?.setHidden(true)
-        }
+        if !model.settings.panelVisible { model.setPanelVisible(false) }
 
         menuBar = MenuBarController(model: model,
                                     togglePanel: { [weak self] in self?.togglePanel() },
@@ -38,10 +32,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func togglePanel() {
-        let show = !panel.isVisible
-        if show { panel.orderFrontRegardless() } else { panel.orderOut(nil) }
+        let show = !model.settings.panelVisible
+        if let walker {
+            walker.setVisible(show)
+        } else if show {
+            panel.orderFrontRegardless()
+        } else {
+            panel.orderOut(nil)
+        }
         model.setPanelVisible(show)
-        walker?.setHidden(!show)
         model.settings.panelVisible = show
     }
 
@@ -54,19 +53,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         walker?.stop()
         walker = nil
         if mode.isWalking {
-            let controller = WalkerController(panel: panel, model: model, mode: mode)
-            panel.setRoot(WalkerView(model: model, walker: controller.state))
-            controller.start()
-            controller.setHidden(!model.settings.panelVisible)
+            // The cat walks on the screen where the corner card lives.
+            let screen = panel.screen
+            panel.orderOut(nil)
+            let controller = WalkerController(model: model, mode: mode)
+            controller.start(on: screen, visible: model.settings.panelVisible)
             walker = controller
         } else {
-            panel.setRoot(ContentView(model: model))
             panel.place(at: model.settings.panelOrigin)
+            if model.settings.panelVisible { panel.orderFrontRegardless() }
         }
     }
 
-    /// Corner mode remembers where the user put the card; walking modes relocate the walker.
+    /// Corner mode remembers where the user put the card.
     private func panelMoved(_ origin: CGPoint) {
-        if let walker { walker.panelDidMove() } else { model.settings.panelOrigin = origin }
+        if walker == nil { model.settings.panelOrigin = origin }
     }
 }
