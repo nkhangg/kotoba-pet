@@ -64,7 +64,7 @@ Các con tự tương tác với nhau (bật/tắt từng kiểu trong Cài đ�
 Bảng từ của các con đứng gần nhau tự xếp chồng lên cho khỏi đè nhau. Rê chuột vào con nào thì con đó
 mở thẻ (mỗi lúc một con) và bỏ dở trò đang chơi.
 
-Số mèo = số sprite sheet có sẵn: thêm file `Resources/Cats/cat-<tên>.png` (cùng bố cục với pack trong
+Số mèo = số sprite sheet có sẵn: thêm file `Resources/Pets/cat-<tên>.png` (cùng bố cục với pack trong
 `PACK/`) rồi build lại là có thêm con mới.
 
 ## Nhiều màn hình
