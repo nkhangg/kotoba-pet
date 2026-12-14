@@ -360,6 +360,22 @@ final class FlockController {
         }
         a.planner = p
         p.exits = exits(for: a)
+        p.lure = { [weak self, unowned a] in self?.lure(for: a) }
+    }
+
+    /// The cursor (latest position) as seen from this cat: a point on its screen, or the door
+    /// toward the neighbouring screen the cursor is on.
+    private func lure(for a: CatActor) -> Lure? {
+        let mouse = NSEvent.mouseLocation
+        guard let j = screens.firstIndex(where: { $0.frame.contains(mouse) }) else { return nil }
+        if j == a.screen {
+            let o = overlays[j].frame
+            // Origin that would put the cat's middle under the cursor.
+            return .point(CGPoint(x: mouse.x - o.minX - CatSheet.displaySize.width / 2,
+                                  y: mouse.y - o.minY - CatSheet.displaySize.height / 2))
+        }
+        guard let i = a.doors.firstIndex(where: { $0.to == j }) else { return nil }
+        return .door(a.planner.exits[i])
     }
 
     /// Doors of the actor's screen as planner exits (origin coordinates); fills `a.doors`.

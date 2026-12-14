@@ -225,3 +225,52 @@ private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
     p.goTo(CGPoint(x: 400, y: 400), gait: .walk, now: w0)
     #expect(p.exiting == nil)
 }
+
+@Test func bottomEdgeHeadsForTheCursorColumn() {
+    let b = CGRect(x: 0, y: 0, width: 2000, height: 0)
+    let p = planner(.bottomEdge, b, start: CGPoint(x: 100, y: 0), seed: 3)
+    p.lureChance = 1
+    p.lure = { .point(CGPoint(x: 900, y: 500)) }
+    _ = p.tick(now: w0)
+    #expect(p.target == CGPoint(x: 900 - WalkPlanner.lureDistance, y: 0))
+}
+
+@Test func wanderStopsShortOfTheCursor() {
+    let b = CGRect(x: 0, y: 0, width: 1500, height: 900)
+    let p = planner(.wander, b, start: CGPoint(x: 100, y: 100), seed: 3)
+    p.lureChance = 1
+    let cursor = CGPoint(x: 700, y: 500)
+    p.lure = { .point(cursor) }
+    _ = p.tick(now: w0)
+    let t = p.target!
+    #expect(abs(hypot(t.x - cursor.x, t.y - cursor.y) - WalkPlanner.lureDistance) < 0.5)
+}
+
+@Test func alreadyNearTheCursorStaysPut() {
+    let b = CGRect(x: 0, y: 0, width: 1500, height: 900)
+    let p = planner(.wander, b, start: CGPoint(x: 650, y: 500), seed: 3)
+    p.lureChance = 1
+    p.lure = { .point(CGPoint(x: 700, y: 500)) }
+    _ = p.tick(now: w0)
+    #expect(p.target == nil)
+}
+
+@Test func cursorOnTheNextScreenLeadsThroughItsDoor() {
+    let b = CGRect(x: 0, y: 0, width: 1500, height: 0)
+    let p = planner(.bottomEdge, b, start: CGPoint(x: 700, y: 0), seed: 3)
+    p.lureChance = 1
+    let door = Exit(edge: .right, span: 0...0)
+    p.exits = [door]
+    p.lure = { .door(door) }
+    _ = p.tick(now: w0)
+    #expect(p.target == CGPoint(x: 1500, y: 0))
+    #expect(p.exiting == door)
+}
+
+@Test func withoutALureLegsStayRandom() {
+    let b = CGRect(x: 0, y: 0, width: 1500, height: 900)
+    let p = planner(.wander, b, start: CGPoint(x: 100, y: 100), seed: 3)
+    p.lureChance = 1
+    _ = p.tick(now: w0)
+    #expect(p.target != nil)
+}

@@ -16,6 +16,13 @@ public struct WalkSnapshot: Equatable, Sendable {
     public var exited: Exit? = nil
 }
 
+/// What draws the cat: the mouse cursor on its own screen, or the door toward the cursor's screen.
+public enum Lure: Equatable, Sendable {
+    /// Cursor in origin coordinates (where the cat's origin would be under the cursor).
+    case point(CGPoint)
+    case door(Exit)
+}
+
 /// A door on one side of the walk bounds (span along that side, in origin coordinates).
 public struct Exit: Equatable, Sendable {
     public let edge: Edge
@@ -48,6 +55,12 @@ public final class WalkPlanner {
     public var exitChance: Double = 0.25
     /// The current leg ends at this door.
     public private(set) var exiting: Exit?
+    /// The cat stops this far from the cursor (closer, the hover card would pop open).
+    public static let lureDistance: CGFloat = 100
+    /// Where the mouse cursor is (latest position only); nil when it gives no direction.
+    public var lure: (() -> Lure?)?
+    /// Chance that a new leg heads for the lure.
+    public var lureChance: Double = 0.5
 
     public let mode: DisplayMode
     public private(set) var bounds: CGRect
@@ -168,6 +181,23 @@ public final class WalkPlanner {
     private func startLeg(now: Date) {
         exiting = nil
         let others = neighbours?() ?? []
+        if let lure = lure?(), Double.random(in: 0..<1, using: &rng) < lureChance {
+            switch lure {
+            case .door(let door):
+                if exits.contains(door), mode == .wander || door.edge == .left || door.edge == .right {
+                    let target = mode == .wander ? doorPoint(door)
+                        : CGPoint(x: door.edge == .right ? bounds.maxX : bounds.minX, y: bounds.minY)
+                    exiting = door
+                    return begin(to: target, now: now)
+                }
+            case .point(let cursor):
+                switch lureTarget(cursor, avoiding: others) {
+                case .go(let target): return begin(to: target, now: now)
+                case .stay: return restAgain(now)
+                case .none: break
+                }
+            }
+        }
         let target: CGPoint
         switch mode {
         case .wander:
@@ -192,11 +222,41 @@ public final class WalkPlanner {
                 target = t
             }
         }
+        begin(to: target, now: now)
+    }
+
+    private func begin(to target: CGPoint, now: Date) {
         if runChance > 0 {
             gait = Double.random(in: 0..<1, using: &rng) < runChance ? .run : .walk
         }
         if target.x > position.x { facing = .right } else if target.x < position.x { facing = .left }
         phase = .moving(target: target, lastTick: now)
+    }
+
+    private enum LureStep { case go(CGPoint), stay, none }
+
+    /// A spot `lureDistance` short of the cursor, on the cat's side, clear of other cats.
+    private func lureTarget(_ cursor: CGPoint, avoiding others: [CGPoint]) -> LureStep {
+        if mode == .wander {
+            let dx = position.x - cursor.x, dy = position.y - cursor.y
+            let d = hypot(dx, dy)
+            if d <= Self.lureDistance + Self.minLeg { return .stay }
+            // Nearest point of the ring around the cursor, then the ring at other angles if taken.
+            let base = atan2(dy, dx)
+            for k in 0..<9 {
+                let angle = base + CGFloat(k % 2 == 0 ? k / 2 : -(k + 1) / 2) * .pi / 6
+                let p = clamp(CGPoint(x: cursor.x + cos(angle) * Self.lureDistance,
+                                      y: cursor.y + sin(angle) * Self.lureDistance))
+                if hypot(p.x - position.x, p.y - position.y) >= Self.minLeg, isFree(p, others) { return .go(p) }
+            }
+            return .none
+        }
+        let side: CGFloat = position.x <= cursor.x ? -1 : 1
+        let x = cursor.x + side * Self.lureDistance
+        if abs(x - position.x) < Self.minLeg { return .stay }
+        let direction: CGFloat = x > position.x ? 1 : -1
+        guard let p = edgeTarget(direction, abs(x - position.x), avoiding: others) else { return .stay }
+        return .go(p)
     }
 
     /// A leg along the edge that runs past a side with a door ends at that side.
