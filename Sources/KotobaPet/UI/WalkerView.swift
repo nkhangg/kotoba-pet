@@ -18,6 +18,10 @@ struct WalkerView: View {
         VStack(alignment: .leading, spacing: 0) {
             if walker.isExpanded {
                 expandedCard.padding(.bottom, 4)
+            } else if cat.quiz != nil {
+                quizSign
+                    .transition(.opacity)
+                    .padding(.bottom, walker.signLift)
             } else if !signTitle.isEmpty {
                 sign
                     .id(cat.wordChangeID)
@@ -25,7 +29,8 @@ struct WalkerView: View {
                     .padding(.bottom, walker.signLift)
             }
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
-                    motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip)
+                    motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip,
+                    hungry: cat.mood == .hungry)
                 .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
@@ -56,14 +61,32 @@ struct WalkerView: View {
             .fill(Color.black.opacity(model.backgroundOpacity)))
     }
 
+    /// Read-only question on the sign; hovering the cat opens the card with buttons.
+    private var quizSign: some View {
+        QuizCardView(cat: cat, interactive: false) { _ in }
+            .frame(width: Self.maxSignWidth, alignment: .leading)
+            .foregroundStyle(.white)
+            .modifier(LegibleText())
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.black.opacity(max(model.backgroundOpacity, 0.45))))
+    }
+
     private var expandedCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Spacer(minLength: 0)
-                ControlBar(model: model, cat: cat)
+            if cat.quiz == nil {
+                HStack {
+                    Spacer(minLength: 0)
+                    ControlBar(model: model, cat: cat)
+                }
             }
             Group {
-                if let word = cat.word, !model.isAllKnown {
+                if cat.quiz != nil {
+                    QuizCardView(cat: cat, interactive: true) { model.answerQuiz(cat.slot, choice: $0) }
+                } else if model.feedingSlot == cat.slot {
+                    FeedMenuView(model: model, cat: cat)
+                } else if let word = cat.word, !model.isAllKnown {
                     VocabCardView(word: word, showKnownBadge: cat.isKnown)
                 } else {
                     Text(signTitle).font(.system(size: 15, weight: .semibold))

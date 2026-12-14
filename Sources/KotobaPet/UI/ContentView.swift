@@ -11,7 +11,7 @@ struct ContentView: View {
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
-                    activity: cat.activityClip)
+                    activity: cat.activityClip, hungry: cat.mood == .hungry)
                 .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
@@ -24,7 +24,7 @@ struct ContentView: View {
         .frame(width: 320)
         .background(background)
         .overlay(alignment: .topTrailing) {
-            if hovering {
+            if hovering && cat.quiz == nil {
                 ControlBar(model: model, cat: cat)
                     .padding(6)
                     .transition(.opacity)
@@ -34,6 +34,7 @@ struct ContentView: View {
         .background(HoverReader { inside in
             withAnimation(.easeInOut(duration: 0.15)) { hovering = inside }
             if inside { model.userInteracted() }
+            if !inside { model.closeFeedMenu() }
         })
         .environment(\.colorScheme, .dark) // light text on the tinted glass
         .animation(.easeInOut(duration: 0.3), value: cat.wordChangeID)
@@ -53,7 +54,11 @@ struct ContentView: View {
     @ViewBuilder
     private var card: some View {
         Group {
-            if !model.hasSets {
+            if cat.quiz != nil {
+                QuizCardView(cat: cat, interactive: true) { model.answerQuiz(cat.slot, choice: $0) }
+            } else if model.feedingSlot == cat.slot {
+                FeedMenuView(model: model, cat: cat)
+            } else if !model.hasSets {
                 Text("Chưa có từ nào~\nThả file JSON vào thư mục nhé!")
                     .font(.system(size: 14))
                     .onTapGesture { model.openFolder() }

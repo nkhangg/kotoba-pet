@@ -153,8 +153,16 @@ final class FlockController {
     private static let stripHeight: CGFloat = WalkerView.hostSize.height
     /// How far a cat walks in after coming through a door.
     private static let enterDistance: ClosedRange<CGFloat> = 120...400
-    /// Share of legs that head for the cursor when "Quấn chủ" is on.
-    private static let lureChance = 0.5
+    /// Share of legs that head for the cursor when "Quấn chủ" is on: happy cats stick closer.
+    private static func lureChance(for mood: Mood) -> Double {
+        switch mood {
+        case .happy: return 0.7
+        case .normal: return 0.5
+        case .hungry: return 0.3
+        }
+    }
+    /// Hungry cats walk slower.
+    private static let hungrySpeed: CGFloat = 0.6
 
     private let model: AppModel
     private let mode: DisplayMode
@@ -252,7 +260,7 @@ final class FlockController {
     /// "Quấn chủ": about half of the legs head for the mouse cursor.
     func setFollowCursor(_ on: Bool) {
         followCursor = on
-        for a in actors { a.planner.lureChance = on ? Self.lureChance : 0 }
+        for a in actors { a.planner.lureChance = on ? Self.lureChance(for: model.cats[a.slot].mood) : 0 }
     }
 
     // MARK: Loop
@@ -294,6 +302,7 @@ final class FlockController {
         if let old = expandedSlot {
             let a = actors[old]
             a.state.isExpanded = false
+            if model.feedingSlot == old { model.closeFeedMenu() }
             a.planner.relocate(to: a.host.frame.origin, now: now) // the card may have been clamped
         }
         expandedSlot = target
@@ -320,10 +329,13 @@ final class FlockController {
             a.planner.exits = exits(for: a)
         }
 
+        let cat = model.cats[a.slot]
+        if cat.quiz != nil, a.script != nil { cancelScript(a) } // a quiz stops any interaction
+        a.planner.speedFactor = cat.mood == .hungry ? Self.hungrySpeed : 1
+        a.planner.lureChance = followCursor ? Self.lureChance(for: cat.mood) : 0
         let scriptHolds = runScript(a, now: now)
         // A scripted cat is busy: no random idle activity may start (it would hold the walk).
         let scripted = a.script != nil
-        let cat = model.cats[a.slot]
         let shouldHold = a.state.isExpanded || hidden || Self.petHolds(cat.petState)
             || (!scripted && model.activityHoldsWalk(a.slot)) || scriptHolds
         if shouldHold != a.holding {
@@ -371,7 +383,7 @@ final class FlockController {
         a.planner = p
         p.exits = exits(for: a)
         p.lure = { [weak self, unowned a] in self?.lure(for: a) }
-        p.lureChance = followCursor ? Self.lureChance : 0
+        p.lureChance = followCursor ? Self.lureChance(for: model.cats[a.slot].mood) : 0
     }
 
     /// The cursor (latest position) as seen from this cat: a point on its screen, or the door
@@ -542,7 +554,7 @@ final class FlockController {
                 let cat = model.cats[a.slot]
                 let info = model.activityInfo(a.slot)
                 let free = !a.state.isExpanded && !hidden && a.script == nil && cat.petState == .idle
-                    && a.crossing == nil && a.planner.exiting == nil
+                    && cat.quiz == nil && a.crossing == nil && a.planner.exiting == nil
                 return SocialCat(id: a.slot, position: a.liveOrigin, facing: a.state.facing,
                                  isMoving: a.state.motion != nil, gait: a.planner.gait,
                                  legTarget: a.legTarget, legStartedAt: a.legStartedAt,
