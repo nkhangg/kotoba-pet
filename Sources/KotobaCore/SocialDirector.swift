@@ -92,11 +92,17 @@ public final class SocialDirector {
             guard let start = napper.activityStartedAt, let end = napper.activityEndsAt,
                   napsSeen[napper.id] != start else { continue }
             napsSeen[napper.id] = start
-            guard enabled.contains(.napTogether), end.timeIntervalSince(now) >= Self.minNapLeft,
-                  roll(chances.nap),
-                  let buddy = free.filter({ $0.id != napper.id && calm($0) })
+            let left = end.timeIntervalSince(now)
+            // Only a cat that arrives with at least `minNapLeft` of the nap to share; run if needed.
+            func travel(_ c: SocialCat, _ speed: CGFloat) -> TimeInterval {
+                TimeInterval(abs(c.position.x - napper.position.x) / speed)
+            }
+            guard enabled.contains(.napTogether), left >= Self.minNapLeft, roll(chances.nap),
+                  let buddy = free.filter({ $0.id != napper.id && calm($0)
+                                            && left - travel($0, WalkPlanner.runSpeed) >= Self.minNapLeft })
                       .min(by: { distance($0, napper, mode) < distance($1, napper, mode) })
             else { continue }
+            let gait: Gait = left - travel(buddy, WalkPlanner.speed) >= Self.minNapLeft ? .walk : .run
             var side: CGFloat = buddy.position.x < napper.position.x ? -1 : 1
             var spot = clamp(CGPoint(x: napper.position.x + side * Self.napSpacing, y: napper.position.y))
             if abs(spot.x - napper.position.x) < Self.napSpacing / 2 {
@@ -104,10 +110,11 @@ public final class SocialDirector {
                 spot = clamp(CGPoint(x: napper.position.x + side * Self.napSpacing, y: napper.position.y))
             }
             let face: Facing = spot.x < napper.position.x ? .right : .left
-            let travel = TimeInterval(hypot(spot.x - buddy.position.x, spot.y - buddy.position.y) / WalkPlanner.speed)
-            let nap = max(5, end.timeIntervalSince(now) - travel - 2)
+            let speed = gait == .run ? WalkPlanner.runSpeed : WalkPlanner.speed
+            let trip = TimeInterval(hypot(spot.x - buddy.position.x, spot.y - buddy.position.y) / speed)
+            let nap = max(5, left - trip - 2)
             out[buddy.id] = Script(kind: .napTogether, partner: nil, steps: [
-                .goTo(spot, .walk), .face(face), .play(CatAnimator.lie(face), 2), .play(CatAnimator.sleep(face), nap),
+                .goTo(spot, gait), .face(face), .play(CatAnimator.lie(face), 2), .play(CatAnimator.sleep(face), nap),
             ])
             take(buddy.id)
         }
@@ -139,8 +146,9 @@ public final class SocialDirector {
                 lastGreet[pair(a.id, b.id)] = now
                 let fa: Facing = b.position.x >= a.position.x ? .right : .left
                 let fb: Facing = fa == .right ? .left : .right
-                var stepsA: [ScriptStep] = [.face(fa), .play(CatAnimator.meow, 2)]
-                var stepsB: [ScriptStep] = [.face(fb), .play(CatAnimator.meow, 2)]
+                // The pack's meow faces the viewer, so first sit sideways looking at each other.
+                var stepsA: [ScriptStep] = [.face(fa), .play(CatAnimator.sitSide(fa), 1.5), .play(CatAnimator.meow, 1.2)]
+                var stepsB: [ScriptStep] = [.face(fb), .play(CatAnimator.sitSide(fb), 1.5), .play(CatAnimator.meow, 1.2)]
                 if enabled.contains(.swapWords), (a.wordAge ?? 0) >= 10, (b.wordAge ?? 0) >= 10, roll(chances.swap) {
                     stepsA.append(.swapWords(with: b.id))
                 }

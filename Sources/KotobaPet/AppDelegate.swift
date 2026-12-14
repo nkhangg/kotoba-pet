@@ -7,7 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var panel: FloatingPanel!
     private var menuBar: MenuBarController!
     private var hotkey: HotkeyManager!
-    private var walker: WalkerController?
+    private var walker: FlockController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let fm = FileManager.default
@@ -56,10 +56,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // The cat walks on the screen where the corner card lives.
             let screen = panel.screen
             panel.orderOut(nil)
-            let controller = WalkerController(model: model, mode: mode)
+            model.setCats(model.enabledSkins)
+            let controller = FlockController(model: model, mode: mode)
             controller.start(on: screen, visible: model.settings.panelVisible)
             walker = controller
         } else {
+            model.setCats([AppModel.firstSkin(model.settings.enabledCats)])
             panel.place(at: model.settings.panelOrigin)
             if model.settings.panelVisible { panel.orderFrontRegardless() }
         }

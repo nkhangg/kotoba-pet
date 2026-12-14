@@ -19,6 +19,15 @@ final class AppSettings {
         set { defaults.set(newValue.isEmpty ? ["orange"] : newValue, forKey: "enabledCats") }
     }
 
+    /// Which cat interactions happen (Settings › Hiển thị). Default: all.
+    var enabledInteractions: Set<Interaction> {
+        get {
+            guard let raw = defaults.stringArray(forKey: "enabledInteractions") else { return Set(Interaction.allCases) }
+            return Set(raw.compactMap(Interaction.init(rawValue:)))
+        }
+        set { defaults.set(newValue.map(\.rawValue).sorted(), forKey: "enabledInteractions") }
+    }
+
     var interval: TimeInterval {
         get { let v = defaults.double(forKey: "interval"); return v > 0 ? v : 60 }
         set { defaults.set(newValue, forKey: "interval") }

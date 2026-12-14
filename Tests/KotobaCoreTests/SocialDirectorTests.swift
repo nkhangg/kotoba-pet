@@ -26,7 +26,9 @@ private func director(swap: Double = 0, play: Double = 0, nap: Double = 0, follo
     #expect(out[0]?.kind == .greet && out[0]?.partner == 1)
     #expect(out[0]?.steps.first == .face(.right))
     #expect(out[1]?.steps.first == .face(.left))
-    #expect(out[0]?.steps.contains(.play(CatAnimator.meow, 2)) == true)
+    // The pack's meow faces the viewer, so they first sit sideways looking at each other.
+    #expect(Array(out[0]!.steps.prefix(3)) == [.face(.right), .play(CatAnimator.sitSide(.right), 1.5), .play(CatAnimator.meow, 1.2)])
+    #expect(Array(out[1]!.steps.prefix(3)) == [.face(.left), .play(CatAnimator.sitSide(.left), 1.5), .play(CatAnimator.meow, 1.2)])
 }
 
 @Test func farOrBusyCatsDoNotGreet() {
@@ -93,4 +95,14 @@ private func director(swap: Double = 0, play: Double = 0, nap: Double = 0, follo
     guard case .goTo(let p, .walk)? = out[1]?.steps.first else { Issue.record("no separation"); return }
     #expect(p.x - 120 >= 80 && p.x - 120 <= 150)
     #expect(out[0] == nil)
+}
+
+@Test func napBuddyMustArriveInTime() {
+    // 1000 pt away, 20 s of nap left: walking (25 s) is too slow, running (10 s) makes it.
+    let napper = cat(0, x: 500, activity: "nap", start: s0, end: at(20))
+    let out = director(nap: 1).update(cats: [napper, cat(1, x: 1570)], mode: .bottomEdge, bounds: strip, now: s0)
+    #expect(out[1]?.steps.first == .goTo(CGPoint(x: 570, y: 0), .run))
+    // Too far even running: nobody joins.
+    let short = cat(0, x: 500, activity: "nap", start: s0, end: at(10))
+    #expect(director(nap: 1).update(cats: [short, cat(1, x: 1570)], mode: .bottomEdge, bounds: strip, now: s0)[1] == nil)
 }

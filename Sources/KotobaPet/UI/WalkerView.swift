@@ -8,7 +8,7 @@ struct WalkerView: View {
     let cat: CatSlotModel
     let walker: WalkerState
 
-    /// The hosting view never resizes (see WalkerController); content sits bottom-left in it.
+    /// The hosting view never resizes (see FlockController); content sits bottom-left in it.
     static let hostSize = CGSize(width: 270, height: 320)
 
     private static let titleFont = NSFont.systemFont(ofSize: 22, weight: .bold)
@@ -18,15 +18,20 @@ struct WalkerView: View {
         VStack(alignment: .leading, spacing: 0) {
             if walker.isExpanded {
                 expandedCard.padding(.bottom, 4)
-            } else {
+            } else if !signTitle.isEmpty {
                 sign
+                    .id(cat.wordChangeID)
+                    .transition(.opacity)
+                    .padding(.bottom, walker.signLift)
             }
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
-                    motion: walker.motion, facing: walker.facing, activity: cat.activityClip)
+                    motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip)
                 .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
         }
+        .animation(.easeInOut(duration: 0.3), value: cat.wordChangeID)
+        .animation(.easeOut(duration: 0.2), value: walker.signLift)
         .fixedSize()
         .onGeometryChange(for: CGSize.self) { $0.size } action: { walker.contentSize = $0 }
         .frame(width: Self.hostSize.width, height: Self.hostSize.height, alignment: .bottomLeading)
