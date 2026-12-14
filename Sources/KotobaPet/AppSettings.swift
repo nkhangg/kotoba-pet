@@ -28,6 +28,12 @@ final class AppSettings {
         set { defaults.set(newValue.map(\.rawValue).sorted(), forKey: "enabledInteractions") }
     }
 
+    /// "Quấn chủ": about half of the legs head for the mouse cursor.
+    var followCursor: Bool {
+        get { defaults.object(forKey: "followCursor") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "followCursor") }
+    }
+
     /// Walking modes: cats walk across all connected screens.
     var crossScreens: Bool {
         get { defaults.object(forKey: "crossScreens") as? Bool ?? true }

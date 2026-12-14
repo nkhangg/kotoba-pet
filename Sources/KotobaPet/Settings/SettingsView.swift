@@ -111,6 +111,15 @@ private struct DisplayPane: View {
         .pickerStyle(.radioGroup)
 
         VStack(alignment: .leading, spacing: 2) {
+            Toggle("Quấn chủ", isOn: Binding(get: { model.followCursor }, set: { model.setFollowCursor($0) }))
+                .disabled(model.displayMode == .corner)
+            Text("Khoảng một nửa số lần, mèo đi về phía con trỏ chuột (vị trí mới nhất) và ngồi cách đó một chút. "
+                 + "Chuột ở màn bên cạnh thì mèo đi sang màn đó. Tắt đi thì mèo chỉ đi lang thang ngẫu nhiên.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+
+        VStack(alignment: .leading, spacing: 2) {
             Toggle("Đi qua các màn hình", isOn: Binding(get: { model.crossScreens }, set: { model.setCrossScreens($0) }))
                 .disabled(model.displayMode == .corner || NSScreen.screens.count < 2)
             Text("Mèo đi qua cạnh chung sang màn bên cạnh.").font(.caption).foregroundStyle(.secondary)

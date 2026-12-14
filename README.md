@@ -37,8 +37,8 @@ Bắt buộc: `word`, `meaning`. Tuỳ chọn: `reading`, `example`, `exampleMea
 
 Khi mèo đang đi, click xuyên qua được. Rê chuột vào mèo → mèo đứng lại và mở thẻ đầy đủ.
 
-Khoảng một nửa số lần chọn chỗ đi, mèo đi về phía con trỏ chuột (vị trí mới nhất) và dừng cách nó
-chừng 100 pt; chuột ở màn bên cạnh thì mèo đi sang màn đó. Nửa còn lại nó đi lang thang ngẫu nhiên.
+**Quấn chủ** (Cài đặt › Hiển thị, mặc định bật): khoảng một nửa số lần chọn chỗ đi, mèo đi về phía con trỏ chuột (vị trí mới nhất) và dừng cách nó
+chừng 100 pt; chuột ở màn bên cạnh thì mèo đi sang màn đó. Nửa còn lại nó đi lang thang ngẫu nhiên. Tắt đi thì mèo chỉ đi lang thang.
 
 Lúc nghỉ, mèo tự làm ngẫu nhiên: liếm chân, gãi, ngáp, meo, vồ, ăn, nằm, ngủ trưa, xù lông, nhảy,
 đứng hai chân, ngoảnh lưng… (hướng theo chiều vừa đi). Thỉnh thoảng nó chạy thay vì đi; ở chế độ

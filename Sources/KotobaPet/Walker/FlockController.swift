@@ -153,6 +153,8 @@ final class FlockController {
     private static let stripHeight: CGFloat = WalkerView.hostSize.height
     /// How far a cat walks in after coming through a door.
     private static let enterDistance: ClosedRange<CGFloat> = 120...400
+    /// Share of legs that head for the cursor when "Quấn chủ" is on.
+    private static let lureChance = 0.5
 
     private let model: AppModel
     private let mode: DisplayMode
@@ -164,6 +166,7 @@ final class FlockController {
     private var timer: Timer?
     private var tickCount = 0
     private var hidden = false
+    private var followCursor = true
     private var expandedSlot: Int?
     private var screenObserver: NSObjectProtocol?
 
@@ -174,6 +177,7 @@ final class FlockController {
         self.model = model
         self.mode = mode
         social.enabled = model.settings.enabledInteractions
+        followCursor = model.followCursor
     }
 
     func start(on screen: NSScreen?, visible: Bool) {
@@ -244,6 +248,12 @@ final class FlockController {
     }
 
     func setInteractions(_ enabled: Set<Interaction>) { social.enabled = enabled }
+
+    /// "Quấn chủ": about half of the legs head for the mouse cursor.
+    func setFollowCursor(_ on: Bool) {
+        followCursor = on
+        for a in actors { a.planner.lureChance = on ? Self.lureChance : 0 }
+    }
 
     // MARK: Loop
 
@@ -361,6 +371,7 @@ final class FlockController {
         a.planner = p
         p.exits = exits(for: a)
         p.lure = { [weak self, unowned a] in self?.lure(for: a) }
+        p.lureChance = followCursor ? Self.lureChance : 0
     }
 
     /// The cursor (latest position) as seen from this cat: a point on its screen, or the door

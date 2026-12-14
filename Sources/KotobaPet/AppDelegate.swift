@@ -24,6 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.onMoved = { [weak self] origin in self?.panelMoved(origin) }
         model.onLayoutChange = { [weak self] in self?.applyMode() }
         model.onInteractionsChange = { [weak self] in self?.walker?.setInteractions($0) }
+        model.onFollowCursorChange = { [weak self] in self?.walker?.setFollowCursor($0) }
         settingsWindow = SettingsWindowController(model: model)
         applyMode()
         if !model.settings.panelVisible { model.setPanelVisible(false) }

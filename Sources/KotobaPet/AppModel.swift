@@ -17,6 +17,7 @@ final class AppModel {
     private(set) var enabledCats: [String]
     private(set) var enabledInteractions: Set<Interaction>
     private(set) var crossScreens: Bool
+    private(set) var followCursor: Bool
     private(set) var interval: TimeInterval
     private(set) var order: OrderMode
     private(set) var hideKnown: Bool
@@ -26,6 +27,7 @@ final class AppModel {
     /// Mode or cat list changed: the app delegate rebuilds the corner card / flock.
     @ObservationIgnored var onLayoutChange: (() -> Void)?
     @ObservationIgnored var onInteractionsChange: ((Set<Interaction>) -> Void)?
+    @ObservationIgnored var onFollowCursorChange: ((Bool) -> Void)?
 
     // MARK: Plumbing
     @ObservationIgnored let folderURL: URL
@@ -50,6 +52,7 @@ final class AppModel {
         enabledCats = settings.enabledCats
         enabledInteractions = settings.enabledInteractions
         crossScreens = settings.crossScreens
+        followCursor = settings.followCursor
         interval = settings.interval
         order = settings.order
         hideKnown = settings.hideKnown
@@ -171,6 +174,13 @@ final class AppModel {
         settings.displayMode = mode
         displayMode = mode
         onLayoutChange?()
+    }
+
+    func setFollowCursor(_ on: Bool) {
+        guard on != followCursor else { return }
+        settings.followCursor = on
+        followCursor = on
+        onFollowCursorChange?(on)
     }
 
     func setCrossScreens(_ on: Bool) {
