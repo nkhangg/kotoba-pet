@@ -27,6 +27,17 @@ final class FloatingPanel: NSPanel {
 
     override var canBecomeKey: Bool { true }
 
+    /// When SwiftUI content changes size, AppKit keeps the window's *top* edge fixed, so the
+    /// content grows downward — the cat (at the bottom) would jump down when the card expands.
+    /// Keep the bottom-left corner (the cat's feet) fixed instead.
+    override func setFrame(_ frameRect: NSRect, display flag: Bool) {
+        var rect = frameRect
+        if rect.size != frame.size && frame.size != .zero {
+            rect.origin = frame.origin
+        }
+        super.setFrame(rect, display: flag)
+    }
+
     /// Swaps the SwiftUI content (corner card ↔ walker).
     func setRoot<Content: View>(_ view: Content) {
         contentView = DraggableHostingView(rootView: view)
