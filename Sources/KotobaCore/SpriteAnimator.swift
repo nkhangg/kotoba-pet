@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 
 /// One animation row of a sprite sheet (64×64 frames, row 0 at the top).
-public struct CatClip: Equatable, Sendable {
+public struct SpriteClip: Equatable, Sendable {
     public let row: Int
     public let frames: Int
     public let fps: Double
@@ -26,41 +26,44 @@ public struct CatClip: Equatable, Sendable {
 }
 
 /// Maps pet states onto sheet rows and picks the frame for a moment in time.
-public enum CatAnimator {
+public enum SpriteAnimator {
     public static let frameSize = 64
 
     // Row 4 faces left and row 5 right (the pack's labelled sheet says the opposite).
     // Row 4 faces left and row 5 right (the pack's labelled sheet says the opposite for walking;
     // every other left/right row matches its label).
-    public static let walkLeft = CatClip(row: 4, frames: 6, fps: 8)
-    public static let walkRight = CatClip(row: 5, frames: 6, fps: 8)
-    public static let walkDown = CatClip(row: 2, frames: 6, fps: 8, baseline: 55)
-    public static let walkUp = CatClip(row: 3, frames: 6, fps: 8, baseline: 53)
-    public static let runRight = CatClip(row: 10, frames: 5, fps: 12)
-    public static let runLeft = CatClip(row: 11, frames: 5, fps: 12)
-    public static let runDown = CatClip(row: 8, frames: 4, fps: 10, baseline: 56)
-    public static let runUp = CatClip(row: 9, frames: 4, fps: 10, baseline: 54)
+    public static let walkLeft = SpriteClip(row: 4, frames: 6, fps: 8)
+    public static let walkRight = SpriteClip(row: 5, frames: 6, fps: 8)
+    public static let walkDown = SpriteClip(row: 2, frames: 6, fps: 8, baseline: 55)
+    public static let walkUp = SpriteClip(row: 3, frames: 6, fps: 8, baseline: 53)
+    public static let runRight = SpriteClip(row: 10, frames: 5, fps: 12)
+    public static let runLeft = SpriteClip(row: 11, frames: 5, fps: 12)
+    public static let runDown = SpriteClip(row: 8, frames: 4, fps: 10, baseline: 56)
+    public static let runUp = SpriteClip(row: 9, frames: 4, fps: 10, baseline: 54)
     /// Tail wag (sit, front), then sit still for ~3 s.
-    public static let idle = CatClip(row: 19, frames: 5, fps: 6, pauseFrames: 18)
-    public static let meow = CatClip(row: 14, frames: 3, fps: 6)
-    public static let lickPaw = CatClip(row: 12, frames: 8, fps: 8)
-    public static let pawSwipe = CatClip(row: 36, frames: 11, fps: 12, loops: false)
-    public static let hindLegs = CatClip(row: 65, frames: 4, fps: 6)
+    public static let idle = SpriteClip(row: 19, frames: 5, fps: 6, pauseFrames: 18)
+    public static let meow = SpriteClip(row: 14, frames: 3, fps: 6)
+    public static let lickPaw = SpriteClip(row: 12, frames: 8, fps: 8)
+    public static let pawSwipe = SpriteClip(row: 36, frames: 11, fps: 12, loops: false)
+    public static let hindLegs = SpriteClip(row: 65, frames: 4, fps: 6)
 
-    public static func sleep(_ facing: Facing) -> CatClip {
-        CatClip(row: facing == .left ? 44 : 45, frames: 2, fps: 1)
+    public static func sleep(_ facing: Facing) -> SpriteClip {
+        SpriteClip(row: facing == .left ? 44 : 45, frames: 2, fps: 1)
     }
 
     // Side-facing clips shared by idle activities and interactions.
-    public static func swipe(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 39 : 41, frames: 11, fps: 12, loops: false) }
-    public static func hiss(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 60 : 61, frames: 2, fps: 4) }
-    public static func jump(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 63 : 64, frames: 5, fps: 10, loops: false) }
-    public static func sitSide(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 21 : 22, frames: 5, fps: 6, pauseFrames: 6) }
-    public static func lie(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 27 : 28, frames: 3, fps: 3, pauseFrames: 6) }
+    public static func swipe(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 39 : 41, frames: 11, fps: 12, loops: false) }
+    public static func hiss(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 60 : 61, frames: 2, fps: 4) }
+    public static func jump(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 63 : 64, frames: 5, fps: 10, loops: false) }
+    public static func sitSide(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 21 : 22, frames: 5, fps: 6, pauseFrames: 6) }
+    public static func eat(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 58 : 59, frames: 10, fps: 8) }
+    /// Looks away: "no thanks".
+    public static let refuse = SpriteClip(row: 20, frames: 5, fps: 8)
+    public static func lie(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 27 : 28, frames: 3, fps: 3, pauseFrames: 6) }
 
     /// Priority: moving (unless the pet is busy) → pet state → idle activity → default sit.
-    public static func clip(for state: PetState, motion: CatMotion?, facing: Facing,
-                            activity: CatClip?) -> CatClip {
+    public static func clip(for state: PetState, motion: PetMotion?, facing: Facing,
+                            activity: SpriteClip?) -> SpriteClip {
         switch state {
         case .idle, .excited:
             if let motion { return clip(for: motion) }
@@ -71,10 +74,13 @@ public enum CatAnimator {
         case .poked: return pawSwipe
         case .sleepy: return sleep(facing)
         case .celebrate: return hindLegs
+        case .quizzing: return idle
+        case .eating: return eat(facing)
+        case .refusing: return refuse
         }
     }
 
-    public static func clip(for motion: CatMotion) -> CatClip {
+    public static func clip(for motion: PetMotion) -> SpriteClip {
         switch (motion.gait, motion.heading) {
         case (.walk, .left): return walkLeft
         case (.walk, .right): return walkRight
@@ -87,7 +93,7 @@ public enum CatAnimator {
         }
     }
 
-    public static func frameIndex(_ clip: CatClip, elapsed: TimeInterval) -> Int {
+    public static func frameIndex(_ clip: SpriteClip, elapsed: TimeInterval) -> Int {
         let n = max(0, Int((elapsed * clip.fps).rounded(.down)))
         guard clip.loops else { return min(n, clip.frames - 1) }
         let i = n % (clip.frames + clip.pauseFrames)
@@ -106,7 +112,7 @@ public enum Heading: Sendable {
     }
 }
 
-public struct CatMotion: Equatable, Sendable {
+public struct PetMotion: Equatable, Sendable {
     public let gait: Gait
     public let heading: Heading
     public init(gait: Gait, heading: Heading) {

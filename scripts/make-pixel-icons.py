@@ -1,0 +1,426 @@
+"""Draws the pixel-art icons (food, moods, particles) into Resources/Icons.
+
+Style follows the cat pack: one dark outline colour, 2–3 tones per colour, hard pixels.
+Food and moods are 16×16, particles 12×12; the app shows them at 1.5 pt per pixel like the cats.
+Run: python3 scripts/make-pixel-icons.py [--preview out.png]
+"""
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+OUT = Path(__file__).resolve().parent.parent / "Resources" / "Icons"
+K = (18, 14, 20, 255)          # outline (same as the cats)
+CLEAR = (0, 0, 0, 0)
+
+
+def rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+
+
+def outline(im):
+    """Every clear pixel touching a filled one (4-neighbours) becomes the outline colour."""
+    w, h = im.size
+    src = im.copy()
+    px, sp = im.load(), src.load()
+    for y in range(h):
+        for x in range(w):
+            if sp[x, y][3]:
+                continue
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < w and 0 <= ny < h and sp[nx, ny][3] and sp[nx, ny] != K:
+                    px[x, y] = K
+                    break
+    return im
+
+
+def grid(rows, palette):
+    """Hand-drawn pixels: one character per pixel, '.' is clear."""
+    im = Image.new("RGBA", (len(rows[0]), len(rows)), CLEAR)
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ".":
+                im.putpixel((x, y), palette[c])
+    return im
+
+
+def ball(im, cx, cy, r, dark, mid, light):
+    """A shaded round piece: light top-left, dark bottom-right."""
+    for y in range(im.height):
+        for x in range(im.width):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if d <= r:
+                side = (x - cx) + (y - cy)
+                c = light if side < -r * 0.6 else dark if side > r * 0.5 else mid
+                im.putpixel((x, y), c)
+
+
+# MARK: Food (16×16)
+
+def kibble():
+    """Three pellets, each with its own outline, stacked back to front."""
+    d, m, l = rgb("82491e"), rgb("aa6928"), rgb("d1ab78")
+    im = Image.new("RGBA", (16, 16), CLEAR)
+    for cx, cy in ((8.0, 6.0), (5.0, 10.5), (11.0, 10.5)):
+        piece = Image.new("RGBA", (16, 16), CLEAR)
+        ball(piece, cx, cy, 2.8, d, m, l)
+        piece.putpixel((int(cx), int(cy)), d)   # the little hole
+        im.alpha_composite(outline(piece))
+    return im
+
+
+def fish():
+    p = {"m": rgb("c8a06a"), "l": rgb("ecd3a2"), "d": rgb("8f6a3e"), "K": K, "e": rgb("f4f0e8")}
+    return outline(grid([
+        "................",
+        "................",
+        "................",
+        "................",
+        "............d...",
+        "..lllllll..dd...",
+        ".lllllllllddd...",
+        "lleKllllmmmdd...",
+        "llllmmmmmmmdd...",
+        ".mmmmmmmmmddd...",
+        "..mmmmmmm..dd...",
+        "............d...",
+        "................",
+        "................",
+        "................",
+        "................",
+    ], p))
+
+
+def soup():
+    p = {"b": rgb("4f7fbf"), "B": rgb("2f5590"), "h": rgb("8fb8e8"),
+         "s": rgb("e89a3c"), "S": rgb("f6c46e"), "r": rgb("c84a3a")}
+    im = outline(grid([
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".sSSsSSrsSSsSS..",
+        ".hhhhhhhhhhhhhh.",
+        ".bbbbbbbbbbbbbb.",
+        "..bbbbbbbbbbbB..",
+        "..bbbbbbbbbbBB..",
+        "...bbbbbbbbBB...",
+        "....BBBBBBBB....",
+        "................",
+        "................",
+    ], p))
+    steam = (220, 226, 234, 255)   # no outline: soft wisps
+    for x, y in ((5, 1), (4, 2), (5, 3), (4, 4), (5, 5),
+                 (9, 0), (10, 1), (9, 2), (10, 3), (9, 4), (10, 5)):
+        im.putpixel((x, y), steam)
+    return im
+
+
+# MARK: Moods (16×16 cat faces)
+
+FACE = [
+    "................",
+    "................",
+    "..ff.......ff...",
+    "..fpf.....fpf...",
+    "..fffffffffff...",
+    ".fffffffffffff..",
+    ".fEEEfffffEEEf..",
+    ".fffffffffffff..",
+    ".ffcfffnfffcff..",
+    ".fffffffffffff..",
+    "..fffffffffff...",
+    "...fffffffff....",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+
+def face(eyes, mouth, blush, extra=None):
+    p = {"f": rgb("e9c48a"), "p": rgb("f0a0a8"), "n": rgb("d0707a"), "c": blush,
+         "E": CLEAR, "M": CLEAR, "K": K, "t": rgb("7cc4f0")}
+    rows = [r.replace("E", "f").replace("M", "f") for r in FACE]
+    im = grid(rows, p)
+    for x, y in eyes + mouth:
+        im.putpixel((x, y), K)
+    if extra:
+        for x, y, c in extra:
+            im.putpixel((x, y), c)
+    return outline(im)
+
+
+def mood_happy():
+    eyes = [(2, 6), (3, 5), (4, 6), (10, 6), (11, 5), (12, 6)]     # ^ ^
+    mouth = [(6, 9), (7, 10), (8, 9)]                              # w-ish smile
+    return face(eyes, mouth, rgb("f0909a"))
+
+
+def mood_normal():
+    eyes = [(3, 6), (11, 6)]
+    mouth = [(6, 10), (7, 9), (8, 10)]
+    return face(eyes, mouth, rgb("e9c48a"))
+
+
+def mood_hungry():
+    eyes = [(2, 5), (3, 6), (4, 6), (10, 6), (11, 6), (12, 5)]     # droopy
+    mouth = [(6, 10), (7, 10), (8, 10)]
+    tear = [(13, 7, rgb("7cc4f0")), (13, 8, rgb("7cc4f0"))]
+    return face(eyes, mouth, rgb("e9c48a"), tear)
+
+
+# MARK: Particles (12×12)
+
+def heart():
+    p = {"r": rgb("e04a5a"), "l": rgb("f6a0a8"), "d": rgb("a82a3a")}
+    return outline(grid([
+        "............",
+        "............",
+        "..rr...rr...",
+        ".rlrr.rrrr..",
+        ".lrrrrrrrr..",
+        ".rrrrrrrrd..",
+        "..rrrrrrd...",
+        "...rrrrd....",
+        "....rrd.....",
+        ".....d......",
+        "............",
+        "............",
+    ], p))
+
+
+def sparkle():
+    p = {"y": rgb("f6d24a"), "w": rgb("fff6c0")}
+    return outline(grid([
+        "............",
+        ".....y......",
+        ".....y......",
+        "....yyy.....",
+        "..yyywyyy...",
+        "....yyy.....",
+        ".....y......",
+        ".....y...y..",
+        "........yyy.",
+        ".........y..",
+        "............",
+        "............",
+    ], p))
+
+
+def question():
+    p = {"o": rgb("f39a2a"), "l": rgb("ffc870")}
+    return outline(grid([
+        "............",
+        "...llooo....",
+        "..lo...oo...",
+        "..o....oo...",
+        ".......oo...",
+        "......oo....",
+        ".....oo.....",
+        ".....oo.....",
+        "............",
+        ".....oo.....",
+        ".....oo.....",
+        "............",
+    ], p))
+
+
+def anger():
+    p = {"r": rgb("e03a3a")}
+    return grid([
+        "............",
+        "..rr....rr..",
+        "..r......r..",
+        "..rr....rr..",
+        "...rr..rr...",
+        "............",
+        "............",
+        "...rr..rr...",
+        "..rr....rr..",
+        "..r......r..",
+        "..rr....rr..",
+        "............",
+    ], p)
+
+
+def bowl():
+    """Hungry bubble: an empty food bowl."""
+    p = {"b": rgb("d06a4a"), "B": rgb("9a4430"), "h": rgb("f0a080"), "i": rgb("5a2a20")}
+    return outline(grid([
+        "............",
+        "............",
+        "............",
+        "............",
+        ".hhhhhhhhhh.",
+        ".biiiiiiiib.",
+        ".bbbbbbbbbB.",
+        "..bbbbbbbB..",
+        "...BBBBBB...",
+        "............",
+        "............",
+        "............",
+    ], p))
+
+
+def note():
+    p = {"n": rgb("8a7ae0")}
+    return outline(grid([
+        "............",
+        "......nnn...",
+        "......n.nn..",
+        "......n..n..",
+        "......n.....",
+        "......n.....",
+        "......n.....",
+        "...nnnn.....",
+        "..nnnnn.....",
+        "...nnn......",
+        "............",
+        "............",
+    ], p))
+
+
+def zee():
+    p = {"z": rgb("b8c8e8")}
+    return outline(grid([
+        "............",
+        "............",
+        "..zzzzzz....",
+        "......zz....",
+        ".....zz.....",
+        "....zz......",
+        "...zz.......",
+        "..zzzzzz....",
+        "............",
+        "............",
+        "............",
+        "............",
+    ], p))
+
+
+def star():
+    p = {"y": rgb("f6c43a"), "w": rgb("fff0a0"), "d": rgb("c8902a")}
+    return outline(grid([
+        "............",
+        ".....y......",
+        ".....y......",
+        "....ywy.....",
+        ".yyyywyyyy..",
+        "..yyyyyyy...",
+        "...yyyyy....",
+        "...yy.yy....",
+        "..yd...dy...",
+        "..d.....d...",
+        "............",
+        "............",
+    ], p))
+
+
+def check():
+    p = {"g": rgb("4cc46a"), "l": rgb("9ee8a8"), "d": rgb("2a8a44")}
+    return outline(grid([
+        "............",
+        "............",
+        ".........gd.",
+        "........ggd.",
+        ".......ggd..",
+        ".lg...ggd...",
+        ".lgg.ggd....",
+        "..gggggd....",
+        "...gggd.....",
+        "....gd......",
+        "............",
+        "............",
+    ], p))
+
+
+def cross():
+    p = {"r": rgb("e04a4a"), "l": rgb("f6a0a0"), "d": rgb("a82a2a")}
+    return outline(grid([
+        "............",
+        "............",
+        "..lr....rd..",
+        "..rrr..rrd..",
+        "...rrrrrd...",
+        "....rrrd....",
+        "....rrrd....",
+        "...rrrrrd...",
+        "..rrd..rrd..",
+        "..rd....rd..",
+        "............",
+        "............",
+    ], p))
+
+
+def hourglass():
+    p = {"f": rgb("c8a06a"), "g": rgb("d8e4ec"), "s": rgb("f0c860")}
+    return outline(grid([
+        "............",
+        "..ffffffff..",
+        "...gggggg...",
+        "...gggggg...",
+        "....gssg....",
+        ".....sg.....",
+        ".....gs.....",
+        "....gssg....",
+        "...gssssg...",
+        "...ssssss...",
+        "..ffffffff..",
+        "............",
+    ], p))
+
+
+def clock():
+    p = {"w": rgb("f4f0e8"), "s": rgb("c8c4bc"), "h": rgb("e04a4a")}
+    im = outline(grid([
+        "............",
+        "....wwww....",
+        "...wwwwww...",
+        "..wwwwwwws..",
+        "..wwwwwwws..",
+        "..wwwwwwws..",
+        "..wwwwwwws..",
+        "..wwwwwwss..",
+        "...wssss....",
+        "....ssss....",
+        "............",
+        "............",
+    ], p))
+    for x, y in ((5, 3), (5, 4), (5, 5), (6, 5), (7, 5)):   # hands
+        im.putpixel((x, y), K)
+    return im
+
+
+ICONS = {
+    "food-kibble": kibble, "food-fish": fish, "food-soup": soup,
+    "mood-happy": mood_happy, "mood-normal": mood_normal, "mood-hungry": mood_hungry,
+    "fx-heart": heart, "fx-sparkle": sparkle, "fx-question": question, "fx-anger": anger,
+    "fx-bowl": bowl, "fx-note": note, "fx-z": zee, "fx-star": star,
+    "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
+}
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    images = {}
+    for name, draw in ICONS.items():
+        im = draw()
+        im.save(OUT / f"icon-{name}.png")
+        images[name] = im
+    if "--preview" in sys.argv:
+        scale, cell = 8, 18
+        sheet = Image.new("RGBA", (cell * scale * len(images), cell * scale), (60, 60, 70, 255))
+        for i, im in enumerate(images.values()):
+            big = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
+            sheet.alpha_composite(big, (i * cell * scale + (cell * scale - big.width) // 2,
+                                        (cell * scale - big.height) // 2))
+        sheet.save(sys.argv[sys.argv.index("--preview") + 1])
+    print(f"Wrote {len(images)} icons to {OUT}")
+
+
+if __name__ == "__main__":
+    main()

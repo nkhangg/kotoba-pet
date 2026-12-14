@@ -26,7 +26,7 @@ for r in range(H//F):
             po[x,y]=(black if spot else white)[col]
 out.save(out_path)
 # preview
-cats=[Image.open(f'Resources/Cats/cat-{n}.png').convert('RGBA') for n in ('white','black')]+[out]
+cats=[Image.open(f'Resources/Pets/cat-{n}.png').convert('RGBA') for n in ('white','black')]+[out]
 rows=[(5,0),(5,2),(4,0),(22,0),(21,0),(45,0),(10,2),(64,3)]
 cw,ch=56,48
 pv=Image.new('RGBA',(len(rows)*cw*3,len(cats)*ch*3),(36,40,48,255))

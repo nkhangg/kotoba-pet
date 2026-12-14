@@ -72,3 +72,41 @@ private func at(_ s: TimeInterval) -> Date { base.addingTimeInterval(s) }
     b.setCelebrating(false, now: at(6))
     #expect(b.state == .idle)
 }
+
+@Test func quizzingHoldsUntilTurnedOff() {
+    let b = PetBrain(now: base)
+    b.setQuizzing(true, now: at(1))
+    #expect(b.state == .quizzing)
+    b.wordChanged(now: at(2))
+    #expect(b.state == .quizzing)
+    b.tick(now: at(700)) // never falls asleep mid-quiz
+    #expect(b.state == .quizzing)
+    b.setQuizzing(false, now: at(701))
+    #expect(b.state == .sleepy)
+}
+
+@Test func quizzingBeatsCelebrate() {
+    let b = PetBrain(now: base)
+    b.setCelebrating(true, now: at(1))
+    b.setQuizzing(true, now: at(2))
+    #expect(b.state == .quizzing)
+}
+
+@Test func eatingLastsTwoSecondsAndWakes() {
+    let b = PetBrain(now: base)
+    b.tick(now: at(700))
+    #expect(b.state == .sleepy)
+    b.ate(treat: true, now: at(701))
+    #expect(b.state == .eating(treat: true))
+    b.tick(now: at(703.1))
+    #expect(b.state == .idle)
+}
+
+@Test func refusingIsShort() {
+    let b = PetBrain(now: base)
+    b.setQuizzing(true, now: at(1))
+    b.refused(now: at(2))
+    #expect(b.state == .refusing)
+    b.tick(now: at(3.3))
+    #expect(b.state == .quizzing)
+}

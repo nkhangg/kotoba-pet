@@ -5,7 +5,7 @@ import KotobaCore
 /// Walking-mode content: a small sign above the cat; the full card while hovered.
 struct WalkerView: View {
     let model: AppModel
-    let cat: CatSlotModel
+    let cat: PetSlotModel
     let walker: WalkerState
 
     /// The hosting view never resizes (see FlockController); content sits bottom-left in it.
@@ -16,7 +16,10 @@ struct WalkerView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if walker.isExpanded {
+            if cat.quiz != nil {
+                // One size whether hovered or not: hovering only makes the choices clickable.
+                quizSign.padding(.bottom, walker.signLift)
+            } else if walker.isExpanded {
                 expandedCard.padding(.bottom, 4)
             } else if !signTitle.isEmpty {
                 sign
@@ -25,8 +28,9 @@ struct WalkerView: View {
                     .padding(.bottom, walker.signLift)
             }
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
-                    motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip)
-                .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
+                    motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip,
+                    hungry: cat.mood == .hungry)
+                .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
         }
@@ -56,6 +60,19 @@ struct WalkerView: View {
             .fill(Color.black.opacity(model.backgroundOpacity)))
     }
 
+    /// The question card. Clicks only reach it while hovered (the overlay ignores the mouse otherwise).
+    private var quizSign: some View {
+        QuizCardView(cat: cat, interactive: walker.isExpanded) { model.answerQuiz(cat.slot, choice: $0) }
+            .frame(width: Self.maxSignWidth, alignment: .leading)
+            .foregroundStyle(.white)
+            .modifier(LegibleText())
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.black.opacity(max(model.backgroundOpacity, 0.45))))
+            .overlay { if cat.quizPhase == .asking { PulsingBorder(cornerRadius: 10) } }
+    }
+
     private var expandedCard: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
@@ -63,7 +80,9 @@ struct WalkerView: View {
                 ControlBar(model: model, cat: cat)
             }
             Group {
-                if let word = cat.word, !model.isAllKnown {
+                if model.feedingSlot == cat.slot {
+                    FeedMenuView(model: model, cat: cat)
+                } else if let word = cat.word, !model.isAllKnown {
                     VocabCardView(word: word, showKnownBadge: cat.isKnown)
                 } else {
                     Text(signTitle).font(.system(size: 15, weight: .semibold))

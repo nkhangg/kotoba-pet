@@ -9,8 +9,8 @@ private let strip = CGRect(x: 0, y: 0, width: 2000, height: 0)
 
 private func cat(_ id: Int, x: CGFloat, y: CGFloat = 0, moving: Bool = false, free: Bool = true,
                  activity: String? = nil, start: Date? = nil, end: Date? = nil,
-                 legTarget: CGPoint? = nil, legStart: Date? = nil, age: TimeInterval? = 30) -> SocialCat {
-    SocialCat(id: id, position: CGPoint(x: x, y: y), facing: .right, isMoving: moving, gait: .walk,
+                 legTarget: CGPoint? = nil, legStart: Date? = nil, age: TimeInterval? = 30) -> SocialPet {
+    SocialPet(id: id, position: CGPoint(x: x, y: y), facing: .right, isMoving: moving, gait: .walk,
               legTarget: legTarget, legStartedAt: legStart, isFree: free, activity: activity,
               activityStartedAt: start, activityEndsAt: end, wordAge: age)
 }
@@ -27,8 +27,8 @@ private func director(swap: Double = 0, play: Double = 0, nap: Double = 0, follo
     #expect(out[0]?.steps.first == .face(.right))
     #expect(out[1]?.steps.first == .face(.left))
     // The pack's meow faces the viewer, so they first sit sideways looking at each other.
-    #expect(Array(out[0]!.steps.prefix(3)) == [.face(.right), .play(CatAnimator.sitSide(.right), 1.5), .play(CatAnimator.meow, 1.2)])
-    #expect(Array(out[1]!.steps.prefix(3)) == [.face(.left), .play(CatAnimator.sitSide(.left), 1.5), .play(CatAnimator.meow, 1.2)])
+    #expect(Array(out[0]!.steps.prefix(3)) == [.face(.right), .play(SpriteAnimator.sitSide(.right), 1.5), .play(SpriteAnimator.meow, 1.2)])
+    #expect(Array(out[1]!.steps.prefix(3)) == [.face(.left), .play(SpriteAnimator.sitSide(.left), 1.5), .play(SpriteAnimator.meow, 1.2)])
 }
 
 @Test func farOrBusyCatsDoNotGreet() {
@@ -60,7 +60,7 @@ private func director(swap: Double = 0, play: Double = 0, nap: Double = 0, follo
     else { Issue.record("missing chase"); return }
     #expect(away.x >= 350 && away.x <= 450)     // 150–250 pt to the right of x=200
     #expect(abs(chase.x - (away.x - SocialDirector.chaseGap)) < 0.001)
-    #expect(out[0]?.steps.contains(.play(CatAnimator.swipe(.right), 1.2)) == true)
+    #expect(out[0]?.steps.contains(.play(SpriteAnimator.swipe(.right), 1.2)) == true)
 }
 
 @Test func napBuddyLiesDownBesideTheNapper() {

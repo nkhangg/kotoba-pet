@@ -3,18 +3,18 @@ import KotobaCore
 
 /// One cat in Settings › Mèo: an animated preview that cycles walk / sit / nap, its name and
 /// a checkbox (walking modes) or radio (corner mode).
-struct CatPreviewCard: View {
-    let skin: CatSkin
+struct PetPreviewCard: View {
+    let skin: PetSkin
     let selected: Bool
     let radio: Bool
     let disabled: Bool
     let action: () -> Void
 
-    private static let poses: [(CatMotion?, CatClip?)] = [
-        (CatMotion(gait: .walk, heading: .right), nil),
-        (nil, CatAnimator.meow),
-        (CatMotion(gait: .run, heading: .right), nil),
-        (nil, CatAnimator.sleep(.right)),
+    private static let poses: [(PetMotion?, SpriteClip?)] = [
+        (PetMotion(gait: .walk, heading: .right), nil),
+        (nil, SpriteAnimator.meow),
+        (PetMotion(gait: .run, heading: .right), nil),
+        (nil, SpriteAnimator.sleep(.right)),
     ]
 
     var body: some View {
@@ -24,7 +24,7 @@ struct CatPreviewCard: View {
                     let pose = Self.poses[Int(context.date.timeIntervalSinceReferenceDate / 3) % Self.poses.count]
                     PetView(state: .idle, since: .distantPast, skin: skin,
                             motion: pose.0, facing: .right, activity: pose.1)
-                        .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
+                        .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 }
                 .frame(maxWidth: .infinity, minHeight: 96)
                 .background(RoundedRectangle(cornerRadius: 10).fill(Color.black.opacity(0.35)))
