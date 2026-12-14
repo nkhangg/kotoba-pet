@@ -5,13 +5,14 @@ struct SettingsView: View {
     let model: AppModel
 
     enum Section: String, CaseIterable, Identifiable {
-        case cats = "Mèo", display = "Hiển thị", vocab = "Từ vựng", system = "Hệ thống"
+        case cats = "Mèo", display = "Hiển thị", vocab = "Từ vựng", quiz = "Đố từ", system = "Hệ thống"
         var id: String { rawValue }
         var icon: String {
             switch self {
             case .cats: "pawprint.fill"
             case .display: "macwindow"
             case .vocab: "character.book.closed.ja"
+            case .quiz: "questionmark.bubble"
             case .system: "gearshape"
             }
         }
@@ -32,6 +33,7 @@ struct SettingsView: View {
                     case .cats: CatsPane(model: model)
                     case .display: DisplayPane(model: model)
                     case .vocab: VocabPane(model: model)
+                    case .quiz: QuizPane(model: model)
                     case .system: SystemPane(model: model)
                     }
                 }
@@ -184,6 +186,48 @@ private struct VocabPane: View {
             Button("Reset", role: .destructive) { model.resetCurrentSet() }
         } message: {
             Text("Tất cả từ đã đánh dấu thuộc trong bộ này sẽ bị bỏ đánh dấu.")
+        }
+    }
+}
+
+private struct QuizPane: View {
+    let model: AppModel
+
+    private static let chances: [(Double, String)] = [
+        (0.05, "5%"), (0.15, "15%"), (0.3, "30%"), (0.5, "50%"), (1, "Luôn hỏi"),
+    ]
+    private static let timeouts: [(TimeInterval, String)] = [
+        (15, "15 giây"), (30, "30 giây"), (60, "1 phút"), (120, "2 phút"),
+    ]
+
+    var body: some View {
+        Text("Thỉnh thoảng một con mèo hỏi lại nghĩa của từ vừa hiện. Trả lời đúng thì rớt đồ ăn vào túi; "
+             + "bấm vào mèo để cho nó ăn.")
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        Toggle("Mèo đố từ", isOn: Binding(get: { model.quizEnabled }, set: { model.setQuizEnabled($0) }))
+        Picker("Tỉ lệ hỏi mỗi lần đổi từ", selection: Binding(get: { model.quizChance },
+                                                             set: { model.setQuizChance($0) })) {
+            ForEach(Self.chances, id: \.0) { Text($0.1).tag($0.0) }
+        }
+        .frame(maxWidth: 360)
+        .disabled(!model.quizEnabled)
+        Picker("Thời gian chờ trả lời", selection: Binding(get: { model.quizTimeout },
+                                                          set: { model.setQuizTimeout($0) })) {
+            ForEach(Self.timeouts, id: \.0) { Text($0.1).tag($0.0) }
+        }
+        .frame(maxWidth: 360)
+        .disabled(!model.quizEnabled)
+        GroupBox {
+            HStack(spacing: 16) {
+                ForEach(FoodCatalog.all) { food in
+                    Text("\(food.emoji) \(food.name) ×\(model.bagCount(food.id))").monospacedDigit()
+                }
+            }
+            .padding(6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Text("Túi đồ ăn").font(.headline)
         }
     }
 }
