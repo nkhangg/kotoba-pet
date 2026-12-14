@@ -1,0 +1,46 @@
+import Foundation
+import KotobaCore
+
+/// User preferences in UserDefaults. Defaults follow the spec.
+final class AppSettings {
+    private let defaults = UserDefaults.standard
+
+    var interval: TimeInterval {
+        get { let v = defaults.double(forKey: "interval"); return v > 0 ? v : 60 }
+        set { defaults.set(newValue, forKey: "interval") }
+    }
+
+    var order: OrderMode {
+        get { OrderMode(rawValue: defaults.string(forKey: "order") ?? "") ?? .random }
+        set { defaults.set(newValue.rawValue, forKey: "order") }
+    }
+
+    var hideKnown: Bool {
+        get { defaults.object(forKey: "hideKnown") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "hideKnown") }
+    }
+
+    var autoSpeak: Bool {
+        get { defaults.bool(forKey: "autoSpeak") }
+        set { defaults.set(newValue, forKey: "autoSpeak") }
+    }
+
+    var panelVisible: Bool {
+        get { defaults.object(forKey: "panelVisible") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "panelVisible") }
+    }
+
+    var panelOrigin: CGPoint? {
+        get {
+            guard let a = defaults.array(forKey: "panelOrigin") as? [Double], a.count == 2 else { return nil }
+            return CGPoint(x: a[0], y: a[1])
+        }
+        set {
+            if let p = newValue {
+                defaults.set([Double(p.x), Double(p.y)], forKey: "panelOrigin")
+            } else {
+                defaults.removeObject(forKey: "panelOrigin")
+            }
+        }
+    }
+}
