@@ -48,6 +48,12 @@ public final class WalkPlanner {
         self.position = clamp(start)
     }
 
+    /// Where the current leg is heading; nil while resting, held or waiting to resume.
+    public var target: CGPoint? {
+        guard !held, resumeAt == nil, case .moving(let t, _) = phase else { return nil }
+        return t
+    }
+
     public func tick(now: Date) -> WalkSnapshot {
         if held { return snapshot(moving: false) }
         if let resume = resumeAt {

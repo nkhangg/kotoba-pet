@@ -120,3 +120,14 @@ private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
     _ = p.tick(now: w0)
     #expect(p.position == .zero)
 }
+
+@Test func targetExposedOnlyWhileMoving() {
+    let p = planner(.bottomEdge, CGRect(x: 0, y: 30, width: 10_000, height: 400))
+    #expect(p.target == nil) // resting before first tick
+    _ = p.tick(now: w0)
+    let target = p.target
+    #expect(target != nil)
+    #expect(target?.y == 30)
+    p.hold(now: at(1))
+    #expect(p.target == nil)
+}
