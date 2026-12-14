@@ -2,12 +2,28 @@ import Foundation
 
 public enum PetState: Equatable, Sendable {
     case idle, excited, talking, happy, poked(String), sleepy, celebrate
+    /// Waiting for an answer to a quiz.
+    case quizzing
+    /// Eating food from the bag; `treat` for special food.
+    case eating(treat: Bool)
+    /// Already full: turns the food down.
+    case refusing
+
+    /// Direct reactions to the user: they win over everything else while they last.
+    var isReaction: Bool {
+        switch self {
+        case .poked, .eating, .refusing: return true
+        default: return false
+        }
+    }
 }
 
 /// Decides the pet's mood from app events. Time is passed in for testability.
 public final class PetBrain {
     public static let sleepAfter: TimeInterval = 600
     public static let phrases = ["がんばって！", "すごい！", "もう一回？", "にゃ〜"]
+    public static let eatSeconds: TimeInterval = 2
+    public static let refuseSeconds: TimeInterval = 1.2
 
     public private(set) var state: PetState = .idle
     public private(set) var stateSince: Date
@@ -15,6 +31,7 @@ public final class PetBrain {
     private var transient: (state: PetState, until: Date)?
     private var talking = false
     private var celebrating = false
+    private var quizzing = false
     private var lastInteraction: Date
     private let pick: (Int) -> Int
 
@@ -46,6 +63,25 @@ public final class PetBrain {
         recompute(now)
     }
 
+    /// A quiz is waiting on this cat. Starting one counts as interaction (wakes the cat).
+    public func setQuizzing(_ on: Bool, now: Date) {
+        quizzing = on
+        if on { lastInteraction = now }
+        recompute(now)
+    }
+
+    public func ate(treat: Bool, now: Date) {
+        lastInteraction = now
+        transient = (.eating(treat: treat), now.addingTimeInterval(Self.eatSeconds))
+        recompute(now)
+    }
+
+    public func refused(now: Date) {
+        lastInteraction = now
+        transient = (.refusing, now.addingTimeInterval(Self.refuseSeconds))
+        recompute(now)
+    }
+
     public func userInteracted(now: Date) {
         lastInteraction = now
         recompute(now)
@@ -65,8 +101,10 @@ public final class PetBrain {
     private func recompute(_ now: Date) {
         if let t = transient, now >= t.until { transient = nil }
         let next: PetState
-        if let t = transient, case .poked = t.state {
+        if let t = transient, t.state.isReaction {
             next = t.state
+        } else if quizzing {
+            next = .quizzing
         } else if celebrating {
             next = .celebrate
         } else if talking {

@@ -56,6 +56,9 @@ public enum CatAnimator {
     public static func hiss(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 60 : 61, frames: 2, fps: 4) }
     public static func jump(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 63 : 64, frames: 5, fps: 10, loops: false) }
     public static func sitSide(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 21 : 22, frames: 5, fps: 6, pauseFrames: 6) }
+    public static func eat(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 58 : 59, frames: 10, fps: 8) }
+    /// Looks away: "no thanks".
+    public static let refuse = CatClip(row: 20, frames: 5, fps: 8)
     public static func lie(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 27 : 28, frames: 3, fps: 3, pauseFrames: 6) }
 
     /// Priority: moving (unless the pet is busy) → pet state → idle activity → default sit.
@@ -71,6 +74,9 @@ public enum CatAnimator {
         case .poked: return pawSwipe
         case .sleepy: return sleep(facing)
         case .celebrate: return hindLegs
+        case .quizzing: return idle
+        case .eating: return eat(facing)
+        case .refusing: return refuse
         }
     }
 

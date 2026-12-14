@@ -355,7 +355,7 @@ final class FlockController {
 
     private static func petHolds(_ state: PetState) -> Bool {
         switch state {
-        case .sleepy, .celebrate, .talking, .happy, .poked: return true
+        case .sleepy, .celebrate, .talking, .happy, .poked, .quizzing, .eating, .refusing: return true
         case .idle, .excited: return false
         }
     }

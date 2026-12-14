@@ -12,11 +12,13 @@ struct PetView: NSViewRepresentable {
     var motion: CatMotion?
     var facing: Facing = .right
     var activity: CatClip?
+    var hungry = false
 
     func makeNSView(context: Context) -> PetLayerView { PetLayerView() }
 
     func updateNSView(_ view: PetLayerView, context: Context) {
-        view.update(state: state, since: since, skin: skin, motion: motion, facing: facing, activity: activity)
+        view.update(state: state, since: since, skin: skin, motion: motion, facing: facing, activity: activity,
+                    hungry: hungry)
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, nsView: PetLayerView, context: Context) -> CGSize? {
@@ -36,6 +38,7 @@ final class PetLayerView: NSView {
     private var clip = CatAnimator.idle
     private var clipStart = Date()
     private var fps: Double = 0
+    private var hungry = false
     private var width: CGFloat { CatSheet.displaySize.width }
 
     override init(frame: NSRect) {
@@ -69,7 +72,8 @@ final class PetLayerView: NSView {
     }
 
     func update(state: PetState, since: Date, skin: CatSkin, motion: CatMotion?, facing: Facing,
-                activity: CatClip?) {
+                activity: CatClip?, hungry: Bool) {
+        self.hungry = hungry
         self.state = state
         self.since = since
         self.skin = skin
@@ -119,7 +123,9 @@ final class PetLayerView: NSView {
         case .happy: specs = [("✨", 0, 1.2, -20), ("❤️", 0.5, 1.2, 22)]
         case .sleepy: specs = [("z", 0, 2.0, 20), ("Z", 1.0, 2.0, 26)]
         case .celebrate: specs = [("🎉", 0, 1.5, 24)]
-        default: specs = []
+        case .eating(let treat): specs = treat ? [("❤️", 0, 1.0, -20), ("✨", 0.5, 1.0, 22)] : [("😋", 0, 1.0, 22)]
+        case .refusing: specs = [("💢", 0, 1.2, 22)]
+        default: specs = hungry ? [("🍚", 0, 3.0, 24)] : []
         }
         for (i, layer) in particleLayers.enumerated() {
             guard i < specs.count else { layer.isHidden = true; continue }

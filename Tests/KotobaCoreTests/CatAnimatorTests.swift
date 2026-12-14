@@ -74,3 +74,13 @@ import Testing
     #expect(CatAnimator.walkDown.baseline == 55 && CatAnimator.walkUp.baseline == 53)
     #expect(CatAnimator.runDown.baseline == 56 && CatAnimator.runUp.baseline == 54)
 }
+
+@Test func newStatesPickSheetRows() {
+    func row(_ s: PetState, _ f: Facing = .right) -> Int {
+        CatAnimator.clip(for: s, motion: nil, facing: f, activity: nil).row
+    }
+    #expect(row(.quizzing) == 19)
+    #expect(row(.eating(treat: false), .left) == 58)
+    #expect(row(.eating(treat: true), .right) == 59)
+    #expect(row(.refusing) == 20)
+}
