@@ -48,7 +48,7 @@ Bảng món nằm trong `FoodCatalog` — thêm món / đổi hình chỉ sửa 
 2. **`QuizSession`** — một câu đang chạy. Trạng thái: `asking`, `correct(Food)`, `wrong(chosen)`, `timedOut`, `done`. `answer(i, now)`, `tick(now)`. Thời gian truyền vào. Trả lời sau khi đã có kết quả bị bỏ qua.
 3. **`FoodCatalog`** — danh sách `Food(id, name, emoji, weight, fullness)` và `roll(pick:) -> Food`.
 4. **`CatNeeds`** — `fullness(at now)`, `mood(at now) -> Mood {happy, normal, hungry}`, `feed(_ food, now) -> FeedResult {ate, full}`. Lưu dạng (giá trị, mốc thời gian).
-5. **`PetLifeStore`** — lưu `pet-life.json` cạnh `progress.json`: `{ inventory: {foodId: count}, cats: {slot: {fullness, at}} }`. Mọi thay đổi lưu ngay. File hỏng → đổi tên `pet-life.corrupt-<ts>.json`, bắt đầu mới.
+5. **`PetLifeStore`** — lưu `pet-life.json` cạnh `progress.json` (Application Support/KotobaPet): `{ inventory: {foodId: count}, cats: {skinId: {fullness, at}} }`. Điểm no gắn theo **loại mèo (skin id)**, không theo slot, để bật/tắt con khác không làm lẫn điểm. Mọi thay đổi lưu ngay. File hỏng → đổi tên `pet-life.corrupt-<ts>.json`, bắt đầu mới.
 
 ### Sửa code có sẵn
 - **`AppModel`**: khi đến lượt đổi từ của một slot, gieo tỉ lệ hỏi; nếu trúng và không con nào đang hỏi và bật tính năng → tạo `QuizSession` cho slot đó. Xử lý trả lời, rớt đồ, cho ăn, tick đếm ngược, huỷ câu hỏi khi đổi bộ / số mèo / chế độ.
@@ -60,7 +60,7 @@ Bảng món nằm trong `FoodCatalog` — thêm món / đổi hình chỉ sửa 
 - **`QuizCardView`** — thay `VocabCardView` khi slot đang hỏi: từ, cách đọc, 4 nút, thanh đếm ngược, kết quả.
 - **`FeedPopover`** — ô cho ăn cạnh mèo.
 - **Bong bóng 🍚** trên con đói.
-- Cửa sổ đi lại hiện cho chuột xuyên qua phần lớn vùng: phải mở vùng nhận chuột cho các nút đáp án và ô cho ăn. **Làm và kiểm tra việc này trước tiên.**
+- Cửa sổ đi lại chỉ nhận chuột khi đang hover một con (thẻ mở rộng). Vì vậy: bảng thu gọn hiện câu hỏi + 4 đáp án (chỉ để đọc); hover vào mèo thì thẻ mở rộng hiện 4 nút bấm được. Ô cho ăn cũng nằm trong thẻ mở rộng, đóng khi chuột rời mèo.
 
 ## Trường hợp biên
 - Bộ < 4 nghĩa khác nhau → không hỏi.
