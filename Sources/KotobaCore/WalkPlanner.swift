@@ -1,0 +1,142 @@
+import CoreGraphics
+import Foundation
+
+public enum DisplayMode: String, CaseIterable, Sendable {
+    case corner, bottomEdge, wander
+    public var isWalking: Bool { self != .corner }
+}
+
+public enum Facing: Sendable { case left, right }
+
+public struct WalkSnapshot: Equatable, Sendable {
+    public let position: CGPoint
+    public let facing: Facing
+    public let isMoving: Bool
+}
+
+/// Walking state machine for the pet window. `bounds` is the range of allowed window origins.
+/// Time is passed in and randomness injected, so it is fully testable.
+public final class WalkPlanner {
+    public static let speed: CGFloat = 40
+    public static let legLength: ClosedRange<CGFloat> = 200...600
+    public static let minLeg: CGFloat = 40
+    public static let bottomRest: ClosedRange<TimeInterval> = 4...10
+    public static let wanderRest: ClosedRange<TimeInterval> = 6...15
+    public static let releaseDelay: TimeInterval = 1.5
+
+    public let mode: DisplayMode
+    public private(set) var bounds: CGRect
+    public private(set) var position: CGPoint = .zero
+    public private(set) var facing: Facing = .right
+
+    private enum Phase {
+        case resting(until: Date)
+        case moving(target: CGPoint, lastTick: Date)
+    }
+
+    private var phase: Phase
+    private var held = false
+    private var resumeAt: Date?
+    private var rng: any RandomNumberGenerator
+
+    public init(mode: DisplayMode, bounds: CGRect, start: CGPoint, now: Date,
+                rng: any RandomNumberGenerator = SystemRandomNumberGenerator()) {
+        self.mode = mode
+        self.bounds = Self.sanitize(bounds)
+        self.rng = rng
+        self.phase = .resting(until: now)
+        self.position = clamp(start)
+    }
+
+    public func tick(now: Date) -> WalkSnapshot {
+        if held { return snapshot(moving: false) }
+        if let resume = resumeAt {
+            guard now >= resume else { return snapshot(moving: false) }
+            resumeAt = nil
+            phase = .resting(until: now)
+        }
+        switch phase {
+        case .resting(let until):
+            guard now >= until else { return snapshot(moving: false) }
+            startLeg(now: now)
+            return snapshot(moving: true)
+        case .moving(let target, let last):
+            let step = Self.speed * CGFloat(max(0, now.timeIntervalSince(last)))
+            let dx = target.x - position.x, dy = target.y - position.y
+            let distance = (dx * dx + dy * dy).squareRoot()
+            if step >= distance {
+                position = target
+                phase = .resting(until: now.addingTimeInterval(restDuration()))
+                return snapshot(moving: false)
+            }
+            position = CGPoint(x: position.x + dx / distance * step, y: position.y + dy / distance * step)
+            phase = .moving(target: target, lastTick: now)
+            return snapshot(moving: true)
+        }
+    }
+
+    /// Freeze in place (hover, hidden, pet busy).
+    public func hold(now: Date) {
+        held = true
+        resumeAt = nil
+    }
+
+    /// Resume walking after `releaseDelay`. Calling `hold` again before that cancels it.
+    public func release(now: Date) {
+        guard held else { return }
+        held = false
+        resumeAt = now.addingTimeInterval(Self.releaseDelay)
+    }
+
+    /// The user dragged the window somewhere else.
+    public func relocate(to point: CGPoint, now: Date) {
+        position = clamp(point)
+        phase = .resting(until: now)
+    }
+
+    public func updateBounds(_ newBounds: CGRect) {
+        bounds = Self.sanitize(newBounds)
+        position = clamp(position)
+        if case .moving(let target, let last) = phase {
+            phase = .moving(target: clamp(target), lastTick: last)
+        }
+    }
+
+    // MARK: Private
+
+    private func startLeg(now: Date) {
+        var target: CGPoint
+        switch mode {
+        case .wander:
+            target = CGPoint(x: CGFloat.random(in: bounds.minX...bounds.maxX, using: &rng),
+                             y: CGFloat.random(in: bounds.minY...bounds.maxY, using: &rng))
+        case .bottomEdge, .corner:
+            let length = CGFloat.random(in: Self.legLength, using: &rng)
+            let direction: CGFloat = facing == .right ? 1 : -1
+            target = clamp(CGPoint(x: position.x + direction * length, y: bounds.minY))
+            if abs(target.x - position.x) < Self.minLeg {
+                target = clamp(CGPoint(x: position.x - direction * length, y: bounds.minY))
+            }
+        }
+        if target.x > position.x { facing = .right } else if target.x < position.x { facing = .left }
+        phase = .moving(target: target, lastTick: now)
+    }
+
+    private func restDuration() -> TimeInterval {
+        TimeInterval.random(in: mode == .wander ? Self.wanderRest : Self.bottomRest, using: &rng)
+    }
+
+    private func clamp(_ p: CGPoint) -> CGPoint {
+        let x = min(max(p.x, bounds.minX), bounds.maxX)
+        let y = mode == .wander ? min(max(p.y, bounds.minY), bounds.maxY) : bounds.minY
+        return CGPoint(x: x, y: y)
+    }
+
+    private func snapshot(moving: Bool) -> WalkSnapshot {
+        WalkSnapshot(position: position, facing: facing, isMoving: moving)
+    }
+
+    private static func sanitize(_ r: CGRect) -> CGRect {
+        CGRect(x: r.origin.x, y: r.origin.y, width: max(0, r.size.width), height: max(0, r.size.height))
+    }
+}

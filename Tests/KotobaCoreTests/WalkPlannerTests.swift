@@ -1,0 +1,122 @@
+import CoreGraphics
+import Foundation
+import Testing
+@testable import KotobaCore
+
+private let w0 = Date(timeIntervalSince1970: 2_000_000)
+private let wide = CGRect(x: 0, y: 0, width: 10_000, height: 0)
+private func at(_ s: Double) -> Date { w0.addingTimeInterval(s) }
+
+private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
+                     start: CGPoint = CGPoint(x: 5000, y: 0), seed: UInt64 = 1) -> WalkPlanner {
+    WalkPlanner(mode: mode, bounds: bounds, start: start, now: w0, rng: SeededRNG(seed: seed))
+}
+
+@Test func bottomEdgeStaysOnBottomInsideBounds() {
+    let b = CGRect(x: 0, y: 50, width: 1000, height: 700)
+    let p = planner(.bottomEdge, b, start: CGPoint(x: 500, y: 400), seed: 3)
+    #expect(p.position == CGPoint(x: 500, y: 50))
+    var ok = true
+    for i in 1...12_000 {
+        let s = p.tick(now: at(Double(i) * 0.1))
+        ok = ok && s.position.y == 50 && s.position.x >= 0 && s.position.x <= 1000
+    }
+    #expect(ok)
+}
+
+@Test func wanderStaysInsideBounds() {
+    let b = CGRect(x: 10, y: 20, width: 800, height: 600)
+    let p = planner(.wander, b, start: CGPoint(x: 100, y: 100), seed: 5)
+    var ok = true
+    var ys = Set<Int>()
+    for i in 1...12_000 {
+        let s = p.tick(now: at(Double(i) * 0.1))
+        ok = ok && b.insetBy(dx: -0.001, dy: -0.001).contains(s.position)
+        ys.insert(Int(s.position.y))
+    }
+    #expect(ok)
+    #expect(ys.count > 10) // really moves vertically
+}
+
+@Test func walksAtFortyPointsPerSecond() {
+    let p = planner()
+    #expect(p.tick(now: w0).isMoving)
+    let s = p.tick(now: at(1))
+    #expect(abs(abs(s.position.x - 5000) - 40) < 0.001)
+}
+
+@Test func legLengthAndRestInRange() {
+    for seed in UInt64(0)..<10 {
+        let p = planner(seed: seed)
+        var t = w0
+        var s = p.tick(now: t)
+        while s.isMoving { t = t.addingTimeInterval(0.05); s = p.tick(now: t) }
+        let leg = abs(s.position.x - 5000)
+        #expect(leg >= 200 && leg <= 600)
+        let stopped = t
+        while !s.isMoving { t = t.addingTimeInterval(0.05); s = p.tick(now: t) }
+        let rest = t.timeIntervalSince(stopped)
+        #expect(rest >= 4 && rest <= 10.1)
+    }
+}
+
+@Test func wanderRestInRange() {
+    let p = planner(.wander, CGRect(x: 0, y: 0, width: 800, height: 600), start: .zero, seed: 9)
+    var t = w0
+    var s = p.tick(now: t)
+    while s.isMoving { t = t.addingTimeInterval(0.05); s = p.tick(now: t) }
+    let stopped = t
+    while !s.isMoving { t = t.addingTimeInterval(0.05); s = p.tick(now: t) }
+    let rest = t.timeIntervalSince(stopped)
+    #expect(rest >= 6 && rest <= 15.1)
+}
+
+@Test func turnsAroundAtEdge() {
+    let p = planner(.bottomEdge, CGRect(x: 0, y: 0, width: 1000, height: 0), start: CGPoint(x: 990, y: 0), seed: 2)
+    #expect(p.tick(now: w0).facing == .left)
+    #expect(p.tick(now: at(1)).position.x < 990)
+}
+
+@Test func holdFreezesAndReleaseResumesAfterDelay() {
+    let p = planner(seed: 4)
+    _ = p.tick(now: w0)
+    let moving = p.tick(now: at(1))
+    p.hold(now: at(1))
+    let held = p.tick(now: at(6))
+    #expect(!held.isMoving)
+    #expect(held.position == moving.position)
+    p.release(now: at(6))
+    #expect(!p.tick(now: at(7)).isMoving)
+    #expect(p.tick(now: at(7.6)).isMoving)
+    #expect(p.tick(now: at(8.6)).position != moving.position)
+}
+
+@Test func reenteringDuringDelayCancelsResume() {
+    let p = planner()
+    p.hold(now: w0)
+    p.release(now: at(1))
+    p.hold(now: at(2))
+    #expect(!p.tick(now: at(5)).isMoving)
+}
+
+@Test func relocateSnapsAndClamps() {
+    let bottom = planner(.bottomEdge, CGRect(x: 0, y: 50, width: 1000, height: 500))
+    bottom.relocate(to: CGPoint(x: 300, y: 500), now: w0)
+    #expect(bottom.position == CGPoint(x: 300, y: 50))
+
+    let wander = planner(.wander, CGRect(x: 0, y: 0, width: 800, height: 600), start: .zero)
+    wander.relocate(to: CGPoint(x: 2000, y: -5), now: w0)
+    #expect(wander.position == CGPoint(x: 800, y: 0))
+}
+
+@Test func updateBoundsClampsPosition() {
+    let p = planner(.bottomEdge, CGRect(x: 0, y: 0, width: 1000, height: 0), start: CGPoint(x: 900, y: 0))
+    p.updateBounds(CGRect(x: 0, y: 0, width: 500, height: 0))
+    #expect(p.position.x == 500)
+}
+
+@Test func negativeBoundsDoNotCrash() {
+    let p = planner(.wander, CGRect(x: 0, y: 0, width: -50, height: -10), start: .zero)
+    _ = p.tick(now: w0)
+    #expect(p.position == .zero)
+}
