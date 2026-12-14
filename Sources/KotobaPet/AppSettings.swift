@@ -5,6 +5,11 @@ import KotobaCore
 final class AppSettings {
     private let defaults = UserDefaults.standard
 
+    var displayMode: DisplayMode {
+        get { DisplayMode(rawValue: defaults.string(forKey: "displayMode") ?? "") ?? .bottomEdge }
+        set { defaults.set(newValue.rawValue, forKey: "displayMode") }
+    }
+
     var interval: TimeInterval {
         get { let v = defaults.double(forKey: "interval"); return v > 0 ? v : 60 }
         set { defaults.set(newValue, forKey: "interval") }

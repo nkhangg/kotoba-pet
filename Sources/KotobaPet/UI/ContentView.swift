@@ -63,9 +63,7 @@ struct ContentView: View {
             }
         }
         .foregroundStyle(.white)
-        // Two stacked shadows: a tight outline plus a soft halo, readable on light wallpapers.
-        .shadow(color: .black.opacity(0.9), radius: 0.8, x: 0, y: 0.5)
-        .shadow(color: .black.opacity(0.5), radius: 3, x: 0, y: 1)
+        .modifier(LegibleText())
     }
 
     @ViewBuilder
@@ -83,7 +81,7 @@ struct ContentView: View {
 }
 
 /// Compact controls that float over the top-right corner while hovering.
-private struct ControlBar: View {
+struct ControlBar: View {
     let model: AppModel
 
     var body: some View {
@@ -111,5 +109,14 @@ private struct ControlBar: View {
         .padding(.vertical, 5)
         .background(Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         .help(model.setName)
+    }
+}
+
+/// Tight outline + soft halo so white text stays readable on any wallpaper.
+struct LegibleText: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .shadow(color: .black.opacity(0.9), radius: 0.8, x: 0, y: 0.5)
+            .shadow(color: .black.opacity(0.5), radius: 3, x: 0, y: 1)
     }
 }

@@ -8,11 +8,13 @@ import KotobaCore
 struct PetView: NSViewRepresentable {
     let state: PetState
     let since: Date
+    var isWalking = false
+    var facing: Facing = .right
 
     func makeNSView(context: Context) -> PetLayerView { PetLayerView() }
 
     func updateNSView(_ view: PetLayerView, context: Context) {
-        view.update(state: state, since: since)
+        view.update(state: state, since: since, isWalking: isWalking, facing: facing)
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, nsView: PetLayerView, context: Context) -> CGSize? {
@@ -26,6 +28,8 @@ final class PetLayerView: NSView {
     private var timer: Timer?
     private var state: PetState = .idle
     private var since = Date()
+    private var isWalking = false
+    private var facing: Facing = .right
     private var fps: Double = 0
 
     override init(frame: NSRect) {
@@ -58,17 +62,21 @@ final class PetLayerView: NSView {
         if window == nil { timer?.invalidate(); timer = nil; fps = 0 } else { scheduleTimer() }
     }
 
-    func update(state: PetState, since: Date) {
+    func update(state: PetState, since: Date, isWalking: Bool = false, facing: Facing = .right) {
         self.state = state
         self.since = since
+        self.isWalking = isWalking
+        self.facing = facing
         scheduleTimer()
         render()
     }
 
     private func scheduleTimer() {
         guard window != nil else { return }
-        // Calm states redraw at 5 fps (pixel-art style); hops and talking need 24 fps.
-        let wanted: Double = (state == .idle || state == .sleepy) ? 5 : 24
+        // Walking cycles at 8 fps (12 Hz redraw keeps it even); calm states 5 fps
+        // (pixel-art style); hops and talking need 24 fps.
+        let calm = state == .idle || state == .sleepy
+        let wanted: Double = isWalking ? 12 : (calm ? 5 : 24)
         guard wanted != fps else { return }
         fps = wanted
         timer?.invalidate()
@@ -84,11 +92,11 @@ final class PetLayerView: NSView {
 
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        sprite.contents = SpriteCache.cgImage(for: PetAnimator.frame(for: state, t: t))
+        sprite.contents = SpriteCache.cgImage(for: PetAnimator.frame(for: state, t: t, isWalking: isWalking))
         let scaleY = PetAnimator.breathScale(for: state, t: t)
         // Animator offsets are "negative = up" in SwiftUI terms; layers have y up.
         let hop = -PetAnimator.hopOffset(for: state, elapsed: elapsed, t: t)
-        sprite.transform = CATransform3DConcat(CATransform3DMakeScale(1, scaleY, 1),
+        sprite.transform = CATransform3DConcat(CATransform3DMakeScale(facing == .left ? -1 : 1, scaleY, 1),
                                                CATransform3DMakeTranslation(0, hop, 0))
         renderParticles(t: t)
         CATransaction.commit()

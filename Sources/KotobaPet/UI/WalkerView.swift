@@ -1,0 +1,89 @@
+import AppKit
+import SwiftUI
+import KotobaCore
+
+/// Walking-mode content: a small sign above the cat; the full card while hovered.
+struct WalkerView: View {
+    let model: AppModel
+    let walker: WalkerState
+
+    private static let titleFont = NSFont.systemFont(ofSize: 22, weight: .bold)
+    private static let subtitleFont = NSFont.systemFont(ofSize: 11)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if walker.isExpanded {
+                expandedCard.padding(.bottom, 4)
+            } else {
+                sign
+            }
+            PetView(state: model.petState, since: model.petStateSince,
+                    isWalking: walker.isMoving, facing: walker.facing)
+                .frame(width: 64, height: 64)
+                .contentShape(Rectangle())
+                .onTapGesture { model.pokePet() }
+        }
+        .fixedSize()
+        .environment(\.colorScheme, .dark)
+    }
+
+    private var sign: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(signTitle).font(.system(size: 22, weight: .bold))
+            if let subtitle = signSubtitle {
+                Text(subtitle).font(.system(size: 11)).foregroundStyle(.white.opacity(0.85))
+            }
+        }
+        .lineLimit(1)
+        .truncationMode(.tail)
+        .frame(width: signWidth, alignment: .leading)
+        .foregroundStyle(.white)
+        .modifier(LegibleText())
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .fill(Color.black.opacity(model.backgroundOpacity)))
+    }
+
+    private var expandedCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Spacer(minLength: 0)
+                ControlBar(model: model)
+            }
+            Group {
+                if let word = model.current, !model.isAllKnown {
+                    VocabCardView(word: word, showKnownBadge: model.currentIsKnown)
+                } else {
+                    Text(signTitle).font(.system(size: 15, weight: .semibold))
+                }
+            }
+            .foregroundStyle(.white)
+            .modifier(LegibleText())
+        }
+        .padding(10)
+        .frame(width: 260, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .fill(Color.black.opacity(max(model.backgroundOpacity, 0.6))))
+    }
+
+    private var signTitle: String {
+        if case .poked(let phrase) = model.petState { return phrase }
+        if !model.hasSets { return "Chưa có từ nào~" }
+        if model.isAllKnown { return "Hết từ rồi!" }
+        return model.current?.word ?? ""
+    }
+
+    private var signSubtitle: String? {
+        if case .poked = model.petState { return nil }
+        guard model.hasSets, !model.isAllKnown, let word = model.current else { return nil }
+        return [word.reading, word.meaning].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    /// Text width capped at 170 pt, so long words truncate with "…".
+    private var signWidth: CGFloat {
+        let title = (signTitle as NSString).size(withAttributes: [.font: Self.titleFont]).width
+        let subtitle = ((signSubtitle ?? "") as NSString).size(withAttributes: [.font: Self.subtitleFont]).width
+        return min(170, ceil(max(title, subtitle)) + 2)
+    }
+}

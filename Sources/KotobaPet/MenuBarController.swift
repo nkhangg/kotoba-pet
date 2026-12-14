@@ -6,6 +6,11 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let model: AppModel
     private let togglePanel: () -> Void
+    private let setMode: (DisplayMode) -> Void
+
+    private static let modes: [(DisplayMode, String)] = [
+        (.corner, "Ngồi ở góc"), (.bottomEdge, "Đi dọc mép dưới"), (.wander, "Đi khắp màn hình"),
+    ]
 
     private static let intervals: [(TimeInterval, String)] = [
         (30, "30 giây"), (60, "1 phút"), (120, "2 phút"), (300, "5 phút"),
@@ -15,9 +20,10 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         (0, "Trong suốt hoàn toàn"), (0.3, "Trong suốt"), (0.55, "Mờ vừa"), (0.8, "Đậm"),
     ]
 
-    init(model: AppModel, togglePanel: @escaping () -> Void) {
+    init(model: AppModel, togglePanel: @escaping () -> Void, setMode: @escaping (DisplayMode) -> Void) {
         self.model = model
         self.togglePanel = togglePanel
+        self.setMode = setMode
         super.init()
         statusItem.button?.title = "🐾"
         let menu = NSMenu()
@@ -35,6 +41,10 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         toggle.keyEquivalentModifierMask = [.option]
         menu.addItem(toggle)
         menu.addItem(.separator())
+
+        menu.addItem(submenu("Chế độ", Self.modes.map { mode, title in
+            ActionItem(title, checked: model.settings.displayMode == mode) { [weak self] in self?.setMode(mode) }
+        }))
 
         menu.addItem(submenu("Bộ từ", setItems()))
         menu.addItem(submenu("Chuyển từ sau", Self.intervals.map { secs, title in
