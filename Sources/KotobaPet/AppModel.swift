@@ -24,7 +24,7 @@ final class AppModel {
     @ObservationIgnored let settings = AppSettings()
     @ObservationIgnored private(set) var selectedFileName: String?
     @ObservationIgnored private var loadResult = LoadResult()
-    @ObservationIgnored private var rotator: VocabRotator?
+    @ObservationIgnored private var rotator: WordDealer?
     @ObservationIgnored private let progress: ProgressStore
     @ObservationIgnored private let brain = PetBrain(now: Date())
     @ObservationIgnored private let director = IdleDirector()
@@ -190,7 +190,7 @@ final class AppModel {
     private func activate(_ set: VocabSet, now: Date) {
         selectedFileName = set.fileName
         progress.selectedSet = set.fileName
-        let r = VocabRotator(set: set, known: progress.known(for: set.fileName),
+        let r = WordDealer(set: set, known: progress.known(for: set.fileName),
                              order: settings.order, hideKnown: settings.hideKnown,
                              interval: settings.interval, startIndex: progress.position(for: set.fileName))
         r.start(now: now)
@@ -200,7 +200,7 @@ final class AppModel {
         savePosition()
     }
 
-    private func move(_ action: (VocabRotator, Date) -> Void) {
+    private func move(_ action: (WordDealer, Date) -> Void) {
         guard let r = rotator else { return }
         let now = Date()
         brain.userInteracted(now: now)

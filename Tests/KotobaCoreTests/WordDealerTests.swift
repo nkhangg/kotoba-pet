@@ -4,8 +4,8 @@ import Testing
 
 let t0 = Date(timeIntervalSince1970: 1_000_000)
 
-private func seq(_ n: Int, known: Set<String> = [], start: Int? = nil) -> VocabRotator {
-    VocabRotator(set: makeSet(n), known: known, order: .sequential, startIndex: start)
+private func seq(_ n: Int, known: Set<String> = [], start: Int? = nil) -> WordDealer {
+    WordDealer(set: makeSet(n), known: known, order: .sequential, startIndex: start)
 }
 
 @Test func sequentialStartsAtFirstAndWraps() {
@@ -31,7 +31,7 @@ private func seq(_ n: Int, known: Set<String> = [], start: Int? = nil) -> VocabR
 }
 
 @Test func randomCycleCoversEveryWordOnce() {
-    let r = VocabRotator(set: makeSet(6), order: .random, rng: SeededRNG(seed: 42))
+    let r = WordDealer(set: makeSet(6), order: .random, rng: SeededRNG(seed: 42))
     for _ in 0..<5 {
         var cycle: Set<String> = [r.current!.word]
         for _ in 0..<5 { r.next(now: t0); cycle.insert(r.current!.word) }
@@ -42,7 +42,7 @@ private func seq(_ n: Int, known: Set<String> = [], start: Int? = nil) -> VocabR
 
 @Test func randomNeverRepeatsBackToBack() {
     for seed in UInt64(0)..<20 {
-        let r = VocabRotator(set: makeSet(4), order: .random, rng: SeededRNG(seed: seed))
+        let r = WordDealer(set: makeSet(4), order: .random, rng: SeededRNG(seed: seed))
         var previous = r.current!.word
         for _ in 0..<40 {
             r.next(now: t0)
@@ -53,7 +53,7 @@ private func seq(_ n: Int, known: Set<String> = [], start: Int? = nil) -> VocabR
 }
 
 @Test func randomHonoursStartIndex() {
-    let r = VocabRotator(set: makeSet(6), order: .random, startIndex: 4, rng: SeededRNG(seed: 1))
+    let r = WordDealer(set: makeSet(6), order: .random, startIndex: 4, rng: SeededRNG(seed: 1))
     #expect(r.currentIndex == 4)
 }
 
@@ -93,7 +93,7 @@ private func seq(_ n: Int, known: Set<String> = [], start: Int? = nil) -> VocabR
 }
 
 @Test func showsKnownWordsWhenHideKnownOff() {
-    let r = VocabRotator(set: makeSet(2), known: ["w0|", "w1|"], order: .sequential, hideKnown: false)
+    let r = WordDealer(set: makeSet(2), known: ["w0|", "w1|"], order: .sequential, hideKnown: false)
     #expect(r.current?.word == "w0")
     #expect(r.currentIsKnown)
 }
@@ -173,4 +173,68 @@ private func seq(_ n: Int, known: Set<String> = [], start: Int? = nil) -> VocabR
     r.start(now: t0)
     r.setInterval(120, now: t0.addingTimeInterval(10))
     #expect(r.remaining(now: t0.addingTimeInterval(10)) == 120)
+}
+
+private func dealer(_ n: Int, slots: Int, known: Set<String> = []) -> WordDealer {
+    WordDealer(set: makeSet(n), known: known, order: .sequential, slotCount: slots)
+}
+
+@Test func slotsGetDistinctWords() {
+    let d = dealer(5, slots: 3)
+    #expect((0..<3).map { d.word($0)?.word } == ["w0", "w1", "w2"])
+}
+
+@Test func extraSlotsStayEmptyWhenWordsRunOut() {
+    let d = dealer(2, slots: 3)
+    #expect(d.word(2) == nil)
+}
+
+@Test func deadlinesAreStaggered() {
+    let d = dealer(9, slots: 3)
+    d.start(now: t0)
+    #expect((0..<3).map { d.remaining(slot: $0, now: t0) } == [20, 40, 60])
+    #expect(d.tickSlots(now: t0.addingTimeInterval(20)) == [0])
+    #expect(d.remaining(slot: 0, now: t0.addingTimeInterval(20)) == 60)
+}
+
+@Test func nextSkipsWordsHeldByOtherSlots() {
+    let d = dealer(4, slots: 2)            // w0 | w1
+    d.next(slot: 0, now: t0); #expect(d.word(0)?.word == "w2")
+    d.next(slot: 0, now: t0); #expect(d.word(0)?.word == "w3")
+    d.next(slot: 0, now: t0); #expect(d.word(0)?.word == "w0")   // w1 is held by slot 1
+}
+
+@Test func prevSkipsWordsHeldByOtherSlots() {
+    let d = dealer(4, slots: 2)            // w0 | w1
+    d.next(slot: 0, now: t0)               // w2 | w1
+    d.next(slot: 1, now: t0)               // w2 | w3
+    d.next(slot: 1, now: t0)               // w2 | w0
+    d.prev(slot: 0, now: t0)               // w0 is held → stays on w2
+    #expect(d.word(0)?.word == "w2")
+}
+
+@Test func swapNeedsTenSecondsAndExchangesWords() {
+    let d = dealer(5, slots: 2)
+    d.start(now: t0)
+    #expect(!d.swap(0, 1, now: t0.addingTimeInterval(5)))
+    #expect(d.swap(0, 1, now: t0.addingTimeInterval(10)))
+    #expect(d.word(0)?.word == "w1" && d.word(1)?.word == "w0")
+    #expect(d.remaining(slot: 0, now: t0.addingTimeInterval(10)) == 60)
+    #expect(!d.swap(0, 1, now: t0.addingTimeInterval(11)))     // fresh words again
+}
+
+@Test func allKnownEmptiesEverySlot() {
+    let d = dealer(2, slots: 2)
+    d.toggleKnown(slot: 0)
+    #expect(d.word(0)?.word == "w0" && d.isKnown(0))           // stays with its badge
+    d.toggleKnown(slot: 1)
+    #expect(d.isAllKnown && d.word(0) == nil && d.word(1) == nil)
+}
+
+@Test func growingSlotCountDealsNewWords() {
+    let d = dealer(5, slots: 1)
+    d.setSlotCount(3, now: t0)
+    #expect(Set((0..<3).compactMap { d.word($0)?.word }).count == 3)
+    d.setSlotCount(1, now: t0)
+    #expect(d.slotCount == 1 && d.word(0)?.word == "w0")
 }
