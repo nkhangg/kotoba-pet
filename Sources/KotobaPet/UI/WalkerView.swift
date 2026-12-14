@@ -16,12 +16,11 @@ struct WalkerView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if walker.isExpanded {
+            if cat.quiz != nil {
+                // One size whether hovered or not: hovering only makes the choices clickable.
+                quizSign.padding(.bottom, walker.signLift)
+            } else if walker.isExpanded {
                 expandedCard.padding(.bottom, 4)
-            } else if cat.quiz != nil {
-                quizSign
-                    .transition(.opacity)
-                    .padding(.bottom, walker.signLift)
             } else if !signTitle.isEmpty {
                 sign
                     .id(cat.wordChangeID)
@@ -61,9 +60,9 @@ struct WalkerView: View {
             .fill(Color.black.opacity(model.backgroundOpacity)))
     }
 
-    /// Read-only question on the sign; hovering the cat opens the card with buttons.
+    /// The question card. Clicks only reach it while hovered (the overlay ignores the mouse otherwise).
     private var quizSign: some View {
-        QuizCardView(cat: cat, interactive: false) { _ in }
+        QuizCardView(cat: cat, interactive: walker.isExpanded) { model.answerQuiz(cat.slot, choice: $0) }
             .frame(width: Self.maxSignWidth, alignment: .leading)
             .foregroundStyle(.white)
             .modifier(LegibleText())
@@ -75,16 +74,12 @@ struct WalkerView: View {
 
     private var expandedCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if cat.quiz == nil {
-                HStack {
-                    Spacer(minLength: 0)
-                    ControlBar(model: model, cat: cat)
-                }
+            HStack {
+                Spacer(minLength: 0)
+                ControlBar(model: model, cat: cat)
             }
             Group {
-                if cat.quiz != nil {
-                    QuizCardView(cat: cat, interactive: true) { model.answerQuiz(cat.slot, choice: $0) }
-                } else if model.feedingSlot == cat.slot {
+                if model.feedingSlot == cat.slot {
                     FeedMenuView(model: model, cat: cat)
                 } else if let word = cat.word, !model.isAllKnown {
                     VocabCardView(word: word, showKnownBadge: cat.isKnown)
