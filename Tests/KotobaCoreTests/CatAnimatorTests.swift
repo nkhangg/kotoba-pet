@@ -1,19 +1,17 @@
 import Testing
 @testable import KotobaCore
 
-@Test func walkingUsesDirectionalRows() {
-    #expect(CatAnimator.clip(for: .idle, isWalking: true, facing: .right) == CatAnimator.walkRight)
-    #expect(CatAnimator.clip(for: .excited, isWalking: true, facing: .left) == CatAnimator.walkLeft)
-    #expect(CatAnimator.walkLeft.row == 4 && CatAnimator.walkRight.row == 5) // the pack labels these the other way round
-}
-
 @Test func statesPickSheetRows() {
-    #expect(CatAnimator.clip(for: .idle, isWalking: false, facing: .right).row == 19)
-    #expect(CatAnimator.clip(for: .talking, isWalking: true, facing: .right).row == 14) // talking stops the walk cycle
-    #expect(CatAnimator.clip(for: .happy, isWalking: false, facing: .right).row == 12)
-    #expect(CatAnimator.clip(for: .poked("hi"), isWalking: false, facing: .right).row == 36)
-    #expect(CatAnimator.clip(for: .sleepy, isWalking: false, facing: .right).row == 44)
-    #expect(CatAnimator.clip(for: .celebrate, isWalking: false, facing: .right).row == 65)
+    func row(_ s: PetState, walking: Bool = false) -> Int {
+        CatAnimator.clip(for: s, motion: walking ? CatMotion(gait: .walk, heading: .right) : nil,
+                         facing: .right, activity: nil).row
+    }
+    #expect(row(.idle) == 19)
+    #expect(row(.excited, walking: true) == 5)
+    #expect(row(.talking, walking: true) == 14) // talking stops the walk cycle
+    #expect(row(.happy) == 12)
+    #expect(row(.poked("hi")) == 36)
+    #expect(row(.celebrate) == 65)
 }
 
 @Test func loopingClipWrapsAndPauses() {
@@ -42,4 +40,41 @@ import Testing
 
 @Test func breedsHaveResourceNames() {
     #expect(CatBreed.allCases.map(\.resourceName) == ["cat-orange", "cat-black", "cat-white"])
+}
+
+@Test func motionPicksGaitAndHeadingRows() {
+    func row(_ g: Gait, _ h: Heading) -> Int {
+        CatAnimator.clip(for: .idle, motion: CatMotion(gait: g, heading: h), facing: .right, activity: nil).row
+    }
+    #expect(row(.walk, .left) == 4 && row(.walk, .right) == 5)
+    #expect(row(.walk, .down) == 2 && row(.walk, .up) == 3)
+    #expect(row(.run, .right) == 10 && row(.run, .left) == 11)
+    #expect(row(.run, .down) == 8 && row(.run, .up) == 9)
+}
+
+@Test func headingFollowsDominantAxis() {
+    #expect(Heading(dx: 10, dy: 3) == .right)
+    #expect(Heading(dx: -10, dy: 3) == .left)
+    #expect(Heading(dx: 2, dy: 30) == .up)   // screen y grows upward
+    #expect(Heading(dx: 2, dy: -30) == .down)
+}
+
+@Test func activityShowsOnlyWhenIdleAndStill() {
+    let lick = CatAnimator.lickPaw
+    #expect(CatAnimator.clip(for: .idle, motion: nil, facing: .left, activity: lick) == lick)
+    #expect(CatAnimator.clip(for: .talking, motion: nil, facing: .left, activity: lick) == CatAnimator.meow)
+    #expect(CatAnimator.clip(for: .idle, motion: CatMotion(gait: .walk, heading: .left), facing: .left,
+                             activity: lick).row == 4)
+    #expect(CatAnimator.clip(for: .idle, motion: nil, facing: .left, activity: nil) == CatAnimator.idle)
+}
+
+@Test func sleepyFacesTheWayItWalked() {
+    #expect(CatAnimator.clip(for: .sleepy, motion: nil, facing: .left, activity: nil).row == 44)
+    #expect(CatAnimator.clip(for: .sleepy, motion: nil, facing: .right, activity: nil).row == 45)
+}
+
+@Test func verticalWalksSitLowerInTheirFrames() {
+    #expect(CatAnimator.idle.baseline == 48)
+    #expect(CatAnimator.walkDown.baseline == 55 && CatAnimator.walkUp.baseline == 53)
+    #expect(CatAnimator.runDown.baseline == 56 && CatAnimator.runUp.baseline == 54)
 }

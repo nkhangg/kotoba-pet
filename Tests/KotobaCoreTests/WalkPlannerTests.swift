@@ -8,8 +8,10 @@ private let wide = CGRect(x: 0, y: 0, width: 10_000, height: 0)
 private func at(_ s: Double) -> Date { w0.addingTimeInterval(s) }
 
 private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
-                     start: CGPoint = CGPoint(x: 5000, y: 0), seed: UInt64 = 1) -> WalkPlanner {
-    WalkPlanner(mode: mode, bounds: bounds, start: start, now: w0, rng: SeededRNG(seed: seed))
+                     start: CGPoint = CGPoint(x: 5000, y: 0), seed: UInt64 = 1,
+                     runChance: Double = 0) -> WalkPlanner {
+    WalkPlanner(mode: mode, bounds: bounds, start: start, now: w0, runChance: runChance,
+                rng: SeededRNG(seed: seed))
 }
 
 @Test func bottomEdgeStaysOnBottomInsideBounds() {
@@ -130,4 +132,16 @@ private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
     #expect(target?.y == 30)
     p.hold(now: at(1))
     #expect(p.target == nil)
+}
+
+@Test func runningLegsMoveFasterThanWalking() {
+    let walker = planner(runChance: 0)
+    let runner = planner(runChance: 1)
+    _ = walker.tick(now: w0)
+    _ = runner.tick(now: w0)
+    #expect(walker.gait == .walk && runner.gait == .run)
+    let w = walker.tick(now: at(1)).position.x, r = runner.tick(now: at(1)).position.x
+    #expect(abs(abs(w - 5000) - WalkPlanner.speed) < 0.001)
+    #expect(abs(abs(r - 5000) - WalkPlanner.runSpeed) < 0.001)
+    #expect(runner.currentSpeed == WalkPlanner.runSpeed)
 }

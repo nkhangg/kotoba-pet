@@ -37,6 +37,10 @@ Bắt buộc: `word`, `meaning`. Tuỳ chọn: `reading`, `example`, `exampleMea
 
 Khi mèo đang đi, click xuyên qua được. Rê chuột vào mèo → mèo đứng lại và mở thẻ đầy đủ.
 
+Lúc nghỉ, mèo tự làm ngẫu nhiên: liếm chân, gãi, ngáp, meo, vồ, ăn, nằm, ngủ trưa, xù lông, nhảy,
+đứng hai chân, ngoảnh lưng… (hướng theo chiều vừa đi). Thỉnh thoảng nó chạy thay vì đi; ở chế độ
+đi khắp màn hình nó đi lên/xuống bằng dáng nhìn trước/sau.
+
 Menu 🐾 › **Mèo**: chọn mèo cam, đen hoặc trắng. Sprite lấy từ pack trong `PACK/`
 (bản dùng trong app nằm ở `Resources/Cats/`, được chép vào `.app` khi build).
 

@@ -6,7 +6,8 @@ import KotobaCore
 
 @Observable
 final class WalkerState {
-    var isMoving = false
+    /// Gait and heading while moving; nil while resting.
+    var motion: CatMotion?
     var facing: Facing = .right
     var isExpanded = false
     /// Size of what is actually drawn (sign + cat, or card + cat), reported by WalkerView.
@@ -127,6 +128,7 @@ final class WalkerController {
         if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
         screenObserver = nil
         overlay.orderOut(nil)
+        model.setWalker(moving: false, facing: .right) // corner mode: sit facing the card
     }
 
     func setVisible(_ visible: Bool) {
@@ -146,7 +148,7 @@ final class WalkerController {
         }
         let inside = overlay.isVisible && CGRect(origin: liveOrigin, size: hitSize).contains(local)
 
-        let shouldHold = inside || hidden || Self.petHolds(model.petState)
+        let shouldHold = inside || hidden || Self.petHolds(model.petState) || model.activityHoldsWalk
         if shouldHold != holding {
             holding = shouldHold
             if shouldHold {
@@ -173,8 +175,9 @@ final class WalkerController {
         if snap.isMoving, let target = planner.target, target != animatingTo {
             animate(to: target)
         }
-        if state.isMoving != snap.isMoving { state.isMoving = snap.isMoving }
+        if !snap.isMoving, state.motion != nil { state.motion = nil }
         if state.facing != snap.facing { state.facing = snap.facing }
+        model.setWalker(moving: snap.isMoving, facing: snap.facing)
         if state.isExpanded { keepInside() }
     }
 
@@ -206,11 +209,14 @@ final class WalkerController {
         let slide = CABasicAnimation(keyPath: "position")
         slide.fromValue = NSValue(point: fromPosition)
         slide.toValue = NSValue(point: layer.position)
-        slide.duration = Double(distance / WalkPlanner.speed)
+        slide.duration = Double(distance / planner.currentSpeed)
         slide.timingFunction = CAMediaTimingFunction(name: .linear)
         layer.add(slide, forKey: "walk")
         CATransaction.commit()
         animatingTo = target
+        state.motion = CatMotion(gait: planner.gait,
+                                 heading: mode == .wander ? Heading(dx: target.x - from.x, dy: target.y - from.y)
+                                                          : (target.x < from.x ? .left : .right))
     }
 
     private func stopAnimation(at point: CGPoint) {

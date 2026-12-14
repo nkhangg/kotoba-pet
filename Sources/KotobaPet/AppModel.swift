@@ -27,6 +27,11 @@ final class AppModel {
     @ObservationIgnored private var rotator: VocabRotator?
     @ObservationIgnored private let progress: ProgressStore
     @ObservationIgnored private let brain = PetBrain(now: Date())
+    @ObservationIgnored private let director = IdleDirector()
+    @ObservationIgnored private var walkerMoving = false
+    @ObservationIgnored private var walkerFacing: Facing = .right
+    /// Random idle activity (lick, nap, eat…) shown while the cat is resting; nil = default sit.
+    private(set) var activityClip: CatClip?
     @ObservationIgnored private let speaker = Speaker()
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var watcher: FolderWatcher?
@@ -98,6 +103,20 @@ final class AppModel {
 
     func pokePet() { brain.poked(now: Date()); refresh() }
     func userInteracted() { brain.userInteracted(now: Date()); refresh() }
+
+    /// Reported by the walker; corner mode never moves (always resting, facing the card).
+    func setWalker(moving: Bool, facing: Facing) {
+        walkerMoving = moving
+        walkerFacing = facing
+        if moving { updateActivity(now: Date()) }
+    }
+
+    /// The walker waits while an activity plays (e.g. a nap), so the cat doesn't stand up mid-way.
+    var activityHoldsWalk: Bool { director.holdsWalk }
+
+    private func updateActivity(now: Date) {
+        update(\.activityClip, director.update(now: now, resting: !walkerMoving, facing: walkerFacing))
+    }
 
     func selectSet(_ fileName: String) {
         guard let set = loadResult.sets.first(where: { $0.fileName == fileName }) else { return }
@@ -218,6 +237,7 @@ final class AppModel {
         update(\.remainingText, String(format: "%d:%02d", secs / 60, secs % 60))
         update(\.petState, brain.state)
         update(\.petStateSince, brain.stateSince)
+        updateActivity(now: now)
     }
 
     /// Assign only on change, so SwiftUI isn't invalidated 4×/s for nothing.

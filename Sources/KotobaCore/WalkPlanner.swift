@@ -18,6 +18,7 @@ public struct WalkSnapshot: Equatable, Sendable {
 /// Time is passed in and randomness injected, so it is fully testable.
 public final class WalkPlanner {
     public static let speed: CGFloat = 40
+    public static let runSpeed: CGFloat = 100
     public static let legLength: ClosedRange<CGFloat> = 200...600
     public static let minLeg: CGFloat = 40
     public static let bottomRest: ClosedRange<TimeInterval> = 4...10
@@ -28,6 +29,10 @@ public final class WalkPlanner {
     public private(set) var bounds: CGRect
     public private(set) var position: CGPoint = .zero
     public private(set) var facing: Facing = .right
+    /// Gait of the current/last leg; some legs are run.
+    public private(set) var gait: Gait = .walk
+    public var currentSpeed: CGFloat { gait == .run ? Self.runSpeed : Self.speed }
+    private let runChance: Double
 
     private enum Phase {
         case resting(until: Date)
@@ -39,9 +44,10 @@ public final class WalkPlanner {
     private var resumeAt: Date?
     private var rng: any RandomNumberGenerator
 
-    public init(mode: DisplayMode, bounds: CGRect, start: CGPoint, now: Date,
+    public init(mode: DisplayMode, bounds: CGRect, start: CGPoint, now: Date, runChance: Double = 0.25,
                 rng: any RandomNumberGenerator = SystemRandomNumberGenerator()) {
         self.mode = mode
+        self.runChance = runChance
         self.bounds = Self.sanitize(bounds)
         self.rng = rng
         self.phase = .resting(until: now)
@@ -67,7 +73,7 @@ public final class WalkPlanner {
             startLeg(now: now)
             return snapshot(moving: true)
         case .moving(let target, let last):
-            let step = Self.speed * CGFloat(max(0, now.timeIntervalSince(last)))
+            let step = currentSpeed * CGFloat(max(0, now.timeIntervalSince(last)))
             let dx = target.x - position.x, dy = target.y - position.y
             let distance = (dx * dx + dy * dy).squareRoot()
             if step >= distance {
@@ -123,6 +129,9 @@ public final class WalkPlanner {
             if abs(target.x - position.x) < Self.minLeg {
                 target = clamp(CGPoint(x: position.x - direction * length, y: bounds.minY))
             }
+        }
+        if runChance > 0 {
+            gait = Double.random(in: 0..<1, using: &rng) < runChance ? .run : .walk
         }
         if target.x > position.x { facing = .right } else if target.x < position.x { facing = .left }
         phase = .moving(target: target, lastTick: now)

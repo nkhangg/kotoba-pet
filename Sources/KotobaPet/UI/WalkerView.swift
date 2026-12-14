@@ -21,7 +21,7 @@ struct WalkerView: View {
                 sign
             }
             PetView(state: model.petState, since: model.petStateSince, breed: model.catBreed,
-                    isWalking: walker.isMoving, facing: walker.facing)
+                    motion: walker.motion, facing: walker.facing, activity: model.activityClip)
                 .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet() }
