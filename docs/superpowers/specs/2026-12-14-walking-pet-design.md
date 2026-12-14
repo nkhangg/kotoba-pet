@@ -132,3 +132,26 @@ hover-to-hold expanding the card, mode switching, ⌥J, CPU measurement with `to
 
 Climbing screen edges, walking across monitors autonomously, multiple cats, physics
 (falling/throwing), walking avoidance of windows.
+
+## 10. Revision (2026-12-14): overlay + Core Animation
+
+Measured after the first implementation: moving the panel costs CPU per step (12 Hz ≈ 2 %,
+60 Hz ≈ 5 %), and 12 Hz looks choppy. A prototype with a stationary click-through window and
+a Core Animation–driven layer ran a smooth 60 fps at ~0 % app CPU. So walking modes now use:
+
+- **OverlayPanel**: transparent, borderless, `ignoresMouseEvents = true` window covering the
+  walking area of one screen — bottom-edge mode: a strip of the visible frame, full width,
+  **260 pt** tall (room for the expanded card); wander mode: the whole visible frame.
+- **WalkerHostView** (NSHostingView of `WalkerView`) is a subview of the overlay, sized to
+  its content, moved with `NSAnimationContext` linear animations (duration = distance / 40).
+  Its presentation-layer frame is the live position.
+- `WalkPlanner` keeps deciding legs and rests; it gains `target` (current leg destination).
+  The controller polls at **15 Hz**: on a new target it starts an animation there; on hold it
+  stops the animation at the presentation position and relocates the planner to it.
+- Hover: mouse (converted to overlay coordinates) inside the presentation frame →
+  expand + `ignoresMouseEvents = false`; leaving → collapse, pass-through again.
+- Drag: handled by `WalkerHostView` (horizontal only in bottom-edge mode), within the
+  overlay's screen. Dragging to another screen is no longer supported (the cat walks on the
+  screen where the corner card was when the mode started).
+- Expanded card is clamped inside the overlay.
+- Targets: app CPU < 1 % while walking.
