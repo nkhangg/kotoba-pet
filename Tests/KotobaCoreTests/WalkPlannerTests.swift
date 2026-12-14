@@ -145,3 +145,15 @@ private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
     #expect(abs(abs(r - 5000) - WalkPlanner.runSpeed) < 0.001)
     #expect(runner.currentSpeed == WalkPlanner.runSpeed)
 }
+
+@Test func goToOverridesRestWithGivenGait() {
+    let p = planner()
+    #expect(p.isResting)
+    p.hold(now: w0)
+    p.goTo(CGPoint(x: 5100, y: 999), gait: .run, now: w0)    // clamped to the bottom edge
+    #expect(p.target == CGPoint(x: 5100, y: 0) && p.gait == .run && p.facing == .right)
+    #expect(!p.isResting)
+    let s = p.tick(now: at(1))
+    #expect(s.position.x == 5100 && !s.isMoving)
+    #expect(p.isResting)
+}

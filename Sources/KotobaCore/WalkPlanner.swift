@@ -87,6 +87,22 @@ public final class WalkPlanner {
         }
     }
 
+    /// Resting, not held and not waiting to resume.
+    public var isResting: Bool {
+        guard !held, resumeAt == nil, case .resting = phase else { return false }
+        return true
+    }
+
+    /// Walk (or run) to a point now, overriding any rest or hold (used by interactions).
+    public func goTo(_ point: CGPoint, gait: Gait, now: Date) {
+        held = false
+        resumeAt = nil
+        self.gait = gait
+        let target = clamp(point)
+        if target.x > position.x { facing = .right } else if target.x < position.x { facing = .left }
+        phase = .moving(target: target, lastTick: now)
+    }
+
     /// Freeze in place (hover, hidden, pet busy).
     public func hold(now: Date) {
         held = true
