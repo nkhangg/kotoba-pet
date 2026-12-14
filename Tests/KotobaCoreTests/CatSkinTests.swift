@@ -19,3 +19,9 @@ import Testing
     let files = ["cat-blue-gray.png", "cat-white.png", "cat-orange.png", "cat-black.png", "cat-xam.png"]
     #expect(CatSkin.catalog(fileNames: files).map(\.id) == ["orange", "black", "white", "blue-gray", "xam"])
 }
+
+@Test func cowCatHasAVietnameseName() {
+    #expect(CatSkin(id: "cow").name == "Mèo bò sữa")
+    let files = ["cat-cow.png", "cat-blue-gray.png", "cat-orange.png"]
+    #expect(CatSkin.catalog(fileNames: files).map(\.id) == ["orange", "blue-gray", "cow"])
+}

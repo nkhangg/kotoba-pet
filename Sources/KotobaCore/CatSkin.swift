@@ -6,7 +6,7 @@ public struct CatSkin: Hashable, Sendable, Identifiable {
     public init(id: String) { self.id = id }
 
     private static let knownNames: [(String, String)] = [
-        ("orange", "Mèo cam"), ("black", "Mèo đen"), ("white", "Mèo trắng"), ("blue-gray", "Mèo xanh xám"),
+        ("orange", "Mèo cam"), ("black", "Mèo đen"), ("white", "Mèo trắng"), ("blue-gray", "Mèo xanh xám"), ("cow", "Mèo bò sữa"),
     ]
 
     public var name: String { Self.knownNames.first { $0.0 == id }?.1 ?? "Mèo \(id)" }
