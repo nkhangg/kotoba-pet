@@ -17,7 +17,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let progressURL = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("KotobaPet/progress.json")
 
-        model = AppModel(folderURL: folder, progressURL: progressURL)
+        let lifeURL = progressURL.deletingLastPathComponent().appendingPathComponent("pet-life.json")
+        model = AppModel(folderURL: folder, progressURL: progressURL, lifeURL: lifeURL)
         model.start()
         panel = FloatingPanel(rootView: ContentView(model: model))
         panel.place(at: model.settings.panelOrigin)

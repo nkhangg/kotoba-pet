@@ -23,6 +23,13 @@ final class AppModel {
     private(set) var hideKnown: Bool
     private(set) var autoSpeak: Bool
     private(set) var selectedFileName: String?
+    private(set) var quizEnabled: Bool
+    private(set) var quizChance: Double
+    private(set) var quizTimeout: TimeInterval
+    /// Shared food bag: food id → count.
+    private(set) var inventory: [String: Int] = [:]
+    /// The cat whose feed menu is open (inside its expanded card / the corner card).
+    private(set) var feedingSlot: Int?
 
     /// Mode or cat list changed: the app delegate rebuilds the corner card / flock.
     @ObservationIgnored var onLayoutChange: (() -> Void)?
@@ -35,6 +42,10 @@ final class AppModel {
     @ObservationIgnored private var loadResult = LoadResult()
     @ObservationIgnored private var dealer: WordDealer?
     @ObservationIgnored private let progress: ProgressStore
+    @ObservationIgnored private let life: PetLifeStore
+    @ObservationIgnored private let quizDesk = QuizDesk()
+    /// Food dropped by the current quiz (shown on its card until it ends).
+    @ObservationIgnored private var quizReward: Food?
     @ObservationIgnored private var brains: [PetBrain]
     @ObservationIgnored private var directors: [IdleDirector]
     @ObservationIgnored private var walking: [(moving: Bool, facing: Facing)]
@@ -44,9 +55,10 @@ final class AppModel {
     @ObservationIgnored private var watcher: FolderWatcher?
     @ObservationIgnored private var panelVisible = true
 
-    init(folderURL: URL, progressURL: URL) {
+    init(folderURL: URL, progressURL: URL, lifeURL: URL) {
         self.folderURL = folderURL
         self.progress = ProgressStore(fileURL: progressURL)
+        self.life = PetLifeStore(fileURL: lifeURL)
         self.backgroundOpacity = settings.backgroundOpacity
         displayMode = settings.displayMode
         enabledCats = settings.enabledCats
@@ -57,11 +69,15 @@ final class AppModel {
         order = settings.order
         hideKnown = settings.hideKnown
         autoSpeak = settings.autoSpeak
+        quizEnabled = settings.quizEnabled
+        quizChance = settings.quizChance
+        quizTimeout = settings.quizTimeout
         let now = Date()
         cats = [CatSlotModel(slot: 0, skin: Self.firstSkin(settings.enabledCats))]
         brains = [PetBrain(now: now)]
         directors = [IdleDirector()]
         walking = [(false, .right)]
+        inventory = life.data.inventory
     }
 
     var sets: [VocabSet] { loadResult.sets }
@@ -114,6 +130,7 @@ final class AppModel {
     func setCats(_ skins: [CatSkin]) {
         let skins = skins.isEmpty ? [Self.firstSkin(settings.enabledCats)] : skins
         let now = Date()
+        cancelQuiz(now: now)
         if cats.count > skins.count {
             cats.removeLast(cats.count - skins.count)
             brains.removeLast(brains.count - skins.count)
@@ -218,7 +235,53 @@ final class AppModel {
         refresh()
     }
 
-    func pokePet(_ slot: Int) { brain(slot)?.poked(now: Date()); refresh() }
+    /// Click on a cat: it reacts, and its feed menu opens (or closes). Not while it asks.
+    func pokePet(_ slot: Int) {
+        brain(slot)?.poked(now: Date())
+        feedingSlot = feedingSlot == slot || quizDesk.slot == slot ? nil : slot
+        refresh()
+    }
+
+    func closeFeedMenu() {
+        if feedingSlot != nil { feedingSlot = nil }
+    }
+
+    func bagCount(_ foodID: String) -> Int { inventory[foodID] ?? 0 }
+
+    func feed(_ slot: Int, foodID: String) {
+        guard cats.indices.contains(slot), let food = FoodCatalog.food(id: foodID), life.count(food.id) > 0
+        else { return }
+        let now = Date()
+        let catID = cats[slot].skin.id
+        var needs = life.needs(for: catID, now: now)
+        switch needs.feed(food, now: now) {
+        case .ate:
+            life.take(food)
+            life.setNeeds(needs, for: catID)
+            inventory = life.data.inventory
+            brain(slot)?.ate(treat: food.isTreat, now: now)
+        case .full:
+            brain(slot)?.refused(now: now)
+        }
+        feedingSlot = nil
+        refresh()
+    }
+
+    func answerQuiz(_ slot: Int, choice: Int) {
+        guard let session = quizDesk.session(for: slot) else { return }
+        let now = Date()
+        userInteracted()
+        guard let phase = session.answer(choice, now: now) else { return }
+        brain(slot)?.setQuizzing(false, now: now)
+        if phase == .correct {
+            let food = FoodCatalog.roll()
+            life.add(food)
+            inventory = life.data.inventory
+            quizReward = food
+            brain(slot)?.markedKnown(now: now) // happy hop
+        }
+        refresh()
+    }
 
     /// Hover, clicks… keep every cat awake.
     func userInteracted() {
@@ -289,6 +352,22 @@ final class AppModel {
         refresh()
     }
 
+    func setQuizEnabled(_ on: Bool) {
+        settings.quizEnabled = on
+        quizEnabled = on
+        if !on { cancelQuiz(now: Date()); refresh() }
+    }
+
+    func setQuizChance(_ value: Double) {
+        settings.quizChance = value
+        quizChance = value
+    }
+
+    func setQuizTimeout(_ value: TimeInterval) {
+        settings.quizTimeout = value
+        quizTimeout = value
+    }
+
     func setAutoSpeak(_ value: Bool) {
         settings.autoSpeak = value
         autoSpeak = value
@@ -311,6 +390,7 @@ final class AppModel {
     func setPanelVisible(_ visible: Bool) {
         panelVisible = visible
         let now = Date()
+        if !visible { cancelQuiz(now: now) }
         if visible { dealer?.resume(now: now) } else { dealer?.pause(now: now) }
     }
 
@@ -331,6 +411,7 @@ final class AppModel {
     }
 
     private func activate(_ set: VocabSet, now: Date) {
+        cancelQuiz(now: now)
         selectedFileName = set.fileName
         progress.selectedSet = set.fileName
         let d = WordDealer(set: set, known: progress.known(for: set.fileName),
@@ -356,8 +437,13 @@ final class AppModel {
     private func tick() {
         let now = Date()
         if let d = dealer {
-            for slot in d.tickSlots(now: now) { wordDidChange(slot, now: now) }
+            let before = (0..<d.slotCount).map { d.word($0) }
+            for slot in d.tickSlots(now: now) {
+                if slot < before.count, let old = before[slot], startQuiz(slot, about: old, now: now) { continue }
+                wordDidChange(slot, now: now)
+            }
         }
+        tickQuiz(now: now)
         brains.forEach { $0.tick(now: now) }
         refresh()
     }
@@ -368,10 +454,42 @@ final class AppModel {
         brain(slot)?.wordChanged(now: now)
         setCelebrating(dealer?.isAllKnown ?? false, now: now)
         if slot == 0 { savePosition() }
-        if settings.autoSpeak, let word = dealer?.word(slot) {
+        if settings.autoSpeak, quizDesk.slot != slot, let word = dealer?.word(slot) {
             speakingSlot = slot
             speaker.speak(word.speechText)
         }
+    }
+
+    /// Sometimes the word that just left the cat's sign comes back as a question. The new word
+    /// waits in the dealer and shows once the quiz ends.
+    private func startQuiz(_ slot: Int, about word: VocabWord, now: Date) -> Bool {
+        guard quizEnabled, let d = dealer, brains.indices.contains(slot), brains[slot].state == .idle,
+              quizDesk.maybeStart(slot: slot, word: word, in: d.set, chance: quizChance,
+                                  timeout: quizTimeout, now: now)
+        else { return false }
+        quizReward = nil
+        if feedingSlot == slot { feedingSlot = nil }
+        brains[slot].setQuizzing(true, now: now)
+        cats[slot].wordChanged()
+        return true
+    }
+
+    private func tickQuiz(now: Date) {
+        guard let slot = quizDesk.slot, let session = quizDesk.session else { return }
+        session.tick(now: now)
+        if session.phase != .asking { brain(slot)?.setQuizzing(false, now: now) }
+        if quizDesk.finishIfDone(now: now) != nil {
+            quizReward = nil
+            wordDidChange(slot, now: now)
+        }
+    }
+
+    /// Set, cats, visibility or the feature changed under a running quiz: drop it, no reward.
+    private func cancelQuiz(now: Date) {
+        guard let slot = quizDesk.cancel() else { return }
+        quizReward = nil
+        brain(slot)?.setQuizzing(false, now: now)
+        if cats.indices.contains(slot) { cats[slot].wordChanged() }
     }
 
     private func savePosition() {
@@ -393,6 +511,14 @@ final class AppModel {
             let has = d.map { i < $0.slotCount } ?? false
             let index = has ? d?.index(i) : nil
             let secs = Int((has ? d?.remaining(slot: i, now: now) ?? 0 : 0).rounded(.up))
+            let needs = life.needs(for: cat.skin.id, now: now)
+            let mood = needs.mood(at: now)
+            cat.applyNeeds(mood: mood, fullness: Int(needs.fullness(at: now).rounded()))
+            directors[i].mood = mood
+            let session = quizDesk.session(for: i)
+            cat.applyQuiz(session?.quiz, phase: session?.phase,
+                          remaining: Int((session?.remaining(now: now) ?? 0).rounded(.up)),
+                          reward: session == nil ? nil : quizReward)
             cat.apply(word: has ? d?.word(i) : nil,
                       isKnown: has ? d?.isKnown(i) ?? false : false,
                       position: index.map { "\($0 + 1)/\(d?.set.words.count ?? 0)" } ?? "",

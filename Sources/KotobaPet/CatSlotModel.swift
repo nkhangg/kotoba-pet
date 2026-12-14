@@ -16,6 +16,14 @@ final class CatSlotModel {
     /// Random idle activity (lick, nap, eat…) while resting; nil = default sit.
     private(set) var activityClip: CatClip?
     private(set) var wordChangeID = 0
+    /// The running quiz on this cat, if any, with its phase, seconds left and the dropped food.
+    private(set) var quiz: Quiz?
+    private(set) var quizPhase: QuizPhase?
+    private(set) var quizRemaining = 0
+    private(set) var quizReward: Food?
+    private(set) var mood: Mood = .normal
+    /// 0–100, rounded.
+    private(set) var fullness = Int(CatNeeds.startFullness)
 
     init(slot: Int, skin: CatSkin) {
         self.slot = slot
@@ -33,6 +41,18 @@ final class CatSlotModel {
         set(\.petState, petState)
         set(\.petStateSince, petStateSince)
         set(\.activityClip, activity)
+    }
+
+    func applyQuiz(_ quiz: Quiz?, phase: QuizPhase?, remaining: Int, reward: Food?) {
+        set(\.quiz, quiz)
+        set(\.quizPhase, phase)
+        set(\.quizRemaining, remaining)
+        set(\.quizReward, reward)
+    }
+
+    func applyNeeds(mood: Mood, fullness: Int) {
+        set(\.mood, mood)
+        set(\.fullness, fullness)
     }
 
     /// Assign only on change, so SwiftUI isn't invalidated 4×/s for nothing.

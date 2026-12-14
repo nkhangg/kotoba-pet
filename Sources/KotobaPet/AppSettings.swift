@@ -60,6 +60,24 @@ final class AppSettings {
         set { defaults.set(newValue, forKey: "autoSpeak") }
     }
 
+    /// Cats sometimes ask about the word that just left their sign.
+    var quizEnabled: Bool {
+        get { defaults.object(forKey: "quizEnabled") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "quizEnabled") }
+    }
+
+    /// Chance per word change that the cat asks instead. Default 15 %.
+    var quizChance: Double {
+        get { defaults.object(forKey: "quizChance") as? Double ?? 0.15 }
+        set { defaults.set(newValue, forKey: "quizChance") }
+    }
+
+    /// Seconds the cat waits for an answer. Default 30.
+    var quizTimeout: TimeInterval {
+        get { let v = defaults.double(forKey: "quizTimeout"); return v > 0 ? v : 30 }
+        set { defaults.set(newValue, forKey: "quizTimeout") }
+    }
+
     /// Opacity of the dark glass behind the card (0 = fully clear). Default 0.3.
     var backgroundOpacity: Double {
         get { defaults.object(forKey: "backgroundOpacity") as? Double ?? 0.3 }
