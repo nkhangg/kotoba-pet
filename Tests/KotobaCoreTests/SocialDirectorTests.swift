@@ -106,3 +106,23 @@ private func director(swap: Double = 0, play: Double = 0, nap: Double = 0, follo
     let short = cat(0, x: 500, activity: "nap", start: s0, end: at(10))
     #expect(director(nap: 1).update(cats: [short, cat(1, x: 1570)], mode: .bottomEdge, bounds: strip, now: s0)[1] == nil)
 }
+
+@Test func overlappingCatsSpreadOutEvenMidActivity() {
+    // Both sat down in the same corner and are licking / sitting: one walks away.
+    let d = director()
+    d.enabled = [] // no greeting, only separation
+    let out = d.update(cats: [cat(0, x: 0, activity: "lick", start: s0, end: at(5)),
+                              cat(1, x: 10, activity: "sit", start: s0, end: at(5))],
+                       mode: .bottomEdge, bounds: strip, now: s0)
+    guard case .goTo(let p, _)? = out[1]?.steps.first else { Issue.record("no separation"); return }
+    #expect(p.x >= 60)
+}
+
+@Test func nappingCatIsNotMovedAway() {
+    let d = director()
+    d.enabled = []
+    let out = d.update(cats: [cat(0, x: 0, activity: "nap", start: s0, end: at(20)),
+                              cat(1, x: 10, activity: "nap", start: s0, end: at(20))],
+                       mode: .bottomEdge, bounds: strip, now: s0)
+    #expect(out.isEmpty)
+}

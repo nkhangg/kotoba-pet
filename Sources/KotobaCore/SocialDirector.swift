@@ -58,7 +58,8 @@ public final class SocialDirector {
 
     public static let greetDistance: CGFloat = 120
     public static let greetCooldown: TimeInterval = 60
-    public static let separation: CGFloat = 50
+    /// Standing cats closer than this spread out (any activity but a nap).
+    public static let separation: CGFloat = 60
     public static let napSpacing: CGFloat = 70
     public static let followGap: CGFloat = 70
     public static let chaseGap: CGFloat = 60
@@ -171,9 +172,12 @@ public final class SocialDirector {
             }
         }
 
-        // Separation: calm cats sitting on top of each other spread out.
-        for a in free.sorted(by: { $0.id < $1.id }) where calm(a) {
-            guard let b = free.first(where: { $0.id > a.id && calm($0) && distance(a, $0, mode) < Self.separation })
+        // Separation: standing cats on top of each other spread out, even mid-activity (that is
+        // how they rest, so `calm` would almost never hold). Nappers stay: napping together is fine.
+        let still = { (c: SocialCat) in !c.isMoving && c.activity != "nap" }
+        for a in free.sorted(by: { $0.id < $1.id }) where !a.isMoving {
+            guard let b = free.first(where: { $0.id != a.id && still($0) && distance(a, $0, mode) < Self.separation
+                                              && (still(a) ? $0.id > a.id : true) })
             else { continue }
             let dir: CGFloat = b.position.x >= a.position.x ? 1 : -1
             let step = CGFloat.random(in: 80...150, using: &rng)

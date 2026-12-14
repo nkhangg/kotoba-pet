@@ -24,6 +24,11 @@ public final class WalkPlanner {
     public static let bottomRest: ClosedRange<TimeInterval> = 4...10
     public static let wanderRest: ClosedRange<TimeInterval> = 6...15
     public static let releaseDelay: TimeInterval = 1.5
+    /// A leg never ends closer than this to another cat (so two cats never sit on one spot).
+    public static let personalSpace: CGFloat = 70
+
+    /// Where the other cats are or are heading (their leg ends). Legs avoid ending near them.
+    public var neighbours: (() -> [CGPoint])?
 
     public let mode: DisplayMode
     public private(set) var bounds: CGRect
@@ -133,24 +138,56 @@ public final class WalkPlanner {
     // MARK: Private
 
     private func startLeg(now: Date) {
-        var target: CGPoint
+        let others = neighbours?() ?? []
+        let target: CGPoint
         switch mode {
         case .wander:
-            target = CGPoint(x: CGFloat.random(in: bounds.minX...bounds.maxX, using: &rng),
-                             y: CGFloat.random(in: bounds.minY...bounds.maxY, using: &rng))
+            guard let t = wanderTarget(avoiding: others) else { return restAgain(now) }
+            target = t
         case .bottomEdge, .corner:
             let length = CGFloat.random(in: Self.legLength, using: &rng)
             let direction: CGFloat = facing == .right ? 1 : -1
-            target = clamp(CGPoint(x: position.x + direction * length, y: bounds.minY))
-            if abs(target.x - position.x) < Self.minLeg {
-                target = clamp(CGPoint(x: position.x - direction * length, y: bounds.minY))
-            }
+            guard let t = edgeTarget(direction, length, avoiding: others)
+                    ?? edgeTarget(-direction, length, avoiding: others)
+            else { return restAgain(now) }
+            target = t
         }
         if runChance > 0 {
             gait = Double.random(in: 0..<1, using: &rng) < runChance ? .run : .walk
         }
         if target.x > position.x { facing = .right } else if target.x < position.x { facing = .left }
         phase = .moving(target: target, lastTick: now)
+    }
+
+    /// Nowhere free to go: stay put a little longer.
+    private func restAgain(_ now: Date) {
+        phase = .resting(until: now.addingTimeInterval(restDuration()))
+    }
+
+    private func isFree(_ p: CGPoint, _ others: [CGPoint]) -> Bool {
+        others.allSatisfy { hypot($0.x - p.x, $0.y - p.y) >= Self.personalSpace }
+    }
+
+    private func wanderTarget(avoiding others: [CGPoint]) -> CGPoint? {
+        for _ in 0..<12 {
+            let p = CGPoint(x: CGFloat.random(in: bounds.minX...bounds.maxX, using: &rng),
+                            y: CGFloat.random(in: bounds.minY...bounds.maxY, using: &rng))
+            if isFree(p, others) { return p }
+        }
+        return nil
+    }
+
+    /// Leg end along the edge; pulled back (toward the cat) until it is clear of the others.
+    private func edgeTarget(_ direction: CGFloat, _ length: CGFloat, avoiding others: [CGPoint]) -> CGPoint? {
+        var x = clamp(CGPoint(x: position.x + direction * length, y: bounds.minY)).x
+        for _ in 0...others.count {
+            guard let blocker = others.first(where: { abs($0.x - x) < Self.personalSpace }) else { break }
+            x = blocker.x - direction * Self.personalSpace
+        }
+        let p = CGPoint(x: x, y: bounds.minY)
+        guard (x - position.x) * direction >= Self.minLeg, bounds.minX <= x, x <= bounds.maxX,
+              isFree(p, others) else { return nil }
+        return p
     }
 
     private func restDuration() -> TimeInterval {

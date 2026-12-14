@@ -185,6 +185,9 @@ final class FlockController {
                 start = CGPoint(x: bounds.minX + bounds.width * (CGFloat(slot) + 0.5) / CGFloat(n), y: 0)
             }
             actor.planner = WalkPlanner(mode: mode, bounds: bounds, start: start, now: now)
+            actor.planner.neighbours = { [weak self, unowned actor] in
+                self?.actors.filter { $0 !== actor }.map { $0.planner.target ?? $0.planner.position } ?? []
+            }
             actor.host.setFrameOrigin(actor.planner.position)
             actors.append(actor)
         }

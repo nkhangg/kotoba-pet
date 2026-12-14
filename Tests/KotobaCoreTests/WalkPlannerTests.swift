@@ -157,3 +157,30 @@ private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
     #expect(s.position.x == 5100 && !s.isMoving)
     #expect(p.isResting)
 }
+
+@Test func legsNeverEndOnTopOfAnotherCat() {
+    // A neighbour sits in the left corner; this cat keeps walking near it for a long time.
+    for mode in [DisplayMode.bottomEdge, .wander] {
+        let b = CGRect(x: 0, y: 0, width: 600, height: mode == .wander ? 300 : 0)
+        let p = planner(mode, b, start: CGPoint(x: 300, y: 0), seed: 9)
+        let other = CGPoint(x: 0, y: 0)
+        p.neighbours = { [other] }
+        var ends: [CGPoint] = []
+        for i in 1...20_000 {
+            let s = p.tick(now: at(Double(i) * 0.1))
+            if !s.isMoving, ends.last != s.position { ends.append(s.position) }
+        }
+        #expect(ends.count > 10)
+        #expect(ends.allSatisfy { hypot($0.x - other.x, $0.y - other.y) >= WalkPlanner.personalSpace - 0.5 }, "\(mode)")
+    }
+}
+
+@Test func bottomEdgeStopsShortOfACatInTheCorner() {
+    // Facing left from x=100 with a cat at 0: the leg ends at personalSpace, or turns around.
+    let b = CGRect(x: 0, y: 0, width: 1000, height: 0)
+    let p = planner(.bottomEdge, b, start: CGPoint(x: 100, y: 0), seed: 2)
+    p.neighbours = { [CGPoint(x: 0, y: 0)] }
+    _ = p.tick(now: w0)
+    let t = p.target!
+    #expect(t.x >= WalkPlanner.personalSpace)
+}
