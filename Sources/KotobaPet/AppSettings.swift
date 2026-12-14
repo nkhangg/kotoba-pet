@@ -19,7 +19,7 @@ final class AppSettings {
         set { defaults.set(newValue.isEmpty ? ["orange"] : newValue, forKey: "enabledCats") }
     }
 
-    /// Which cat interactions happen (Settings › Hiển thị). Default: all.
+    /// Which cat interactions happen (Settings › Mèo). Default: all.
     var enabledInteractions: Set<Interaction> {
         get {
             guard let raw = defaults.stringArray(forKey: "enabledInteractions") else { return Set(Interaction.allCases) }

@@ -8,6 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var menuBar: MenuBarController!
     private var hotkey: HotkeyManager!
     private var walker: FlockController?
+    private var settingsWindow: SettingsWindowController!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let fm = FileManager.default
@@ -21,12 +22,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel = FloatingPanel(rootView: ContentView(model: model))
         panel.place(at: model.settings.panelOrigin)
         panel.onMoved = { [weak self] origin in self?.panelMoved(origin) }
-        applyMode(model.settings.displayMode)
+        model.onLayoutChange = { [weak self] in self?.applyMode() }
+        model.onInteractionsChange = { [weak self] in self?.walker?.setInteractions($0) }
+        settingsWindow = SettingsWindowController(model: model)
+        applyMode()
         if !model.settings.panelVisible { model.setPanelVisible(false) }
 
         menuBar = MenuBarController(model: model,
                                     togglePanel: { [weak self] in self?.togglePanel() },
-                                    setMode: { [weak self] mode in self?.setMode(mode) })
+                                    openSettings: { [weak self] in self?.settingsWindow.show() })
         hotkey = HotkeyManager { [weak self] in self?.togglePanel() }
         hotkey.registerOptionJ()
     }
@@ -44,12 +48,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.settings.panelVisible = show
     }
 
-    private func setMode(_ mode: DisplayMode) {
-        model.settings.displayMode = mode
-        applyMode(mode)
-    }
-
-    private func applyMode(_ mode: DisplayMode) {
+    /// Rebuilds the corner card or the flock for the current mode and cat choice.
+    private func applyMode() {
+        let mode = model.displayMode
         walker?.stop()
         walker = nil
         if mode.isWalking {

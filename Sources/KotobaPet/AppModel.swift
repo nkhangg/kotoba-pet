@@ -12,11 +12,23 @@ final class AppModel {
     private(set) var backgroundOpacity = 0.3
     /// One per shown cat (walking modes: every enabled cat; corner: one).
     private(set) var cats: [CatSlotModel]
+    // Preferences mirrored here so the Settings window updates live.
+    private(set) var displayMode: DisplayMode
+    private(set) var enabledCats: [String]
+    private(set) var enabledInteractions: Set<Interaction>
+    private(set) var interval: TimeInterval
+    private(set) var order: OrderMode
+    private(set) var hideKnown: Bool
+    private(set) var autoSpeak: Bool
+    private(set) var selectedFileName: String?
+
+    /// Mode or cat list changed: the app delegate rebuilds the corner card / flock.
+    @ObservationIgnored var onLayoutChange: (() -> Void)?
+    @ObservationIgnored var onInteractionsChange: ((Set<Interaction>) -> Void)?
 
     // MARK: Plumbing
     @ObservationIgnored let folderURL: URL
     @ObservationIgnored let settings = AppSettings()
-    @ObservationIgnored private(set) var selectedFileName: String?
     @ObservationIgnored private var loadResult = LoadResult()
     @ObservationIgnored private var dealer: WordDealer?
     @ObservationIgnored private let progress: ProgressStore
@@ -33,6 +45,13 @@ final class AppModel {
         self.folderURL = folderURL
         self.progress = ProgressStore(fileURL: progressURL)
         self.backgroundOpacity = settings.backgroundOpacity
+        displayMode = settings.displayMode
+        enabledCats = settings.enabledCats
+        enabledInteractions = settings.enabledInteractions
+        interval = settings.interval
+        order = settings.order
+        hideKnown = settings.hideKnown
+        autoSpeak = settings.autoSpeak
         let now = Date()
         cats = [CatSlotModel(slot: 0, skin: Self.firstSkin(settings.enabledCats))]
         brains = [PetBrain(now: now)]
@@ -120,13 +139,43 @@ final class AppModel {
         return ids.lazy.map(CatSkin.init).first(where: available.contains) ?? available.first ?? CatSkin(id: "orange")
     }
 
-    /// Corner-style choice: this cat goes first; the others stay enabled.
-    func setCatSkin(_ skin: CatSkin) {
-        settings.enabledCats = [skin.id] + settings.enabledCats.filter { $0 != skin.id }
-        if let first = cats.first { first.skin = skin }
+    /// Walking modes: show or hide a cat. The last cat cannot be turned off.
+    func setCatEnabled(_ id: String, _ on: Bool) {
+        var ids = enabledCats
+        if on {
+            guard !ids.contains(id) else { return }
+            ids.append(id)
+        } else {
+            guard ids.count > 1, ids.contains(id) else { return }
+            ids.removeAll { $0 == id }
+        }
+        storeCats(ids)
     }
 
-    var catSkin: CatSkin { cats.first?.skin ?? Self.firstSkin(settings.enabledCats) }
+    /// Corner mode (radio): this cat goes first; the others stay enabled for walking modes.
+    func setOnlyCat(_ id: String) {
+        guard enabledCats.first != id else { return }
+        storeCats([id] + enabledCats.filter { $0 != id })
+    }
+
+    private func storeCats(_ ids: [String]) {
+        settings.enabledCats = ids
+        enabledCats = ids
+        onLayoutChange?()
+    }
+
+    func setDisplayMode(_ mode: DisplayMode) {
+        guard mode != displayMode else { return }
+        settings.displayMode = mode
+        displayMode = mode
+        onLayoutChange?()
+    }
+
+    func setInteraction(_ interaction: Interaction, _ on: Bool) {
+        if on { enabledInteractions.insert(interaction) } else { enabledInteractions.remove(interaction) }
+        settings.enabledInteractions = enabledInteractions
+        onInteractionsChange?(enabledInteractions)
+    }
 
     // MARK: User actions (per cat)
 
@@ -202,23 +251,29 @@ final class AppModel {
 
     func setInterval(_ value: TimeInterval) {
         settings.interval = value
+        interval = value
         dealer?.setInterval(value, now: Date())
         refresh()
     }
 
     func setOrder(_ value: OrderMode) {
         settings.order = value
+        order = value
         dealer?.setOrder(value)
     }
 
     func setHideKnown(_ value: Bool) {
         settings.hideKnown = value
+        hideKnown = value
         dealer?.setHideKnown(value)
         setCelebrating(dealer?.isAllKnown ?? false, now: Date())
         refresh()
     }
 
-    func setAutoSpeak(_ value: Bool) { settings.autoSpeak = value }
+    func setAutoSpeak(_ value: Bool) {
+        settings.autoSpeak = value
+        autoSpeak = value
+    }
 
     func setBackgroundOpacity(_ value: Double) {
         settings.backgroundOpacity = value
