@@ -1,0 +1,247 @@
+{
+ "name": "N4 Minna - Bài 31",
+ "words": [
+  {
+   "word": "[式が〜]始まります",
+   "reading": "[しきが〜]はじまります",
+   "meaning": "Bắt đầu [buổi lễ ~]",
+   "hanViet": "THỨC THỦY"
+  },
+  {
+   "word": "続けます",
+   "reading": "つづけます",
+   "meaning": "Tiếp tục",
+   "hanViet": "TỤC"
+  },
+  {
+   "word": "見つけます",
+   "reading": "みつけます",
+   "meaning": "Tìm, tìm thấy",
+   "hanViet": "KIẾN"
+  },
+  {
+   "word": "[試験を〜]受けます",
+   "reading": "[しけんを〜]うけます",
+   "meaning": "Thi [kỳ thi]",
+   "hanViet": "THÍ NGHIỆM THỤ"
+  },
+  {
+   "word": "[大学に〜]入学します",
+   "reading": "[だいがくに〜]にゆうがくします",
+   "meaning": "Nhập học, vào [(trường) đại học]",
+   "hanViet": "ĐẠI HỌC NHẬP HỌC"
+  },
+  {
+   "word": "[大学を〜]卒業します",
+   "reading": "[だいがくを〜]そつぎょうします",
+   "meaning": "Tốt nghiệp [(trường) đại học]",
+   "hanViet": "ĐẠI HỌC TỐT NGHIỆP"
+  },
+  {
+   "word": "[会議に〜]出席します",
+   "reading": "[かいぎに〜]しゅっせきします",
+   "meaning": "Tham dự, tham gia [cuộc họp]",
+   "hanViet": "HỘI NGHỊ XUẤT TỊCH"
+  },
+  {
+   "word": "休憩します",
+   "reading": "きゅうけいします",
+   "meaning": "Nghỉ, giải lao",
+   "hanViet": "HƯU KHẾ"
+  },
+  {
+   "word": "連休",
+   "reading": "れんきゅう",
+   "meaning": "Ngày nghỉ liền nhau",
+   "hanViet": "LIÊN HƯU"
+  },
+  {
+   "word": "作文",
+   "reading": "さくぶん",
+   "meaning": "Bài văn",
+   "hanViet": "TÁC VĂN"
+  },
+  {
+   "word": "展覧会",
+   "reading": "てんらんかい",
+   "meaning": "Triển lãm",
+   "hanViet": "TRIẾN LÃM HỘI"
+  },
+  {
+   "word": "結婚式",
+   "reading": "けっこんしき",
+   "meaning": "Lễ cưới, đám cưới",
+   "hanViet": "KẾT HÔN THỨC"
+  },
+  {
+   "word": "[お]葬式",
+   "reading": "[お]そうしき",
+   "meaning": "Lễ tang, đám tang",
+   "hanViet": "TÁNG THỨC"
+  },
+  {
+   "word": "式",
+   "reading": "しき",
+   "meaning": "Lễ, đám",
+   "hanViet": "THỨC"
+  },
+  {
+   "word": "本社",
+   "reading": "ほんしゃ",
+   "meaning": "Trụ sở chính",
+   "hanViet": "BẢN XÃ"
+  },
+  {
+   "word": "支店",
+   "reading": "してん",
+   "meaning": "Chi nhánh",
+   "hanViet": "CHI ĐIẾM"
+  },
+  {
+   "word": "教会",
+   "reading": "きょうかい",
+   "meaning": "Nhà thờ",
+   "hanViet": "GIÁO HỘI"
+  },
+  {
+   "word": "大学院",
+   "reading": "だいがくいん",
+   "meaning": "Cao học, sở giáo dục trên đại học",
+   "hanViet": "ĐẠI HỌC VIỆN"
+  },
+  {
+   "word": "動物園",
+   "reading": "どうぶつえん",
+   "meaning": "Vườn thú, vườn bách thú",
+   "hanViet": "ĐỘNG VẬT VIÊN"
+  },
+  {
+   "word": "温泉",
+   "reading": "おんせん",
+   "meaning": "Suối nước nóng",
+   "hanViet": "ÔN TUYỀN"
+  },
+  {
+   "word": "お客[さん]",
+   "reading": "おきゃく[さん]",
+   "meaning": "Khách hàng",
+   "hanViet": "KHÁCH"
+  },
+  {
+   "word": "だれか",
+   "meaning": "Ai đó"
+  },
+  {
+   "word": "〜の方",
+   "reading": "〜のほう",
+   "meaning": "Phía ~ hướng ~",
+   "hanViet": "PHƯƠNG"
+  },
+  {
+   "word": "ずっと",
+   "meaning": "Suốt, liền"
+  },
+  {
+   "word": "ピカソ",
+   "meaning": "Pablo Picasso, danh họa người Tây Ban Nha (1881-1973)"
+  },
+  {
+   "word": "上野公園",
+   "reading": "うえのこうえん",
+   "meaning": "Công viên Ueno (ở Tokyo)",
+   "hanViet": "THƯỢNG DÃ CÔNG VIÊN"
+  },
+  {
+   "word": "残ります",
+   "reading": "のこります",
+   "meaning": "Ở lại",
+   "hanViet": "TÀN"
+  },
+  {
+   "word": "月に",
+   "reading": "つきに",
+   "meaning": "Một tháng",
+   "hanViet": "NGUYẾT"
+  },
+  {
+   "word": "普通の",
+   "reading": "ふつうの",
+   "meaning": "Thường, thông thường",
+   "hanViet": "PHỔ THÔNG"
+  },
+  {
+   "word": "インターネット",
+   "meaning": "Internet"
+  },
+  {
+   "word": "村",
+   "reading": "むら",
+   "meaning": "Làng",
+   "hanViet": "THÔN"
+  },
+  {
+   "word": "映画館",
+   "reading": "えいがかん",
+   "meaning": "Rạp chiếu phim",
+   "hanViet": "ÁNH HỌA QUÁN"
+  },
+  {
+   "word": "嫌[な]",
+   "reading": "いや[な]",
+   "meaning": "Chán, ghét, không chấp nhận được",
+   "hanViet": "HIỀM"
+  },
+  {
+   "word": "閉じます",
+   "reading": "とじます",
+   "meaning": "Đóng, nhắm",
+   "hanViet": "BẾ"
+  },
+  {
+   "word": "都会",
+   "reading": "とかい",
+   "meaning": "Thành phố, nơi đô hội",
+   "hanViet": "ĐÔ HỘI"
+  },
+  {
+   "word": "自由に",
+   "reading": "じゆうに",
+   "meaning": "Tự do",
+   "hanViet": "TỰ DO"
+  },
+  {
+   "word": "世界中",
+   "reading": "せかいじゅう",
+   "meaning": "Khắp thế giới",
+   "hanViet": "THÊ GIỚI TRUNG"
+  },
+  {
+   "word": "集まります",
+   "reading": "あつまります",
+   "meaning": "Tập trung",
+   "hanViet": "TẬP"
+  },
+  {
+   "word": "美しい",
+   "reading": "うつくしい",
+   "meaning": "Đẹp",
+   "hanViet": "MĨ"
+  },
+  {
+   "word": "自然",
+   "reading": "しぜん",
+   "meaning": "Tự nhiên, thiên nhiên",
+   "hanViet": "TỰ NHIÊN"
+  },
+  {
+   "word": "すばらしさ",
+   "meaning": "Tuyệt vời"
+  },
+  {
+   "word": "気がつきます",
+   "reading": "きがつきます",
+   "meaning": "Để ý, nhận ra",
+   "hanViet": "KHÍ"
+  }
+ ]
+}

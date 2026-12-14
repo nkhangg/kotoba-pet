@@ -1,0 +1,297 @@
+{
+ "name": "N4 Minna - Bài 27",
+ "words": [
+  {
+   "word": "飼います",
+   "reading": "かいます",
+   "meaning": "Nuôi (động vật)",
+   "hanViet": "TỰ"
+  },
+  {
+   "word": "建てます",
+   "reading": "たてます",
+   "meaning": "Xây, xây dựng",
+   "hanViet": "KIẾN"
+  },
+  {
+   "word": "[道を〜]走ります",
+   "reading": "[みちを〜]はしります",
+   "meaning": "Chạy [trên đường]",
+   "hanViet": "ĐẠO TẨU"
+  },
+  {
+   "word": "[休みを〜]取ります",
+   "reading": "[やすみを〜]とります",
+   "meaning": "Xin [nghỉ]",
+   "hanViet": "HƯU THỦ"
+  },
+  {
+   "word": "[山が〜]見えます",
+   "reading": "[やまが〜]みえます",
+   "meaning": "Nhìn thấy, có thể nhìn thấy [núi]",
+   "hanViet": "SƠN KIẾN"
+  },
+  {
+   "word": "[音が〜]聞こえます",
+   "reading": "[おとが〜]きこえます",
+   "meaning": "Nghe thấy, có thể nghe thấy [âm thanh]",
+   "hanViet": "ÂM VĂN"
+  },
+  {
+   "word": "[空港が〜]できます",
+   "reading": "[くうこうが〜]できます",
+   "meaning": "Được xây dựng lên, hoàn thành [sân bay]",
+   "hanViet": "KHÔNG CẢNG"
+  },
+  {
+   "word": "[教室を〜]開きます",
+   "reading": "[きょうしつを〜]ひらきます",
+   "meaning": "Mở [lớp học]",
+   "hanViet": "GIÁO THẤT KHAI"
+  },
+  {
+   "word": "ペット",
+   "meaning": "Động vật cảnh (pet)"
+  },
+  {
+   "word": "鳥",
+   "reading": "とり",
+   "meaning": "Chim",
+   "hanViet": "ĐIỂU"
+  },
+  {
+   "word": "声",
+   "reading": "こえ",
+   "meaning": "Tiếng nói, giọng nói",
+   "hanViet": "THANH"
+  },
+  {
+   "word": "波",
+   "reading": "なみ",
+   "meaning": "Sóng",
+   "hanViet": "BA"
+  },
+  {
+   "word": "花火",
+   "reading": "はなび",
+   "meaning": "Pháo hoa",
+   "hanViet": "HOA HỎA"
+  },
+  {
+   "word": "景色",
+   "reading": "けしき",
+   "meaning": "Phong cảnh",
+   "hanViet": "CẢNH SẮC"
+  },
+  {
+   "word": "昼間",
+   "reading": "ひるま",
+   "meaning": "Thời gian ban ngày",
+   "hanViet": "TRÚ GIAN"
+  },
+  {
+   "word": "昔",
+   "reading": "むかし",
+   "meaning": "Ngày xưa, trước đây",
+   "hanViet": "TÍCH"
+  },
+  {
+   "word": "道具",
+   "reading": "どうぐ",
+   "meaning": "Dụng cụ, công cụ",
+   "hanViet": "ĐẠO CỰ"
+  },
+  {
+   "word": "自動販売機",
+   "reading": "じどうはんばいき",
+   "meaning": "Máy bán tự động",
+   "hanViet": "TỰ ĐỘNG PHÁN MẠI CƠ"
+  },
+  {
+   "word": "通信販売",
+   "reading": "つうしんはんばい",
+   "meaning": "Thương mại viễn thông (mua bán hàng qua các phương tiện truyền thông)",
+   "hanViet": "THÔNG TÍN PHÁN MẠI"
+  },
+  {
+   "word": "クリーニング",
+   "meaning": "Giặt ủi"
+  },
+  {
+   "word": "マンション",
+   "meaning": "Nhà chung cư"
+  },
+  {
+   "word": "台所",
+   "reading": "だいどころ",
+   "meaning": "Bếp",
+   "hanViet": "ĐÀI SỞ"
+  },
+  {
+   "word": "〜教室",
+   "reading": "〜きょうしつ",
+   "meaning": "Lớp học ~",
+   "hanViet": "GIÁO THẤT"
+  },
+  {
+   "word": "パーティールーム",
+   "meaning": "Phòng tiệc"
+  },
+  {
+   "word": "〜しか",
+   "meaning": "Chỉ ~ (dùng với thể phủ định)"
+  },
+  {
+   "word": "ほかの",
+   "meaning": "Khác"
+  },
+  {
+   "word": "はっきり",
+   "meaning": "Rõ, rõ ràng"
+  },
+  {
+   "word": "ほとんど",
+   "meaning": "Hầu hết, hầu như"
+  },
+  {
+   "word": "関西空港",
+   "reading": "かんさいくうこう",
+   "meaning": "Sân bay (quốc tế) Kansai",
+   "hanViet": "QUAN TÂY KHÔNG CẢNG"
+  },
+  {
+   "word": "秋葉原",
+   "reading": "あきはばら",
+   "meaning": "Tên một khu phố bán đồ điện tử nổi tiếng ở Tokyo",
+   "hanViet": "THU DIỆP NGUYÊN"
+  },
+  {
+   "word": "伊豆",
+   "reading": "いず",
+   "meaning": "Một bán đảo thuộc tỉnh Shizuoka",
+   "hanViet": "ĐẬU"
+  },
+  {
+   "word": "日曜大工",
+   "reading": "にちようだいく",
+   "meaning": "Làm thợ mộc chủ nhật",
+   "hanViet": "NHẬT DIỆU ĐẠI CÔNG"
+  },
+  {
+   "word": "本棚",
+   "reading": "ほんだな",
+   "meaning": "Giá sách",
+   "hanViet": "BẢN BẰNG"
+  },
+  {
+   "word": "夢",
+   "reading": "ゆめ",
+   "meaning": "Giấc mơ, ước mơ (~をします: mơ, mơ ước)",
+   "hanViet": "MỘNG"
+  },
+  {
+   "word": "いつか",
+   "meaning": "Một ngày nào đó, một lúc nào đó"
+  },
+  {
+   "word": "家",
+   "reading": "いえ",
+   "meaning": "Nhà",
+   "hanViet": "GIA"
+  },
+  {
+   "word": "すばらしい",
+   "meaning": "Tuyệt vời"
+  },
+  {
+   "word": "子どもたち",
+   "reading": "こどもたち",
+   "meaning": "Trẻ em, trẻ con, con cái",
+   "hanViet": "TỬ"
+  },
+  {
+   "word": "大好き[な]",
+   "reading": "だいすき[な]",
+   "meaning": "Rất thích",
+   "hanViet": "ĐẠI HẢO"
+  },
+  {
+   "word": "漫画",
+   "reading": "まんが",
+   "meaning": "Truyện tranh",
+   "hanViet": "MẠN HỌA"
+  },
+  {
+   "word": "主人公",
+   "reading": "しゅじんこう",
+   "meaning": "Nhân vật chính",
+   "hanViet": "CHỦ NHÂN CÔNG"
+  },
+  {
+   "word": "形",
+   "reading": "かたち",
+   "meaning": "Hình, dạng",
+   "hanViet": "HÌNH"
+  },
+  {
+   "word": "ロボット",
+   "meaning": "Người máy, Rô-bốt"
+  },
+  {
+   "word": "不思議[な]",
+   "reading": "ふしぎ[な]",
+   "meaning": "Bí ẩn, kỳ thú",
+   "hanViet": "BẤT TƯ NGHỊ"
+  },
+  {
+   "word": "ポケット",
+   "meaning": "Túi áo, túi quần (Pocket)"
+  },
+  {
+   "word": "例えば",
+   "reading": "たとえば",
+   "meaning": "Ví dụ (như)",
+   "hanViet": "LỆ"
+  },
+  {
+   "word": "付けます",
+   "reading": "つけます",
+   "meaning": "Lắp, ghép thêm",
+   "hanViet": "PHỤ"
+  },
+  {
+   "word": "自由に",
+   "reading": "じゆうに",
+   "meaning": "Tự do, tùy thích",
+   "hanViet": "TỰ DO"
+  },
+  {
+   "word": "空",
+   "reading": "そら",
+   "meaning": "Bầu trời",
+   "hanViet": "KHÔNG"
+  },
+  {
+   "word": "飛びます",
+   "reading": "とびます",
+   "meaning": "Bay",
+   "hanViet": "PHI"
+  },
+  {
+   "word": "自分",
+   "reading": "じぶん",
+   "meaning": "Bản thân, mình",
+   "hanViet": "TỰ PHÂN"
+  },
+  {
+   "word": "将来",
+   "reading": "しょうらい",
+   "meaning": "Tương lai",
+   "hanViet": "TƯỚNG LAI"
+  },
+  {
+   "word": "ドラえもん",
+   "meaning": "Tên một nhân vật trong phim hoạt hình (Doremon)"
+  }
+ ]
+}

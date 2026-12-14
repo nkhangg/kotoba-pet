@@ -1,0 +1,203 @@
+import SwiftUI
+import KotobaCore
+
+struct SettingsView: View {
+    let model: AppModel
+
+    enum Section: String, CaseIterable, Identifiable {
+        case cats = "Mèo", display = "Hiển thị", vocab = "Từ vựng", system = "Hệ thống"
+        var id: String { rawValue }
+        var icon: String {
+            switch self {
+            case .cats: "pawprint.fill"
+            case .display: "macwindow"
+            case .vocab: "character.book.closed.ja"
+            case .system: "gearshape"
+            }
+        }
+    }
+
+    @State private var section: Section? = .cats
+
+    var body: some View {
+        NavigationSplitView {
+            List(Section.allCases, selection: $section) { s in
+                Label(s.rawValue, systemImage: s.icon).tag(s)
+            }
+            .navigationSplitViewColumnWidth(170)
+        } detail: {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    switch section ?? .cats {
+                    case .cats: CatsPane(model: model)
+                    case .display: DisplayPane(model: model)
+                    case .vocab: VocabPane(model: model)
+                    case .system: SystemPane(model: model)
+                    }
+                }
+                .padding(24)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .navigationTitle((section ?? .cats).rawValue)
+        }
+    }
+}
+
+// MARK: Panes
+
+private struct CatsPane: View {
+    let model: AppModel
+
+    private static let interactionNames: [(Interaction, String, String)] = [
+        (.greet, "Chào nhau", "Gặp nhau thì ngồi nhìn nhau, kêu meo"),
+        (.swapWords, "Đổi từ", "Sau khi chào, hai con đổi bảng từ cho nhau"),
+        (.play, "Đùa nghịch", "Vờn nhau rồi đuổi nhau chạy"),
+        (.napTogether, "Ngủ chung", "Thấy bạn ngủ thì lại nằm cạnh"),
+        (.follow, "Đi theo", "Lẽo đẽo theo sau một con khác"),
+    ]
+
+    var body: some View {
+        let corner = model.displayMode == .corner
+        let skins = CatSheet.skins
+        Text(corner ? "Chế độ ngồi ở góc chỉ hiện một con. Chọn con mèo bạn muốn."
+                    : "Mỗi con mèo mang một từ riêng và đổi từ theo nhịp riêng. Không có hai con cùng một từ.")
+            .foregroundStyle(.secondary)
+
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
+            ForEach(skins) { skin in
+                let on = corner ? model.enabledCats.first == skin.id : model.enabledCats.contains(skin.id)
+                let isLast = !corner && on && model.enabledCats.filter { id in skins.contains { $0.id == id } }.count <= 1
+                CatPreviewCard(skin: skin, selected: on, radio: corner, disabled: isLast) {
+                    if corner { model.setOnlyCat(skin.id) } else { model.setCatEnabled(skin.id, !on) }
+                }
+            }
+        }
+        Text("Thêm mèo: bỏ file sprite \"cat-<tên>.png\" vào thư mục Resources của app.")
+            .font(.caption).foregroundStyle(.secondary)
+
+        GroupBox {
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(Self.interactionNames, id: \.0) { kind, title, detail in
+                    Toggle(isOn: Binding(get: { model.enabledInteractions.contains(kind) },
+                                         set: { model.setInteraction(kind, $0) })) {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(title)
+                            Text(detail).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            .padding(6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Text("Tương tác giữa các con mèo").font(.headline)
+        }
+        .disabled(corner || model.cats.count < 2)
+        if corner || model.cats.count < 2 {
+            Text("Cần chế độ đi lại và ít nhất hai con mèo.").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
+private struct DisplayPane: View {
+    let model: AppModel
+
+    var body: some View {
+        Picker("Chế độ", selection: Binding(get: { model.displayMode }, set: { model.setDisplayMode($0) })) {
+            Text("Ngồi ở góc").tag(DisplayMode.corner)
+            Text("Đi dọc mép dưới").tag(DisplayMode.bottomEdge)
+            Text("Đi khắp màn hình").tag(DisplayMode.wander)
+        }
+        .pickerStyle(.radioGroup)
+
+        VStack(alignment: .leading, spacing: 2) {
+            Toggle("Quấn chủ", isOn: Binding(get: { model.followCursor }, set: { model.setFollowCursor($0) }))
+                .disabled(model.displayMode == .corner)
+            Text("Khoảng một nửa số lần, mèo đi về phía con trỏ chuột (vị trí mới nhất) và ngồi cách đó một chút. "
+                 + "Chuột ở màn bên cạnh thì mèo đi sang màn đó. Tắt đi thì mèo chỉ đi lang thang ngẫu nhiên.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+
+        VStack(alignment: .leading, spacing: 2) {
+            Toggle("Đi qua các màn hình", isOn: Binding(get: { model.crossScreens }, set: { model.setCrossScreens($0) }))
+                .disabled(model.displayMode == .corner || NSScreen.screens.count < 2)
+            Text("Mèo đi qua cạnh chung sang màn bên cạnh.").font(.caption).foregroundStyle(.secondary)
+        }
+
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Độ đậm nền thẻ")
+            HStack {
+                Slider(value: Binding(get: { model.backgroundOpacity }, set: { model.setBackgroundOpacity($0) }),
+                       in: 0...0.9)
+                    .frame(maxWidth: 320)
+                Text("\(Int(model.backgroundOpacity * 100))%").monospacedDigit().foregroundStyle(.secondary)
+            }
+        }
+        Text("Ẩn/hiện nhanh: ⌥J").font(.caption).foregroundStyle(.secondary)
+    }
+}
+
+private struct VocabPane: View {
+    let model: AppModel
+    @State private var confirmReset = false
+
+    private static let intervals: [(TimeInterval, String)] = [
+        (30, "30 giây"), (60, "1 phút"), (120, "2 phút"), (300, "5 phút"),
+    ]
+
+    var body: some View {
+        Picker("Bộ từ", selection: Binding(get: { model.selectedFileName ?? "" },
+                                           set: { model.selectSet($0) })) {
+            ForEach(model.sets, id: \.fileName) { set in
+                Text("\(set.name) (\(model.knownCount(for: set))/\(set.words.count))").tag(set.fileName)
+            }
+        }
+        .frame(maxWidth: 360)
+        .disabled(model.sets.isEmpty)
+        ForEach(model.loadErrors, id: \.fileName) { error in
+            Label("\(error.fileName): \(error.reason)", systemImage: "exclamationmark.triangle")
+                .font(.caption).foregroundStyle(.orange)
+        }
+
+        Picker("Mỗi con đổi từ sau", selection: Binding(get: { model.interval }, set: { model.setInterval($0) })) {
+            ForEach(Self.intervals, id: \.0) { Text($0.1).tag($0.0) }
+        }
+        .frame(maxWidth: 360)
+        Picker("Thứ tự", selection: Binding(get: { model.order }, set: { model.setOrder($0) })) {
+            Text("Ngẫu nhiên").tag(OrderMode.random)
+            Text("Theo file").tag(OrderMode.sequential)
+        }
+        .pickerStyle(.segmented)
+        .frame(maxWidth: 360)
+
+        Toggle("Ẩn từ đã thuộc", isOn: Binding(get: { model.hideKnown }, set: { model.setHideKnown($0) }))
+        Toggle("Tự phát âm khi đổi từ", isOn: Binding(get: { model.autoSpeak }, set: { model.setAutoSpeak($0) }))
+
+        HStack {
+            Button("Mở thư mục từ vựng…") { model.openFolder() }
+            Button("Tải lại bộ từ") { model.reload() }
+            Button("Reset tiến độ…", role: .destructive) { confirmReset = true }
+                .disabled(model.sets.isEmpty)
+        }
+        .confirmationDialog("Reset tiến độ bộ \"\(model.setName)\"?", isPresented: $confirmReset) {
+            Button("Reset", role: .destructive) { model.resetCurrentSet() }
+        } message: {
+            Text("Tất cả từ đã đánh dấu thuộc trong bộ này sẽ bị bỏ đánh dấu.")
+        }
+    }
+}
+
+private struct SystemPane: View {
+    let model: AppModel
+    @State private var launchAtLogin = LoginItem.isEnabled
+
+    var body: some View {
+        Toggle("Khởi động cùng máy", isOn: Binding(get: { launchAtLogin }, set: {
+            LoginItem.set($0)
+            launchAtLogin = LoginItem.isEnabled
+        }))
+        Button("Mở thư mục từ vựng…") { model.openFolder() }
+        Text("Phím tắt ẩn/hiện: ⌥J").font(.caption).foregroundStyle(.secondary)
+    }
+}

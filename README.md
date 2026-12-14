@@ -1,0 +1,81 @@
+# KotobaPet 🐾
+
+Ô từ vựng tiếng Nhật nổi ở góc màn hình macOS, tự đổi từ sau mỗi khoảng thời gian, kèm một con mèo pixel.
+
+## Build & chạy
+
+```bash
+scripts/test.sh          # unit tests
+scripts/build-app.sh     # tạo build/KotobaPet.app
+open build/KotobaPet.app
+```
+
+Muốn dùng lâu dài: kéo `build/KotobaPet.app` vào `/Applications`, rồi bật "Khởi động cùng máy" trong 🐾 › Cài đặt… › Hệ thống.
+
+## Nạp từ vựng
+
+Thả file `.json` vào `~/Documents/KotobaPet/` (app tự nạp lại sau ~2 giây):
+
+```json
+{
+  "name": "JLPT N3 - Bài 1",
+  "words": [
+    { "word": "勉強", "reading": "べんきょう", "meaning": "học tập",
+      "example": "毎日日本語を勉強します。", "exampleMeaning": "Mỗi ngày tôi học tiếng Nhật." },
+    { "word": "約束", "reading": "やくそく", "meaning": "lời hứa, hẹn" }
+  ]
+}
+```
+
+Bắt buộc: `word`, `meaning`. Tuỳ chọn: `reading`, `example`, `exampleMeaning`.
+
+## Chế độ (menu 🐾 › Chế độ)
+
+- **Đi dọc mép dưới** (mặc định): mèo cầm bảng từ vựng đi qua lại trên Dock
+- **Đi khắp màn hình**: mèo đi lang thang tới các điểm ngẫu nhiên
+- **Ngồi ở góc**: ô từ vựng cố định, kéo đi đâu cũng được
+
+Khi mèo đang đi, click xuyên qua được. Rê chuột vào mèo → mèo đứng lại và mở thẻ đầy đủ.
+
+**Quấn chủ** (Cài đặt › Hiển thị, mặc định bật): khoảng một nửa số lần chọn chỗ đi, mèo đi về phía con trỏ chuột (vị trí mới nhất) và dừng cách nó
+chừng 100 pt; chuột ở màn bên cạnh thì mèo đi sang màn đó. Nửa còn lại nó đi lang thang ngẫu nhiên. Tắt đi thì mèo chỉ đi lang thang.
+
+Lúc nghỉ, mèo tự làm ngẫu nhiên: liếm chân, gãi, ngáp, meo, vồ, ăn, nằm, ngủ trưa, xù lông, nhảy,
+đứng hai chân, ngoảnh lưng… (hướng theo chiều vừa đi). Thỉnh thoảng nó chạy thay vì đi; ở chế độ
+đi khắp màn hình nó đi lên/xuống bằng dáng nhìn trước/sau.
+
+## Đàn mèo (🐾 › Cài đặt… › Mèo)
+
+Ở chế độ đi lại, bật bao nhiêu con thì bấy nhiêu con cùng đi. Mỗi con cầm một từ riêng, đổi từ theo
+nhịp riêng (so le nhau), và không bao giờ có hai con cùng một từ. Ở chế độ góc chỉ có một con: chọn
+con nào trong Cài đặt.
+
+Các con tự tương tác với nhau (bật/tắt từng kiểu trong Cài đặt):
+- **Chào nhau**: gặp nhau thì ngồi nhìn nhau, kêu meo
+- **Đổi từ**: chào xong thì đổi bảng từ cho nhau
+- **Đùa nghịch**: vờn nhau rồi đuổi nhau chạy
+- **Ngủ chung**: thấy bạn ngủ thì lại nằm cạnh
+- **Đi theo**: lẽo đẽo theo sau con khác
+
+Bảng từ của các con đứng gần nhau tự xếp chồng lên cho khỏi đè nhau. Rê chuột vào con nào thì con đó
+mở thẻ (mỗi lúc một con) và bỏ dở trò đang chơi.
+
+Số mèo = số sprite sheet có sẵn: thêm file `Resources/Cats/cat-<tên>.png` (cùng bố cục với pack trong
+`PACK/`) rồi build lại là có thêm con mới.
+
+## Nhiều màn hình
+
+Mèo đi qua cạnh chung giữa các màn hình đặt sát nhau (Cài đặt › Hiển thị › "Đi qua các màn hình",
+mặc định bật). Ở mép dưới, mèo đi hết đáy màn này thì trượt sang đáy màn bên cạnh; ở chế độ đi khắp
+màn hình, thỉnh thoảng nó chọn đi sang màn kia ở cùng độ cao. Lúc mở app, các con được chia đều cho
+các màn. Mèo chỉ tương tác với nhau khi ở cùng một màn. Cắm/rút màn hình thì đàn mèo được dựng lại.
+
+## Điều khiển
+
+- Rê chuột vào ô / mèo: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc
+- Click vào mèo để chọc nó
+- ⌥J: ẩn/hiện ô (đồng hồ tạm dừng khi ẩn)
+- Menu 🐾: ẩn/hiện, chế độ, bộ từ, **Cài đặt…** (⌘,) cho mọi thứ còn lại: mèo, tương tác, độ đậm nền,
+  thời gian đổi từ, thứ tự, ẩn từ đã thuộc, tự phát âm, reset tiến độ, khởi động cùng máy
+
+Tiến độ lưu ở `~/Library/Application Support/KotobaPet/progress.json`.

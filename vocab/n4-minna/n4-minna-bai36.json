@@ -1,0 +1,275 @@
+{
+ "name": "N4 Minna - Bài 36",
+ "words": [
+  {
+   "word": "[荷物が〜]届きます",
+   "reading": "[にもつが〜]とどきます",
+   "meaning": "Được gởi đến, được chuyển đến [hành lý ~]",
+   "hanViet": "HÀ VẬT GIỚI"
+  },
+  {
+   "word": "[試合に〜]出ます",
+   "reading": "[しあいに〜]でます",
+   "meaning": "Tham gia, tham dự [trận đấu]",
+   "hanViet": "THÍ HỢP XUẤT"
+  },
+  {
+   "word": "[ワープロを〜]打ちます",
+   "reading": "[ワープロを〜]うちます",
+   "meaning": "Đánh [máy chữ]",
+   "hanViet": "ĐẢ"
+  },
+  {
+   "word": "貯金します",
+   "reading": "ちょきんします",
+   "meaning": "Tiết kiệm tiền, để dành tiền",
+   "hanViet": "TRỮ KIM"
+  },
+  {
+   "word": "太ります",
+   "reading": "ふとります",
+   "meaning": "Béo lên, tăng cân",
+   "hanViet": "THÁI"
+  },
+  {
+   "word": "やせます",
+   "meaning": "Gầy đi, giảm cân"
+  },
+  {
+   "word": "[7時を〜]過ぎます",
+   "reading": "[7じを〜]すぎます",
+   "meaning": "Quá, qua [7 giờ]",
+   "hanViet": "THỜI QUÁ"
+  },
+  {
+   "word": "[習慣に〜]慣れます",
+   "reading": "[しゅうかんに〜]なれます",
+   "meaning": "Làm quen với [tập quán]",
+   "hanViet": "TẬP QUÁN QUÁN"
+  },
+  {
+   "word": "硬い",
+   "reading": "かたい",
+   "meaning": "Cứng",
+   "hanViet": "NGẠNH"
+  },
+  {
+   "word": "軟らかい",
+   "reading": "やわらかい",
+   "meaning": "Mềm",
+   "hanViet": "NHUYỄN"
+  },
+  {
+   "word": "電子〜",
+   "reading": "でんし〜",
+   "meaning": "~ Điện tử",
+   "hanViet": "ĐIỆN TỬ"
+  },
+  {
+   "word": "工場",
+   "reading": "こうじょう",
+   "meaning": "Nhà máy, phân xưởng",
+   "hanViet": "CÔNG TRƯỜNG"
+  },
+  {
+   "word": "携帯〜",
+   "reading": "けいたい〜",
+   "meaning": "Cầm tay",
+   "hanViet": "HUỀ ĐỚI"
+  },
+  {
+   "word": "健康",
+   "reading": "けんこう",
+   "meaning": "Sức khỏe",
+   "hanViet": "KIỆN KHANG"
+  },
+  {
+   "word": "剣道",
+   "reading": "けんどう",
+   "meaning": "Kiếm đạo",
+   "hanViet": "KIẾM ĐẠO"
+  },
+  {
+   "word": "毎週",
+   "reading": "まいしゅう",
+   "meaning": "Hàng tuần",
+   "hanViet": "MỖI CHU"
+  },
+  {
+   "word": "毎月",
+   "reading": "まいつき",
+   "meaning": "Hàng tháng",
+   "hanViet": "MỖI NGUYỆT"
+  },
+  {
+   "word": "毎年",
+   "reading": "まいとし(まいねん)",
+   "meaning": "Hàng năm",
+   "hanViet": "MỖI NIÊN"
+  },
+  {
+   "word": "やっと",
+   "meaning": "Cuối cùng thì"
+  },
+  {
+   "word": "かなり",
+   "meaning": "Khá, tương đối"
+  },
+  {
+   "word": "必ず",
+   "reading": "かならず",
+   "meaning": "Nhất định",
+   "hanViet": "TẤT"
+  },
+  {
+   "word": "絶対に",
+   "reading": "ぜったいに",
+   "meaning": "Nhất định, tuyệt đối",
+   "hanViet": "TUYỆT ĐÔI"
+  },
+  {
+   "word": "上手に",
+   "reading": "じょうずに",
+   "meaning": "Giỏi, khéo",
+   "hanViet": "THƯỢNG THỦ"
+  },
+  {
+   "word": "できるだけ",
+   "meaning": "Cố gắng"
+  },
+  {
+   "word": "このごろ",
+   "meaning": "Gần đây, dạo này"
+  },
+  {
+   "word": "〜ずつ",
+   "meaning": "Từng ~, ~một"
+  },
+  {
+   "word": "そのほうが〜",
+   "meaning": "Cái đó ~ hơn, như thế ~ hơn"
+  },
+  {
+   "word": "ショパン",
+   "meaning": "Sô-panh, nhà soạn nhạc người Ba Lan (1810- 1849)"
+  },
+  {
+   "word": "お客様",
+   "reading": "おきゃくさま",
+   "meaning": "Quý khách, khách hàng",
+   "hanViet": "KHÁCH DẠNG"
+  },
+  {
+   "word": "特別[な]",
+   "reading": "とくべつ[な]",
+   "meaning": "Đặc biệt",
+   "hanViet": "ĐẶC BIỆT"
+  },
+  {
+   "word": "していらっしゃいます",
+   "meaning": "Đang làm (tôn kính ngữ của しています)"
+  },
+  {
+   "word": "水泳",
+   "reading": "すいえい",
+   "meaning": "Bơi, môn bơi",
+   "hanViet": "THỦY VỊNH"
+  },
+  {
+   "word": "〜とか、〜とか",
+   "meaning": "~V.v."
+  },
+  {
+   "word": "タンゴ",
+   "meaning": "Tăng-gô"
+  },
+  {
+   "word": "チャレンジします",
+   "meaning": "Thử, thử thách, dám làm (challenge)"
+  },
+  {
+   "word": "気持ち",
+   "reading": "きもち",
+   "meaning": "Cảm giác, tâm trạng, tinh thần",
+   "hanViet": "KHÍ TRÌ"
+  },
+  {
+   "word": "乗り物",
+   "reading": "のりもの",
+   "meaning": "Phương tiện đi lại",
+   "hanViet": "THỪA VẬT"
+  },
+  {
+   "word": "歴史",
+   "reading": "れきし",
+   "meaning": "Lịch sử",
+   "hanViet": "LỊCH SỬ"
+  },
+  {
+   "word": "ー世紀",
+   "reading": "ーせいき",
+   "meaning": "Thế kỷ -",
+   "hanViet": "THẾ KỈ"
+  },
+  {
+   "word": "遠く",
+   "reading": "とおく",
+   "meaning": "Xa, ở xa",
+   "hanViet": "VIỄN"
+  },
+  {
+   "word": "汽車",
+   "reading": "きしゃ",
+   "meaning": "Tàu hỏa chạy bằng hơi nước",
+   "hanViet": "KHÍ XA"
+  },
+  {
+   "word": "汽船",
+   "reading": "きせん",
+   "meaning": "Thuyền chạy bằng hơi nước",
+   "hanViet": "KHÍ THUYỀN"
+  },
+  {
+   "word": "大勢の〜",
+   "reading": "おおぜいの〜",
+   "meaning": "Nhiều (người)",
+   "hanViet": "ĐẠI THẾ"
+  },
+  {
+   "word": "運びます",
+   "reading": "はこびます",
+   "meaning": "Mang, chở, vận chuyển",
+   "hanViet": "VẬN"
+  },
+  {
+   "word": "飛びます",
+   "reading": "とびます",
+   "meaning": "Bay",
+   "hanViet": "PHI"
+  },
+  {
+   "word": "安全",
+   "reading": "あんぜん",
+   "meaning": "An toàn",
+   "hanViet": "AN TOÀN"
+  },
+  {
+   "word": "宇宙",
+   "reading": "うちゅう",
+   "meaning": "Vũ trụ",
+   "hanViet": "VŨ TRỤ"
+  },
+  {
+   "word": "地球",
+   "reading": "ちきゅう",
+   "meaning": "Địa cầu, trái đất",
+   "hanViet": "ĐỊA CẦU"
+  },
+  {
+   "word": "ライト兄弟",
+   "reading": "ライトきょうだい",
+   "meaning": "Anh em nhà Wright, hai anh em người Mỹ đi tiên phong trong ngành hàng không",
+   "hanViet": "HUYNH ĐẼ"
+  }
+ ]
+}

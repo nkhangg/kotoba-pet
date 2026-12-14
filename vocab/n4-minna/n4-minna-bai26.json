@@ -1,0 +1,265 @@
+{
+ "name": "N4 Minna - Bài 26",
+ "words": [
+  {
+   "word": "見ます、診ます",
+   "reading": "みます",
+   "meaning": "Xem, khám bệnh",
+   "hanViet": "KIẾN CHẨN"
+  },
+  {
+   "word": "探します、捜します",
+   "reading": "さがします",
+   "meaning": "Tìm, tìm kiếm",
+   "hanViet": "THÁM SƯU"
+  },
+  {
+   "word": "遅れます[時間に〜]",
+   "reading": "おくれます[じかんに〜]",
+   "meaning": "Chậm, muộn [cuộc hẹn,v.v.]",
+   "hanViet": "TRÌ THỜI GIAN"
+  },
+  {
+   "word": "やります",
+   "meaning": "Làm"
+  },
+  {
+   "word": "参加します",
+   "reading": "さんかします[パーティーに〜]",
+   "meaning": "Tham gia, dự [buổi tiệc]",
+   "hanViet": "THAM GIA"
+  },
+  {
+   "word": "申し込みます",
+   "reading": "もうしこみます",
+   "meaning": "Đăng ký",
+   "hanViet": "THÂN VÀO"
+  },
+  {
+   "word": "都合がいい",
+   "reading": "つごうがいい",
+   "meaning": "Có thời gian, thuận tiện",
+   "hanViet": "ĐÔ HỢP"
+  },
+  {
+   "word": "都合が悪い",
+   "reading": "つごうがわるい",
+   "meaning": "Không có thời gian, bận, không thuận tiện",
+   "hanViet": "ĐÔ HỢP ÁC"
+  },
+  {
+   "word": "気分がいい",
+   "reading": "きぶんがいい",
+   "meaning": "Cảm thấy tốt, cảm thấy khỏe",
+   "hanViet": "KHÍ PHẦN"
+  },
+  {
+   "word": "気分が悪い",
+   "reading": "きぶんがわるい",
+   "meaning": "Cảm thấy không tốt, cảm thấy mệt",
+   "hanViet": "KHÍ PHÂN ÁC"
+  },
+  {
+   "word": "新聞社",
+   "reading": "しんぶんしゃ",
+   "meaning": "Công ty phát hành báo, tòa soạn báo",
+   "hanViet": "TÂN VĂN XÃ"
+  },
+  {
+   "word": "柔道",
+   "reading": "じゅうどう",
+   "meaning": "Judo (nhu đạo)",
+   "hanViet": "NHU ĐẠO"
+  },
+  {
+   "word": "運動会",
+   "reading": "うんどうかい",
+   "meaning": "Hội thi thể thao",
+   "hanViet": "VẬN ĐỘNG HỘI"
+  },
+  {
+   "word": "場所",
+   "reading": "ばしょ",
+   "meaning": "Địa điểm",
+   "hanViet": "TRƯỜNG SỞ"
+  },
+  {
+   "word": "ボランティア",
+   "meaning": "Tình nguyện viên"
+  },
+  {
+   "word": "〜弁",
+   "reading": "〜べん",
+   "meaning": "Tiếng ~, giọng ~",
+   "hanViet": "BIỆN"
+  },
+  {
+   "word": "今度",
+   "reading": "こんど",
+   "meaning": "Lần tới",
+   "hanViet": "KIM ĐỘ"
+  },
+  {
+   "word": "ずいぶん",
+   "meaning": "Khá, tương đối"
+  },
+  {
+   "word": "直接",
+   "reading": "ちょくせつ",
+   "meaning": "Trực tiếp",
+   "hanViet": "TRỰC TIẾP"
+  },
+  {
+   "word": "いつでも",
+   "meaning": "Lúc nào cũng"
+  },
+  {
+   "word": "どこでも",
+   "meaning": "Ở đâu cũng"
+  },
+  {
+   "word": "だれでも",
+   "meaning": "Ai cũng"
+  },
+  {
+   "word": "何でも",
+   "reading": "なんでも",
+   "meaning": "Cái gì cũng",
+   "hanViet": "HÀ"
+  },
+  {
+   "word": "こんな〜",
+   "meaning": "~ Như thế này"
+  },
+  {
+   "word": "そんな〜",
+   "meaning": "~ Như thế đó (gần người nghe)"
+  },
+  {
+   "word": "あんな〜",
+   "meaning": "~ Như thế kia (xa cả người nói và người nghe)"
+  },
+  {
+   "word": "こどもの日",
+   "reading": "こどものひ",
+   "meaning": "Ngày trẻ em",
+   "hanViet": "NHẬT"
+  },
+  {
+   "word": "片付きます[荷物が〜]かたづきます",
+   "reading": "[にもつが〜]かたづきます",
+   "meaning": "Được dọn dẹp ngăn nắp, gọn gàng [đồ đạc ~]",
+   "hanViet": "PHIẾN PHỤ HÀ VẬT"
+  },
+  {
+   "word": "ごみ",
+   "meaning": "Rác"
+  },
+  {
+   "word": "出します[ごみを〜]",
+   "reading": "だします",
+   "meaning": "Đổ, để [rác]",
+   "hanViet": "XUẤT"
+  },
+  {
+   "word": "燃えます[ごみが〜]",
+   "reading": "もえます",
+   "meaning": "Cháy được [rác ~]",
+   "hanViet": "NHIÊN"
+  },
+  {
+   "word": "月・水・金",
+   "reading": "げっ・すい・きん",
+   "meaning": "Thứ hai, thứ tư, thứ sáu",
+   "hanViet": "NGUYỆT THỦY KIM"
+  },
+  {
+   "word": "置き場",
+   "reading": "おきば",
+   "meaning": "Nơi để",
+   "hanViet": "TRÍ TRƯỜNG"
+  },
+  {
+   "word": "横",
+   "reading": "よこ",
+   "meaning": "Bên cạnh",
+   "hanViet": "HOÀNH"
+  },
+  {
+   "word": "瓶",
+   "reading": "びん",
+   "meaning": "Cái chai",
+   "hanViet": "BÌNH"
+  },
+  {
+   "word": "缶",
+   "reading": "かん",
+   "meaning": "Cái lon, hộp kim loại",
+   "hanViet": "PHỮU"
+  },
+  {
+   "word": "[お]湯",
+   "reading": "[お]ゆ",
+   "meaning": "Nước nóng",
+   "hanViet": "THANG"
+  },
+  {
+   "word": "ガス",
+   "meaning": "Ga"
+  },
+  {
+   "word": "〜会社",
+   "reading": "〜がいしゃ",
+   "meaning": "Công ty ~",
+   "hanViet": "HỘI XÃ"
+  },
+  {
+   "word": "連絡します",
+   "reading": "れんらくします",
+   "meaning": "Liên lạc",
+   "hanViet": "LIÊN LẠC"
+  },
+  {
+   "word": "困ったなあ",
+   "reading": "こまったなあ。",
+   "meaning": "Làm thế nào đây!/ căng quá nhỉ!/ gay quá!",
+   "hanViet": "KHỐN"
+  },
+  {
+   "word": "電子メール",
+   "reading": "でんしメール",
+   "meaning": "Thư điện tử, e-mail",
+   "hanViet": "ĐIỆN TỬ"
+  },
+  {
+   "word": "宇宙",
+   "reading": "うちゅう",
+   "meaning": "Vũ trụ",
+   "hanViet": "VŨ TRỤ"
+  },
+  {
+   "word": "怖い",
+   "reading": "こわい",
+   "meaning": "Sợ",
+   "hanViet": "BỐ"
+  },
+  {
+   "word": "宇宙船",
+   "reading": "うちゅうせん",
+   "meaning": "Tàu vũ trụ",
+   "hanViet": "VŨ TRỤ THUYỀN"
+  },
+  {
+   "word": "別の",
+   "reading": "べつの",
+   "meaning": "Khác",
+   "hanViet": "BIỆT"
+  },
+  {
+   "word": "宇宙飛行士",
+   "reading": "うちゅうひこうし",
+   "meaning": "Nhà du hành vũ trụ",
+   "hanViet": "VŨ TRỤ PHI HÀNH SĨ"
+  }
+ ]
+}

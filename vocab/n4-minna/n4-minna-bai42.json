@@ -1,0 +1,283 @@
+{
+ "name": "N4 Minna - Bài 42",
+ "words": [
+  {
+   "word": "包みます",
+   "reading": "つつみます",
+   "meaning": "Bọc, gói",
+   "hanViet": "BAO"
+  },
+  {
+   "word": "沸かします",
+   "reading": "わかします",
+   "meaning": "Đun sôi",
+   "hanViet": "PHÍ"
+  },
+  {
+   "word": "混ぜます",
+   "reading": "まぜます",
+   "meaning": "Trộn, khuấy",
+   "hanViet": "HỖN"
+  },
+  {
+   "word": "計算します",
+   "reading": "けいさんします",
+   "meaning": "Tính toán, làm tính",
+   "hanViet": "KẾ TOÁN"
+  },
+  {
+   "word": "厚い",
+   "reading": "あつい",
+   "meaning": "Dày",
+   "hanViet": "HẬU"
+  },
+  {
+   "word": "薄い",
+   "reading": "うすい",
+   "meaning": "Mỏng",
+   "hanViet": "BẠC"
+  },
+  {
+   "word": "弁護士",
+   "reading": "べんごし",
+   "meaning": "Luật sư",
+   "hanViet": "BIỆN HỘ SĨ"
+  },
+  {
+   "word": "音楽家",
+   "reading": "おんがくか",
+   "meaning": "Nhạc sĩ",
+   "hanViet": "ÂM NHẠC GIA"
+  },
+  {
+   "word": "子どもたち",
+   "reading": "こどもたち",
+   "meaning": "Trẻ em, trẻ con, bọn trẻ",
+   "hanViet": "TỬ"
+  },
+  {
+   "word": "二人",
+   "reading": "ふたり",
+   "meaning": "Hai người, cặp, đôi",
+   "hanViet": "NHỊ NHÂN"
+  },
+  {
+   "word": "教育",
+   "reading": "きょういく",
+   "meaning": "Giáo dục, việc học hành",
+   "hanViet": "GIÁO DỤC"
+  },
+  {
+   "word": "歴史",
+   "reading": "れきし",
+   "meaning": "Lịch sử",
+   "hanViet": "LỊCH SỬ"
+  },
+  {
+   "word": "文化",
+   "reading": "ぶんか",
+   "meaning": "Văn hóa",
+   "hanViet": "VĂN HÓA"
+  },
+  {
+   "word": "社会",
+   "reading": "しゃかい",
+   "meaning": "Xã hội",
+   "hanViet": "XÃ HỘI"
+  },
+  {
+   "word": "法律",
+   "reading": "ほうりつ",
+   "meaning": "Pháp luật",
+   "hanViet": "PHÁP LUẬT"
+  },
+  {
+   "word": "戦争",
+   "reading": "せんそう",
+   "meaning": "Chiến tranh",
+   "hanViet": "CHIẾN TRANH"
+  },
+  {
+   "word": "平和",
+   "reading": "へいわ",
+   "meaning": "Hòa bình",
+   "hanViet": "BÌNH HÒA"
+  },
+  {
+   "word": "目的",
+   "reading": "もくてき",
+   "meaning": "Mục đích",
+   "hanViet": "MỤC ĐÍCH"
+  },
+  {
+   "word": "安全",
+   "reading": "あんぜん",
+   "meaning": "An toàn",
+   "hanViet": "AN TOÀN"
+  },
+  {
+   "word": "論文",
+   "reading": "ろんぶん",
+   "meaning": "Luận văn, bài báo học thuật",
+   "hanViet": "LUẬN VĂN"
+  },
+  {
+   "word": "関係",
+   "reading": "かんけい",
+   "meaning": "Quan hệ",
+   "hanViet": "QUAN HỆ"
+  },
+  {
+   "word": "ミキサー",
+   "meaning": "Máy trộn (mixer)"
+  },
+  {
+   "word": "やかん",
+   "meaning": "Cái ấm nước"
+  },
+  {
+   "word": "栓抜き",
+   "reading": "せんぬき",
+   "meaning": "Cái mở nắp chai",
+   "hanViet": "XUYÊN BẠT"
+  },
+  {
+   "word": "缶切り",
+   "reading": "かんきり",
+   "meaning": "Cái mở đồ hộp",
+   "hanViet": "PHỮU THIẾT"
+  },
+  {
+   "word": "缶詰",
+   "reading": "かんづめ",
+   "meaning": "Đồ hộp",
+   "hanViet": "PHỮU CẬT"
+  },
+  {
+   "word": "ふろしき",
+   "meaning": "Tấm vải để gói đồ"
+  },
+  {
+   "word": "そろばん",
+   "meaning": "Bàn tính"
+  },
+  {
+   "word": "体温計",
+   "reading": "たいおんけい",
+   "meaning": "Máy đo nhiệt độ cơ thể",
+   "hanViet": "THỂ ÔN KẾ"
+  },
+  {
+   "word": "材料",
+   "reading": "ざいりょう",
+   "meaning": "Nguyên liệu",
+   "hanViet": "TÀI LIỆU"
+  },
+  {
+   "word": "石",
+   "reading": "いし",
+   "meaning": "Hòn đá, đá",
+   "hanViet": "THẠCH"
+  },
+  {
+   "word": "ピラミッド",
+   "meaning": "Kim tự tháp"
+  },
+  {
+   "word": "データ",
+   "meaning": "Số liệu, dữ liệu"
+  },
+  {
+   "word": "ファイル",
+   "meaning": "Cái kẹp tài liệu (file)"
+  },
+  {
+   "word": "ある〜",
+   "meaning": "Có ~, một ~"
+  },
+  {
+   "word": "一生懸命",
+   "reading": "いっしょうけんめい",
+   "meaning": "Hết sức, chăm chỉ",
+   "hanViet": "NHẤT SINH HUYỀN MỆNH"
+  },
+  {
+   "word": "なぜ",
+   "meaning": "Tại sao"
+  },
+  {
+   "word": "国連",
+   "reading": "こくれん",
+   "meaning": "Liên hợp Quốc",
+   "hanViet": "QUỐC LIÊN"
+  },
+  {
+   "word": "ポーランド",
+   "meaning": "Ba lan"
+  },
+  {
+   "word": "ローン",
+   "meaning": "Khoản vay trả góp, tiền vay góp"
+  },
+  {
+   "word": "セット",
+   "meaning": "Bộ"
+  },
+  {
+   "word": "あと",
+   "meaning": "Còn lại"
+  },
+  {
+   "word": "カップラーメン",
+   "meaning": "Mì ăn liền đựng trong cốc"
+  },
+  {
+   "word": "インスタントラーメン",
+   "meaning": "Mì ăn liền"
+  },
+  {
+   "word": "なべ",
+   "meaning": "Cái chảo, cái nồi"
+  },
+  {
+   "word": "どんぶり",
+   "meaning": "Cái bát tô"
+  },
+  {
+   "word": "食品",
+   "reading": "しょくひん",
+   "meaning": "Thực phẩm, đồ ăn",
+   "hanViet": "THỰC PHẨM"
+  },
+  {
+   "word": "調査",
+   "reading": "ちょうさ",
+   "meaning": "Việc điều tra, cuộc điều tra",
+   "hanViet": "ĐIỀU TRA"
+  },
+  {
+   "word": "カップ",
+   "meaning": "Cốc (dùng để đựng đồ ăn)"
+  },
+  {
+   "word": "また",
+   "meaning": "Và, thêm nữa"
+  },
+  {
+   "word": "〜の代わりに",
+   "reading": "〜のかわりに",
+   "meaning": "Thay ~, thay thế ~",
+   "hanViet": "ĐẠI"
+  },
+  {
+   "word": "どこででも",
+   "meaning": "Ở đâu cũng"
+  },
+  {
+   "word": "今では",
+   "reading": "いまでは",
+   "meaning": "Bây giờ (thì)",
+   "hanViet": "KIM"
+  }
+ ]
+}

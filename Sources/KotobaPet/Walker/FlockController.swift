@@ -1,0 +1,652 @@
+import AppKit
+import Observation
+import QuartzCore
+import SwiftUI
+import KotobaCore
+
+@Observable
+final class WalkerState {
+    /// Gait and heading while moving; nil while resting.
+    var motion: CatMotion?
+    var facing: Facing = .right
+    var isExpanded = false
+    /// Size of what is actually drawn (sign + cat, or card + cat), reported by WalkerView.
+    var contentSize: CGSize = .zero
+    /// Clip forced by an interaction script (meow, swipe, nap…); wins over idle activities.
+    var scriptClip: CatClip?
+    /// Extra space under the sign so signs of nearby cats stack instead of overlapping.
+    var signLift: CGFloat = 0
+}
+
+/// Transparent, click-through window covering the walking area of one screen. The walker moves
+/// *inside* it with Core Animation: smooth 60 fps at ~0 % app CPU, whereas moving a window
+/// costs CPU on every step (measured: 12 Hz ≈ 2 %, 60 Hz ≈ 5 %).
+final class OverlayPanel: NSPanel {
+    init() {
+        super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
+                   backing: .buffered, defer: false)
+        isFloatingPanel = true
+        level = .floating
+        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+        isOpaque = false
+        backgroundColor = .clear
+        hasShadow = false
+        hidesOnDeactivate = false
+        ignoresMouseEvents = true
+        let root = NSView()
+        root.wantsLayer = true
+        contentView = root
+    }
+
+    override var canBecomeKey: Bool { true }
+}
+
+/// Hosts `WalkerView` at a fixed size and lets the user drag it.
+final class WalkerHostView<Content: View>: NSHostingView<Content> {
+    var onDrag: ((CGPoint) -> Void)?
+    var onDragEnd: (() -> Void)?
+    private var dragStart: (mouse: CGPoint, origin: CGPoint)?
+    private var dragging = false
+
+    override func mouseDown(with event: NSEvent) {
+        dragStart = (NSEvent.mouseLocation, frame.origin)
+        dragging = false
+        super.mouseDown(with: event)
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard let start = dragStart else { return super.mouseDragged(with: event) }
+        let mouse = NSEvent.mouseLocation
+        let dx = mouse.x - start.mouse.x, dy = mouse.y - start.mouse.y
+        if !dragging && dx * dx + dy * dy < 9 { return super.mouseDragged(with: event) }
+        dragging = true
+        onDrag?(CGPoint(x: start.origin.x + dx, y: start.origin.y + dy))
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        if dragging { onDragEnd?() }
+        dragging = false
+        dragStart = nil
+        super.mouseUp(with: event)
+    }
+}
+
+/// One cat in the flock: its view, walk planner, motion and interaction script.
+private final class CatActor {
+    let slot: Int
+    let state = WalkerState()
+    let host: WalkerHostView<WalkerView>
+    var planner: WalkPlanner!
+    var collapsedSize: CGSize = .zero
+    var holding = false
+    var animatingTo: CGPoint?
+    var legStartedAt: Date?
+    var legTarget: CGPoint?
+
+    // Interaction script
+    var script: Script?
+    var stepIndex = 0
+    var stepStarted = Date.distantPast
+    var goToIssued = false
+    var goToDeadline = Date.distantPast
+    var faceOverride: Facing?
+
+    // Screens
+    /// Index of the screen (overlay) the cat is on.
+    var screen = 0
+    /// The door behind each of `planner.exits` (same order).
+    var doors: [Door] = []
+    /// Sliding half out through a door; handed to the next screen at `until`.
+    var crossing: (door: Door, until: Date)?
+
+    init(slot: Int, model: AppModel) {
+        self.slot = slot
+        host = WalkerHostView(rootView: WalkerView(model: model, cat: model.cats[slot], walker: state))
+        host.wantsLayer = true
+        // Fixed size, content pinned bottom-left: expanding never resizes the view, so there is
+        // no frame where new content is drawn into the old size (that showed as a jump).
+        host.frame = CGRect(origin: .zero, size: WalkerView.hostSize)
+        host.layoutSubtreeIfNeeded()
+        collapsedSize = host.fittingSize
+    }
+
+    /// Where the walker is drawn right now (mid-animation included), in overlay coordinates.
+    var liveOrigin: CGPoint {
+        guard let layer = host.layer, let shown = layer.presentation() else { return host.frame.origin }
+        let dx = shown.position.x - layer.position.x, dy = shown.position.y - layer.position.y
+        return CGPoint(x: host.frame.minX + dx, y: host.frame.minY + dy)
+    }
+
+    /// What the mouse can touch: the drawn content (the view itself is larger and mostly empty).
+    var hitSize: CGSize { state.contentSize == .zero ? collapsedSize : state.contentSize }
+
+    /// Height of the sign alone (content minus cat minus its own lift).
+    var signHeight: CGFloat {
+        max(0, hitSize.height - CatSheet.displaySize.height - state.signLift)
+    }
+
+    func stopAnimation(at point: CGPoint) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        host.layer?.removeAnimation(forKey: "walk")
+        host.setFrameOrigin(point)
+        CATransaction.commit()
+        animatingTo = nil
+    }
+
+    func endScript() {
+        script = nil
+        state.scriptClip = nil
+        faceOverride = nil
+        goToIssued = false
+    }
+}
+
+/// Walking modes: one click-through overlay with a cat per shown slot. Each cat walks its own
+/// WalkPlanner legs; a SocialDirector makes them greet, play, nap together, follow and swap words.
+/// Hover is detected by polling the mouse, because the overlay ignores mouse events while walking.
+final class FlockController {
+    private static let pollFPS: Double = 15
+    /// Social checks every 8th tick (~2 Hz).
+    private static let socialEvery = 8
+    /// Tall enough for the expanded card plus the cat.
+    private static let stripHeight: CGFloat = WalkerView.hostSize.height
+    /// How far a cat walks in after coming through a door.
+    private static let enterDistance: ClosedRange<CGFloat> = 120...400
+    /// Share of legs that head for the cursor when "Quấn chủ" is on.
+    private static let lureChance = 0.5
+
+    private let model: AppModel
+    private let mode: DisplayMode
+    private var screens: [NSScreen] = []
+    private var overlays: [OverlayPanel] = []
+    private var layout = ScreenLayout(frames: [])
+    private let social = SocialDirector()
+    private var actors: [CatActor] = []
+    private var timer: Timer?
+    private var tickCount = 0
+    private var hidden = false
+    private var followCursor = true
+    private var expandedSlot: Int?
+    private var screenObserver: NSObjectProtocol?
+
+    /// Screens were added, removed or rearranged: the owner rebuilds the flock.
+    var onScreensChanged: (() -> Void)?
+
+    init(model: AppModel, mode: DisplayMode) {
+        self.model = model
+        self.mode = mode
+        social.enabled = model.settings.enabledInteractions
+        followCursor = model.followCursor
+    }
+
+    func start(on screen: NSScreen?, visible: Bool) {
+        guard let home = screen ?? NSScreen.main ?? NSScreen.screens.first else { return }
+        screens = model.crossScreens ? [home] + NSScreen.screens.filter { $0 != home } : [home]
+        layout = ScreenLayout(frames: screens.map(\.frame))
+        overlays = screens.map { s in
+            let o = OverlayPanel()
+            o.setFrame(overlayRect(on: s), display: false)
+            return o
+        }
+
+        let now = Date()
+        let n = model.cats.count
+        for slot in 0..<n {
+            let actor = CatActor(slot: slot, model: model)
+            actor.screen = slot % screens.count
+            overlays[actor.screen].contentView?.addSubview(actor.host)
+            actor.host.onDrag = { [weak self, weak actor] origin in
+                guard let self, let actor else { return }
+                self.dragged(actor, to: origin)
+            }
+            actor.host.onDragEnd = { [weak actor] in
+                guard let actor else { return }
+                actor.planner.relocate(to: actor.host.frame.origin, now: Date())
+            }
+            let bounds = walkBounds(for: actor)
+            let start: CGPoint
+            if mode == .wander {
+                start = CGPoint(x: CGFloat.random(in: bounds.minX...bounds.maxX),
+                                y: CGFloat.random(in: bounds.minY...bounds.maxY))
+            } else {
+                // Spread the cats that share this screen.
+                let here = (0..<n).filter { $0 % screens.count == actor.screen }
+                let k = CGFloat(here.firstIndex(of: slot) ?? 0)
+                start = CGPoint(x: bounds.minX + bounds.width * (k + 0.5) / CGFloat(here.count), y: 0)
+            }
+            makePlanner(for: actor, start: start, now: now)
+            actor.host.setFrameOrigin(actor.planner.position)
+            actors.append(actor)
+        }
+
+        screenObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+        ) { [weak self] _ in self?.onScreensChanged?() }
+
+        setVisible(visible)
+        let t = Timer(timeInterval: 1 / Self.pollFPS, repeats: true) { [weak self] _ in self?.tick() }
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
+        tick()
+    }
+
+    func stop() {
+        timer?.invalidate()
+        timer = nil
+        if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
+        screenObserver = nil
+        for o in overlays { o.orderOut(nil) }
+        for actor in actors { model.setWalker(actor.slot, moving: false, facing: .right) }
+    }
+
+    func setVisible(_ visible: Bool) {
+        hidden = !visible
+        for o in overlays {
+            if visible { o.orderFrontRegardless() } else { o.orderOut(nil) }
+        }
+    }
+
+    func setInteractions(_ enabled: Set<Interaction>) { social.enabled = enabled }
+
+    /// "Quấn chủ": about half of the legs head for the mouse cursor.
+    func setFollowCursor(_ on: Bool) {
+        followCursor = on
+        for a in actors { a.planner.lureChance = on ? Self.lureChance : 0 }
+    }
+
+    // MARK: Loop
+
+    private func tick() {
+        let now = Date()
+        tickCount += 1
+        updateHover(now: now)
+        for actor in actors { step(actor, now: now) }
+        if tickCount % Self.socialEvery == 0 { runSocial(now: now) }
+        for group in groups() { stackSigns(group) }
+    }
+
+    /// Actors by screen.
+    private func groups() -> [[CatActor]] {
+        overlays.indices.map { i in actors.filter { $0.screen == i } }.filter { !$0.isEmpty }
+    }
+
+    /// Only one cat expands at a time: the one under the mouse (the current one wins ties).
+    private func updateHover(now: Date) {
+        let mouse = NSEvent.mouseLocation
+        func contains(_ a: CatActor) -> Bool {
+            let o = overlays[a.screen]
+            let local = CGPoint(x: mouse.x - o.frame.minX, y: mouse.y - o.frame.minY)
+            return o.isVisible && a.crossing == nil && CGRect(origin: a.liveOrigin, size: a.hitSize).contains(local)
+        }
+        var target: Int?
+        if let current = expandedSlot, contains(actors[current]) {
+            target = current
+        } else {
+            // Topmost first: subviews are ordered back to front.
+            for o in overlays where target == nil {
+                let order = (o.contentView?.subviews ?? []).reversed()
+                target = order.lazy.compactMap { view in self.actors.first { $0.host === view } }
+                    .first(where: contains)?.slot
+            }
+        }
+        guard target != expandedSlot else { return }
+        if let old = expandedSlot {
+            let a = actors[old]
+            a.state.isExpanded = false
+            a.planner.relocate(to: a.host.frame.origin, now: now) // the card may have been clamped
+        }
+        expandedSlot = target
+        for (i, o) in overlays.enumerated() {
+            o.ignoresMouseEvents = target.map { actors[$0].screen != i } ?? true
+        }
+        if let slot = target {
+            let a = actors[slot]
+            a.state.isExpanded = true
+            overlays[a.screen].contentView?.addSubview(a.host, positioned: .above, relativeTo: nil)
+            cancelScript(a)
+            model.userInteracted()
+        }
+    }
+
+    private func step(_ a: CatActor, now: Date) {
+        if let crossing = a.crossing {
+            if now >= crossing.until { handOff(a, through: crossing.door, now: now) }
+            return
+        }
+        if !a.state.isExpanded, a.state.contentSize != .zero, a.state.contentSize != a.collapsedSize {
+            a.collapsedSize = a.state.contentSize
+            a.planner.updateBounds(walkBounds(for: a))
+            a.planner.exits = exits(for: a)
+        }
+
+        let scriptHolds = runScript(a, now: now)
+        // A scripted cat is busy: no random idle activity may start (it would hold the walk).
+        let scripted = a.script != nil
+        let cat = model.cats[a.slot]
+        let shouldHold = a.state.isExpanded || hidden || Self.petHolds(cat.petState)
+            || (!scripted && model.activityHoldsWalk(a.slot)) || scriptHolds
+        if shouldHold != a.holding {
+            a.holding = shouldHold
+            if shouldHold {
+                let here = a.liveOrigin
+                a.stopAnimation(at: here)
+                a.planner.hold(now: now)
+                a.planner.relocate(to: here, now: now)
+            } else if !a.goToIssued {
+                a.planner.release(now: now)
+            }
+        }
+
+        let snap = a.planner.tick(now: now)
+        if let exit = snap.exited, let i = a.planner.exits.firstIndex(of: exit) {
+            startCrossing(a, through: a.doors[i], now: now)
+            return
+        }
+        if snap.isMoving, let target = a.planner.target, target != a.animatingTo {
+            animate(a, to: target, now: now)
+        }
+        if !snap.isMoving, a.state.motion != nil { a.state.motion = nil }
+        let facing = a.faceOverride ?? snap.facing
+        if a.state.facing != facing { a.state.facing = facing }
+        model.setWalker(a.slot, moving: snap.isMoving || scripted, facing: snap.facing)
+        if a.state.isExpanded { keepInside(a) }
+    }
+
+    private static func petHolds(_ state: PetState) -> Bool {
+        switch state {
+        case .sleepy, .celebrate, .talking, .happy, .poked: return true
+        case .idle, .excited: return false
+        }
+    }
+
+    // MARK: Crossing screens
+
+    private func makePlanner(for a: CatActor, start: CGPoint, now: Date) {
+        let p = WalkPlanner(mode: mode, bounds: walkBounds(for: a), start: start, now: now)
+        p.neighbours = { [weak self, unowned a] in
+            self?.actors.filter { $0 !== a && $0.screen == a.screen }
+                .map { $0.planner.target ?? $0.planner.position } ?? []
+        }
+        a.planner = p
+        p.exits = exits(for: a)
+        p.lure = { [weak self, unowned a] in self?.lure(for: a) }
+        p.lureChance = followCursor ? Self.lureChance : 0
+    }
+
+    /// The cursor (latest position) as seen from this cat: a point on its screen, or the door
+    /// toward the neighbouring screen the cursor is on.
+    private func lure(for a: CatActor) -> Lure? {
+        let mouse = NSEvent.mouseLocation
+        guard let j = screens.firstIndex(where: { $0.frame.contains(mouse) }) else { return nil }
+        if j == a.screen {
+            let o = overlays[j].frame
+            // Origin that would put the cat's middle under the cursor.
+            return .point(CGPoint(x: mouse.x - o.minX - CatSheet.displaySize.width / 2,
+                                  y: mouse.y - o.minY - CatSheet.displaySize.height / 2))
+        }
+        guard let i = a.doors.firstIndex(where: { $0.to == j }) else { return nil }
+        return .door(a.planner.exits[i])
+    }
+
+    /// Doors of the actor's screen as planner exits (origin coordinates); fills `a.doors`.
+    private func exits(for a: CatActor) -> [Exit] {
+        guard overlays.count > 1 else { a.doors = []; return [] }
+        let o = overlays[a.screen].frame
+        let b = walkBounds(for: a)
+        var doors: [Door] = []
+        var exits: [Exit] = []
+        for door in layout.doors(from: a.screen) {
+            switch (mode, door.edge) {
+            case (.bottomEdge, .left), (.bottomEdge, .right):
+                doors.append(door)
+                exits.append(Exit(edge: door.edge, span: 0...0))
+            case (.wander, .left), (.wander, .right):
+                let lo = max(b.minY, door.span.lowerBound - o.minY)
+                let hi = min(b.maxY, door.span.upperBound - o.minY - a.collapsedSize.height)
+                if lo <= hi { doors.append(door); exits.append(Exit(edge: door.edge, span: lo...hi)) }
+            case (.wander, .top), (.wander, .bottom):
+                let lo = max(b.minX, door.span.lowerBound - o.minX)
+                let hi = min(b.maxX, door.span.upperBound - o.minX - a.collapsedSize.width)
+                if lo <= hi { doors.append(door); exits.append(Exit(edge: door.edge, span: lo...hi)) }
+            default:
+                break
+            }
+        }
+        a.doors = doors
+        return exits
+    }
+
+    /// Where the cat stands half through an edge of an overlay of this size.
+    private func halfOut(_ edge: KotobaCore.Edge, _ p: CGPoint, in size: CGSize) -> CGPoint {
+        let w = CatSheet.displaySize.width, h = CatSheet.displaySize.height
+        switch edge {
+        case .right: return CGPoint(x: size.width - w / 2, y: p.y)
+        case .left: return CGPoint(x: -w / 2, y: p.y)
+        case .top: return CGPoint(x: p.x, y: size.height - h / 2)
+        case .bottom: return CGPoint(x: p.x, y: -h / 2)
+        }
+    }
+
+    /// Slide half out through the door; `handOff` moves the cat on when the slide ends.
+    private func startCrossing(_ a: CatActor, through door: Door, now: Date) {
+        let from = a.liveOrigin
+        let to = halfOut(door.edge, from, in: overlays[a.screen].frame.size)
+        animate(a, to: to, now: now)
+        let seconds = Double(hypot(to.x - from.x, to.y - from.y) / a.planner.currentSpeed)
+        a.crossing = (door, now.addingTimeInterval(seconds))
+    }
+
+    /// Moves the cat into the neighbouring screen, half in, and walks it inward.
+    private func handOff(_ a: CatActor, through door: Door, now: Date) {
+        let fromOverlay = overlays[a.screen].frame
+        let here = a.liveOrigin
+        let global = CGPoint(x: fromOverlay.minX + here.x, y: fromOverlay.minY + here.y)
+        let gait = a.planner.gait
+        a.crossing = nil
+        a.screen = door.to
+        let target = overlays[door.to]
+        let local = CGPoint(x: global.x - target.frame.minX, y: mode == .bottomEdge ? 0 : global.y - target.frame.minY)
+        let entryEdge = door.edge.opposite
+        let entry = halfOut(entryEdge, local, in: target.frame.size)
+
+        a.host.removeFromSuperview()
+        target.contentView?.addSubview(a.host)
+        a.stopAnimation(at: entry)
+        let bounds = walkBounds(for: a)
+        let inside = CGPoint(x: min(max(entry.x, bounds.minX), bounds.maxX), y: min(max(entry.y, bounds.minY), bounds.maxY))
+        makePlanner(for: a, start: inside, now: now)
+        let d = CGFloat.random(in: Self.enterDistance)
+        var goal = inside
+        switch entryEdge {
+        case .left: goal.x += d
+        case .right: goal.x -= d
+        case .bottom: goal.y += d
+        case .top: goal.y -= d
+        }
+        a.planner.goTo(goal, gait: gait, now: now)
+        a.holding = false
+    }
+
+    // MARK: Scripts
+
+    /// Advances the actor's script; returns true while it should stand still.
+    private func runScript(_ a: CatActor, now: Date) -> Bool {
+        guard let script = a.script else { return false }
+        while a.stepIndex < script.steps.count {
+            let elapsed = now.timeIntervalSince(a.stepStarted)
+            switch script.steps[a.stepIndex] {
+            case .face(let f):
+                a.faceOverride = f
+            case .swapWords(let other):
+                model.swapWords(a.slot, other)
+            case .wait(let s):
+                if elapsed < s { return true }
+            case .play(let clip, let s):
+                if elapsed < s {
+                    if a.state.scriptClip != clip { a.state.scriptClip = clip }
+                    return true
+                }
+                a.state.scriptClip = nil
+            case .goTo(let p, let gait):
+                if !a.goToIssued {
+                    a.faceOverride = nil
+                    a.state.scriptClip = nil
+                    a.stopAnimation(at: a.liveOrigin)
+                    a.planner.relocate(to: a.host.frame.origin, now: now)
+                    a.planner.goTo(p, gait: gait, now: now)
+                    a.goToIssued = true
+                    let speed = gait == .run ? WalkPlanner.runSpeed : WalkPlanner.speed
+                    a.goToDeadline = now.addingTimeInterval(Double(hypot(p.x - a.planner.position.x,
+                                                                         p.y - a.planner.position.y) / speed) + 2)
+                    return false
+                }
+                if !a.planner.isResting && now < a.goToDeadline { return false }
+                a.goToIssued = false
+            }
+            a.stepIndex += 1
+            a.stepStarted = now
+        }
+        a.endScript()
+        return false
+    }
+
+    private func start(_ script: Script, on a: CatActor, now: Date) {
+        a.script = script
+        a.stepIndex = 0
+        a.stepStarted = now
+        a.goToIssued = false
+        a.faceOverride = nil
+        if !a.holding {
+            a.holding = true
+            let here = a.liveOrigin
+            a.stopAnimation(at: here)
+            a.planner.hold(now: now)
+            a.planner.relocate(to: here, now: now)
+        }
+    }
+
+    /// Hovering a cat stops its interaction; its partner goes back to its own life.
+    private func cancelScript(_ a: CatActor) {
+        let partner = a.script?.partner
+        a.endScript()
+        if let p = partner, actors.indices.contains(p), actors[p].script?.partner == a.slot {
+            actors[p].endScript()
+        }
+    }
+
+    /// Interactions happen between cats on the same screen.
+    private func runSocial(now: Date) {
+        for group in groups() where group.count > 1 {
+            let cats: [SocialCat] = group.map { a in
+                let cat = model.cats[a.slot]
+                let info = model.activityInfo(a.slot)
+                let free = !a.state.isExpanded && !hidden && a.script == nil && cat.petState == .idle
+                    && a.crossing == nil && a.planner.exiting == nil
+                return SocialCat(id: a.slot, position: a.liveOrigin, facing: a.state.facing,
+                                 isMoving: a.state.motion != nil, gait: a.planner.gait,
+                                 legTarget: a.legTarget, legStartedAt: a.legStartedAt,
+                                 isFree: free,
+                                 activity: info.name, activityStartedAt: info.start, activityEndsAt: info.end,
+                                 wordAge: model.wordAge(a.slot))
+            }
+            let scripts = social.update(cats: cats, mode: mode, bounds: socialBounds(group), now: now)
+            for (slot, script) in scripts.sorted(by: { $0.key < $1.key }) where actors.indices.contains(slot) {
+                start(script, on: actors[slot], now: now)
+            }
+        }
+    }
+
+    // MARK: Signs
+
+    /// Signs of cats standing close together stack upward instead of overlapping.
+    private func stackSigns(_ group: [CatActor]) {
+        let sorted = group.sorted { $0.liveOrigin.x < $1.liveOrigin.x }
+        var placed: [(minX: CGFloat, maxX: CGFloat, top: CGFloat)] = []
+        for a in sorted {
+            var lift: CGFloat = 0
+            if !a.state.isExpanded {
+                let x = a.liveOrigin.x, width = a.collapsedSize.width
+                for p in placed where p.minX < x + width && x < p.maxX {
+                    lift = max(lift, p.top + 4)
+                }
+                placed.append((x, x + width, lift + a.signHeight))
+            }
+            if abs(a.state.signLift - lift) > 0.5 { a.state.signLift = lift }
+        }
+    }
+
+    // MARK: Motion
+
+    /// Jumps the view's model frame to the target and lets Core Animation slide the layer there.
+    private func animate(_ a: CatActor, to target: CGPoint, now: Date) {
+        guard let layer = a.host.layer else { return }
+        let from = a.liveOrigin
+        let distance = hypot(target.x - from.x, target.y - from.y)
+        let fromPosition = layer.presentation()?.position ?? layer.position
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        a.host.setFrameOrigin(target)
+        let slide = CABasicAnimation(keyPath: "position")
+        slide.fromValue = NSValue(point: fromPosition)
+        slide.toValue = NSValue(point: layer.position)
+        slide.duration = Double(distance / a.planner.currentSpeed)
+        slide.timingFunction = CAMediaTimingFunction(name: .linear)
+        layer.add(slide, forKey: "walk")
+        CATransaction.commit()
+        a.animatingTo = target
+        if !a.goToIssued {
+            a.legStartedAt = now
+            a.legTarget = target
+        }
+        a.state.motion = CatMotion(gait: a.planner.gait,
+                                   heading: mode == .wander ? Heading(dx: target.x - from.x, dy: target.y - from.y)
+                                                            : (target.x < from.x ? .left : .right))
+    }
+
+    /// The expanded card grows up and right from the cat; keep it inside its overlay.
+    private func keepInside(_ a: CatActor) {
+        let origin = clamped(a, a.host.frame.origin)
+        if origin != a.host.frame.origin { a.host.setFrameOrigin(origin) }
+    }
+
+    private func clamped(_ a: CatActor, _ p: CGPoint) -> CGPoint {
+        let area = overlays[a.screen].frame.size, size = a.hitSize
+        return CGPoint(x: min(max(0, p.x), max(0, area.width - size.width)),
+                       y: min(max(0, p.y), max(0, area.height - size.height)))
+    }
+
+    // MARK: Geometry
+
+    private func overlayRect(on screen: NSScreen) -> NSRect {
+        let visible = screen.visibleFrame
+        return mode == .wander
+            ? visible
+            : NSRect(x: visible.minX, y: visible.minY, width: visible.width,
+                     height: min(Self.stripHeight, visible.height))
+    }
+
+    /// Allowed origins (overlay coordinates) for this cat's collapsed size on its screen.
+    private func walkBounds(for a: CatActor) -> CGRect {
+        let area = overlays[a.screen].frame.size
+        return CGRect(x: 0, y: 0,
+                      width: max(0, area.width - a.collapsedSize.width),
+                      height: mode == .wander ? max(0, area.height - a.collapsedSize.height) : 0)
+    }
+
+    /// Common area for interaction targets: fits the widest cat of the group.
+    private func socialBounds(_ group: [CatActor]) -> CGRect {
+        group.map { walkBounds(for: $0) }.reduce(nil as CGRect?) { acc, b in
+            guard let acc else { return b }
+            return CGRect(x: 0, y: 0, width: min(acc.width, b.width), height: min(acc.height, b.height))
+        } ?? .zero
+    }
+
+    // MARK: Drag (only possible while hovered, when the overlay takes mouse events)
+
+    private func dragged(_ a: CatActor, to origin: CGPoint) {
+        var p = clamped(a, origin)
+        if mode == .bottomEdge { p.y = a.host.frame.minY }
+        a.host.setFrameOrigin(p)
+    }
+}

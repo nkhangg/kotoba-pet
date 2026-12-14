@@ -1,0 +1,151 @@
+{
+ "name": "N4 Minna - Bài 43",
+ "words": [
+  {
+   "word": "[輸出が〜]増えます",
+   "reading": "[ゆしゅつが〜]ふえます",
+   "meaning": "Tăng, tăng lên [xuất khẩu ~]",
+   "hanViet": "THÂU XUẤT TĂNG"
+  },
+  {
+   "word": "[輸出が〜]減ります",
+   "reading": "[ゆしゅつが〜]へります",
+   "meaning": "Giảm, giảm xuống [xuất khẩu ~]",
+   "hanViet": "THÂU XUẤT GIẢM"
+  },
+  {
+   "word": "[値段が〜]上がります",
+   "reading": "[ねだんが〜]あがります",
+   "meaning": "Tăng, tăng lên [giá ~]",
+   "hanViet": "TRỊ ĐOẠN THƯỢNG"
+  },
+  {
+   "word": "[値段が〜]下がります",
+   "reading": "[ねだんが〜]さがります",
+   "meaning": "Giảm, giảm xuống [giá ~]",
+   "hanViet": "TRỊ ĐOẠN HẠ"
+  },
+  {
+   "word": "[ひもが〜]切れます",
+   "reading": "[ひもが〜]きれます",
+   "meaning": "Đứt [sợi dây bị ~]",
+   "hanViet": "THIẾT"
+  },
+  {
+   "word": "[ボタンが〜]とれます",
+   "meaning": "Tuột [cái cúc bị ~]"
+  },
+  {
+   "word": "[荷物が〜]落ちます",
+   "reading": "[にもつが〜]おちます",
+   "meaning": "Rơi [hành lý bị ~]",
+   "hanViet": "HÀ VẬT LẠC"
+  },
+  {
+   "word": "[ガソリンが〜]なくなります",
+   "meaning": "Mất, hết [xăng bị ~]"
+  },
+  {
+   "word": "丈夫[な]",
+   "reading": "じょうぶ[な]",
+   "meaning": "Chắc, bền",
+   "hanViet": "TRƯỢNG PHU"
+  },
+  {
+   "word": "変[な]",
+   "reading": "へん[な]",
+   "meaning": "Lạ, kỳ quặc",
+   "hanViet": "BIẾN"
+  },
+  {
+   "word": "幸せ[な]",
+   "reading": "しあわせ[な]",
+   "meaning": "Hạnh phúc",
+   "hanViet": "HẠNH"
+  },
+  {
+   "word": "うまい",
+   "meaning": "Ngon"
+  },
+  {
+   "word": "まずい",
+   "meaning": "Dở"
+  },
+  {
+   "word": "つまらない",
+   "meaning": "Buồn tẻ, không hấp dẫn, không thú vị"
+  },
+  {
+   "word": "ガソリン",
+   "meaning": "Xăng"
+  },
+  {
+   "word": "暖房",
+   "reading": "だんぼう",
+   "meaning": "Thiết bị làm ấm, lò sưởi, máy điều hòa",
+   "hanViet": "NOÃN PHÒNG"
+  },
+  {
+   "word": "冷房",
+   "reading": "れいぼう",
+   "meaning": "Thiết bị làm mát, máy điều hòa",
+   "hanViet": "LÃNH PHÒNG"
+  },
+  {
+   "word": "センス",
+   "meaning": "Có khiếu, có gu ([ふくの]〜があります: có gu [ăn mặc])"
+  },
+  {
+   "word": "いまにも",
+   "meaning": "(Có vẻ, sắp) ~ đến nơi"
+  },
+  {
+   "word": "わあ",
+   "meaning": "Ôi! (câu nói dùng khi ngạc nhiên hoặc cảm thán điều gì)"
+  },
+  {
+   "word": "会員",
+   "reading": "かいいん",
+   "meaning": "Thành viên",
+   "hanViet": "HỘI VIÊN"
+  },
+  {
+   "word": "適当[な]",
+   "reading": "てきとう[な]",
+   "meaning": "Thích hợp, vừa phải",
+   "hanViet": "THÍCH ĐÁNG"
+  },
+  {
+   "word": "年齢",
+   "reading": "ねんれい",
+   "meaning": "Tuổi",
+   "hanViet": "NIÊN LINH"
+  },
+  {
+   "word": "収入",
+   "reading": "しゅうにゅう",
+   "meaning": "Thu nhập",
+   "hanViet": "THU NHẬP"
+  },
+  {
+   "word": "ぴったり",
+   "meaning": "Vừa vặn, đúng"
+  },
+  {
+   "word": "そのうえ",
+   "meaning": "Thêm vào đó, hơn thế"
+  },
+  {
+   "word": "〜といいます",
+   "meaning": "(Tên) là ~, gọi là ~"
+  },
+  {
+   "word": "ばら",
+   "meaning": "Hoa hồng"
+  },
+  {
+   "word": "ドライブ",
+   "meaning": "Lái xe (đi chơi)"
+  }
+ ]
+}

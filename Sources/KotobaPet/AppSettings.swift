@@ -1,0 +1,87 @@
+import Foundation
+import KotobaCore
+
+/// User preferences in UserDefaults. Defaults follow the spec.
+final class AppSettings {
+    private let defaults = UserDefaults.standard
+
+    var displayMode: DisplayMode {
+        get { DisplayMode(rawValue: defaults.string(forKey: "displayMode") ?? "") ?? .bottomEdge }
+        set { defaults.set(newValue.rawValue, forKey: "displayMode") }
+    }
+
+    /// Skin ids of the cats shown (walking modes: all; corner: the first). Never empty.
+    var enabledCats: [String] {
+        get {
+            if let ids = defaults.stringArray(forKey: "enabledCats"), !ids.isEmpty { return ids }
+            return [defaults.string(forKey: "catBreed") ?? "orange"] // migrate the single-cat setting
+        }
+        set { defaults.set(newValue.isEmpty ? ["orange"] : newValue, forKey: "enabledCats") }
+    }
+
+    /// Which cat interactions happen (Settings › Mèo). Default: all.
+    var enabledInteractions: Set<Interaction> {
+        get {
+            guard let raw = defaults.stringArray(forKey: "enabledInteractions") else { return Set(Interaction.allCases) }
+            return Set(raw.compactMap(Interaction.init(rawValue:)))
+        }
+        set { defaults.set(newValue.map(\.rawValue).sorted(), forKey: "enabledInteractions") }
+    }
+
+    /// "Quấn chủ": about half of the legs head for the mouse cursor.
+    var followCursor: Bool {
+        get { defaults.object(forKey: "followCursor") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "followCursor") }
+    }
+
+    /// Walking modes: cats walk across all connected screens.
+    var crossScreens: Bool {
+        get { defaults.object(forKey: "crossScreens") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "crossScreens") }
+    }
+
+    var interval: TimeInterval {
+        get { let v = defaults.double(forKey: "interval"); return v > 0 ? v : 60 }
+        set { defaults.set(newValue, forKey: "interval") }
+    }
+
+    var order: OrderMode {
+        get { OrderMode(rawValue: defaults.string(forKey: "order") ?? "") ?? .random }
+        set { defaults.set(newValue.rawValue, forKey: "order") }
+    }
+
+    var hideKnown: Bool {
+        get { defaults.object(forKey: "hideKnown") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "hideKnown") }
+    }
+
+    var autoSpeak: Bool {
+        get { defaults.bool(forKey: "autoSpeak") }
+        set { defaults.set(newValue, forKey: "autoSpeak") }
+    }
+
+    /// Opacity of the dark glass behind the card (0 = fully clear). Default 0.3.
+    var backgroundOpacity: Double {
+        get { defaults.object(forKey: "backgroundOpacity") as? Double ?? 0.3 }
+        set { defaults.set(newValue, forKey: "backgroundOpacity") }
+    }
+
+    var panelVisible: Bool {
+        get { defaults.object(forKey: "panelVisible") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "panelVisible") }
+    }
+
+    var panelOrigin: CGPoint? {
+        get {
+            guard let a = defaults.array(forKey: "panelOrigin") as? [Double], a.count == 2 else { return nil }
+            return CGPoint(x: a[0], y: a[1])
+        }
+        set {
+            if let p = newValue {
+                defaults.set([Double(p.x), Double(p.y)], forKey: "panelOrigin")
+            } else {
+                defaults.removeObject(forKey: "panelOrigin")
+            }
+        }
+    }
+}

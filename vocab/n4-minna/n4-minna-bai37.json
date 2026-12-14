@@ -1,0 +1,297 @@
+{
+ "name": "N4 Minna - Bài 37",
+ "words": [
+  {
+   "word": "褒めます",
+   "reading": "ほめます",
+   "meaning": "Khen",
+   "hanViet": "BAO"
+  },
+  {
+   "word": "しかります",
+   "meaning": "Mắng"
+  },
+  {
+   "word": "誘います",
+   "reading": "さそいます",
+   "meaning": "Mời, rủ",
+   "hanViet": "DỤ"
+  },
+  {
+   "word": "起こします",
+   "reading": "おこします",
+   "meaning": "Đánh thức",
+   "hanViet": "KHỞI"
+  },
+  {
+   "word": "招待します",
+   "reading": "しょうたいします",
+   "meaning": "Mời",
+   "hanViet": "CHIÊU ĐÃI"
+  },
+  {
+   "word": "頼みます",
+   "reading": "たのみます",
+   "meaning": "Nhờ",
+   "hanViet": "LẠI"
+  },
+  {
+   "word": "注意します",
+   "reading": "ちゅういします",
+   "meaning": "Chú ý, nhắc nhở",
+   "hanViet": "CHÚ Ý"
+  },
+  {
+   "word": "とります",
+   "meaning": "Ăn trộm, lấy cắp"
+  },
+  {
+   "word": "踏みます",
+   "reading": "ふみます",
+   "meaning": "Giẫm, giẫm lên, giẫm vào",
+   "hanViet": "ĐẠP"
+  },
+  {
+   "word": "壊します",
+   "reading": "こわします",
+   "meaning": "Phá, làm hỏng",
+   "hanViet": "HOẠI"
+  },
+  {
+   "word": "汚します",
+   "reading": "よごします",
+   "meaning": "Làm bẩn",
+   "hanViet": "Ô"
+  },
+  {
+   "word": "行います",
+   "reading": "おこないます",
+   "meaning": "Thực hiện, tiến hành",
+   "hanViet": "HÀNH, HÀNG"
+  },
+  {
+   "word": "輸出します",
+   "reading": "ゆしゅつします",
+   "meaning": "Xuất khẩu",
+   "hanViet": "THÂU XUẤT"
+  },
+  {
+   "word": "輸入します",
+   "reading": "ゆにゅうします",
+   "meaning": "Nhập khẩu",
+   "hanViet": "THÂU NHẬP"
+  },
+  {
+   "word": "翻訳します",
+   "reading": "ほんやくします",
+   "meaning": "Dịch (sách, tài liệu)",
+   "hanViet": "PHIÊN DỊCH"
+  },
+  {
+   "word": "発明します",
+   "reading": "はつめいします",
+   "meaning": "Phát minh",
+   "hanViet": "PHÁT MINH"
+  },
+  {
+   "word": "発見します",
+   "reading": "はっけんします",
+   "meaning": "Phát kiến, tìm ra, tìm thấy",
+   "hanViet": "PHÁT KIẾN"
+  },
+  {
+   "word": "設計します",
+   "reading": "せっけいします",
+   "meaning": "Thiết kế",
+   "hanViet": "THIẾT KẾ"
+  },
+  {
+   "word": "米",
+   "reading": "こめ",
+   "meaning": "Gạo",
+   "hanViet": "MỄ"
+  },
+  {
+   "word": "麦",
+   "reading": "むぎ",
+   "meaning": "Lúa mạch",
+   "hanViet": "MẠCH"
+  },
+  {
+   "word": "石油",
+   "reading": "せきゆ",
+   "meaning": "Dầu mỏ",
+   "hanViet": "THẠCH DU"
+  },
+  {
+   "word": "原料",
+   "reading": "げんりょう",
+   "meaning": "Nguyên liệu",
+   "hanViet": "NGUYÊN LIỄU"
+  },
+  {
+   "word": "デート",
+   "meaning": "Cuộc hẹn hò (của nam nữ)"
+  },
+  {
+   "word": "泥棒",
+   "reading": "どろぼう",
+   "meaning": "Kẻ trộm",
+   "hanViet": "NÊ BỔNG"
+  },
+  {
+   "word": "警官",
+   "reading": "けいかん",
+   "meaning": "Cảnh sát",
+   "hanViet": "CẢNH QUAN"
+  },
+  {
+   "word": "建築家",
+   "reading": "けんちくか",
+   "meaning": "Kiến trúc sư",
+   "hanViet": "KIẾN TRÚC GIA"
+  },
+  {
+   "word": "科学者",
+   "reading": "かがくしゃ",
+   "meaning": "Nhà khoa học",
+   "hanViet": "KHOA HỌC GIẢ"
+  },
+  {
+   "word": "漫画",
+   "reading": "まんが",
+   "meaning": "Truyện tranh",
+   "hanViet": "MẠN HỌA"
+  },
+  {
+   "word": "世界中",
+   "reading": "せかいじゅう",
+   "meaning": "Khắp thế giới, toàn thế giới",
+   "hanViet": "THÊ GIỚI TRUNG"
+  },
+  {
+   "word": "〜中",
+   "reading": "〜じゅう",
+   "meaning": "Khắp ~, toàn ~",
+   "hanViet": "TRUNG"
+  },
+  {
+   "word": "〜によって",
+   "meaning": "Do~"
+  },
+  {
+   "word": "よかったですね。",
+   "meaning": "May nhỉ./ may cho anh/chị nhỉ."
+  },
+  {
+   "word": "ドミニカ",
+   "meaning": "Dominica, tên một quốc gia ở Trung Mỹ"
+  },
+  {
+   "word": "源氏物語",
+   "reading": "げんじものがたり",
+   "meaning": "\"Chuyện Genji\"",
+   "hanViet": "NGUYÊN THỊ VẬT NGỮ"
+  },
+  {
+   "word": "サウジアラビア",
+   "meaning": "Á-rập Xê-út (Saudi Arabia)"
+  },
+  {
+   "word": "埋め立てます",
+   "reading": "うめたてます",
+   "meaning": "Lấp (biển)",
+   "hanViet": "MAI LẬP"
+  },
+  {
+   "word": "技術",
+   "reading": "ぎじゅつ",
+   "meaning": "Kỹ thuật",
+   "hanViet": "KĨ THUẬT"
+  },
+  {
+   "word": "土地",
+   "reading": "とち",
+   "meaning": "Đất,diện tích đất",
+   "hanViet": "THỔ ĐỊA"
+  },
+  {
+   "word": "騒音",
+   "reading": "そうおん",
+   "meaning": "Tiếng ồn",
+   "hanViet": "TAO ÂM"
+  },
+  {
+   "word": "利用します",
+   "reading": "りようします",
+   "meaning": "Lợi dụng, sử dụng",
+   "hanViet": "LỢI DỤNG"
+  },
+  {
+   "word": "アクセス",
+   "meaning": "Nối, giao thông đi đến"
+  },
+  {
+   "word": "ー世紀",
+   "reading": "ーせいき",
+   "meaning": "Thế kỷ-",
+   "hanViet": "THẾ KỈ"
+  },
+  {
+   "word": "豪華[な]",
+   "reading": "ごうか[な]",
+   "meaning": "Hào hoa, sang trọng",
+   "hanViet": "HÀO HOA"
+  },
+  {
+   "word": "彫刻",
+   "reading": "ちょうこく",
+   "meaning": "Điêu khắc",
+   "hanViet": "ĐIÊU KHẮC"
+  },
+  {
+   "word": "眠ります",
+   "reading": "ねむります",
+   "meaning": "Ngủ",
+   "hanViet": "MIÊN"
+  },
+  {
+   "word": "彫ります",
+   "reading": "ほります",
+   "meaning": "Khắc",
+   "hanViet": "ĐIÊU"
+  },
+  {
+   "word": "仲間",
+   "reading": "なかま",
+   "meaning": "Bạn bè, đồng nghiệp",
+   "hanViet": "TRỌNG GIAN"
+  },
+  {
+   "word": "そのあと",
+   "meaning": "Sau đó"
+  },
+  {
+   "word": "一生懸命",
+   "reading": "いっしょうけんめい",
+   "meaning": "(Cố gắng) hết sức, chăm chỉ, miệt mài",
+   "hanViet": "NHẤT SINH HUYỀN MỆNH"
+  },
+  {
+   "word": "ねずみ",
+   "meaning": "Con chuột"
+  },
+  {
+   "word": "一匹もいません。",
+   "reading": "いっぴきもいません。",
+   "meaning": "Không có con nào cả.",
+   "hanViet": "NHẤT THẤT"
+  },
+  {
+   "word": "眠り猫",
+   "reading": "ねむりねこ",
+   "meaning": "\"con mèo ngủ\", tác phẩm điêu khắc của Jingoro ở Tosho-gu",
+   "hanViet": "MIÊN MIÊU"
+  }
+ ]
+}

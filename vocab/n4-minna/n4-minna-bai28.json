@@ -1,0 +1,267 @@
+{
+ "name": "N4 Minna - Bài 28",
+ "words": [
+  {
+   "word": "[パンが〜]売れます",
+   "reading": "[パンが〜]うれます",
+   "meaning": "Bán chạy, được bán [bánh mì ~]",
+   "hanViet": "MẠI"
+  },
+  {
+   "word": "踊ります",
+   "reading": "おどります",
+   "meaning": "Nhảy, khiêu vũ",
+   "hanViet": "DŨNG"
+  },
+  {
+   "word": "かみます",
+   "meaning": "Nhai"
+  },
+  {
+   "word": "選びます",
+   "reading": "えらびます",
+   "meaning": "Chọn",
+   "hanViet": "TUYỂN"
+  },
+  {
+   "word": "違います",
+   "reading": "ちがいます",
+   "meaning": "Khác",
+   "hanViet": "VI"
+  },
+  {
+   "word": "[大学に〜]通います",
+   "reading": "[だいがくに〜]かよいます",
+   "meaning": "Đi đi về về [trường đại học]",
+   "hanViet": "ĐẠI HỌC THÔNG"
+  },
+  {
+   "word": "メモします",
+   "meaning": "Ghi chép"
+  },
+  {
+   "word": "まじめ[な]",
+   "meaning": "Nghiêm túc, nghiêm chỉnh"
+  },
+  {
+   "word": "熱心[な]",
+   "reading": "ねっしん[な]",
+   "meaning": "Nhiệt tâm, nhiệt tình, hết lòng",
+   "hanViet": "NHIỆT TÂM"
+  },
+  {
+   "word": "優しい",
+   "reading": "やさしい",
+   "meaning": "Tình cảm, hiền lành",
+   "hanViet": "ƯU"
+  },
+  {
+   "word": "偉い",
+   "reading": "えらい",
+   "meaning": "Vĩ đại, đáng kính, đáng khâm phục",
+   "hanViet": "VĨ"
+  },
+  {
+   "word": "ちょうどいい",
+   "meaning": "Vừa đủ, vừa đúng"
+  },
+  {
+   "word": "習慣",
+   "reading": "しゅうかん",
+   "meaning": "Tập quán",
+   "hanViet": "TẬP QUÁN"
+  },
+  {
+   "word": "経験",
+   "reading": "けいけん",
+   "meaning": "Kinh nghiệm",
+   "hanViet": "KINH NGHIỆM"
+  },
+  {
+   "word": "力",
+   "reading": "ちから",
+   "meaning": "Sức lực, năng lực",
+   "hanViet": "LỰC"
+  },
+  {
+   "word": "[がくせいに]人気があります",
+   "reading": "[がくせいに]にんきがあります",
+   "meaning": "Sự hâm mộ, được [sinh viên] hâm mộ",
+   "hanViet": "NHÂN KHÍ"
+  },
+  {
+   "word": "形",
+   "reading": "かたち",
+   "meaning": "Hình, hình dáng",
+   "hanViet": "HÌNH"
+  },
+  {
+   "word": "色",
+   "reading": "いろ",
+   "meaning": "Màu",
+   "hanViet": "SẮC"
+  },
+  {
+   "word": "味",
+   "reading": "あじ",
+   "meaning": "Vị",
+   "hanViet": "VỊ"
+  },
+  {
+   "word": "ガム",
+   "meaning": "Kẹo cao su"
+  },
+  {
+   "word": "品物",
+   "reading": "しなもの",
+   "meaning": "Hàng hóa, mặt hàng",
+   "hanViet": "PHẨM VẬT"
+  },
+  {
+   "word": "値段",
+   "reading": "ねだん",
+   "meaning": "Giá",
+   "hanViet": "TRỊ ĐOẠN"
+  },
+  {
+   "word": "給料",
+   "reading": "きゅうりょう",
+   "meaning": "Lương",
+   "hanViet": "CẤP LIỆU"
+  },
+  {
+   "word": "ボーナス",
+   "meaning": "Thưởng"
+  },
+  {
+   "word": "番組",
+   "reading": "ばんぐみ",
+   "meaning": "Chương trình (phát thanh, truyền hình)",
+   "hanViet": "PHIÊN TỔ"
+  },
+  {
+   "word": "ドラマ",
+   "meaning": "Kịch, phim truyền hình"
+  },
+  {
+   "word": "小説",
+   "reading": "しょうせつ",
+   "meaning": "Tiểu thuyết",
+   "hanViet": "TIỂU THUYẾT"
+  },
+  {
+   "word": "小説家",
+   "reading": "しょうせつか",
+   "meaning": "Tiểu thuyết gia, nhà văn",
+   "hanViet": "TIỂU THUYẾT GIA"
+  },
+  {
+   "word": "歌手",
+   "reading": "かしゅ",
+   "meaning": "Ca sĩ",
+   "hanViet": "CA THỦ"
+  },
+  {
+   "word": "管理人",
+   "reading": "かんりにん",
+   "meaning": "Người quản lý",
+   "hanViet": "QUẢN LÍ NHÂN"
+  },
+  {
+   "word": "息子",
+   "reading": "むすこ",
+   "meaning": "Con trai (dùng cho mình)",
+   "hanViet": "TỨC TỬ"
+  },
+  {
+   "word": "息子さん",
+   "reading": "むすこさん",
+   "meaning": "Con trai (dùng cho người khác)",
+   "hanViet": "TỨC TỬ"
+  },
+  {
+   "word": "娘",
+   "reading": "むすめ",
+   "meaning": "Con gái (dùng cho mình)",
+   "hanViet": "NƯƠNG"
+  },
+  {
+   "word": "娘さん",
+   "reading": "むすめさん",
+   "meaning": "Con gái (dùng cho người khác)",
+   "hanViet": "NƯƠNG"
+  },
+  {
+   "word": "自分",
+   "reading": "じぶん",
+   "meaning": "Bản thân, mình",
+   "hanViet": "TỰ PHÂN"
+  },
+  {
+   "word": "将来",
+   "reading": "しょうらい",
+   "meaning": "Tương lai",
+   "hanViet": "TƯỚNG LAI"
+  },
+  {
+   "word": "しばらく",
+   "meaning": "Một khoảng thời gian ngắn, một lúc, một lát"
+  },
+  {
+   "word": "たいてい",
+   "meaning": "Thường, thông thường"
+  },
+  {
+   "word": "それに",
+   "meaning": "Thêm nữa là, thêm vào đó là"
+  },
+  {
+   "word": "それで",
+   "meaning": "Thế thì, thế nên"
+  },
+  {
+   "word": "[ちょっと]お願いがあるんですが。",
+   "reading": "[ちょっと]おねがいがあるんですが。",
+   "meaning": "Tôi có (chút) việc muốn nhờ anh/ chị.",
+   "hanViet": "NGUYỆN"
+  },
+  {
+   "word": "ホームステイ",
+   "meaning": "Homestay"
+  },
+  {
+   "word": "おしゃべりします",
+   "meaning": "Nói chuyện, tán chuyện"
+  },
+  {
+   "word": "お知らせ",
+   "reading": "おしらせ",
+   "meaning": "Thông báo",
+   "hanViet": "TRI"
+  },
+  {
+   "word": "日にち",
+   "reading": "ひにち",
+   "meaning": "Ngày",
+   "hanViet": "NHẬT"
+  },
+  {
+   "word": "土",
+   "reading": "ど",
+   "meaning": "Thứ bảy",
+   "hanViet": "THỔ"
+  },
+  {
+   "word": "体育館",
+   "reading": "たいいくかん",
+   "meaning": "Nhà tập, nhà thi đấu thể thao",
+   "hanViet": "THỂ DỤC QUÁN"
+  },
+  {
+   "word": "無料",
+   "reading": "むりょう",
+   "meaning": "Miễn phí",
+   "hanViet": "VÔ LIỆU"
+  }
+ ]
+}
