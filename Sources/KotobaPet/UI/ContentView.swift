@@ -6,45 +6,66 @@ struct ContentView: View {
     @State private var hovering = false
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .center, spacing: 10) {
             PetView(state: model.petState, since: model.petStateSince)
-                .padding(.top, 16)
+                .frame(width: 64, height: 64)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet() }
-            VStack(alignment: .leading, spacing: 8) {
-                card
-                ControlBar(model: model)
-                    .opacity(hovering ? 1 : 0)
-                    .allowsHitTesting(hovering)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            card
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(14)
-        .frame(width: 340)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(.leading, 8)
+        .padding(.trailing, 14)
+        .padding(.vertical, 10)
+        .frame(width: 320)
+        .background(background)
+        .overlay(alignment: .topTrailing) {
+            if hovering {
+                ControlBar(model: model)
+                    .padding(6)
+                    .transition(.opacity)
+            }
+        }
         .overlay(alignment: .topLeading) { bubble }
         .background(HoverReader { inside in
             withAnimation(.easeInOut(duration: 0.15)) { hovering = inside }
             if inside { model.userInteracted() }
         })
+        .environment(\.colorScheme, .dark) // light text on the tinted glass
         .animation(.easeInOut(duration: 0.3), value: model.wordChangeID)
         .animation(.spring(duration: 0.25), value: model.petState)
     }
 
+    /// Tinted glass: see-through when idle, darker on hover so the controls are easy to hit.
+    private var background: some View {
+        RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .fill(Color.black.opacity(hovering ? max(model.backgroundOpacity, 0.6) : model.backgroundOpacity))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.08))
+            )
+    }
+
     @ViewBuilder
     private var card: some View {
-        if !model.hasSets {
-            Text("Chưa có từ nào~\nThả file JSON vào thư mục nhé!")
-                .font(.system(size: 14))
-                .onTapGesture { model.openFolder() }
-        } else if model.isAllKnown {
-            Text("Hết từ rồi! Chọn bộ khác nhé")
-                .font(.system(size: 15, weight: .semibold))
-        } else if let word = model.current {
-            VocabCardView(word: word, showKnownBadge: model.currentIsKnown)
-                .id(model.wordChangeID)
-                .transition(.opacity)
+        Group {
+            if !model.hasSets {
+                Text("Chưa có từ nào~\nThả file JSON vào thư mục nhé!")
+                    .font(.system(size: 14))
+                    .onTapGesture { model.openFolder() }
+            } else if model.isAllKnown {
+                Text("Hết từ rồi! Chọn bộ khác nhé")
+                    .font(.system(size: 15, weight: .semibold))
+            } else if let word = model.current {
+                VocabCardView(word: word, showKnownBadge: model.currentIsKnown)
+                    .id(model.wordChangeID)
+                    .transition(.opacity)
+            }
         }
+        .foregroundStyle(.white)
+        // Two stacked shadows: a tight outline plus a soft halo, readable on light wallpapers.
+        .shadow(color: .black.opacity(0.9), radius: 0.8, x: 0, y: 0.5)
+        .shadow(color: .black.opacity(0.5), radius: 3, x: 0, y: 1)
     }
 
     @ViewBuilder
@@ -54,37 +75,41 @@ struct ContentView: View {
                 .font(.system(size: 13, weight: .semibold))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
-                .background(.background, in: Capsule())
-                .shadow(radius: 2)
-                .offset(x: 70, y: 6)
+                .background(Color.black.opacity(0.75), in: Capsule())
+                .offset(x: 62, y: -4)
                 .transition(.scale.combined(with: .opacity))
         }
     }
 }
 
+/// Compact controls that float over the top-right corner while hovering.
 private struct ControlBar: View {
     let model: AppModel
 
     var body: some View {
-        HStack(spacing: 10) {
-            Button(action: model.prev) { Image(systemName: "chevron.left") }
-            Button(action: model.next) { Image(systemName: "chevron.right") }
-            Button(action: model.speak) { Image(systemName: "speaker.wave.2.fill") }
-                .disabled(!model.speechAvailable)
-                .help(model.speechAvailable
-                      ? "Phát âm"
-                      : "Cài giọng tiếng Nhật trong System Settings › Accessibility › Spoken Content")
-            Button(action: model.toggleKnown) {
-                Image(systemName: model.currentIsKnown ? "checkmark.circle.fill" : "checkmark.circle")
+        VStack(alignment: .trailing, spacing: 2) {
+            HStack(spacing: 8) {
+                Button(action: model.prev) { Image(systemName: "chevron.left") }
+                Button(action: model.next) { Image(systemName: "chevron.right") }
+                Button(action: model.speak) { Image(systemName: "speaker.wave.2.fill") }
+                    .disabled(!model.speechAvailable)
+                    .help(model.speechAvailable
+                          ? "Phát âm"
+                          : "Cài giọng tiếng Nhật trong System Settings › Accessibility › Spoken Content")
+                Button(action: model.toggleKnown) {
+                    Image(systemName: model.currentIsKnown ? "checkmark.circle.fill" : "checkmark.circle")
+                }
             }
-            Spacer(minLength: 4)
-            Text("\(model.setName) · \(model.positionText)  ⏱\(model.remainingText)")
-                .font(.caption)
+            .font(.system(size: 12, weight: .semibold))
+            .buttonStyle(.borderless)
+            .disabled(model.current == nil && !model.isAllKnown)
+            Text("\(model.positionText)  ⏱\(model.remainingText)")
+                .font(.system(size: 10).monospacedDigit())
                 .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .truncationMode(.head)
         }
-        .buttonStyle(.borderless)
-        .disabled(model.current == nil && !model.isAllKnown)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 5)
+        .background(Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .help(model.setName)
     }
 }

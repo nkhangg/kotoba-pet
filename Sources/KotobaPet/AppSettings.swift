@@ -25,6 +25,12 @@ final class AppSettings {
         set { defaults.set(newValue, forKey: "autoSpeak") }
     }
 
+    /// Opacity of the dark glass behind the card (0 = fully clear). Default 0.3.
+    var backgroundOpacity: Double {
+        get { defaults.object(forKey: "backgroundOpacity") as? Double ?? 0.3 }
+        set { defaults.set(newValue, forKey: "backgroundOpacity") }
+    }
+
     var panelVisible: Bool {
         get { defaults.object(forKey: "panelVisible") as? Bool ?? true }
         set { defaults.set(newValue, forKey: "panelVisible") }

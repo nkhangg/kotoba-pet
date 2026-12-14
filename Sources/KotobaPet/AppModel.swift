@@ -16,6 +16,7 @@ final class AppModel {
     private(set) var petState: PetState = .idle
     private(set) var petStateSince = Date()
     private(set) var wordChangeID = 0
+    private(set) var backgroundOpacity = 0.3
 
     // MARK: Plumbing
     @ObservationIgnored let folderURL: URL
@@ -33,6 +34,7 @@ final class AppModel {
     init(folderURL: URL, progressURL: URL) {
         self.folderURL = folderURL
         self.progress = ProgressStore(fileURL: progressURL)
+        self.backgroundOpacity = settings.backgroundOpacity
     }
 
     var sets: [VocabSet] { loadResult.sets }
@@ -121,6 +123,11 @@ final class AppModel {
     }
 
     func setAutoSpeak(_ value: Bool) { settings.autoSpeak = value }
+
+    func setBackgroundOpacity(_ value: Double) {
+        settings.backgroundOpacity = value
+        backgroundOpacity = value
+    }
 
     func resetCurrentSet() {
         guard let r = rotator, let file = selectedFileName else { return }

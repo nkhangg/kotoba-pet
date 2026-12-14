@@ -11,6 +11,10 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         (30, "30 giây"), (60, "1 phút"), (120, "2 phút"), (300, "5 phút"),
     ]
 
+    private static let opacities: [(Double, String)] = [
+        (0, "Trong suốt hoàn toàn"), (0.3, "Trong suốt"), (0.55, "Mờ vừa"), (0.8, "Đậm"),
+    ]
+
     init(model: AppModel, togglePanel: @escaping () -> Void) {
         self.model = model
         self.togglePanel = togglePanel
@@ -40,6 +44,11 @@ final class MenuBarController: NSObject, NSMenuDelegate {
             ActionItem("Ngẫu nhiên", checked: model.settings.order == .random) { [weak self] in self?.model.setOrder(.random) },
             ActionItem("Theo file", checked: model.settings.order == .sequential) { [weak self] in self?.model.setOrder(.sequential) },
         ]))
+        menu.addItem(submenu("Độ trong suốt", Self.opacities.map { value, title in
+            ActionItem(title, checked: abs(model.backgroundOpacity - value) < 0.01) { [weak self] in
+                self?.model.setBackgroundOpacity(value)
+            }
+        }))
         menu.addItem(ActionItem("Ẩn từ đã thuộc", checked: model.settings.hideKnown) { [weak self] in
             guard let self else { return }
             self.model.setHideKnown(!self.model.settings.hideKnown)
