@@ -13,3 +13,9 @@ import Testing
     #expect(CatSkin(id: "xam").name == "Mèo xam")
     #expect(CatSkin(id: "xam").resourceName == "cat-xam")
 }
+
+@Test func blueGrayHasAVietnameseNameAndComesAfterTheOriginals() {
+    #expect(CatSkin(id: "blue-gray").name == "Mèo xanh xám")
+    let files = ["cat-blue-gray.png", "cat-white.png", "cat-orange.png", "cat-black.png", "cat-xam.png"]
+    #expect(CatSkin.catalog(fileNames: files).map(\.id) == ["orange", "black", "white", "blue-gray", "xam"])
+}
