@@ -3,26 +3,33 @@ import SwiftUI
 import KotobaCore
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var model: AppModel!
     private var panel: FloatingPanel!
-    private let settings = AppSettings()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let preview = HStack(spacing: 12) {
-            PetView(state: .idle, since: Date()).padding(.top, 16)
-            VStack(alignment: .leading) {
-                Text("勉強").font(.system(size: 30, weight: .bold))
-                Text("べんきょう").foregroundStyle(.secondary)
-                Text("học tập")
-            }
-            Spacer()
-        }
-        .padding(14)
-        .frame(width: 340)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        let fm = FileManager.default
+        let folder = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("KotobaPet", isDirectory: true)
+        let progressURL = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("KotobaPet/progress.json")
 
-        panel = FloatingPanel(rootView: preview)
-        panel.place(at: settings.panelOrigin)
-        panel.onMoved = { [weak self] origin in self?.settings.panelOrigin = origin }
-        panel.orderFrontRegardless()
+        model = AppModel(folderURL: folder, progressURL: progressURL)
+        panel = FloatingPanel(rootView: ContentView(model: model))
+        model.start()
+        panel.place(at: model.settings.panelOrigin)
+        panel.onMoved = { [weak self] origin in self?.model.settings.panelOrigin = origin }
+
+        if model.settings.panelVisible {
+            panel.orderFrontRegardless()
+        } else {
+            model.setPanelVisible(false)
+        }
+    }
+
+    func togglePanel() {
+        let show = !panel.isVisible
+        if show { panel.orderFrontRegardless() } else { panel.orderOut(nil) }
+        model.setPanelVisible(show)
+        model.settings.panelVisible = show
     }
 }
