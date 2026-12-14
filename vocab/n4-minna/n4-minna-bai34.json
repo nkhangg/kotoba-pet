@@ -1,0 +1,281 @@
+{
+ "name": "N4 Minna - Bài 34",
+ "words": [
+  {
+   "word": "[歯を〜]磨きます",
+   "reading": "[はを〜]みがきます",
+   "meaning": "Mài, đánh [răng]",
+   "hanViet": "XỈ MA"
+  },
+  {
+   "word": "組み立てます",
+   "reading": "くみたてます",
+   "meaning": "Lắp, lắp ráp, lắp đặt",
+   "hanViet": "TỔ LẬP"
+  },
+  {
+   "word": "折ります",
+   "reading": "おります",
+   "meaning": "Gấp, gập, bẻ gãy",
+   "hanViet": "CHIẾT"
+  },
+  {
+   "word": "[忘れ物に〜]気がつきます",
+   "reading": "[わすれものに〜]きがつきます",
+   "meaning": "Nhận thấy, phát hiện [đồ bỏ quên]",
+   "hanViet": "VONG VẬT KHÍ"
+  },
+  {
+   "word": "[しょうゆを〜]つけます",
+   "meaning": "Chấm [xì-dầu]"
+  },
+  {
+   "word": "[かぎが〜]見つかります",
+   "reading": "[かぎが〜]みつかります",
+   "meaning": "Được tìm thấy [chìa khóa ~]",
+   "hanViet": "KIẾN"
+  },
+  {
+   "word": "[ネクタイを〜]します",
+   "meaning": "Đeo, thắt [cà-vạt]"
+  },
+  {
+   "word": "質問します",
+   "reading": "しつもんします",
+   "meaning": "Hỏi",
+   "hanViet": "CHẤT VẪN"
+  },
+  {
+   "word": "細い",
+   "reading": "ほそい",
+   "meaning": "Gầy, hẹp, thon",
+   "hanViet": "TẾ"
+  },
+  {
+   "word": "太い",
+   "reading": "ふとい",
+   "meaning": "Béo, to",
+   "hanViet": "THÁI"
+  },
+  {
+   "word": "盆踊り",
+   "reading": "ぼんおどり",
+   "meaning": "Múa trong hội Bon",
+   "hanViet": "BỒN DŨNG"
+  },
+  {
+   "word": "スポーツクラブ",
+   "meaning": "Câu lạc bộ thể thao, câu lạc bộ thể hình"
+  },
+  {
+   "word": "家具",
+   "reading": "かぐ",
+   "meaning": "Gia cụ, đồ dùng nội thất",
+   "hanViet": "GIA CỤ"
+  },
+  {
+   "word": "キー",
+   "meaning": "Chìa khóa"
+  },
+  {
+   "word": "シートベルト",
+   "meaning": "Dây an toàn (ở ghế ngồi)"
+  },
+  {
+   "word": "説明書",
+   "reading": "せつめいしょ",
+   "meaning": "Quyển hướng dẫn",
+   "hanViet": "THUYẾT MINH THƯ"
+  },
+  {
+   "word": "図",
+   "reading": "ず",
+   "meaning": "Sơ đồ, hình vẽ",
+   "hanViet": "ĐỒ"
+  },
+  {
+   "word": "線",
+   "reading": "せん",
+   "meaning": "Đường",
+   "hanViet": "TUYẾN"
+  },
+  {
+   "word": "矢印",
+   "reading": "やじるし",
+   "meaning": "Dấu mũi tên",
+   "hanViet": "THỈ ẤN"
+  },
+  {
+   "word": "黒",
+   "reading": "くろ",
+   "meaning": "Màu đen",
+   "hanViet": "HẮC"
+  },
+  {
+   "word": "白",
+   "reading": "しろ",
+   "meaning": "Màu trắng",
+   "hanViet": "BẠCH"
+  },
+  {
+   "word": "赤",
+   "reading": "あか",
+   "meaning": "Màu đỏ",
+   "hanViet": "XÍCH"
+  },
+  {
+   "word": "青",
+   "reading": "あお",
+   "meaning": "Màu xanh da trời",
+   "hanViet": "THANH"
+  },
+  {
+   "word": "紺",
+   "reading": "こん",
+   "meaning": "Màu xanh lam",
+   "hanViet": "CÁM"
+  },
+  {
+   "word": "黄色",
+   "reading": "きいろ",
+   "meaning": "Màu vàng",
+   "hanViet": "HOÀNG SẮC"
+  },
+  {
+   "word": "しょうゆ",
+   "meaning": "Xì dầu"
+  },
+  {
+   "word": "ソース",
+   "meaning": "Nước chấm, nước xốt"
+  },
+  {
+   "word": "〜か〜",
+   "meaning": "~Hay~"
+  },
+  {
+   "word": "ゆうべ",
+   "meaning": "Tối qua, đêm qua"
+  },
+  {
+   "word": "さっき",
+   "meaning": "Vừa rồi, vừa lúc nãy"
+  },
+  {
+   "word": "茶道",
+   "reading": "さどう",
+   "meaning": "Trà đạo",
+   "hanViet": "TRÀ ĐẠO"
+  },
+  {
+   "word": "お茶をたてます",
+   "reading": "おちゃをたてます",
+   "meaning": "Pha trà, khuấy trà",
+   "hanViet": "TRÀ"
+  },
+  {
+   "word": "先に",
+   "reading": "さきに",
+   "meaning": "Trước",
+   "hanViet": "TIÊN"
+  },
+  {
+   "word": "載せます",
+   "reading": "のせます",
+   "meaning": "Để lên, đặt lên",
+   "hanViet": "TẢI"
+  },
+  {
+   "word": "これでいいですか。",
+   "meaning": "Thế này có được không?/thế này đã được chưa?"
+  },
+  {
+   "word": "苦い",
+   "reading": "にがい",
+   "meaning": "Đắng",
+   "hanViet": "KHỔ"
+  },
+  {
+   "word": "親子どんぶり",
+   "reading": "おやこどんぶり",
+   "meaning": "Món oyako-don (món cơm bát tô có thịt trứng ở trên)",
+   "hanViet": "THÂN TỬ"
+  },
+  {
+   "word": "材料",
+   "reading": "ざいりょう",
+   "meaning": "Nguyên liệu",
+   "hanViet": "TÀI LIỆU"
+  },
+  {
+   "word": "一分",
+   "reading": "ーぶん-",
+   "meaning": "-Suất, - người",
+   "hanViet": "PHÂN"
+  },
+  {
+   "word": "鳥肉",
+   "reading": "とりにく",
+   "meaning": "Thịt gà",
+   "hanViet": "ĐIỂU NHỤC"
+  },
+  {
+   "word": "ーグラム",
+   "meaning": "- Gam"
+  },
+  {
+   "word": "一個",
+   "reading": "ーこ-",
+   "meaning": "-Cái, -quả, - miếng (dùng để đếm vật nhỏ)",
+   "hanViet": "CÁ"
+  },
+  {
+   "word": "たまねぎ",
+   "meaning": "Hành củ"
+  },
+  {
+   "word": "4分の1(1/4)",
+   "reading": "よんぶんのいち",
+   "meaning": "Một phần tư",
+   "hanViet": "PHÂN"
+  },
+  {
+   "word": "調味料",
+   "reading": "ちょうみりよう",
+   "meaning": "Gia vị",
+   "hanViet": "ĐIỀU VỊ LIỆU"
+  },
+  {
+   "word": "なべ",
+   "meaning": "Cái chảo, cái nồi"
+  },
+  {
+   "word": "火",
+   "reading": "ひ",
+   "meaning": "Lửa",
+   "hanViet": "HỎA"
+  },
+  {
+   "word": "火にかけます",
+   "reading": "ひにかけます",
+   "meaning": "Cho qua lửa, đun",
+   "hanViet": "HỎA"
+  },
+  {
+   "word": "煮ます",
+   "reading": "にます",
+   "meaning": "Nấu",
+   "hanViet": "CHỬ"
+  },
+  {
+   "word": "煮えます",
+   "reading": "にえます",
+   "meaning": "Chín, được nấu",
+   "hanViet": "CHỬ"
+  },
+  {
+   "word": "どんぶり",
+   "meaning": "Cái bát"
+  }
+ ]
+}

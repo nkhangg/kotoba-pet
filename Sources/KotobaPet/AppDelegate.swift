@@ -59,6 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             panel.orderOut(nil)
             model.setCats(model.enabledSkins)
             let controller = FlockController(model: model, mode: mode)
+            controller.onScreensChanged = { [weak self] in self?.applyMode() }
             controller.start(on: screen, visible: model.settings.panelVisible)
             walker = controller
         } else {

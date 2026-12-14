@@ -1,0 +1,307 @@
+{
+ "name": "N4 Minna - Bài 33",
+ "words": [
+  {
+   "word": "逃げます",
+   "reading": "にげます",
+   "meaning": "Chạy trốn, bỏ chạy",
+   "hanViet": "ĐÀO"
+  },
+  {
+   "word": "騒ぎます",
+   "reading": "さわぎます",
+   "meaning": "Làm ồn, làm rùm beng",
+   "hanViet": "TAO"
+  },
+  {
+   "word": "あきらめます",
+   "meaning": "Từ bỏ, đầu hàng"
+  },
+  {
+   "word": "投げます",
+   "reading": "なげます",
+   "meaning": "Ném",
+   "hanViet": "ĐẦU"
+  },
+  {
+   "word": "守ります",
+   "reading": "まもります",
+   "meaning": "Bảo vệ, tuân thủ, giữ",
+   "hanViet": "THỦ"
+  },
+  {
+   "word": "上げます",
+   "reading": "あげます",
+   "meaning": "Nâng, nâng lên, tăng lên",
+   "hanViet": "THƯỢNG"
+  },
+  {
+   "word": "下げます",
+   "reading": "さげます",
+   "meaning": "Hạ, hạ xuống, giảm xuống",
+   "hanViet": "HẠ"
+  },
+  {
+   "word": "伝えます",
+   "reading": "つたえます",
+   "meaning": "Truyền, truyền đạt",
+   "hanViet": "TRUYỀN, TRUYỆN"
+  },
+  {
+   "word": "[車に〜]注意します",
+   "reading": "[くるまに〜]ちゅういします",
+   "meaning": "Chú ý [ô tô]",
+   "hanViet": "XA CHÚ Ý"
+  },
+  {
+   "word": "[席を〜]外します",
+   "reading": "[せきを〜]はずします",
+   "meaning": "Rời, không có ở [chỗ ngồi]",
+   "hanViet": "TỊCH NGOẠI"
+  },
+  {
+   "word": "だめ[な]",
+   "meaning": "Hỏng, không được, không thể"
+  },
+  {
+   "word": "席",
+   "reading": "せき",
+   "meaning": "Chỗ ngồi, ghế",
+   "hanViet": "TỊCH"
+  },
+  {
+   "word": "ファイト",
+   "meaning": "\"Quyết chiến\", \"cố lên\""
+  },
+  {
+   "word": "マーク",
+   "meaning": "Ký hiệu (Mark)"
+  },
+  {
+   "word": "ボール",
+   "meaning": "Quả bóng"
+  },
+  {
+   "word": "洗濯機",
+   "reading": "せんたくき",
+   "meaning": "Máy giặt",
+   "hanViet": "TIỂN TRẠC CƠ"
+  },
+  {
+   "word": "〜機",
+   "reading": "〜き",
+   "meaning": "Máy ~",
+   "hanViet": "CƠ"
+  },
+  {
+   "word": "規則",
+   "reading": "きそく",
+   "meaning": "Quy tắc, kỷ luật",
+   "hanViet": "QUY TẮC"
+  },
+  {
+   "word": "使用禁止",
+   "reading": "しようきんし",
+   "meaning": "Cấm sử dụng",
+   "hanViet": "SỨ DỤNG CÂM CHỈ"
+  },
+  {
+   "word": "立入禁止",
+   "reading": "たちいりきんし",
+   "meaning": "Cấm vào",
+   "hanViet": "LẬP NHẬP CÂM CHỈ"
+  },
+  {
+   "word": "入口",
+   "reading": "いりぐち",
+   "meaning": "Cửa vào",
+   "hanViet": "NHẬP KHẨU"
+  },
+  {
+   "word": "出口",
+   "reading": "でぐち",
+   "meaning": "Cửa ra",
+   "hanViet": "XUẤT KHẨU"
+  },
+  {
+   "word": "非常口",
+   "reading": "ひじょうぐち",
+   "meaning": "Cửa thoát hiểm",
+   "hanViet": "PHI THƯỜNG KHẨU"
+  },
+  {
+   "word": "無料",
+   "reading": "むりょう",
+   "meaning": "Miễn phí",
+   "hanViet": "VÔ LIỆU"
+  },
+  {
+   "word": "本日休業",
+   "reading": "ほんじつきゅうぎょう",
+   "meaning": "Hôm nay đóng cửa, hôm nay nghỉ",
+   "hanViet": "BẢN NHẬT HƯU NGHIỆP"
+  },
+  {
+   "word": "営業中",
+   "reading": "えいぎょうちゅう",
+   "meaning": "Đang mở cửa",
+   "hanViet": "DOANH NGHIỆP TRUNG"
+  },
+  {
+   "word": "使用中",
+   "reading": "しようちゅう",
+   "meaning": "Đang sử dụng",
+   "hanViet": "SỨ DỤNG TRUNG"
+  },
+  {
+   "word": "〜中",
+   "reading": "〜ちゅう",
+   "meaning": "Đang ~",
+   "hanViet": "TRUNG"
+  },
+  {
+   "word": "どういう〜",
+   "meaning": "~ Gì, ~ thế nào"
+  },
+  {
+   "word": "もう",
+   "meaning": "Không ~ nữa"
+  },
+  {
+   "word": "あと〜",
+   "meaning": "Còn ~"
+  },
+  {
+   "word": "駐車違反",
+   "reading": "ちゅうしゃいはん",
+   "meaning": "Đỗ xe trái phép",
+   "hanViet": "TRÚ XA VI PHẢN"
+  },
+  {
+   "word": "そりゃあ",
+   "meaning": "Thế thì, ồ"
+  },
+  {
+   "word": "〜以内",
+   "reading": "〜いない",
+   "meaning": "Trong khoảng ~, trong vòng ~",
+   "hanViet": "DĨ NỘI"
+  },
+  {
+   "word": "警察",
+   "reading": "けいさつ",
+   "meaning": "Cảnh sát",
+   "hanViet": "CẢNH SÁT"
+  },
+  {
+   "word": "罰金",
+   "reading": "ばっきん",
+   "meaning": "Tiền phạt",
+   "hanViet": "PHẠT KIM"
+  },
+  {
+   "word": "電報",
+   "reading": "でんぽう",
+   "meaning": "Bức điện, điện báo",
+   "hanViet": "ĐIỆN BÁO"
+  },
+  {
+   "word": "人々",
+   "reading": "ひとびと",
+   "meaning": "Người, những người",
+   "hanViet": "NHÂN"
+  },
+  {
+   "word": "急用",
+   "reading": "きゅうよう",
+   "meaning": "Việc gấp, việc khẩn",
+   "hanViet": "CẤP DỤNG"
+  },
+  {
+   "word": "[電報を〜]打ちます",
+   "reading": "うちます",
+   "meaning": "Gửi [bức điện]",
+   "hanViet": "ĐIỆN BÁO ĐẢ"
+  },
+  {
+   "word": "電報代",
+   "reading": "でんぽうだい",
+   "meaning": "Tiền cước điện báo",
+   "hanViet": "ĐIỆN BÁO ĐẠI"
+  },
+  {
+   "word": "できるだけ",
+   "meaning": "Cố gắng, trong khả năng có thể"
+  },
+  {
+   "word": "短く",
+   "reading": "みじかく",
+   "meaning": "Ngắn gọn, đơn giản",
+   "hanViet": "ĐOẢN"
+  },
+  {
+   "word": "また",
+   "meaning": "Thêm nữa"
+  },
+  {
+   "word": "例えば",
+   "reading": "たとえば",
+   "meaning": "Ví dụ",
+   "hanViet": "LỆ"
+  },
+  {
+   "word": "(危篤)",
+   "reading": "キトク",
+   "meaning": "Tình trạng hiểm nghèo",
+   "hanViet": "NGUY ĐỐC"
+  },
+  {
+   "word": "重い病気",
+   "reading": "おもいびょうき",
+   "meaning": "Bệnh nặng",
+   "hanViet": "TRỌNG BỆNH KHÍ"
+  },
+  {
+   "word": "明日",
+   "reading": "あす",
+   "meaning": "Ngày mai",
+   "hanViet": "MINH NHẬT"
+  },
+  {
+   "word": "留守",
+   "reading": "るす",
+   "meaning": "Vắng nhà",
+   "hanViet": "LƯU THỦ"
+  },
+  {
+   "word": "留守番",
+   "reading": "るすばん",
+   "meaning": "Trông nhà, giữ nhà",
+   "hanViet": "LƯU THỦ PHIÊN"
+  },
+  {
+   "word": "[お]祝い",
+   "reading": "[お]いわい",
+   "meaning": "Việc mừng, vật mừng",
+   "hanViet": "CHÚC"
+  },
+  {
+   "word": "亡くなります",
+   "reading": "なくなります",
+   "meaning": "Chết, mất",
+   "hanViet": "VONG"
+  },
+  {
+   "word": "悲しみ",
+   "reading": "かなしみ",
+   "meaning": "Buồn",
+   "hanViet": "BI"
+  },
+  {
+   "word": "利用します",
+   "reading": "りようします",
+   "meaning": "Sử dụng, lợi dụng, tận dụng, dùng",
+   "hanViet": "LỢI DỤNG"
+  }
+ ]
+}

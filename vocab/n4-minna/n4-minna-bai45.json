@@ -1,0 +1,187 @@
+{
+ "name": "N4 Minna - Bài 45",
+ "words": [
+  {
+   "word": "謝ります",
+   "reading": "あやまります",
+   "meaning": "Xin lỗi, tạ lỗi",
+   "hanViet": "TẠ"
+  },
+  {
+   "word": "[事故に〜]遭います",
+   "reading": "[じこに〜]あいます",
+   "meaning": "Gặp [tai nạn]",
+   "hanViet": "SỰ CỐ TAO"
+  },
+  {
+   "word": "信じます",
+   "reading": "しんじます",
+   "meaning": "Tin, tin tưởng",
+   "hanViet": "TÍN"
+  },
+  {
+   "word": "用意します",
+   "reading": "よういします",
+   "meaning": "Chuẩn bị",
+   "hanViet": "DỤNG Ý"
+  },
+  {
+   "word": "キャンセルします",
+   "meaning": "Hủy bỏ, hủy"
+  },
+  {
+   "word": "うまくいきます",
+   "meaning": "Tốt, thuận lợi"
+  },
+  {
+   "word": "保証書",
+   "reading": "ほしょうしょ",
+   "meaning": "Giấy bảo hành",
+   "hanViet": "BẢO CHỨNG THƯ"
+  },
+  {
+   "word": "領収書",
+   "reading": "りょうしゅうしょ",
+   "meaning": "Hóa đơn",
+   "hanViet": "LÃNH THU THƯ"
+  },
+  {
+   "word": "贈り物",
+   "reading": "おくりもの",
+   "meaning": "Quà tặng (〜をします)",
+   "hanViet": "TẶNG VẬT"
+  },
+  {
+   "word": "まちがい電話",
+   "reading": "まちがいでんわ",
+   "meaning": "Điện thoại nhầm",
+   "hanViet": "ĐIỆN THOẠI"
+  },
+  {
+   "word": "キャンプ",
+   "meaning": "Trại"
+  },
+  {
+   "word": "かかり",
+   "meaning": "Nhân viên, người phụ trách"
+  },
+  {
+   "word": "中止",
+   "reading": "ちゅうし",
+   "meaning": "Dừng, đình chỉ",
+   "hanViet": "TRUNG CHỈ"
+  },
+  {
+   "word": "点",
+   "reading": "てん",
+   "meaning": "Điểm",
+   "hanViet": "ĐIỂM"
+  },
+  {
+   "word": "レバー",
+   "meaning": "Tay bẻ, tay số, cần gạt"
+  },
+  {
+   "word": "[一円]札",
+   "reading": "[ーえん]さつ",
+   "meaning": "Tờ tiền giấy [-yên]",
+   "hanViet": "VIÊN TRÁT"
+  },
+  {
+   "word": "ちゃんと",
+   "meaning": "Đúng, hẳn hoi"
+  },
+  {
+   "word": "急に",
+   "reading": "きゅうに",
+   "meaning": "Gấp",
+   "hanViet": "CẤP"
+  },
+  {
+   "word": "楽しみにしています",
+   "reading": "たのしみにしています",
+   "meaning": "Mong đợi, lấy làm vui",
+   "hanViet": "LẠC, NHẠC"
+  },
+  {
+   "word": "以上です。",
+   "reading": "いじょうです。",
+   "meaning": "Xin hết.",
+   "hanViet": "DĨ THƯỢNG"
+  },
+  {
+   "word": "係員",
+   "reading": "かかりいん",
+   "meaning": "Nhân viên",
+   "hanViet": "HỆ VIÊN"
+  },
+  {
+   "word": "コース",
+   "meaning": "Đường chạy (ma ra tông)"
+  },
+  {
+   "word": "スタート",
+   "meaning": "Xuất phát"
+  },
+  {
+   "word": "ーい",
+   "meaning": "Thứ -, vị trí thứ - , giải"
+  },
+  {
+   "word": "優勝します",
+   "reading": "ゆうしょうします",
+   "meaning": "Vô địch, đoạt giải nhất",
+   "hanViet": "ƯU THẮNG"
+  },
+  {
+   "word": "悩み",
+   "reading": "なやみ",
+   "meaning": "(Điều/sự) lo nghĩ, trăn trở, phiền muộn",
+   "hanViet": "NÃO"
+  },
+  {
+   "word": "目覚まし[時計]",
+   "reading": "めざまし[どけい]",
+   "meaning": "Đồng hồ báo thức",
+   "hanViet": "MỤC GIÁC THỜI KẾ"
+  },
+  {
+   "word": "眠ります",
+   "reading": "ねむります",
+   "meaning": "Ngủ",
+   "hanViet": "MIÊN"
+  },
+  {
+   "word": "目が覚めます",
+   "reading": "めがさめます",
+   "meaning": "Tỉnh giấc",
+   "hanViet": "MỤC GIÁC"
+  },
+  {
+   "word": "大学生",
+   "reading": "だいがくせい",
+   "meaning": "Sinh viên đại học",
+   "hanViet": "ĐẠI HỌC SINH"
+  },
+  {
+   "word": "回答",
+   "reading": "かいとう",
+   "meaning": "Câu trả lời, lời giải",
+   "hanViet": "HỒI ĐÁP"
+  },
+  {
+   "word": "鳴ります",
+   "reading": "なります",
+   "meaning": "Reo, kêu",
+   "hanViet": "MINH"
+  },
+  {
+   "word": "セットします",
+   "meaning": "Cài, đặt"
+  },
+  {
+   "word": "それでも",
+   "meaning": "Tuy thế, mặc dù thế"
+  }
+ ]
+}

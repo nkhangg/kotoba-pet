@@ -1,0 +1,305 @@
+{
+ "name": "N4 Minna - Bài 30",
+ "words": [
+  {
+   "word": "はります",
+   "meaning": "Dán, dán lên"
+  },
+  {
+   "word": "掛けます",
+   "reading": "かけます",
+   "meaning": "Treo",
+   "hanViet": "QUẢI"
+  },
+  {
+   "word": "飾ります",
+   "reading": "かざります",
+   "meaning": "Trang trí",
+   "hanViet": "SỨC"
+  },
+  {
+   "word": "並べます",
+   "reading": "ならべます",
+   "meaning": "Xếp thành hàng",
+   "hanViet": "TỊNH"
+  },
+  {
+   "word": "植えます",
+   "reading": "うえます",
+   "meaning": "Trồng (cây)",
+   "hanViet": "THỰC"
+  },
+  {
+   "word": "戻します",
+   "reading": "もどします",
+   "meaning": "Đưa về, trả về, để lại vị trí ban đầu",
+   "hanViet": "LỆ"
+  },
+  {
+   "word": "まとめます",
+   "meaning": "Nhóm lại, tóm tắt"
+  },
+  {
+   "word": "片づけます",
+   "reading": "かたづけます",
+   "meaning": "Dọn dẹp, sắp xếp",
+   "hanViet": "PHIẾN"
+  },
+  {
+   "word": "しまいます",
+   "meaning": "Cất vào, để vào"
+  },
+  {
+   "word": "決めます",
+   "reading": "きめます",
+   "meaning": "Quyết định",
+   "hanViet": "QUYẾT"
+  },
+  {
+   "word": "知らせます",
+   "reading": "しらせます",
+   "meaning": "Thông báo, báo",
+   "hanViet": "TRI"
+  },
+  {
+   "word": "相談します",
+   "reading": "そうだんします",
+   "meaning": "Trao đổi, bàn bạc, tư vấn",
+   "hanViet": "TƯƠNG ĐÀM"
+  },
+  {
+   "word": "予習します",
+   "reading": "よしゅうします",
+   "meaning": "Chuẩn bị bài mới",
+   "hanViet": "DỰ TẬP"
+  },
+  {
+   "word": "復習します",
+   "reading": "ふくしゅうします",
+   "meaning": "Ôn bài cũ",
+   "hanViet": "PHỤC TẬP"
+  },
+  {
+   "word": "そのままにします",
+   "meaning": "Để nguyên như thế"
+  },
+  {
+   "word": "お子さん",
+   "reading": "おこさん",
+   "meaning": "Con (dùng đối với người khác)",
+   "hanViet": "TỬ"
+  },
+  {
+   "word": "授業",
+   "reading": "じゅぎょう",
+   "meaning": "Giờ học",
+   "hanViet": "THỤ NGHIỆP"
+  },
+  {
+   "word": "講義",
+   "reading": "こうぎ",
+   "meaning": "Bài giảng",
+   "hanViet": "GIẢNG NGHĨA"
+  },
+  {
+   "word": "ミーティング",
+   "meaning": "Cuộc họp"
+  },
+  {
+   "word": "予定",
+   "reading": "よてい",
+   "meaning": "Kế hoạch, dự định",
+   "hanViet": "DỰ ĐỊNH"
+  },
+  {
+   "word": "お知らせ",
+   "reading": "おしらせ",
+   "meaning": "Bản thông báo",
+   "hanViet": "TRI"
+  },
+  {
+   "word": "案内書",
+   "reading": "あんないしょ",
+   "meaning": "Sách/tài liệu hướng dẫn",
+   "hanViet": "ÁN NỘI THƯ"
+  },
+  {
+   "word": "カレンダー",
+   "meaning": "Lịch, tờ lịch"
+  },
+  {
+   "word": "ポスター",
+   "meaning": "Tờ pa-nô, áp phích, tờ quảng cáo"
+  },
+  {
+   "word": "ごみ箱",
+   "reading": "ごみばこ",
+   "meaning": "Thùng rác",
+   "hanViet": "TƯƠNG"
+  },
+  {
+   "word": "人形",
+   "reading": "にんぎょう",
+   "meaning": "Con búp bê, con rối",
+   "hanViet": "NHÂN HÌNH"
+  },
+  {
+   "word": "花瓶",
+   "reading": "かびん",
+   "meaning": "Lọ hoa",
+   "hanViet": "HOA BÌNH"
+  },
+  {
+   "word": "鏡",
+   "reading": "かがみ",
+   "meaning": "Cái gương",
+   "hanViet": "KÍNH"
+  },
+  {
+   "word": "引き出し",
+   "reading": "ひきだし",
+   "meaning": "Ngăn kéo",
+   "hanViet": "DẪN XUẤT"
+  },
+  {
+   "word": "玄関",
+   "reading": "げんかん",
+   "meaning": "Cửa vào",
+   "hanViet": "HUYỀN QUAN"
+  },
+  {
+   "word": "廊下",
+   "reading": "ろうか",
+   "meaning": "Hành lang",
+   "hanViet": "LANG HẠ"
+  },
+  {
+   "word": "壁",
+   "reading": "かべ",
+   "meaning": "Bức tường",
+   "hanViet": "BÍCH"
+  },
+  {
+   "word": "池",
+   "reading": "いけ",
+   "meaning": "Cái ao",
+   "hanViet": "TRÌ"
+  },
+  {
+   "word": "交番",
+   "reading": "こうばん",
+   "meaning": "Trạm/bốt cảnh sát",
+   "hanViet": "GIAO PHIÊN"
+  },
+  {
+   "word": "元の所",
+   "reading": "もとのところ",
+   "meaning": "Địa điểm ban đầu, địa điểm gốc",
+   "hanViet": "NGUYÊN SỞ"
+  },
+  {
+   "word": "周り",
+   "reading": "まわり",
+   "meaning": "Xung quanh",
+   "hanViet": "CHU"
+  },
+  {
+   "word": "真ん中",
+   "reading": "まんなか",
+   "meaning": "Giữa, trung tâm",
+   "hanViet": "CHÂN TRUNG"
+  },
+  {
+   "word": "隅",
+   "reading": "すみ",
+   "meaning": "Góc",
+   "hanViet": "NGUNG"
+  },
+  {
+   "word": "まだ",
+   "meaning": "Chưa"
+  },
+  {
+   "word": "〜ほど",
+   "meaning": "Khoảng ~, chừng ~"
+  },
+  {
+   "word": "予定表",
+   "reading": "よていひょう",
+   "meaning": "Lịch, thời khóa biểu",
+   "hanViet": "DỰ ĐỊNH BIỂU"
+  },
+  {
+   "word": "ご苦労さま。",
+   "reading": "ごくろうさま",
+   "meaning": "Anh/chị đã làm việc vất vả./cám ơn anh/chị. (câu nói dùng để bày tỏ sự cám ơn hoặc thông cảm với sự vất vả khi ai đó làm xong một việc gì)",
+   "hanViet": "KHỔ LAO"
+  },
+  {
+   "word": "希望",
+   "reading": "きぼう",
+   "meaning": "Hi vọng, nguyện vọng",
+   "hanViet": "HI VỌNG"
+  },
+  {
+   "word": "なにかご希望がありますか。",
+   "reading": "なにかごきぼうがありますか",
+   "meaning": "Anh/chị có nguyện vọng gì không?/ anh/chị có yêu cầu gì không?",
+   "hanViet": "HI VỌNG"
+  },
+  {
+   "word": "ミュージカル",
+   "meaning": "Ca kịch"
+  },
+  {
+   "word": "それはいいですね。",
+   "meaning": "Điều đó được đấy nhỉ./ Hay quá nhỉ"
+  },
+  {
+   "word": "ブロードウェイ",
+   "meaning": "Broadway"
+  },
+  {
+   "word": "丸い",
+   "reading": "まるい",
+   "meaning": "Tròn",
+   "hanViet": "HOÀN"
+  },
+  {
+   "word": "月",
+   "reading": "つき",
+   "meaning": "Mặt trăng, trăng",
+   "hanViet": "NGUYẾT"
+  },
+  {
+   "word": "ある〜",
+   "meaning": "Có ~, một ~"
+  },
+  {
+   "word": "地球",
+   "reading": "ちきゅう",
+   "meaning": "Trái đất",
+   "hanViet": "ĐỊA CẦU"
+  },
+  {
+   "word": "うれしい",
+   "meaning": "Vui"
+  },
+  {
+   "word": "嫌[な]",
+   "reading": "いや[な]",
+   "meaning": "Chán, ghét, không chấp nhận được",
+   "hanViet": "HIỀM"
+  },
+  {
+   "word": "すると",
+   "meaning": "Sau đó, tiếp đó, rồi, khi ~như vậy thì"
+  },
+  {
+   "word": "目が覚めます",
+   "reading": "めがさめます",
+   "meaning": "Tỉnh giấc, mở mắt",
+   "hanViet": "MỤC GIÁC"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "name": "N4 Minna - Bài 47",
+ "words": [
+  {
+   "word": "[人が〜]集まります",
+   "reading": "[ひとが〜]あつまります",
+   "meaning": "Tập trung, tập hợp [người ~]",
+   "hanViet": "NHÂN TẬP"
+  },
+  {
+   "word": "[人が〜]別れます",
+   "reading": "[ひとが〜]わかれます",
+   "meaning": "Chia, chia nhỏ, chia ra [người ~]",
+   "hanViet": "NHÂN BIỆT"
+  },
+  {
+   "word": "長生きします",
+   "reading": "ながいきします",
+   "meaning": "Sống lâu",
+   "hanViet": "TRƯỜNG SINH"
+  },
+  {
+   "word": "[音／声が〜]します",
+   "reading": "[おと／こえが〜]します",
+   "meaning": "Nghe thấy, có [âm thanh/ tiếng]",
+   "hanViet": "ÂM THANH"
+  },
+  {
+   "word": "[味が〜]します",
+   "reading": "[あじが〜]します",
+   "meaning": "Có [vị]",
+   "hanViet": "VỊ"
+  },
+  {
+   "word": "[においが〜]します",
+   "meaning": "Có [mùi]"
+  },
+  {
+   "word": "[傘を〜]さします",
+   "reading": "[かさを〜]さします",
+   "meaning": "Che [ô]",
+   "hanViet": "TẢN"
+  },
+  {
+   "word": "ひどい",
+   "meaning": "Tồi tệ, xấu"
+  },
+  {
+   "word": "怖い",
+   "reading": "こわい",
+   "meaning": "Sợ, khiếp",
+   "hanViet": "BỐ"
+  },
+  {
+   "word": "天気予報",
+   "reading": "てんきよほう",
+   "meaning": "Dự báo thời tiết",
+   "hanViet": "THIÊN KHÍ DỰ BÁO"
+  },
+  {
+   "word": "発表",
+   "reading": "はっぴょう",
+   "meaning": "Phát biểu, báo cáo",
+   "hanViet": "PHÁT BIỂU"
+  },
+  {
+   "word": "実験",
+   "reading": "じっけん",
+   "meaning": "Thực nghiệm, thí nghiệm",
+   "hanViet": "THỰC NGHIỆM"
+  },
+  {
+   "word": "人口",
+   "reading": "じんこう",
+   "meaning": "Dân số",
+   "hanViet": "NHÂN KHẨU"
+  },
+  {
+   "word": "におい",
+   "meaning": "Mùi"
+  },
+  {
+   "word": "科学",
+   "reading": "かがく",
+   "meaning": "Khoa học",
+   "hanViet": "KHOA HỌC"
+  },
+  {
+   "word": "医学",
+   "reading": "いがく",
+   "meaning": "Y học",
+   "hanViet": "Y HỌC"
+  },
+  {
+   "word": "文学",
+   "reading": "ぶんがく",
+   "meaning": "Văn học",
+   "hanViet": "VĂN HỌC"
+  },
+  {
+   "word": "パトカー",
+   "meaning": "Xe ô-tô cảnh sát"
+  },
+  {
+   "word": "救急車",
+   "reading": "きゅうきゅうしゃ",
+   "meaning": "Xe cấp cứu",
+   "hanViet": "CỨU CẤP XA"
+  },
+  {
+   "word": "賛成",
+   "reading": "さんせい",
+   "meaning": "Tán thành, đồng ý",
+   "hanViet": "TÁN THÀNH"
+  },
+  {
+   "word": "反対",
+   "reading": "はんたい",
+   "meaning": "Phản đối",
+   "hanViet": "PHẢN ĐỐI"
+  },
+  {
+   "word": "男性",
+   "reading": "だんせい",
+   "meaning": "Nam giới, Nam",
+   "hanViet": "NAM TÍNH"
+  },
+  {
+   "word": "女性",
+   "reading": "じょせい",
+   "meaning": "Nữ giới, nữ",
+   "hanViet": "NỮ TÍNH"
+  },
+  {
+   "word": "どうも",
+   "meaning": "Có vẽ như là, có lẽ là"
+  },
+  {
+   "word": "〜によると",
+   "meaning": "Theo ~ thì, căn cứ vào ~ thì"
+  },
+  {
+   "word": "イラン",
+   "meaning": "Iran"
+  },
+  {
+   "word": "カリフォルニア",
+   "meaning": "California (ở Mỹ)"
+  },
+  {
+   "word": "恋人",
+   "reading": "こいびと",
+   "meaning": "Người yêu",
+   "hanViet": "LUYẾN NHÂN"
+  },
+  {
+   "word": "婚約します",
+   "reading": "こんやくします",
+   "meaning": "Đính hôn",
+   "hanViet": "HÔN ƯỚC"
+  },
+  {
+   "word": "相手",
+   "reading": "あいて",
+   "meaning": "Đối tác, đối phương, người kia, \"nửa còn lại\"",
+   "hanViet": "TƯƠNG THỦ"
+  }
+ ]
+}

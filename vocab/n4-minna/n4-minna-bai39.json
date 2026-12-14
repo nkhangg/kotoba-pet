@@ -1,0 +1,257 @@
+{
+ "name": "N4 Minna - Bài 39",
+ "words": [
+  {
+   "word": "[質問に〜]答えます",
+   "reading": "[しつもんに〜]こたえます",
+   "meaning": "Trả lời [câu hỏi]",
+   "hanViet": "CHẤT VẤN ĐÁP"
+  },
+  {
+   "word": "[ビルが〜]倒れます",
+   "reading": "[ビルが〜]たおれます",
+   "meaning": "Đổ [nhà cao tầng ~]",
+   "hanViet": "ĐẢO"
+  },
+  {
+   "word": "[うちが〜]焼けます",
+   "reading": "[うちが〜]やけます",
+   "meaning": "Cháy [nhà ~]",
+   "hanViet": "THIÊU"
+  },
+  {
+   "word": "[パンが〜]焼けます",
+   "reading": "[パンが〜]やけます",
+   "meaning": "Được nướng [bánh mì ~]",
+   "hanViet": "THIÊU"
+  },
+  {
+   "word": "[肉が〜]焼けます",
+   "reading": "[にくが〜]やけます",
+   "meaning": "Được nướng [thịt ~]",
+   "hanViet": "NHỤC THIÊU"
+  },
+  {
+   "word": "[道を〜]通ります",
+   "reading": "[みちを〜]とおります",
+   "meaning": "Đi qua (đường)",
+   "hanViet": "ĐẠO THÔNG"
+  },
+  {
+   "word": "死にます",
+   "reading": "しにます",
+   "meaning": "Chết",
+   "hanViet": "TỬ"
+  },
+  {
+   "word": "びっくりします",
+   "meaning": "Ngạc nhiên, giật mình"
+  },
+  {
+   "word": "がっかりします",
+   "meaning": "Thất vọng"
+  },
+  {
+   "word": "安心します",
+   "reading": "あんしんします",
+   "meaning": "Yên tâm",
+   "hanViet": "AN TÂM"
+  },
+  {
+   "word": "遅刻します",
+   "reading": "ちこくします",
+   "meaning": "Đến chậm, đến muộn",
+   "hanViet": "TRÌ KHẮC"
+  },
+  {
+   "word": "早退します",
+   "reading": "そうたいします",
+   "meaning": "Về sớm, ra sớm (việc làm hay trường học)",
+   "hanViet": "TẢO THOÁI"
+  },
+  {
+   "word": "けんかします",
+   "meaning": "Cãi nhau"
+  },
+  {
+   "word": "離婚します",
+   "reading": "りこんします",
+   "meaning": "Ly dị, ly hôn",
+   "hanViet": "LI HÔN"
+  },
+  {
+   "word": "複雑[な]",
+   "reading": "ふくざつ[な]",
+   "meaning": "Phức tạp",
+   "hanViet": "PHỨC TẠP"
+  },
+  {
+   "word": "邪魔[な]",
+   "reading": "じゃま[な]",
+   "meaning": "Cản trở, chiếm diện tích",
+   "hanViet": "TÀ MA"
+  },
+  {
+   "word": "汚い",
+   "reading": "きたない",
+   "meaning": "Bẩn",
+   "hanViet": "Ô"
+  },
+  {
+   "word": "うれしい",
+   "meaning": "Vui, mừng"
+  },
+  {
+   "word": "悲しい",
+   "reading": "かなしい",
+   "meaning": "Buồn, đau thương",
+   "hanViet": "BI"
+  },
+  {
+   "word": "恥ずかしい",
+   "reading": "はずかしい",
+   "meaning": "Xấu hổ, thẹn, hổ thẹn",
+   "hanViet": "SỈ"
+  },
+  {
+   "word": "地震",
+   "reading": "じしん",
+   "meaning": "Động đất",
+   "hanViet": "ĐỊA CHẤN"
+  },
+  {
+   "word": "台風",
+   "reading": "たいふう",
+   "meaning": "Bão",
+   "hanViet": "ĐÀI PHONG"
+  },
+  {
+   "word": "火事",
+   "reading": "かじ",
+   "meaning": "Hỏa hoạn",
+   "hanViet": "HỎA SỰ"
+  },
+  {
+   "word": "事故",
+   "reading": "じこ",
+   "meaning": "Tai nạn, sự cố",
+   "hanViet": "SỰ CỐ"
+  },
+  {
+   "word": "[お]見合い",
+   "reading": "[お]みあい",
+   "meaning": "Nam nữ làm quen qua giới thiệu, làm mối",
+   "hanViet": "KIẾN HỢP"
+  },
+  {
+   "word": "電話代",
+   "reading": "でんわだい",
+   "meaning": "Tiền điện thoại, phí điện thoại",
+   "hanViet": "ĐIỆN THOẠI ĐẠI"
+  },
+  {
+   "word": "〜代",
+   "reading": "〜だい",
+   "meaning": "Tiền ~, phí ~",
+   "hanViet": "ĐẠI"
+  },
+  {
+   "word": "フロント",
+   "meaning": "Bộ phận tiếp tân, bộ phận thường trực"
+  },
+  {
+   "word": "ー号室",
+   "reading": "ーごうしつ",
+   "meaning": "Phòng số -",
+   "hanViet": "HIỆU THẤT"
+  },
+  {
+   "word": "汗",
+   "reading": "あせ",
+   "meaning": "Mồ hôi (〜をかきます: ra mồ hôi)",
+   "hanViet": "HÃN"
+  },
+  {
+   "word": "タオル",
+   "meaning": "Khăn lau, khăn tắm"
+  },
+  {
+   "word": "せっけん",
+   "meaning": "Xà phòng"
+  },
+  {
+   "word": "大勢",
+   "reading": "おおぜい",
+   "meaning": "Nhiều người",
+   "hanViet": "ĐẠI THẾ"
+  },
+  {
+   "word": "お疲れ様でした。",
+   "reading": "おつかれさまでした。",
+   "meaning": "Chắc anh chị đã mệt vì làm việc. (câu chào dùng để nói với người đã làm xong một việc gì đó)",
+   "hanViet": "BÌ DẠNG"
+  },
+  {
+   "word": "伺います。",
+   "reading": "うかがいます。",
+   "meaning": "Tôi đến thăm. (cách nói khiêm nhường của いきます)",
+   "hanViet": "TỨ"
+  },
+  {
+   "word": "途中で",
+   "reading": "とちゅうで",
+   "meaning": "Giữa đường, dọc đường, giữa chừng",
+   "hanViet": "ĐỒ TRUNG"
+  },
+  {
+   "word": "トラック",
+   "meaning": "Xe tải"
+  },
+  {
+   "word": "ぶつかります",
+   "meaning": "Đâm, va chạm"
+  },
+  {
+   "word": "並びます",
+   "reading": "ならびます",
+   "meaning": "Xếp hàng",
+   "hanViet": "TỊNH"
+  },
+  {
+   "word": "大人",
+   "reading": "おとな",
+   "meaning": "Người lớn",
+   "hanViet": "ĐẠI NHÂN"
+  },
+  {
+   "word": "洋服",
+   "reading": "ようふく",
+   "meaning": "Quần áo kiểu Tây Âu",
+   "hanViet": "DƯƠNG PHỤC"
+  },
+  {
+   "word": "西洋化します",
+   "reading": "せいようかします",
+   "meaning": "Tây Âu hóa",
+   "hanViet": "TÂY DƯƠNG HÓA"
+  },
+  {
+   "word": "合います",
+   "reading": "あいます",
+   "meaning": "Vừa, hợp",
+   "hanViet": "HỢP"
+  },
+  {
+   "word": "今では",
+   "reading": "いまでは",
+   "meaning": "Bây giờ (thì)",
+   "hanViet": "KIM"
+  },
+  {
+   "word": "成人式",
+   "reading": "せいじんしき",
+   "meaning": "Lễ trưởng thành, Lễ thành Nhân",
+   "hanViet": "THÀNH NHÂN THỨC"
+  }
+ ]
+}

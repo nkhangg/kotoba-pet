@@ -1,0 +1,289 @@
+{
+ "name": "N4 Minna - Bài 35",
+ "words": [
+  {
+   "word": "[花が〜]咲きます",
+   "reading": "[はなが〜]さきます",
+   "meaning": "Nở [hoa ~]",
+   "hanViet": "HOA TIẾU"
+  },
+  {
+   "word": "[色が〜]変わります",
+   "reading": "[いろが〜]かわります",
+   "meaning": "Thay đổi, đổi [màu]",
+   "hanViet": "SẮC BIẾN"
+  },
+  {
+   "word": "困ります",
+   "reading": "こまります",
+   "meaning": "Rắc rối, khó xử, có vấn đề",
+   "hanViet": "KHỐN"
+  },
+  {
+   "word": "[丸を〜]付けます",
+   "reading": "[まるを〜]つけます",
+   "meaning": "Vẽ, đánh dấu [tròn]",
+   "hanViet": "HOÀN PHỤ"
+  },
+  {
+   "word": "拾います",
+   "reading": "ひろいます",
+   "meaning": "Nhặt, nhặt lên",
+   "hanViet": "THẬP"
+  },
+  {
+   "word": "[電話が〜]かかります",
+   "reading": "[でんわが〜]かかります",
+   "meaning": "Có điện thoại",
+   "hanViet": "ĐIỆN THOẠI"
+  },
+  {
+   "word": "楽[な]",
+   "reading": "らく[な]",
+   "meaning": "Thoải mái, nhàn hạ, dễ dàng",
+   "hanViet": "LẠC, NHẠC"
+  },
+  {
+   "word": "正しい",
+   "reading": "ただしい",
+   "meaning": "Đúng, chính xác",
+   "hanViet": "CHÍNH"
+  },
+  {
+   "word": "珍しい",
+   "reading": "めずらしい",
+   "meaning": "Hiếm, hiếm có",
+   "hanViet": "TRÂN"
+  },
+  {
+   "word": "方",
+   "reading": "かた",
+   "meaning": "Vị, người (cách nói kính trọng của ひと)",
+   "hanViet": "PHƯƠNG"
+  },
+  {
+   "word": "向こう",
+   "reading": "むこう",
+   "meaning": "Bên kia, bên đấy, phía đằng kia",
+   "hanViet": "HƯỚNG"
+  },
+  {
+   "word": "島",
+   "reading": "しま",
+   "meaning": "Đảo, hòn đảo",
+   "hanViet": "ĐẢO"
+  },
+  {
+   "word": "村",
+   "reading": "むら",
+   "meaning": "Làng",
+   "hanViet": "THÔN"
+  },
+  {
+   "word": "港",
+   "reading": "みなと",
+   "meaning": "Cảng, bến cảng",
+   "hanViet": "CẢNG"
+  },
+  {
+   "word": "近所",
+   "reading": "きんじょ",
+   "meaning": "Hàng xóm, khu vực lân cận",
+   "hanViet": "CẬN SỞ"
+  },
+  {
+   "word": "屋上",
+   "reading": "おくじょう",
+   "meaning": "Mái nhà, nóc nhà",
+   "hanViet": "ỐC THƯỢNG"
+  },
+  {
+   "word": "海外",
+   "reading": "かいがい",
+   "meaning": "Nước ngoài hải ngoại",
+   "hanViet": "HẢI NGOẠI"
+  },
+  {
+   "word": "山登り",
+   "reading": "やまのぼり",
+   "meaning": "Leo núi",
+   "hanViet": "SƠN ĐĂNG"
+  },
+  {
+   "word": "ハイキング",
+   "meaning": "Leo núi, đi bộ trên núi"
+  },
+  {
+   "word": "機会",
+   "reading": "きかい",
+   "meaning": "Cơ hội",
+   "hanViet": "CƠ HỘI"
+  },
+  {
+   "word": "許可",
+   "reading": "きょか",
+   "meaning": "Phép, giấy phép",
+   "hanViet": "HỨA KHẢ"
+  },
+  {
+   "word": "丸",
+   "reading": "まる",
+   "meaning": "Tròn, vòng tròn",
+   "hanViet": "HOÀN"
+  },
+  {
+   "word": "操作",
+   "reading": "そうさ",
+   "meaning": "Thao tác",
+   "hanViet": "THAO TÁC"
+  },
+  {
+   "word": "方法",
+   "reading": "ほうほう",
+   "meaning": "Phương pháp",
+   "hanViet": "PHƯƠNG PHÁP"
+  },
+  {
+   "word": "設備",
+   "reading": "せつび",
+   "meaning": "Thiết bị",
+   "hanViet": "THIẾT BỊ"
+  },
+  {
+   "word": "カーテン",
+   "meaning": "Cái rèm"
+  },
+  {
+   "word": "ひも",
+   "meaning": "Sợi dây"
+  },
+  {
+   "word": "ふた",
+   "meaning": "Cái nắp"
+  },
+  {
+   "word": "葉",
+   "reading": "は",
+   "meaning": "Cái lá",
+   "hanViet": "DIỆP"
+  },
+  {
+   "word": "曲",
+   "reading": "きょく",
+   "meaning": "Bài hát, bản nhạc",
+   "hanViet": "KHÚC"
+  },
+  {
+   "word": "楽しみ",
+   "reading": "たのしみ",
+   "meaning": "Niêm vui, điều vui",
+   "hanViet": "LẠC, NHẠC"
+  },
+  {
+   "word": "もっと",
+   "meaning": "Hơn, nữa"
+  },
+  {
+   "word": "初めに",
+   "reading": "はじめに",
+   "meaning": "Đầu tiên, trước hết",
+   "hanViet": "SƠ"
+  },
+  {
+   "word": "これで終わります。",
+   "reading": "これでおわります。",
+   "meaning": "Đến đây là hết./ Chúng ta dừng lại ở đây.",
+   "hanViet": "CHUNG"
+  },
+  {
+   "word": "箱根",
+   "reading": "はこね",
+   "meaning": "Một địa điểm nghỉ ngơi ở tỉnh Kanagawa",
+   "hanViet": "TƯƠNG CĂN"
+  },
+  {
+   "word": "日光",
+   "reading": "にっこう",
+   "meaning": "Một địa điểm du lịch ở Tochigi",
+   "hanViet": "NHẬT QUANG"
+  },
+  {
+   "word": "白馬",
+   "reading": "しろうま",
+   "meaning": "Một địa điểm du lịch ở tỉnh Nagano",
+   "hanViet": "BẠCH MÃ"
+  },
+  {
+   "word": "アフリカ",
+   "meaning": "Châu phi (africa)"
+  },
+  {
+   "word": "それなら",
+   "meaning": "Nếu thế thì, vậy thì"
+  },
+  {
+   "word": "夜行バス",
+   "reading": "やこうバス",
+   "meaning": "(Chuyến) xe buýt chạy đêm",
+   "hanViet": "DẠ HÀNH"
+  },
+  {
+   "word": "旅行社",
+   "reading": "りょこうしゃ",
+   "meaning": "Công ty du lịch",
+   "hanViet": "LỮ HÀNH XÃ"
+  },
+  {
+   "word": "詳しい",
+   "reading": "くわしい",
+   "meaning": "Cụ thể, chi tiết",
+   "hanViet": "TƯỜNG"
+  },
+  {
+   "word": "スキー場",
+   "reading": "スキーじょう",
+   "meaning": "Địa điểm trượt tuyết, bãi trượt tuyết",
+   "hanViet": "TRƯỜNG"
+  },
+  {
+   "word": "草津",
+   "reading": "くさつ",
+   "meaning": "Một địa điểm du lịch ở tỉnh Gunma",
+   "hanViet": "THẢO TÂN"
+  },
+  {
+   "word": "志賀高原",
+   "reading": "しがこうげん",
+   "meaning": "Một công viên quốc gia ở tỉnh Nagano",
+   "hanViet": "CHÍ HẠ CAO NGUYÊN"
+  },
+  {
+   "word": "朱",
+   "reading": "しゆ",
+   "meaning": "Đỏ, màu đỏ",
+   "hanViet": "CHU"
+  },
+  {
+   "word": "交わります",
+   "reading": "まじわります",
+   "meaning": "Giao lưu với, quan hệ với",
+   "hanViet": "GIAO"
+  },
+  {
+   "word": "ことわざ",
+   "meaning": "Ngạn ngữ, tục ngữ (proverb)"
+  },
+  {
+   "word": "仲よくします",
+   "reading": "なかよくします",
+   "meaning": "Quan hệ tốt với, chơi thân với",
+   "hanViet": "TRỌNG"
+  },
+  {
+   "word": "必要[な]",
+   "reading": "ひつよう[な]",
+   "meaning": "Cần thiết",
+   "hanViet": "TẤT YẾU"
+  }
+ ]
+}

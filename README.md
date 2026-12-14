@@ -60,6 +60,13 @@ mở thẻ (mỗi lúc một con) và bỏ dở trò đang chơi.
 Số mèo = số sprite sheet có sẵn: thêm file `Resources/Cats/cat-<tên>.png` (cùng bố cục với pack trong
 `PACK/`) rồi build lại là có thêm con mới.
 
+## Nhiều màn hình
+
+Mèo đi qua cạnh chung giữa các màn hình đặt sát nhau (Cài đặt › Hiển thị › "Đi qua các màn hình",
+mặc định bật). Ở mép dưới, mèo đi hết đáy màn này thì trượt sang đáy màn bên cạnh; ở chế độ đi khắp
+màn hình, thỉnh thoảng nó chọn đi sang màn kia ở cùng độ cao. Lúc mở app, các con được chia đều cho
+các màn. Mèo chỉ tương tác với nhau khi ở cùng một màn. Cắm/rút màn hình thì đàn mèo được dựng lại.
+
 ## Điều khiển
 
 - Rê chuột vào ô / mèo: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc

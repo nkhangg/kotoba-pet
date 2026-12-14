@@ -1,0 +1,343 @@
+{
+ "name": "N4 Minna - Bài 40",
+ "words": [
+  {
+   "word": "数えます",
+   "reading": "かぞえます",
+   "meaning": "Đếm",
+   "hanViet": "SỐ"
+  },
+  {
+   "word": "測ります、量ります",
+   "reading": "はかります",
+   "meaning": "Đo, cân",
+   "hanViet": "TRẮC LƯỢNG"
+  },
+  {
+   "word": "確かめます",
+   "reading": "たしかめます",
+   "meaning": "Xác nhận",
+   "hanViet": "XÁC"
+  },
+  {
+   "word": "[サイズが〜]合います",
+   "reading": "[サイズが〜]あいます",
+   "meaning": "Vừa, hợp [kích thước ~]",
+   "hanViet": "HỢP"
+  },
+  {
+   "word": "出発します",
+   "reading": "しゅっぱつします",
+   "meaning": "Xuất phát, khởi hành, đi",
+   "hanViet": "XUẤT PHÁT"
+  },
+  {
+   "word": "到着します",
+   "reading": "とうちゃくします",
+   "meaning": "Đến, đến nơi",
+   "hanViet": "ĐÁO TRƯỚC"
+  },
+  {
+   "word": "酔います",
+   "reading": "よいます",
+   "meaning": "Say",
+   "hanViet": "TÚY"
+  },
+  {
+   "word": "危険[な]",
+   "reading": "きけん[な]",
+   "meaning": "Nguy hiểm",
+   "hanViet": "NGUY HIỂM"
+  },
+  {
+   "word": "必要[な]",
+   "reading": "ひつよう[な]",
+   "meaning": "Cần thiết",
+   "hanViet": "TẤT YẾU"
+  },
+  {
+   "word": "宇宙",
+   "reading": "うちゅう",
+   "meaning": "Vũ trụ",
+   "hanViet": "VŨ TRỤ"
+  },
+  {
+   "word": "地球",
+   "reading": "ちきゅう",
+   "meaning": "Trái đất",
+   "hanViet": "ĐỊA CẦU"
+  },
+  {
+   "word": "忘年会",
+   "reading": "ぼうねんかい",
+   "meaning": "Tiệc tất niên",
+   "hanViet": "VONG NIÊN HỘI"
+  },
+  {
+   "word": "新年会",
+   "reading": "しんねんかい",
+   "meaning": "Tiệc tân niên",
+   "hanViet": "TÂN NIÊN HỘI"
+  },
+  {
+   "word": "二次会",
+   "reading": "にじかい",
+   "meaning": "Bữa tiệc thứ hai, \"tăng hai\"",
+   "hanViet": "NHỊ THỨ HỘI"
+  },
+  {
+   "word": "大会",
+   "reading": "たいかい",
+   "meaning": "Đại hội, cuộc thi",
+   "hanViet": "ĐẠI HỘI"
+  },
+  {
+   "word": "マラソン",
+   "meaning": "Ma ra tông"
+  },
+  {
+   "word": "コンテスト",
+   "meaning": "Cuộc thi"
+  },
+  {
+   "word": "表",
+   "reading": "おもて",
+   "meaning": "Phía trước, mặt trước",
+   "hanViet": "BIỂU"
+  },
+  {
+   "word": "裏",
+   "reading": "うら",
+   "meaning": "Phía sau, mặt sau",
+   "hanViet": "LÍ"
+  },
+  {
+   "word": "返事",
+   "reading": "へんじ",
+   "meaning": "Hồi âm, trả lời",
+   "hanViet": "PHẢN SỰ"
+  },
+  {
+   "word": "申し込み",
+   "reading": "もうしこみ",
+   "meaning": "Đăng ký",
+   "hanViet": "THÂN VÀO"
+  },
+  {
+   "word": "ほんとう",
+   "meaning": "Thật"
+  },
+  {
+   "word": "まちがい",
+   "meaning": "Sai, lỗi"
+  },
+  {
+   "word": "傷",
+   "reading": "きず",
+   "meaning": "Vết thương",
+   "hanViet": "THƯƠNG"
+  },
+  {
+   "word": "ズボン",
+   "meaning": "Cái quần"
+  },
+  {
+   "word": "長さ",
+   "reading": "ながさ",
+   "meaning": "Chiều dài",
+   "hanViet": "TRƯỜNG, TRƯỞNG"
+  },
+  {
+   "word": "重さ",
+   "reading": "おもさ",
+   "meaning": "Cân nặng, trọng lượng",
+   "hanViet": "TRỌNG, TRÙNG"
+  },
+  {
+   "word": "高さ",
+   "reading": "たかさ",
+   "meaning": "Chiều cao",
+   "hanViet": "CAO"
+  },
+  {
+   "word": "大きさ",
+   "reading": "おおきさ",
+   "meaning": "Cỡ, kích thước",
+   "hanViet": "ĐẠI"
+  },
+  {
+   "word": "[一]便",
+   "reading": "[一]びん",
+   "meaning": "Chuyến bay [-]",
+   "hanViet": "TIỆN"
+  },
+  {
+   "word": "一号",
+   "reading": "ーごう",
+   "meaning": "Số [-] (số hiệu đoàn tàu, cơn bão v.v.)",
+   "hanViet": "HIỆU"
+  },
+  {
+   "word": "一個",
+   "reading": "ーこ",
+   "meaning": "Cái, cục, viên (đơn vị đếm vật nhỏ)",
+   "hanViet": "CÁ"
+  },
+  {
+   "word": "一本",
+   "reading": "ーほん(ーぽん、ーぼん)",
+   "meaning": "- Cái (đơn vị đếm vật dài)",
+   "hanViet": "BẢN"
+  },
+  {
+   "word": "一杯",
+   "reading": "ーはい(ーぱい、ーばい)",
+   "meaning": "-Chén, - cốc",
+   "hanViet": "BÔI"
+  },
+  {
+   "word": "ーキロ",
+   "meaning": "-Ki-lô, -cân"
+  },
+  {
+   "word": "ーグラム",
+   "meaning": "-Gam"
+  },
+  {
+   "word": "ーセンチ",
+   "meaning": "-Xăng-ti-mét"
+  },
+  {
+   "word": "ーミリ",
+   "meaning": "~ Mi-li-mét"
+  },
+  {
+   "word": "〜以上",
+   "reading": "〜いじょう",
+   "meaning": "~ Trở lên, trên",
+   "hanViet": "DĨ THƯỢNG"
+  },
+  {
+   "word": "〜以下",
+   "reading": "〜いか",
+   "meaning": "Trở xuống, dưới",
+   "hanViet": "DĨ HẠ"
+  },
+  {
+   "word": "さあ",
+   "meaning": "À..,Ô... (dùng khi không rõ về điều gì đó)"
+  },
+  {
+   "word": "雪祭り",
+   "reading": "ゆきまつり",
+   "meaning": "Lễ hội tuyết (ở Sapporo)",
+   "hanViet": "TUYẾT TẾ"
+  },
+  {
+   "word": "どうでしょうか。",
+   "meaning": "Thế nào? (cách nói lịch sự của どうですか)"
+  },
+  {
+   "word": "テスト",
+   "meaning": "Bài kiểm tra, bài thi"
+  },
+  {
+   "word": "成績",
+   "reading": "せいせき",
+   "meaning": "Kết quả, thành tích",
+   "hanViet": "THÀNH TÍCH"
+  },
+  {
+   "word": "ところで",
+   "meaning": "Nhân tiện đây"
+  },
+  {
+   "word": "いらっしゃいます",
+   "meaning": "Đến (tôn kính ngữ của きます)"
+  },
+  {
+   "word": "様子",
+   "reading": "ようす",
+   "meaning": "Vẻ, tình hình",
+   "hanViet": "DẠNG TỬ"
+  },
+  {
+   "word": "事件",
+   "reading": "じけん",
+   "meaning": "Vụ án",
+   "hanViet": "SỰ KIỆN"
+  },
+  {
+   "word": "オートバイ",
+   "meaning": "Xe máy"
+  },
+  {
+   "word": "爆弾",
+   "reading": "ばくだん",
+   "meaning": "Bom",
+   "hanViet": "BỘC ĐẠN"
+  },
+  {
+   "word": "積みます",
+   "reading": "つみます",
+   "meaning": "Chuyển lên, xếp hàng lên",
+   "hanViet": "TÍCH"
+  },
+  {
+   "word": "運転手",
+   "reading": "うんてんしゅ",
+   "meaning": "Lái xe",
+   "hanViet": "VẬN CHUYỂN THỦ"
+  },
+  {
+   "word": "離れた",
+   "reading": "はなれた",
+   "meaning": "Xa cách, xa",
+   "hanViet": "LI"
+  },
+  {
+   "word": "が",
+   "meaning": "Nhưng"
+  },
+  {
+   "word": "急に",
+   "reading": "きゅうに",
+   "meaning": "Gấp, đột nhiên",
+   "hanViet": "CẤP"
+  },
+  {
+   "word": "動かします",
+   "reading": "うごかします",
+   "meaning": "Khởi động, chạy",
+   "hanViet": "ĐỘNG"
+  },
+  {
+   "word": "一生懸命",
+   "reading": "いっしょうけんめい",
+   "meaning": "Hết sức, chăm chỉ",
+   "hanViet": "NHẤT SINH HUYỀN MỆNH/MẠNG"
+  },
+  {
+   "word": "犯人",
+   "reading": "はんにん",
+   "meaning": "Thủ phạm",
+   "hanViet": "PHẠM NHÂN"
+  },
+  {
+   "word": "手に入れます",
+   "reading": "てにいれます",
+   "meaning": "Có được, lấy được, đoạt được",
+   "hanViet": "THỦ NHẬP"
+  },
+  {
+   "word": "今でも",
+   "reading": "いまでも",
+   "meaning": "Ngay cả bây giờ",
+   "hanViet": "KIM"
+  },
+  {
+   "word": "うわさします",
+   "meaning": "Đồn đại"
+  }
+ ]
+}

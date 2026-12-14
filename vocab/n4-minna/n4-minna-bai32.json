@@ -1,0 +1,309 @@
+{
+ "name": "N4 Minna - Bài 32",
+ "words": [
+  {
+   "word": "運動します",
+   "reading": "うんどうします",
+   "meaning": "Vận động, tập thể thao",
+   "hanViet": "VẬN ĐỘNG"
+  },
+  {
+   "word": "成功します",
+   "reading": "せいこうします",
+   "meaning": "Thành công",
+   "hanViet": "THÀNH CÔNG"
+  },
+  {
+   "word": "[試験に〜]失敗します",
+   "reading": "[しけんに〜]しっぱいします",
+   "meaning": "Thất bại, trượt [thi~]",
+   "hanViet": "THÍ NGHIỆM THẤT BẠI"
+  },
+  {
+   "word": "[試験に〜]合格します",
+   "reading": "[しけんに〜]ごうかくします",
+   "meaning": "Đỗ [thi~]",
+   "hanViet": "THÍ NGHIỆM HỢP CÁCH"
+  },
+  {
+   "word": "戻ります",
+   "reading": "もどります",
+   "meaning": "Quay lại, trở lại",
+   "hanViet": "LỆ"
+  },
+  {
+   "word": "[雨が〜]やみます",
+   "reading": "[あめが〜]やみます",
+   "meaning": "Tạnh, ngừng [mưa ~]",
+   "hanViet": "VŨ"
+  },
+  {
+   "word": "晴れます",
+   "reading": "はれます",
+   "meaning": "Nắng, quang đãng",
+   "hanViet": "TÌNH"
+  },
+  {
+   "word": "曇ります",
+   "reading": "くもります",
+   "meaning": "Có mây, mây mù",
+   "hanViet": "ĐÀM"
+  },
+  {
+   "word": "[風が〜]吹きます",
+   "reading": "[かぜが〜]ふきます",
+   "meaning": "Thổi [gió ~]",
+   "hanViet": "PHONG XÚY"
+  },
+  {
+   "word": "[病気が〜]治ります、直ります",
+   "reading": "[びょうきが〜]なおります",
+   "meaning": "Khỏi [bệnh]",
+   "hanViet": "BỆNH KHÍ TRỊ TRỰC"
+  },
+  {
+   "word": "[故障が〜]なおります",
+   "reading": "[こしょうが〜]なおります",
+   "meaning": "Đã được sửa [chỗ hỏng ~]",
+   "hanViet": "CỐ CHƯỚNG"
+  },
+  {
+   "word": "[熱が〜]続きます",
+   "reading": "[ねつが〜]つづきます",
+   "meaning": "Tiếp tục, tiếp diễn [sốt]",
+   "hanViet": "NHIỆT TỤC"
+  },
+  {
+   "word": "[かぜを〜]ひきます",
+   "meaning": "Bị [cảm]"
+  },
+  {
+   "word": "冷やします",
+   "reading": "ひやします",
+   "meaning": "Làm lạnh",
+   "hanViet": "LÃNH"
+  },
+  {
+   "word": "心配[な]",
+   "reading": "しんぱい[な]",
+   "meaning": "Lo lắng",
+   "hanViet": "TÂM PHỐI"
+  },
+  {
+   "word": "十分[な]",
+   "reading": "じゅうぶん[な]",
+   "meaning": "Đủ",
+   "hanViet": "THẬP PHÂN"
+  },
+  {
+   "word": "おかしい",
+   "meaning": "Có vấn đề, không bình thường, buồn cười"
+  },
+  {
+   "word": "うるさい",
+   "meaning": "Ồn ào, (âm thanh) to"
+  },
+  {
+   "word": "やけど",
+   "meaning": "Bỏng (〜をします: bị bỏng)"
+  },
+  {
+   "word": "けが",
+   "meaning": "Vết thương (〜をします: bị thương)"
+  },
+  {
+   "word": "せき",
+   "meaning": "Ho (〜がでます: bị ho)"
+  },
+  {
+   "word": "インフルエンザ",
+   "meaning": "Cúm dịch"
+  },
+  {
+   "word": "たいよう",
+   "meaning": "Mặt trời"
+  },
+  {
+   "word": "星",
+   "reading": "ほし",
+   "meaning": "Sao, ngôi sao",
+   "hanViet": "TINH"
+  },
+  {
+   "word": "風",
+   "reading": "かぜ",
+   "meaning": "Gió",
+   "hanViet": "PHONG"
+  },
+  {
+   "word": "北",
+   "reading": "きた",
+   "meaning": "Bắc",
+   "hanViet": "BẮC"
+  },
+  {
+   "word": "南",
+   "reading": "みなみ",
+   "meaning": "Nam",
+   "hanViet": "NAM"
+  },
+  {
+   "word": "西",
+   "reading": "にし",
+   "meaning": "Tây",
+   "hanViet": "TÂY"
+  },
+  {
+   "word": "東",
+   "reading": "ひがし",
+   "meaning": "Đông",
+   "hanViet": "ĐÔNG"
+  },
+  {
+   "word": "水道",
+   "reading": "すいどう",
+   "meaning": "Nước máy",
+   "hanViet": "THỦY ĐẠO"
+  },
+  {
+   "word": "エンジン",
+   "meaning": "Động cơ"
+  },
+  {
+   "word": "チーム",
+   "meaning": "Đội"
+  },
+  {
+   "word": "今夜",
+   "reading": "こんや",
+   "meaning": "Tối nay, đêm nay",
+   "hanViet": "KIM DẠ"
+  },
+  {
+   "word": "夕方",
+   "reading": "ゆうがた",
+   "meaning": "Chiều tối",
+   "hanViet": "TỊCH PHƯƠNG"
+  },
+  {
+   "word": "まえ",
+   "meaning": "Trước"
+  },
+  {
+   "word": "遅く",
+   "reading": "おそく",
+   "meaning": "Muộn, khuya",
+   "hanViet": "TRÌ"
+  },
+  {
+   "word": "こんなに",
+   "meaning": "Như thế này"
+  },
+  {
+   "word": "そんなに",
+   "meaning": "Như thế đó (về vấn đề có quan hệ với người nghe)"
+  },
+  {
+   "word": "あんなに",
+   "meaning": "Như thế kia (về vấn đề không có quan hệ với người nói và người nghe)"
+  },
+  {
+   "word": "もしかしたら",
+   "meaning": "Có thể, biết đâu là, có khả năng"
+  },
+  {
+   "word": "それはいけませんね。",
+   "meaning": "Thế thì thật không tốt."
+  },
+  {
+   "word": "オリンピック",
+   "meaning": "Olympic"
+  },
+  {
+   "word": "元気",
+   "reading": "げんき",
+   "meaning": "Khỏe, khỏe mạnh",
+   "hanViet": "NGUYÊN KHÍ"
+  },
+  {
+   "word": "胃",
+   "reading": "い",
+   "meaning": "Dạ dày",
+   "hanViet": "VỊ"
+  },
+  {
+   "word": "働きすぎ",
+   "reading": "はたらきすぎ",
+   "meaning": "Làm việc quá sức, làm việc nhiều quá",
+   "hanViet": "ĐỘNG"
+  },
+  {
+   "word": "ストレス",
+   "meaning": "Stress, căng thẳng tâm lý"
+  },
+  {
+   "word": "無理をします",
+   "reading": "むりをします",
+   "meaning": "Làm quá sức, làm quá khả năng",
+   "hanViet": "VÔ LÍ"
+  },
+  {
+   "word": "ゆっくりします",
+   "meaning": "Nghỉ ngơi, thư thái, dưỡng sức"
+  },
+  {
+   "word": "星占い",
+   "reading": "ほしうらない",
+   "meaning": "Bói sao",
+   "hanViet": "TINH CHIÊM"
+  },
+  {
+   "word": "牡牛座",
+   "reading": "おうしざ",
+   "meaning": "Chòm sao Kim Ngưu",
+   "hanViet": "NGƯU TỌA"
+  },
+  {
+   "word": "困ります",
+   "reading": "こまります",
+   "meaning": "Rắc rối, khó xử, có vấn đề",
+   "hanViet": "KHỐN"
+  },
+  {
+   "word": "宝くじ",
+   "reading": "たからくじ",
+   "meaning": "Xổ số",
+   "hanViet": "BẢO"
+  },
+  {
+   "word": "[宝くじが〜]当たります",
+   "reading": "あたります",
+   "meaning": "Trúng [xổ số]",
+   "hanViet": "BẢO ĐÁNG"
+  },
+  {
+   "word": "健康",
+   "reading": "けんこう",
+   "meaning": "Sức khỏe, khỏe mạnh, an khang",
+   "hanViet": "KIỆN KHANG"
+  },
+  {
+   "word": "恋愛",
+   "reading": "れんあい",
+   "meaning": "Tình yêu",
+   "hanViet": "LUYẾN ÁI"
+  },
+  {
+   "word": "恋人",
+   "reading": "こいびと",
+   "meaning": "Người yêu",
+   "hanViet": "LUYẾN NHÂN"
+  },
+  {
+   "word": "[お]金持ち",
+   "reading": "[お]かねもち",
+   "meaning": "Người giàu có, người có nhiều tiền",
+   "hanViet": "KIM TRÌ"
+  }
+ ]
+}

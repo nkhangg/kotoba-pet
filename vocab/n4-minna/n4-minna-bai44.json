@@ -1,0 +1,223 @@
+{
+ "name": "N4 Minna - Bài 44",
+ "words": [
+  {
+   "word": "泣きます",
+   "reading": "なきます",
+   "meaning": "Khóc",
+   "hanViet": "KHẤP"
+  },
+  {
+   "word": "笑います",
+   "reading": "わらいます",
+   "meaning": "Cười",
+   "hanViet": "TIẾU"
+  },
+  {
+   "word": "乾きます",
+   "reading": "かわきます",
+   "meaning": "Khô",
+   "hanViet": "CAN"
+  },
+  {
+   "word": "ぬれます",
+   "meaning": "Ướt"
+  },
+  {
+   "word": "滑ります",
+   "reading": "すべります",
+   "meaning": "Trượt",
+   "hanViet": "HOẠT"
+  },
+  {
+   "word": "[事故が〜]起きます",
+   "reading": "[じこが〜]おきます",
+   "meaning": "Xảy ra [tai nạn ~]",
+   "hanViet": "SỰ CỐ KHỞI"
+  },
+  {
+   "word": "調節します",
+   "reading": "ちょうせつします",
+   "meaning": "Điều tiết, điều chỉnh",
+   "hanViet": "ĐIỀU TIẾT"
+  },
+  {
+   "word": "安全[な]",
+   "reading": "あんぜん[な]",
+   "meaning": "An toàn",
+   "hanViet": "AN TOÀN"
+  },
+  {
+   "word": "丁寧[な]",
+   "reading": "ていねい[な]",
+   "meaning": "Lịch sự, cẩn thận",
+   "hanViet": "ĐINH NINH"
+  },
+  {
+   "word": "細かい",
+   "reading": "こまかい",
+   "meaning": "Chi tiết, tỉ mỉ, nhỏ",
+   "hanViet": "TẾ"
+  },
+  {
+   "word": "濃い",
+   "reading": "こい",
+   "meaning": "Nồng, đậm",
+   "hanViet": "NỒNG"
+  },
+  {
+   "word": "薄い",
+   "reading": "うすい",
+   "meaning": "Nhạt",
+   "hanViet": "BẠC"
+  },
+  {
+   "word": "空気",
+   "reading": "くうき",
+   "meaning": "Không khí",
+   "hanViet": "KHÔNG KHÍ"
+  },
+  {
+   "word": "涙",
+   "reading": "なみだ",
+   "meaning": "Nước mắt",
+   "hanViet": "LỆ"
+  },
+  {
+   "word": "和食",
+   "reading": "わしょく",
+   "meaning": "Món ăn Nhật",
+   "hanViet": "HÒA THỰC"
+  },
+  {
+   "word": "洋食",
+   "reading": "ようしょく",
+   "meaning": "Món ăn Âu Mỹ",
+   "hanViet": "DƯƠNG THỰC"
+  },
+  {
+   "word": "おかず",
+   "meaning": "Thức ăn"
+  },
+  {
+   "word": "量",
+   "reading": "りょう",
+   "meaning": "Lượng",
+   "hanViet": "LƯỢNG"
+  },
+  {
+   "word": "一倍",
+   "reading": "ーばい",
+   "meaning": "- Lân",
+   "hanViet": "BỘI"
+  },
+  {
+   "word": "半分",
+   "reading": "はんぶん",
+   "meaning": "Một nửa",
+   "hanViet": "BÁN PHÂN"
+  },
+  {
+   "word": "シングル",
+   "meaning": "Phòng đơn (1 giường)"
+  },
+  {
+   "word": "ツイン",
+   "meaning": "Phòng đôi (2 giường)"
+  },
+  {
+   "word": "たんす",
+   "meaning": "Tủ đựng quần áo"
+  },
+  {
+   "word": "洗濯物",
+   "reading": "せんたくもの",
+   "meaning": "Quần áo giặt",
+   "hanViet": "TIỂN TRẠC VẬT"
+  },
+  {
+   "word": "理由",
+   "reading": "りゆう",
+   "meaning": "Lý do",
+   "hanViet": "LÍ DO"
+  },
+  {
+   "word": "どうなさいますか。",
+   "meaning": "Anh/chị định như thế nào?"
+  },
+  {
+   "word": "カット",
+   "meaning": "Cắt tóc"
+  },
+  {
+   "word": "シャンプー",
+   "meaning": "Gội đầu"
+  },
+  {
+   "word": "どういうふうになさいますか。",
+   "meaning": "Anh/chị định ~ như thế nào?"
+  },
+  {
+   "word": "ショート",
+   "meaning": "Kiểu ngắn"
+  },
+  {
+   "word": "〜みたいにしてください。",
+   "meaning": "Hãy cắt như ~."
+  },
+  {
+   "word": "これでよろしいでしょうか。",
+   "meaning": "Thế này đã được chưa ạ?"
+  },
+  {
+   "word": "[どうも]お疲れ様でした。",
+   "reading": "[どうも]おつかれさまでした。",
+   "meaning": "Cám ơn anh/chị.",
+   "hanViet": "BÌ DẠNG"
+  },
+  {
+   "word": "嫌がります",
+   "reading": "いやがります",
+   "meaning": "Không thích, tỏ thái độ không thích",
+   "hanViet": "HIỀM"
+  },
+  {
+   "word": "また",
+   "meaning": "Thêm nữa"
+  },
+  {
+   "word": "順序",
+   "reading": "じゅんじょ",
+   "meaning": "Thứ tự",
+   "hanViet": "THUẬN TỰ"
+  },
+  {
+   "word": "表現",
+   "reading": "ひょうげん",
+   "meaning": "Cách nói, cách diễn đạt",
+   "hanViet": "BIỂU HIỆN"
+  },
+  {
+   "word": "例えば",
+   "reading": "たとえば",
+   "meaning": "Ví dụ",
+   "hanViet": "LẸ"
+  },
+  {
+   "word": "別れます",
+   "reading": "わかれます",
+   "meaning": "Chia tay, từ biệt",
+   "hanViet": "BIỆT"
+  },
+  {
+   "word": "これら",
+   "meaning": "Những cái này"
+  },
+  {
+   "word": "縁起が悪い",
+   "reading": "えんぎがわるい",
+   "meaning": "Không may, không lành",
+   "hanViet": "DUYÊN KHỚI ÁC"
+  }
+ ]
+}

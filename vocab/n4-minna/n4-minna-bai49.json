@@ -1,0 +1,249 @@
+{
+ "name": "N4 Minna - Bài 49",
+ "words": [
+  {
+   "word": "[会社に〜]勤めます",
+   "reading": "[かいしゃに〜]つとめます",
+   "meaning": "Làm việc ở [công ty]",
+   "hanViet": "HỘI XÃ CẦN"
+  },
+  {
+   "word": "休みます",
+   "reading": "やすみます",
+   "meaning": "Nghỉ",
+   "hanViet": "HƯU"
+  },
+  {
+   "word": "[いすに〜]掛けます",
+   "reading": "[いすに〜]かけます",
+   "meaning": "Ngồi [ghế]",
+   "hanViet": "QUẢI"
+  },
+  {
+   "word": "過ごします",
+   "reading": "すごします",
+   "meaning": "Tiêu thời gian, trải qua",
+   "hanViet": "QUA, QUÁ"
+  },
+  {
+   "word": "[銀行に〜]寄ります",
+   "reading": "[ぎんこうに〜]よります",
+   "meaning": "Ghé qua [ngân hàng]",
+   "hanViet": "NGÂN HÀNG KÍ"
+  },
+  {
+   "word": "いらっしゃいます",
+   "meaning": "Ở, có, đi, đến (tôn kính ngữ của います、いきます và きます)"
+  },
+  {
+   "word": "召し上がります",
+   "reading": "めしあがります",
+   "meaning": "Ăn, uống (tôn kính ngữ của たべます và のみます)",
+   "hanViet": "TRIỆU THƯỢNG"
+  },
+  {
+   "word": "おっしゃいます",
+   "meaning": "Nói (tôn kính ngữ của いいます)"
+  },
+  {
+   "word": "なさいます",
+   "meaning": "Làm (tôn kính ngữ của します)"
+  },
+  {
+   "word": "ご覧になります",
+   "reading": "ごらんになります",
+   "meaning": "Xem, nhìn (tôn kính ngữ của みます)",
+   "hanViet": "LÃM"
+  },
+  {
+   "word": "ご存じです",
+   "reading": "ごぞんじです",
+   "meaning": "Biết (tôn kính ngữ của しっています)",
+   "hanViet": "TÔN"
+  },
+  {
+   "word": "あいさつ",
+   "meaning": "Chào hỏi (〜をします: chào hỏi)"
+  },
+  {
+   "word": "灰皿",
+   "reading": "はいざら",
+   "meaning": "Cái gạt tàn",
+   "hanViet": "HÔI MÃNH"
+  },
+  {
+   "word": "旅館",
+   "reading": "りょかん",
+   "meaning": "Khách sạn kiểu Nhật",
+   "hanViet": "LỮ QUÁN"
+  },
+  {
+   "word": "会場",
+   "reading": "かいじょう",
+   "meaning": "Hội trường, địa điểm tổ chức",
+   "hanViet": "HỘI TRƯỜNG"
+  },
+  {
+   "word": "バス停",
+   "reading": "バスてい",
+   "meaning": "Bến xe buýt, điểm lên xuống xe buýt",
+   "hanViet": "ĐÌNH"
+  },
+  {
+   "word": "貿易",
+   "reading": "ぼうえき",
+   "meaning": "Thương mại quốc tế, mậu dịch",
+   "hanViet": "MẬU DỊCH"
+  },
+  {
+   "word": "〜様",
+   "reading": "〜さま",
+   "meaning": "Ngài ~, ông ~, bà ~ (tôn kính ngữ của 〜さん)",
+   "hanViet": "DẠNG"
+  },
+  {
+   "word": "帰りに",
+   "reading": "かえりに",
+   "meaning": "Trên đường về",
+   "hanViet": "QUY"
+  },
+  {
+   "word": "たまに",
+   "meaning": "Thỉnh thoảng (tần suất nhỏ hơn ときどき)"
+  },
+  {
+   "word": "ちっとも",
+   "meaning": "Chẳng ~ tí nào, không hề"
+  },
+  {
+   "word": "遠慮なく",
+   "reading": "えんりょなく",
+   "meaning": "Không giữ ý, không làm khách, đừng ngại ngùng",
+   "hanViet": "VIỄN LỰ"
+  },
+  {
+   "word": "一年一組",
+   "reading": "ーねんーくみ",
+   "meaning": "Lớp -, năm thứ -",
+   "hanViet": "NIÊN TỔ"
+  },
+  {
+   "word": "では",
+   "meaning": "Thế thì, vậy thì (thể lịch sự của じゃ)"
+  },
+  {
+   "word": "[熱を〜]出します",
+   "reading": "[ねつ]だします",
+   "meaning": "Bị [sốt]",
+   "hanViet": "NHIỆT XUẤT"
+  },
+  {
+   "word": "よろしくお伝えください。",
+   "reading": "よろしくおつたえください",
+   "meaning": "Cho tôi gởi lời hỏi thăm./hãy nhắn lại với ~.",
+   "hanViet": "TRUYỀN, TRUYỆN"
+  },
+  {
+   "word": "失礼いたします。",
+   "reading": "しつれいいたします",
+   "meaning": "Xin phép anh/chị (khiêm nhường ngữ của しつれいします)",
+   "hanViet": "THẤT LỄ"
+  },
+  {
+   "word": "ひまわり小学校",
+   "reading": "ひまわりしょうがっこう",
+   "meaning": "Tên một trường tiểu học (giả tưởng)",
+   "hanViet": "TIỂU HỌC HIỆU"
+  },
+  {
+   "word": "講師",
+   "reading": "こうし",
+   "meaning": "Giảng viên, giáo viên",
+   "hanViet": "GIẢNG SƯ"
+  },
+  {
+   "word": "多くの〜",
+   "reading": "おおくの〜",
+   "meaning": "Nhiều ~",
+   "hanViet": "ĐA"
+  },
+  {
+   "word": "作品",
+   "reading": "さくひん",
+   "meaning": "Tác phẩm",
+   "hanViet": "TÁC PHẨM"
+  },
+  {
+   "word": "受賞します",
+   "reading": "じゅしょうします",
+   "meaning": "Nhận giải thưởng, được giải thưởng",
+   "hanViet": "THỤ THƯỞNG"
+  },
+  {
+   "word": "世界的に",
+   "reading": "せかいてきに",
+   "meaning": "Tầm cỡ thế giới, mang tính thế giới",
+   "hanViet": "THẾ GIỚI ĐÍCH"
+  },
+  {
+   "word": "作家",
+   "reading": "さっか",
+   "meaning": "Nhà văn",
+   "hanViet": "TÁC GIA"
+  },
+  {
+   "word": "〜でいらっしゃいます",
+   "meaning": "Là ~ (tôn kính ngữ của です)"
+  },
+  {
+   "word": "長男",
+   "reading": "ちょうなん",
+   "meaning": "Trưởng nam",
+   "hanViet": "TRƯỞNG NAM"
+  },
+  {
+   "word": "障害",
+   "reading": "しょうがい",
+   "meaning": "Khuyết tật, tàn tật",
+   "hanViet": "CHƯỚNG HẠI"
+  },
+  {
+   "word": "おもちです",
+   "meaning": "Có (cách nói tôn kính ngữ của もっています)"
+  },
+  {
+   "word": "作曲",
+   "reading": "さっきょく",
+   "meaning": "Sáng tác nhạc",
+   "hanViet": "TÁC KHÚC"
+  },
+  {
+   "word": "活動",
+   "reading": "かつどう",
+   "meaning": "Hoạt động",
+   "hanViet": "HOẠT ĐỘNG"
+  },
+  {
+   "word": "それでは",
+   "meaning": "Bây giờ thì, đến đây"
+  },
+  {
+   "word": "大江健三郎",
+   "reading": "おおえけんざぶろう",
+   "meaning": "Một nhà văn người Nhật (1935-)",
+   "hanViet": "ĐẠI GIANG KIỆN TAM LANG"
+  },
+  {
+   "word": "東京大学",
+   "reading": "とうきょうだいがく",
+   "meaning": "Đại học Tokyo",
+   "hanViet": "ĐÔNG KINH ĐẠI HỌC"
+  },
+  {
+   "word": "ノーベル文学賞",
+   "reading": "ノーベルぶんがくしょう",
+   "meaning": "Giải thưởng Nobel văn học",
+   "hanViet": "VĂN HỌC THƯỞNG"
+  }
+ ]
+}

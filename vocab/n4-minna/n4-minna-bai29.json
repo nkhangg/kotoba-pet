@@ -1,0 +1,273 @@
+{
+ "name": "N4 Minna - Bài 29",
+ "words": [
+  {
+   "word": "[ドアが〜]開きます",
+   "reading": "[ドアが〜]あきます",
+   "meaning": "Mở [cửa ~]",
+   "hanViet": "KHAI"
+  },
+  {
+   "word": "[ドアが〜]閉まります",
+   "reading": "[ドアが〜]しまります",
+   "meaning": "Đóng [cửa ~]",
+   "hanViet": "BẾ"
+  },
+  {
+   "word": "[電気が〜]つきます",
+   "reading": "[でんきが〜]つきます",
+   "meaning": "Sáng [điện ~]",
+   "hanViet": "ĐIỆN KHÍ"
+  },
+  {
+   "word": "[電気が〜]消えます",
+   "reading": "[でんきが〜]きえます",
+   "meaning": "Tắt [điện ~]",
+   "hanViet": "ĐIỆN KHÍ TIÊU"
+  },
+  {
+   "word": "[道が〜]込みます",
+   "reading": "[みちが〜]こみます",
+   "meaning": "Đông, tắc [đường ~]",
+   "hanViet": "ĐẠO VÀO"
+  },
+  {
+   "word": "[道が〜]すきます",
+   "reading": "[みちが〜]すきます",
+   "meaning": "Vắng, thoáng [đường ~]",
+   "hanViet": "ĐẠO"
+  },
+  {
+   "word": "[いすが〜]壊れます",
+   "reading": "[いすが〜]こわれます",
+   "meaning": "Hỏng [cái ghế bị ~]",
+   "hanViet": "HOẠI"
+  },
+  {
+   "word": "[コップが〜]割れます",
+   "reading": "[コップが〜]われます",
+   "meaning": "Vỡ [cái cốc bị ~]",
+   "hanViet": "CÁT"
+  },
+  {
+   "word": "[木が〜]折れます",
+   "reading": "[きが〜]おれます",
+   "meaning": "Gãy [cái cây bị ~]",
+   "hanViet": "MỘC CHIẾT"
+  },
+  {
+   "word": "[紙が〜]破れます",
+   "reading": "[かみが〜]やぶれます",
+   "meaning": "Rách [tờ giấy bị ~]",
+   "hanViet": "CHỈ PHÁ"
+  },
+  {
+   "word": "[服が〜]汚れます",
+   "reading": "[ふくが〜]よごれます",
+   "meaning": "Bẩn [quần áo bị ~]",
+   "hanViet": "PHỤC Ô"
+  },
+  {
+   "word": "[ポケットが〜]付きます",
+   "reading": "[ポケットが〜]つきます",
+   "meaning": "Có, có gắn, có kèm theo [túi]",
+   "hanViet": "PHỤ"
+  },
+  {
+   "word": "[ボタンが〜]外れます",
+   "reading": "[ボタンが〜]はずれます",
+   "meaning": "Tuột, bung [cái cúc bị ~]",
+   "hanViet": "NGOẠI"
+  },
+  {
+   "word": "[エレベーターが〜]止まります",
+   "reading": "[エレベーターが〜]とまります",
+   "meaning": "Dừng [thang máy ~]",
+   "hanViet": "CHỈ"
+  },
+  {
+   "word": "まちがえます",
+   "meaning": "Nhầm, sai"
+  },
+  {
+   "word": "落とします",
+   "reading": "おとします",
+   "meaning": "Đánh rơi",
+   "hanViet": "LẠC"
+  },
+  {
+   "word": "[かぎが〜]掛かります",
+   "reading": "[かぎが〜]かかります",
+   "meaning": "Khóa [chìa khóa ~]",
+   "hanViet": "QUẢI"
+  },
+  {
+   "word": "[お]皿",
+   "reading": "[お]さら",
+   "meaning": "Cái đĩa",
+   "hanViet": "MÃNH"
+  },
+  {
+   "word": "[お]ちゃわん",
+   "meaning": "Cái bát"
+  },
+  {
+   "word": "コップ",
+   "meaning": "Cái cốc"
+  },
+  {
+   "word": "ガラス",
+   "meaning": "Thủy tinh (glass)"
+  },
+  {
+   "word": "袋",
+   "reading": "ふくろ",
+   "meaning": "Cái túi",
+   "hanViet": "ĐẠI"
+  },
+  {
+   "word": "財布",
+   "reading": "さいふ",
+   "meaning": "Cái ví",
+   "hanViet": "TÀI BỐ"
+  },
+  {
+   "word": "枝",
+   "reading": "えだ",
+   "meaning": "Cành cây",
+   "hanViet": "CHI"
+  },
+  {
+   "word": "駅員",
+   "reading": "えきいん",
+   "meaning": "Nhân viên nhà ga",
+   "hanViet": "DỊCH VIÊN"
+  },
+  {
+   "word": "この辺",
+   "reading": "このへん",
+   "meaning": "Xung quanh đây, gần đây",
+   "hanViet": "BIÊN"
+  },
+  {
+   "word": "〜辺",
+   "reading": "〜へん",
+   "meaning": "Xung quanh ~, chỗ ~",
+   "hanViet": "BIÊN"
+  },
+  {
+   "word": "このぐらい",
+   "meaning": "Khoảng ngần này, cỡ khoảng như thế này"
+  },
+  {
+   "word": "お先にどうぞ。",
+   "reading": "おさきにどうぞ。",
+   "meaning": "Xin mời anh/chị đi trước.",
+   "hanViet": "TIÊN"
+  },
+  {
+   "word": "[ああ、]よかった。",
+   "meaning": "Ồ, may quá."
+  },
+  {
+   "word": "今の電車",
+   "reading": "いまのでんしゃ",
+   "meaning": "Đoàn tàu vừa rồi",
+   "hanViet": "KIM ĐIỆN XA"
+  },
+  {
+   "word": "忘れ物",
+   "reading": "わすれもの",
+   "meaning": "Vật để quên",
+   "hanViet": "VONG VẬT"
+  },
+  {
+   "word": "〜側",
+   "reading": "〜がわ",
+   "meaning": "Phía ~, bên ~",
+   "hanViet": "TRẮC"
+  },
+  {
+   "word": "ポケット",
+   "meaning": "Túi áo, túi quần (pocket)"
+  },
+  {
+   "word": "覚えていません。",
+   "reading": "おぼえていません",
+   "meaning": "Tôi không nhớ.",
+   "hanViet": "GIÁC"
+  },
+  {
+   "word": "網棚",
+   "reading": "あみだな",
+   "meaning": "Giá lưới, giá hành lý (trên tàu)",
+   "hanViet": "VÕNG BẰNG"
+  },
+  {
+   "word": "確か",
+   "reading": "たしか",
+   "meaning": "Nếu không lầm thì",
+   "hanViet": "XÁC"
+  },
+  {
+   "word": "四ツ谷",
+   "reading": "よつや",
+   "meaning": "Tên một nhà ga ở Tokyo",
+   "hanViet": "TỨ CỐC"
+  },
+  {
+   "word": "地震",
+   "reading": "じしん",
+   "meaning": "Động đất",
+   "hanViet": "ĐỊA CHẤN"
+  },
+  {
+   "word": "壁",
+   "reading": "かべ",
+   "meaning": "Bức tường",
+   "hanViet": "BÍCH"
+  },
+  {
+   "word": "針",
+   "reading": "はり",
+   "meaning": "Kim đồng hồ",
+   "hanViet": "CHÂM"
+  },
+  {
+   "word": "指します",
+   "reading": "さします",
+   "meaning": "Chỉ",
+   "hanViet": "CHỈ"
+  },
+  {
+   "word": "駅前",
+   "reading": "えきまえ",
+   "meaning": "Khu vực trước nhà ga",
+   "hanViet": "DỊCH TIỀN"
+  },
+  {
+   "word": "倒れます",
+   "reading": "たおれます",
+   "meaning": "Đổ",
+   "hanViet": "ĐẢO"
+  },
+  {
+   "word": "西",
+   "reading": "にし",
+   "meaning": "Tây, phía tây",
+   "hanViet": "TÂY"
+  },
+  {
+   "word": "方",
+   "reading": "ほう",
+   "meaning": "Hướng, phương hướng",
+   "hanViet": "PHƯƠNG"
+  },
+  {
+   "word": "三宮",
+   "reading": "さんのみや",
+   "meaning": "Tên một địa điểm ở Kobe",
+   "hanViet": "TAM CUNG"
+  }
+ ]
+}

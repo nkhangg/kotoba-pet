@@ -1,0 +1,10226 @@
+[
+ {
+  "no": 1,
+  "kana": "みます",
+  "kanji": "見ます、診ます",
+  "hanViet": "KIẾN CHẨN",
+  "meaning": "Xem, khám bệnh",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 2,
+  "kana": "さがします",
+  "kanji": "探します、捜します",
+  "hanViet": "THÁM SƯU",
+  "meaning": "Tìm, tìm kiếm",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 3,
+  "kana": "おくれます[じかんに〜]",
+  "kanji": "遅れます[時間に〜]",
+  "hanViet": "TRÌ THỜI GIAN",
+  "meaning": "Chậm, muộn [cuộc hẹn,v.v.]",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 4,
+  "kana": "やります",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Làm",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 5,
+  "kana": "さんかします[パーティーに〜]",
+  "kanji": "参加します",
+  "hanViet": "THAM GIA",
+  "meaning": "Tham gia, dự [buổi tiệc]",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 6,
+  "kana": "もうしこみます",
+  "kanji": "申し込みます",
+  "hanViet": "THÂN VÀO",
+  "meaning": "Đăng ký",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 7,
+  "kana": "つごうがいい",
+  "kanji": "都合がいい",
+  "hanViet": "ĐÔ HỢP",
+  "meaning": "Có thời gian, thuận tiện",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 8,
+  "kana": "つごうがわるい",
+  "kanji": "都合が悪い",
+  "hanViet": "ĐÔ HỢP ÁC",
+  "meaning": "Không có thời gian, bận, không thuận tiện",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 9,
+  "kana": "きぶんがいい",
+  "kanji": "気分がいい",
+  "hanViet": "KHÍ PHẦN",
+  "meaning": "Cảm thấy tốt, cảm thấy khỏe",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 10,
+  "kana": "きぶんがわるい",
+  "kanji": "気分が悪い",
+  "hanViet": "KHÍ PHÂN ÁC",
+  "meaning": "Cảm thấy không tốt, cảm thấy mệt",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 11,
+  "kana": "しんぶんしゃ",
+  "kanji": "新聞社",
+  "hanViet": "TÂN VĂN XÃ",
+  "meaning": "Công ty phát hành báo, tòa soạn báo",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 12,
+  "kana": "じゅうどう",
+  "kanji": "柔道",
+  "hanViet": "NHU ĐẠO",
+  "meaning": "Judo (nhu đạo)",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 13,
+  "kana": "うんどうかい",
+  "kanji": "運動会",
+  "hanViet": "VẬN ĐỘNG HỘI",
+  "meaning": "Hội thi thể thao",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 14,
+  "kana": "ばしょ",
+  "kanji": "場所",
+  "hanViet": "TRƯỜNG SỞ",
+  "meaning": "Địa điểm",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 15,
+  "kana": "ボランティア",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tình nguyện viên",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 16,
+  "kana": "〜べん",
+  "kanji": "〜弁",
+  "hanViet": "BIỆN",
+  "meaning": "Tiếng ~, giọng ~",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 17,
+  "kana": "こんど",
+  "kanji": "今度",
+  "hanViet": "KIM ĐỘ",
+  "meaning": "Lần tới",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 18,
+  "kana": "ずいぶん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Khá, tương đối",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 19,
+  "kana": "ちょくせつ",
+  "kanji": "直接",
+  "hanViet": "TRỰC TIẾP",
+  "meaning": "Trực tiếp",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 20,
+  "kana": "いつでも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Lúc nào cũng",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 21,
+  "kana": "どこでも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ở đâu cũng",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 22,
+  "kana": "だれでも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ai cũng",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 23,
+  "kana": "なんでも",
+  "kanji": "何でも",
+  "hanViet": "HÀ",
+  "meaning": "Cái gì cũng",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 24,
+  "kana": "こんな〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "~ Như thế này",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 25,
+  "kana": "そんな〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "~ Như thế đó (gần người nghe)",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 26,
+  "kana": "あんな〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "~ Như thế kia (xa cả người nói và người nghe)",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 27,
+  "kana": "こどものひ",
+  "kanji": "こどもの日",
+  "hanViet": "NHẬT",
+  "meaning": "Ngày trẻ em",
+  "lesson": 26,
+  "page": 1
+ },
+ {
+  "no": 28,
+  "kana": "[にもつが〜]かたづきます",
+  "kanji": "片付きます[荷物が〜]",
+  "hanViet": "PHIẾN PHỤ HÀ VẬT",
+  "meaning": "Được dọn dẹp ngăn nắp, gọn gàng [đồ đạc ~]",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 29,
+  "kana": "ごみ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Rác",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 30,
+  "kana": "だします",
+  "kanji": "出します[ごみを〜]",
+  "hanViet": "XUẤT",
+  "meaning": "Đổ, để [rác]",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 31,
+  "kana": "もえます",
+  "kanji": "燃えます[ごみが〜]",
+  "hanViet": "NHIÊN",
+  "meaning": "Cháy được [rác ~]",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 32,
+  "kana": "げっ・すい・きん",
+  "kanji": "月・水・金",
+  "hanViet": "NGUYỆT THỦY KIM",
+  "meaning": "Thứ hai, thứ tư, thứ sáu",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 33,
+  "kana": "おきば",
+  "kanji": "置き場",
+  "hanViet": "TRÍ TRƯỜNG",
+  "meaning": "Nơi để",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 34,
+  "kana": "よこ",
+  "kanji": "横",
+  "hanViet": "HOÀNH",
+  "meaning": "Bên cạnh",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 35,
+  "kana": "びん",
+  "kanji": "瓶",
+  "hanViet": "BÌNH",
+  "meaning": "Cái chai",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 36,
+  "kana": "かん",
+  "kanji": "缶",
+  "hanViet": "PHỮU",
+  "meaning": "Cái lon, hộp kim loại",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 37,
+  "kana": "[お]ゆ",
+  "kanji": "[お]湯",
+  "hanViet": "THANG",
+  "meaning": "Nước nóng",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 38,
+  "kana": "ガス",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ga",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 39,
+  "kana": "〜がいしゃ",
+  "kanji": "〜会社",
+  "hanViet": "HỘI XÃ",
+  "meaning": "Công ty ~",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 40,
+  "kana": "れんらくします",
+  "kanji": "連絡します",
+  "hanViet": "LIÊN LẠC",
+  "meaning": "Liên lạc",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 41,
+  "kana": "こまったなあ。",
+  "kanji": "困ったなあ",
+  "hanViet": "KHỐN",
+  "meaning": "Làm thế nào đây!/ căng quá nhỉ!/ gay quá!",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 42,
+  "kana": "でんしメール",
+  "kanji": "電子メール",
+  "hanViet": "ĐIỆN TỬ",
+  "meaning": "Thư điện tử, e-mail",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 43,
+  "kana": "うちゅう",
+  "kanji": "宇宙",
+  "hanViet": "VŨ TRỤ",
+  "meaning": "Vũ trụ",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 44,
+  "kana": "こわい",
+  "kanji": "怖い",
+  "hanViet": "BỐ",
+  "meaning": "Sợ",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 45,
+  "kana": "うちゅうせん",
+  "kanji": "宇宙船",
+  "hanViet": "VŨ TRỤ THUYỀN",
+  "meaning": "Tàu vũ trụ",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 46,
+  "kana": "べつの",
+  "kanji": "別の",
+  "hanViet": "BIỆT",
+  "meaning": "Khác",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 47,
+  "kana": "うちゅうひこうし",
+  "kanji": "宇宙飛行士",
+  "hanViet": "VŨ TRỤ PHI HÀNH SĨ",
+  "meaning": "Nhà du hành vũ trụ",
+  "lesson": 26,
+  "page": 2
+ },
+ {
+  "no": 48,
+  "kana": "かいます",
+  "kanji": "飼います",
+  "hanViet": "TỰ",
+  "meaning": "Nuôi (động vật)",
+  "lesson": 27,
+  "page": 2
+ },
+ {
+  "no": 49,
+  "kana": "たてます",
+  "kanji": "建てます",
+  "hanViet": "KIẾN",
+  "meaning": "Xây, xây dựng",
+  "lesson": 27,
+  "page": 2
+ },
+ {
+  "no": 50,
+  "kana": "[みちを〜]はしります",
+  "kanji": "[道を〜]走ります",
+  "hanViet": "ĐẠO TẨU",
+  "meaning": "Chạy [trên đường]",
+  "lesson": 27,
+  "page": 2
+ },
+ {
+  "no": 51,
+  "kana": "[やすみを〜]とります",
+  "kanji": "[休みを〜]取ります",
+  "hanViet": "HƯU THỦ",
+  "meaning": "Xin [nghỉ]",
+  "lesson": 27,
+  "page": 2
+ },
+ {
+  "no": 52,
+  "kana": "[やまが〜]みえます",
+  "kanji": "[山が〜]見えます",
+  "hanViet": "SƠN KIẾN",
+  "meaning": "Nhìn thấy, có thể nhìn thấy [núi]",
+  "lesson": 27,
+  "page": 2
+ },
+ {
+  "no": 53,
+  "kana": "[おとが〜]きこえます",
+  "kanji": "[音が〜]聞こえます",
+  "hanViet": "ÂM VĂN",
+  "meaning": "Nghe thấy, có thể nghe thấy [âm thanh]",
+  "lesson": 27,
+  "page": 2
+ },
+ {
+  "no": 54,
+  "kana": "[くうこうが〜]できます",
+  "kanji": "[空港が〜]",
+  "hanViet": "KHÔNG CẢNG",
+  "meaning": "Được xây dựng lên, hoàn thành [sân bay]",
+  "lesson": 27,
+  "page": 2
+ },
+ {
+  "no": 55,
+  "kana": "[きょうしつを〜]ひらきます",
+  "kanji": "[教室を〜]開きます",
+  "hanViet": "GIÁO THẤT KHAI",
+  "meaning": "Mở [lớp học]",
+  "lesson": 27,
+  "page": 2
+ },
+ {
+  "no": 56,
+  "kana": "ペット",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Động vật cảnh (pet)",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 57,
+  "kana": "とり",
+  "kanji": "鳥",
+  "hanViet": "ĐIỂU",
+  "meaning": "Chim",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 58,
+  "kana": "こえ",
+  "kanji": "声",
+  "hanViet": "THANH",
+  "meaning": "Tiếng nói, giọng nói",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 59,
+  "kana": "なみ",
+  "kanji": "波",
+  "hanViet": "BA",
+  "meaning": "Sóng",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 60,
+  "kana": "はなび",
+  "kanji": "花火",
+  "hanViet": "HOA HỎA",
+  "meaning": "Pháo hoa",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 61,
+  "kana": "けしき",
+  "kanji": "景色",
+  "hanViet": "CẢNH SẮC",
+  "meaning": "Phong cảnh",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 62,
+  "kana": "ひるま",
+  "kanji": "昼間",
+  "hanViet": "TRÚ GIAN",
+  "meaning": "Thời gian ban ngày",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 63,
+  "kana": "むかし",
+  "kanji": "昔",
+  "hanViet": "TÍCH",
+  "meaning": "Ngày xưa, trước đây",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 64,
+  "kana": "どうぐ",
+  "kanji": "道具",
+  "hanViet": "ĐẠO CỰ",
+  "meaning": "Dụng cụ, công cụ",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 65,
+  "kana": "じどうはんばいき",
+  "kanji": "自動販売機",
+  "hanViet": "TỰ ĐỘNG PHÁN MẠI CƠ",
+  "meaning": "Máy bán tự động",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 66,
+  "kana": "つうしんはんばい",
+  "kanji": "通信販売",
+  "hanViet": "THÔNG TÍN PHÁN MẠI",
+  "meaning": "Thương mại viễn thông (mua bán hàng qua các phương tiện truyền thông)",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 67,
+  "kana": "クリーニング",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Giặt ủi",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 68,
+  "kana": "マンション",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nhà chung cư",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 69,
+  "kana": "だいどころ",
+  "kanji": "台所",
+  "hanViet": "ĐÀI SỞ",
+  "meaning": "Bếp",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 70,
+  "kana": "〜きょうしつ",
+  "kanji": "〜教室",
+  "hanViet": "GIÁO THẤT",
+  "meaning": "Lớp học ~",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 71,
+  "kana": "パーティールーム",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Phòng tiệc",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 72,
+  "kana": "〜しか",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chỉ ~ (dùng với thể phủ định)",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 73,
+  "kana": "ほかの",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Khác",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 74,
+  "kana": "はっきり",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Rõ, rõ ràng",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 75,
+  "kana": "ほとんど",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hầu hết, hầu như",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 76,
+  "kana": "かんさいくうこう",
+  "kanji": "関西空港",
+  "hanViet": "QUAN TÂY KHÔNG CẢNG",
+  "meaning": "Sân bay (quốc tế) Kansai",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 77,
+  "kana": "あきはばら",
+  "kanji": "秋葉原",
+  "hanViet": "THU DIỆP NGUYÊN",
+  "meaning": "Tên một khu phố bán đồ điện tử nổi tiếng ở Tokyo",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 78,
+  "kana": "いず",
+  "kanji": "伊豆",
+  "hanViet": "ĐẬU",
+  "meaning": "Một bán đảo thuộc tỉnh Shizuoka",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 79,
+  "kana": "にちようだいく",
+  "kanji": "日曜大工",
+  "hanViet": "NHẬT DIỆU ĐẠI CÔNG",
+  "meaning": "Làm thợ mộc chủ nhật",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 80,
+  "kana": "ほんだな",
+  "kanji": "本棚",
+  "hanViet": "BẢN BẰNG",
+  "meaning": "Giá sách",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 81,
+  "kana": "ゆめ",
+  "kanji": "夢",
+  "hanViet": "MỘNG",
+  "meaning": "Giấc mơ, ước mơ (~をします: mơ, mơ ước)",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 82,
+  "kana": "いつか",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Một ngày nào đó, một lúc nào đó",
+  "lesson": 27,
+  "page": 3
+ },
+ {
+  "no": 83,
+  "kana": "いえ",
+  "kanji": "家",
+  "hanViet": "GIA",
+  "meaning": "Nhà",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 84,
+  "kana": "すばらしい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tuyệt vời",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 85,
+  "kana": "こどもたち",
+  "kanji": "子どもたち",
+  "hanViet": "TỬ",
+  "meaning": "Trẻ em, trẻ con, con cái",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 86,
+  "kana": "だいすき[な]",
+  "kanji": "大好き[な]",
+  "hanViet": "ĐẠI HẢO",
+  "meaning": "Rất thích",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 87,
+  "kana": "まんが",
+  "kanji": "漫画",
+  "hanViet": "MẠN HỌA",
+  "meaning": "Truyện tranh",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 88,
+  "kana": "しゅじんこう",
+  "kanji": "主人公",
+  "hanViet": "CHỦ NHÂN CÔNG",
+  "meaning": "Nhân vật chính",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 89,
+  "kana": "かたち",
+  "kanji": "形",
+  "hanViet": "HÌNH",
+  "meaning": "Hình, dạng",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 90,
+  "kana": "ロボット",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Người máy, Rô-bốt",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 91,
+  "kana": "ふしぎ[な]",
+  "kanji": "不思議[な]",
+  "hanViet": "BẤT TƯ NGHỊ",
+  "meaning": "Bí ẩn, kỳ thú",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 92,
+  "kana": "ポケット",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Túi áo, túi quần (Pocket)",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 93,
+  "kana": "たとえば",
+  "kanji": "例えば",
+  "hanViet": "LỆ",
+  "meaning": "Ví dụ (như)",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 94,
+  "kana": "つけます",
+  "kanji": "付けます",
+  "hanViet": "PHỤ",
+  "meaning": "Lắp, ghép thêm",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 95,
+  "kana": "じゆうに",
+  "kanji": "自由に",
+  "hanViet": "TỰ DO",
+  "meaning": "Tự do, tùy thích",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 96,
+  "kana": "そら",
+  "kanji": "空",
+  "hanViet": "KHÔNG",
+  "meaning": "Bầu trời",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 97,
+  "kana": "とびます",
+  "kanji": "飛びます",
+  "hanViet": "PHI",
+  "meaning": "Bay",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 98,
+  "kana": "じぶん",
+  "kanji": "自分",
+  "hanViet": "TỰ PHÂN",
+  "meaning": "Bản thân, mình",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 99,
+  "kana": "しょうらい",
+  "kanji": "将来",
+  "hanViet": "TƯỚNG LAI",
+  "meaning": "Tương lai",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 100,
+  "kana": "ドラえもん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tên một nhân vật trong phim hoạt hình (Doremon)",
+  "lesson": 27,
+  "page": 4
+ },
+ {
+  "no": 101,
+  "kana": "[パンが〜]うれます",
+  "kanji": "[パンが〜]売れます",
+  "hanViet": "MẠI",
+  "meaning": "Bán chạy, được bán [bánh mì ~]",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 102,
+  "kana": "おどります",
+  "kanji": "踊ります",
+  "hanViet": "DŨNG",
+  "meaning": "Nhảy, khiêu vũ",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 103,
+  "kana": "かみます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nhai",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 104,
+  "kana": "えらびます",
+  "kanji": "選びます",
+  "hanViet": "TUYỂN",
+  "meaning": "Chọn",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 105,
+  "kana": "ちがいます",
+  "kanji": "違います",
+  "hanViet": "VI",
+  "meaning": "Khác",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 106,
+  "kana": "[だいがくに〜]かよいます",
+  "kanji": "[大学に〜]通います",
+  "hanViet": "ĐẠI HỌC THÔNG",
+  "meaning": "Đi đi về về [trường đại học]",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 107,
+  "kana": "メモします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ghi chép",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 108,
+  "kana": "まじめ[な]",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nghiêm túc, nghiêm chỉnh",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 109,
+  "kana": "ねっしん[な]",
+  "kanji": "熱心[な]",
+  "hanViet": "NHIỆT TÂM",
+  "meaning": "Nhiệt tâm, nhiệt tình, hết lòng",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 110,
+  "kana": "やさしい",
+  "kanji": "優しい",
+  "hanViet": "ƯU",
+  "meaning": "Tình cảm, hiền lành",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 111,
+  "kana": "えらい",
+  "kanji": "偉い",
+  "hanViet": "VĨ",
+  "meaning": "Vĩ đại, đáng kính, đáng khâm phục",
+  "lesson": 28,
+  "page": 4
+ },
+ {
+  "no": 112,
+  "kana": "ちょうどいい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Vừa đủ, vừa đúng",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 113,
+  "kana": "しゅうかん",
+  "kanji": "習慣",
+  "hanViet": "TẬP QUÁN",
+  "meaning": "Tập quán",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 114,
+  "kana": "けいけん",
+  "kanji": "経験",
+  "hanViet": "KINH NGHIỆM",
+  "meaning": "Kinh nghiệm",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 115,
+  "kana": "ちから",
+  "kanji": "力",
+  "hanViet": "LỰC",
+  "meaning": "Sức lực, năng lực",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 116,
+  "kana": "[がくせいに]にんきがあります",
+  "kanji": "[がくせいに]人気があります",
+  "hanViet": "NHÂN KHÍ",
+  "meaning": "Sự hâm mộ, được [sinh viên] hâm mộ",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 117,
+  "kana": "かたち",
+  "kanji": "形",
+  "hanViet": "HÌNH",
+  "meaning": "Hình, hình dáng",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 118,
+  "kana": "いろ",
+  "kanji": "色",
+  "hanViet": "SẮC",
+  "meaning": "Màu",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 119,
+  "kana": "あじ",
+  "kanji": "味",
+  "hanViet": "VỊ",
+  "meaning": "Vị",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 120,
+  "kana": "ガム",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Kẹo cao su",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 121,
+  "kana": "しなもの",
+  "kanji": "品物",
+  "hanViet": "PHẨM VẬT",
+  "meaning": "Hàng hóa, mặt hàng",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 122,
+  "kana": "ねだん",
+  "kanji": "値段",
+  "hanViet": "TRỊ ĐOẠN",
+  "meaning": "Giá",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 123,
+  "kana": "きゅうりょう",
+  "kanji": "給料",
+  "hanViet": "CẤP LIỆU",
+  "meaning": "Lương",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 124,
+  "kana": "ボーナス",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thưởng",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 125,
+  "kana": "ばんぐみ",
+  "kanji": "番組",
+  "hanViet": "PHIÊN TỔ",
+  "meaning": "Chương trình (phát thanh, truyền hình)",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 126,
+  "kana": "ドラマ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Kịch, phim truyền hình",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 127,
+  "kana": "しょうせつ",
+  "kanji": "小説",
+  "hanViet": "TIỂU THUYẾT",
+  "meaning": "Tiểu thuyết",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 128,
+  "kana": "しょうせつか",
+  "kanji": "小説家",
+  "hanViet": "TIỂU THUYẾT GIA",
+  "meaning": "Tiểu thuyết gia, nhà văn",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 129,
+  "kana": "かしゅ",
+  "kanji": "歌手",
+  "hanViet": "CA THỦ",
+  "meaning": "Ca sĩ",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 130,
+  "kana": "かんりにん",
+  "kanji": "管理人",
+  "hanViet": "QUẢN LÍ NHÂN",
+  "meaning": "Người quản lý",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 131,
+  "kana": "むすこ",
+  "kanji": "息子",
+  "hanViet": "TỨC TỬ",
+  "meaning": "Con trai (dùng cho mình)",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 132,
+  "kana": "むすこさん",
+  "kanji": "息子さん",
+  "hanViet": "TỨC TỬ",
+  "meaning": "Con trai (dùng cho người khác)",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 133,
+  "kana": "むすめ",
+  "kanji": "娘",
+  "hanViet": "NƯƠNG",
+  "meaning": "Con gái (dùng cho mình)",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 134,
+  "kana": "むすめさん",
+  "kanji": "娘さん",
+  "hanViet": "NƯƠNG",
+  "meaning": "Con gái (dùng cho người khác)",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 135,
+  "kana": "じぶん",
+  "kanji": "自分",
+  "hanViet": "TỰ PHÂN",
+  "meaning": "Bản thân, mình",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 136,
+  "kana": "しょうらい",
+  "kanji": "将来",
+  "hanViet": "TƯỚNG LAI",
+  "meaning": "Tương lai",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 137,
+  "kana": "しばらく",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Một khoảng thời gian ngắn, một lúc, một lát",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 138,
+  "kana": "たいてい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thường, thông thường",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 139,
+  "kana": "それに",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thêm nữa là, thêm vào đó là",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 140,
+  "kana": "それで",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế thì, thế nên",
+  "lesson": 28,
+  "page": 5
+ },
+ {
+  "no": 141,
+  "kana": "[ちょっと]おねがいがあるんですが。",
+  "kanji": "[ちょっと]お願いがあるんですが。",
+  "hanViet": "NGUYỆN",
+  "meaning": "Tôi có (chút) việc muốn nhờ anh/ chị.",
+  "lesson": 28,
+  "page": 6
+ },
+ {
+  "no": 142,
+  "kana": "ホームステイ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Homestay",
+  "lesson": 28,
+  "page": 6
+ },
+ {
+  "no": 143,
+  "kana": "おしゃべりします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nói chuyện, tán chuyện",
+  "lesson": 28,
+  "page": 6
+ },
+ {
+  "no": 144,
+  "kana": "おしらせ",
+  "kanji": "お知らせ",
+  "hanViet": "TRI",
+  "meaning": "Thông báo",
+  "lesson": 28,
+  "page": 6
+ },
+ {
+  "no": 145,
+  "kana": "ひにち",
+  "kanji": "日にち",
+  "hanViet": "NHẬT",
+  "meaning": "Ngày",
+  "lesson": 28,
+  "page": 6
+ },
+ {
+  "no": 146,
+  "kana": "ど",
+  "kanji": "土",
+  "hanViet": "THỔ",
+  "meaning": "Thứ bảy",
+  "lesson": 28,
+  "page": 6
+ },
+ {
+  "no": 147,
+  "kana": "たいいくかん",
+  "kanji": "体育館",
+  "hanViet": "THỂ DỤC QUÁN",
+  "meaning": "Nhà tập, nhà thi đấu thể thao",
+  "lesson": 28,
+  "page": 6
+ },
+ {
+  "no": 148,
+  "kana": "むりょう",
+  "kanji": "無料",
+  "hanViet": "VÔ LIỆU",
+  "meaning": "Miễn phí",
+  "lesson": 28,
+  "page": 6
+ },
+ {
+  "no": 149,
+  "kana": "[ドアが〜]あきます",
+  "kanji": "[ドアが〜]開きます",
+  "hanViet": "KHAI",
+  "meaning": "Mở [cửa ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 150,
+  "kana": "[ドアが〜]しまります",
+  "kanji": "[ドアが〜]閉まります",
+  "hanViet": "BẾ",
+  "meaning": "Đóng [cửa ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 151,
+  "kana": "[でんきが〜]つきます",
+  "kanji": "[電気が〜]",
+  "hanViet": "ĐIỆN KHÍ",
+  "meaning": "Sáng [điện ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 152,
+  "kana": "[でんきが〜]きえます",
+  "kanji": "[電気が〜]消えます",
+  "hanViet": "ĐIỆN KHÍ TIÊU",
+  "meaning": "Tắt [điện ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 153,
+  "kana": "[みちが〜]こみます",
+  "kanji": "[道が〜]込みます",
+  "hanViet": "ĐẠO VÀO",
+  "meaning": "Đông, tắc [đường ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 154,
+  "kana": "[みちが〜]すきます",
+  "kanji": "[道が〜]",
+  "hanViet": "ĐẠO",
+  "meaning": "Vắng, thoáng [đường ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 155,
+  "kana": "[いすが〜]こわれます",
+  "kanji": "[いすが〜]壊れます",
+  "hanViet": "HOẠI",
+  "meaning": "Hỏng [cái ghế bị ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 156,
+  "kana": "[コップが〜]われます",
+  "kanji": "[コップが〜]割れます",
+  "hanViet": "CÁT",
+  "meaning": "Vỡ [cái cốc bị ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 157,
+  "kana": "[きが〜]おれます",
+  "kanji": "[木が〜]折れます",
+  "hanViet": "MỘC CHIẾT",
+  "meaning": "Gãy [cái cây bị ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 158,
+  "kana": "[かみが〜]やぶれます",
+  "kanji": "[紙が〜]破れます",
+  "hanViet": "CHỈ PHÁ",
+  "meaning": "Rách [tờ giấy bị ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 159,
+  "kana": "[ふくが〜]よごれます",
+  "kanji": "[服が〜]汚れます",
+  "hanViet": "PHỤC Ô",
+  "meaning": "Bẩn [quần áo bị ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 160,
+  "kana": "[ポケットが〜]つきます",
+  "kanji": "[ポケットが〜]付きます",
+  "hanViet": "PHỤ",
+  "meaning": "Có, có gắn, có kèm theo [túi]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 161,
+  "kana": "[ボタンが〜]はずれます",
+  "kanji": "[ボタンが〜]外れます",
+  "hanViet": "NGOẠI",
+  "meaning": "Tuột, bung [cái cúc bị ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 162,
+  "kana": "[エレベーターが〜]とまります",
+  "kanji": "[エレベーターが〜]止まります",
+  "hanViet": "CHỈ",
+  "meaning": "Dừng [thang máy ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 163,
+  "kana": "まちがえます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nhầm, sai",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 164,
+  "kana": "おとします",
+  "kanji": "落とします",
+  "hanViet": "LẠC",
+  "meaning": "Đánh rơi",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 165,
+  "kana": "[かぎが〜]かかります",
+  "kanji": "[かぎが〜]掛かります",
+  "hanViet": "QUẢI",
+  "meaning": "Khóa [chìa khóa ~]",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 166,
+  "kana": "[お]さら",
+  "kanji": "[お]皿",
+  "hanViet": "MÃNH",
+  "meaning": "Cái đĩa",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 167,
+  "kana": "[お]ちゃわん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái bát",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 168,
+  "kana": "コップ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái cốc",
+  "lesson": 29,
+  "page": 6
+ },
+ {
+  "no": 169,
+  "kana": "ガラス",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thủy tinh (glass)",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 170,
+  "kana": "ふくろ",
+  "kanji": "袋",
+  "hanViet": "ĐẠI",
+  "meaning": "Cái túi",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 171,
+  "kana": "さいふ",
+  "kanji": "財布",
+  "hanViet": "TÀI BỐ",
+  "meaning": "Cái ví",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 172,
+  "kana": "えだ",
+  "kanji": "枝",
+  "hanViet": "CHI",
+  "meaning": "Cành cây",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 173,
+  "kana": "えきいん",
+  "kanji": "駅員",
+  "hanViet": "DỊCH VIÊN",
+  "meaning": "Nhân viên nhà ga",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 174,
+  "kana": "このへん",
+  "kanji": "この辺",
+  "hanViet": "BIÊN",
+  "meaning": "Xung quanh đây, gần đây",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 175,
+  "kana": "〜へん",
+  "kanji": "〜辺",
+  "hanViet": "BIÊN",
+  "meaning": "Xung quanh ~, chỗ ~",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 176,
+  "kana": "このぐらい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Khoảng ngần này, cỡ khoảng như thế này",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 177,
+  "kana": "おさきにどうぞ。",
+  "kanji": "お先にどうぞ。",
+  "hanViet": "TIÊN",
+  "meaning": "Xin mời anh/chị đi trước.",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 178,
+  "kana": "[ああ、]よかった。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ồ, may quá.",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 179,
+  "kana": "いまのでんしゃ",
+  "kanji": "今の電車",
+  "hanViet": "KIM ĐIỆN XA",
+  "meaning": "Đoàn tàu vừa rồi",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 180,
+  "kana": "わすれもの",
+  "kanji": "忘れ物",
+  "hanViet": "VONG VẬT",
+  "meaning": "Vật để quên",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 181,
+  "kana": "〜がわ",
+  "kanji": "〜側",
+  "hanViet": "TRẮC",
+  "meaning": "Phía ~, bên ~",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 182,
+  "kana": "ポケット",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Túi áo, túi quần (pocket)",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 183,
+  "kana": "おぼえていません",
+  "kanji": "覚えていません。",
+  "hanViet": "GIÁC",
+  "meaning": "Tôi không nhớ.",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 184,
+  "kana": "あみだな",
+  "kanji": "網棚",
+  "hanViet": "VÕNG BẰNG",
+  "meaning": "Giá lưới, giá hành lý (trên tàu)",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 185,
+  "kana": "たしか",
+  "kanji": "確か",
+  "hanViet": "XÁC",
+  "meaning": "Nếu không lầm thì",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 186,
+  "kana": "よつや",
+  "kanji": "四ツ谷",
+  "hanViet": "TỨ CỐC",
+  "meaning": "Tên một nhà ga ở Tokyo",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 187,
+  "kana": "じしん",
+  "kanji": "地震",
+  "hanViet": "ĐỊA CHẤN",
+  "meaning": "Động đất",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 188,
+  "kana": "かべ",
+  "kanji": "壁",
+  "hanViet": "BÍCH",
+  "meaning": "Bức tường",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 189,
+  "kana": "はり",
+  "kanji": "針",
+  "hanViet": "CHÂM",
+  "meaning": "Kim đồng hồ",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 190,
+  "kana": "さします",
+  "kanji": "指します",
+  "hanViet": "CHỈ",
+  "meaning": "Chỉ",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 191,
+  "kana": "えきまえ",
+  "kanji": "駅前",
+  "hanViet": "DỊCH TIỀN",
+  "meaning": "Khu vực trước nhà ga",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 192,
+  "kana": "たおれます",
+  "kanji": "倒れます",
+  "hanViet": "ĐẢO",
+  "meaning": "Đổ",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 193,
+  "kana": "にし",
+  "kanji": "西",
+  "hanViet": "TÂY",
+  "meaning": "Tây, phía tây",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 194,
+  "kana": "ほう",
+  "kanji": "方",
+  "hanViet": "PHƯƠNG",
+  "meaning": "Hướng, phương hướng",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 195,
+  "kana": "さんのみや",
+  "kanji": "三宮",
+  "hanViet": "TAM CUNG",
+  "meaning": "Tên một địa điểm ở Kobe",
+  "lesson": 29,
+  "page": 7
+ },
+ {
+  "no": 196,
+  "kana": "はります",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Dán, dán lên",
+  "lesson": 30,
+  "page": 7
+ },
+ {
+  "no": 197,
+  "kana": "かけます",
+  "kanji": "掛けます",
+  "hanViet": "QUẢI",
+  "meaning": "Treo",
+  "lesson": 30,
+  "page": 7
+ },
+ {
+  "no": 198,
+  "kana": "かざります",
+  "kanji": "飾ります",
+  "hanViet": "SỨC",
+  "meaning": "Trang trí",
+  "lesson": 30,
+  "page": 7
+ },
+ {
+  "no": 199,
+  "kana": "ならべます",
+  "kanji": "並べます",
+  "hanViet": "TỊNH",
+  "meaning": "Xếp thành hàng",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 200,
+  "kana": "うえます",
+  "kanji": "植えます",
+  "hanViet": "THỰC",
+  "meaning": "Trồng (cây)",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 201,
+  "kana": "もどします",
+  "kanji": "戻します",
+  "hanViet": "LỆ",
+  "meaning": "Đưa về, trả về, để lại vị trí ban đầu",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 202,
+  "kana": "まとめます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nhóm lại, tóm tắt",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 203,
+  "kana": "かたづけます",
+  "kanji": "片づけます",
+  "hanViet": "PHIẾN",
+  "meaning": "Dọn dẹp, sắp xếp",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 204,
+  "kana": "しまいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cất vào, để vào",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 205,
+  "kana": "きめます",
+  "kanji": "決めます",
+  "hanViet": "QUYẾT",
+  "meaning": "Quyết định",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 206,
+  "kana": "しらせます",
+  "kanji": "知らせます",
+  "hanViet": "TRI",
+  "meaning": "Thông báo, báo",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 207,
+  "kana": "そうだんします",
+  "kanji": "相談します",
+  "hanViet": "TƯƠNG ĐÀM",
+  "meaning": "Trao đổi, bàn bạc, tư vấn",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 208,
+  "kana": "よしゅうします",
+  "kanji": "予習します",
+  "hanViet": "DỰ TẬP",
+  "meaning": "Chuẩn bị bài mới",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 209,
+  "kana": "ふくしゅうします",
+  "kanji": "復習します",
+  "hanViet": "PHỤC TẬP",
+  "meaning": "Ôn bài cũ",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 210,
+  "kana": "そのままにします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Để nguyên như thế",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 211,
+  "kana": "おこさん",
+  "kanji": "お子さん",
+  "hanViet": "TỬ",
+  "meaning": "Con (dùng đối với người khác)",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 212,
+  "kana": "じゅぎょう",
+  "kanji": "授業",
+  "hanViet": "THỤ NGHIỆP",
+  "meaning": "Giờ học",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 213,
+  "kana": "こうぎ",
+  "kanji": "講義",
+  "hanViet": "GIẢNG NGHĨA",
+  "meaning": "Bài giảng",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 214,
+  "kana": "ミーティング",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cuộc họp",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 215,
+  "kana": "よてい",
+  "kanji": "予定",
+  "hanViet": "DỰ ĐỊNH",
+  "meaning": "Kế hoạch, dự định",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 216,
+  "kana": "おしらせ",
+  "kanji": "お知らせ",
+  "hanViet": "TRI",
+  "meaning": "Bản thông báo",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 217,
+  "kana": "あんないしょ",
+  "kanji": "案内書",
+  "hanViet": "ÁN NỘI THƯ",
+  "meaning": "Sách/tài liệu hướng dẫn",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 218,
+  "kana": "カレンダー",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Lịch, tờ lịch",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 219,
+  "kana": "ポスター",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tờ pa-nô, áp phích, tờ quảng cáo",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 220,
+  "kana": "ごみばこ",
+  "kanji": "ごみ箱",
+  "hanViet": "TƯƠNG",
+  "meaning": "Thùng rác",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 221,
+  "kana": "にんぎょう",
+  "kanji": "人形",
+  "hanViet": "NHÂN HÌNH",
+  "meaning": "Con búp bê, con rối",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 222,
+  "kana": "かびん",
+  "kanji": "花瓶",
+  "hanViet": "HOA BÌNH",
+  "meaning": "Lọ hoa",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 223,
+  "kana": "かがみ",
+  "kanji": "鏡",
+  "hanViet": "KÍNH",
+  "meaning": "Cái gương",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 224,
+  "kana": "ひきだし",
+  "kanji": "引き出し",
+  "hanViet": "DẪN XUẤT",
+  "meaning": "Ngăn kéo",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 225,
+  "kana": "げんかん",
+  "kanji": "玄関",
+  "hanViet": "HUYỀN QUAN",
+  "meaning": "Cửa vào",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 226,
+  "kana": "ろうか",
+  "kanji": "廊下",
+  "hanViet": "LANG HẠ",
+  "meaning": "Hành lang",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 227,
+  "kana": "かべ",
+  "kanji": "壁",
+  "hanViet": "BÍCH",
+  "meaning": "Bức tường",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 228,
+  "kana": "いけ",
+  "kanji": "池",
+  "hanViet": "TRÌ",
+  "meaning": "Cái ao",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 229,
+  "kana": "こうばん",
+  "kanji": "交番",
+  "hanViet": "GIAO PHIÊN",
+  "meaning": "Trạm/bốt cảnh sát",
+  "lesson": 30,
+  "page": 8
+ },
+ {
+  "no": 230,
+  "kana": "もとのところ",
+  "kanji": "元の所",
+  "hanViet": "NGUYÊN SỞ",
+  "meaning": "Địa điểm ban đầu, địa điểm gốc",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 231,
+  "kana": "まわり",
+  "kanji": "周り",
+  "hanViet": "CHU",
+  "meaning": "Xung quanh",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 232,
+  "kana": "まんなか",
+  "kanji": "真ん中",
+  "hanViet": "CHÂN TRUNG",
+  "meaning": "Giữa, trung tâm",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 233,
+  "kana": "すみ",
+  "kanji": "隅",
+  "hanViet": "NGUNG",
+  "meaning": "Góc",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 234,
+  "kana": "まだ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chưa",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 235,
+  "kana": "〜ほど",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Khoảng ~, chừng ~",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 236,
+  "kana": "よていひょう",
+  "kanji": "予定表",
+  "hanViet": "DỰ ĐỊNH BIỂU",
+  "meaning": "Lịch, thời khóa biểu",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 237,
+  "kana": "ごくろうさま",
+  "kanji": "ご苦労さま。",
+  "hanViet": "KHỔ LAO",
+  "meaning": "Anh/chị đã làm việc vất vả./cám ơn anh/chị. (câu nói dùng để bày tỏ sự cám ơn hoặc thông cảm với sự vất vả khi ai đó làm xong một việc gì)",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 238,
+  "kana": "きぼう",
+  "kanji": "希望",
+  "hanViet": "HI VỌNG",
+  "meaning": "Hi vọng, nguyện vọng",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 239,
+  "kana": "なにかごきぼうがありますか",
+  "kanji": "なにかご希望がありますか。",
+  "hanViet": "HI VỌNG",
+  "meaning": "Anh/chị có nguyện vọng gì không?/ anh/chị có yêu cầu gì không?",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 240,
+  "kana": "ミュージカル",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ca kịch",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 241,
+  "kana": "それはいいですね。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Điều đó được đấy nhỉ./ Hay quá nhỉ",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 242,
+  "kana": "ブロードウェイ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Broadway",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 243,
+  "kana": "まるい",
+  "kanji": "丸い",
+  "hanViet": "HOÀN",
+  "meaning": "Tròn",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 244,
+  "kana": "つき",
+  "kanji": "月",
+  "hanViet": "NGUYẾT",
+  "meaning": "Mặt trăng, trăng",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 245,
+  "kana": "ある〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Có ~, một ~",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 246,
+  "kana": "ちきゅう",
+  "kanji": "地球",
+  "hanViet": "ĐỊA CẦU",
+  "meaning": "Trái đất",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 247,
+  "kana": "うれしい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Vui",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 248,
+  "kana": "いや[な]",
+  "kanji": "嫌[な]",
+  "hanViet": "HIỀM",
+  "meaning": "Chán, ghét, không chấp nhận được",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 249,
+  "kana": "すると",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Sau đó, tiếp đó, rồi, khi ~như vậy thì",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 250,
+  "kana": "めがさめます",
+  "kanji": "目が覚めます",
+  "hanViet": "MỤC GIÁC",
+  "meaning": "Tỉnh giấc, mở mắt",
+  "lesson": 30,
+  "page": 9
+ },
+ {
+  "no": 251,
+  "kana": "[しきが〜]はじまります",
+  "kanji": "[式が〜]始まります",
+  "hanViet": "THỨC THỦY",
+  "meaning": "Bắt đầu [buổi lễ ~]",
+  "lesson": 31,
+  "page": 9
+ },
+ {
+  "no": 252,
+  "kana": "つづけます",
+  "kanji": "続けます",
+  "hanViet": "TỤC",
+  "meaning": "Tiếp tục",
+  "lesson": 31,
+  "page": 9
+ },
+ {
+  "no": 253,
+  "kana": "みつけます",
+  "kanji": "見つけます",
+  "hanViet": "KIẾN",
+  "meaning": "Tìm, tìm thấy",
+  "lesson": 31,
+  "page": 9
+ },
+ {
+  "no": 254,
+  "kana": "[しけんを〜]うけます",
+  "kanji": "[試験を〜]受けます",
+  "hanViet": "THÍ NGHIỆM THỤ",
+  "meaning": "Thi [kỳ thi]",
+  "lesson": 31,
+  "page": 9
+ },
+ {
+  "no": 255,
+  "kana": "[だいがくに〜]にゆうがくします",
+  "kanji": "[大学に〜]入学します",
+  "hanViet": "ĐẠI HỌC NHẬP HỌC",
+  "meaning": "Nhập học, vào [(trường) đại học]",
+  "lesson": 31,
+  "page": 9
+ },
+ {
+  "no": 256,
+  "kana": "[だいがくを〜]そつぎょうします",
+  "kanji": "[大学を〜]卒業します",
+  "hanViet": "ĐẠI HỌC TỐT NGHIỆP",
+  "meaning": "Tốt nghiệp [(trường) đại học]",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 257,
+  "kana": "[かいぎに〜]しゅっせきします",
+  "kanji": "[会議に〜]出席します",
+  "hanViet": "HỘI NGHỊ XUẤT TỊCH",
+  "meaning": "Tham dự, tham gia [cuộc họp]",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 258,
+  "kana": "きゅうけいします",
+  "kanji": "休憩します",
+  "hanViet": "HƯU KHẾ",
+  "meaning": "Nghỉ, giải lao",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 259,
+  "kana": "れんきゅう",
+  "kanji": "連休",
+  "hanViet": "LIÊN HƯU",
+  "meaning": "Ngày nghỉ liền nhau",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 260,
+  "kana": "さくぶん",
+  "kanji": "作文",
+  "hanViet": "TÁC VĂN",
+  "meaning": "Bài văn",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 261,
+  "kana": "てんらんかい",
+  "kanji": "展覧会",
+  "hanViet": "TRIẾN LÃM HỘI",
+  "meaning": "Triển lãm",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 262,
+  "kana": "けっこんしき",
+  "kanji": "結婚式",
+  "hanViet": "KẾT HÔN THỨC",
+  "meaning": "Lễ cưới, đám cưới",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 263,
+  "kana": "[お]そうしき",
+  "kanji": "[お]葬式",
+  "hanViet": "TÁNG THỨC",
+  "meaning": "Lễ tang, đám tang",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 264,
+  "kana": "しき",
+  "kanji": "式",
+  "hanViet": "THỨC",
+  "meaning": "Lễ, đám",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 265,
+  "kana": "ほんしゃ",
+  "kanji": "本社",
+  "hanViet": "BẢN XÃ",
+  "meaning": "Trụ sở chính",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 266,
+  "kana": "してん",
+  "kanji": "支店",
+  "hanViet": "CHI ĐIẾM",
+  "meaning": "Chi nhánh",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 267,
+  "kana": "きょうかい",
+  "kanji": "教会",
+  "hanViet": "GIÁO HỘI",
+  "meaning": "Nhà thờ",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 268,
+  "kana": "だいがくいん",
+  "kanji": "大学院",
+  "hanViet": "ĐẠI HỌC VIỆN",
+  "meaning": "Cao học, sở giáo dục trên đại học",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 269,
+  "kana": "どうぶつえん",
+  "kanji": "動物園",
+  "hanViet": "ĐỘNG VẬT VIÊN",
+  "meaning": "Vườn thú, vườn bách thú",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 270,
+  "kana": "おんせん",
+  "kanji": "温泉",
+  "hanViet": "ÔN TUYỀN",
+  "meaning": "Suối nước nóng",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 271,
+  "kana": "おきゃく[さん]",
+  "kanji": "お客[さん]",
+  "hanViet": "KHÁCH",
+  "meaning": "Khách hàng",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 272,
+  "kana": "だれか",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ai đó",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 273,
+  "kana": "〜のほう",
+  "kanji": "〜の方",
+  "hanViet": "PHƯƠNG",
+  "meaning": "Phía ~ hướng ~",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 274,
+  "kana": "ずっと",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Suốt, liền",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 275,
+  "kana": "ピカソ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Pablo Picasso, danh họa người Tây Ban Nha (1881-1973)",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 276,
+  "kana": "うえのこうえん",
+  "kanji": "上野公園",
+  "hanViet": "THƯỢNG DÃ CÔNG VIÊN",
+  "meaning": "Công viên Ueno (ở Tokyo)",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 277,
+  "kana": "のこります",
+  "kanji": "残ります",
+  "hanViet": "TÀN",
+  "meaning": "Ở lại",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 278,
+  "kana": "つきに",
+  "kanji": "月に",
+  "hanViet": "NGUYẾT",
+  "meaning": "Một tháng",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 279,
+  "kana": "ふつうの",
+  "kanji": "普通の",
+  "hanViet": "PHỔ THÔNG",
+  "meaning": "Thường, thông thường",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 280,
+  "kana": "インターネット",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Internet",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 281,
+  "kana": "むら",
+  "kanji": "村",
+  "hanViet": "THÔN",
+  "meaning": "Làng",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 282,
+  "kana": "えいがかん",
+  "kanji": "映画館",
+  "hanViet": "ÁNH HỌA QUÁN",
+  "meaning": "Rạp chiếu phim",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 283,
+  "kana": "いや[な]",
+  "kanji": "嫌[な]",
+  "hanViet": "HIỀM",
+  "meaning": "Chán, ghét, không chấp nhận được",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 284,
+  "kana": "とじます",
+  "kanji": "閉じます",
+  "hanViet": "BẾ",
+  "meaning": "Đóng, nhắm",
+  "lesson": 31,
+  "page": 10
+ },
+ {
+  "no": 285,
+  "kana": "とかい",
+  "kanji": "都会",
+  "hanViet": "ĐÔ HỘI",
+  "meaning": "Thành phố, nơi đô hội",
+  "lesson": 31,
+  "page": 11
+ },
+ {
+  "no": 286,
+  "kana": "じゆうに",
+  "kanji": "自由に",
+  "hanViet": "TỰ DO",
+  "meaning": "Tự do",
+  "lesson": 31,
+  "page": 11
+ },
+ {
+  "no": 287,
+  "kana": "せかいじゅう",
+  "kanji": "世界中",
+  "hanViet": "THÊ GIỚI TRUNG",
+  "meaning": "Khắp thế giới",
+  "lesson": 31,
+  "page": 11
+ },
+ {
+  "no": 288,
+  "kana": "あつまります",
+  "kanji": "集まります",
+  "hanViet": "TẬP",
+  "meaning": "Tập trung",
+  "lesson": 31,
+  "page": 11
+ },
+ {
+  "no": 289,
+  "kana": "うつくしい",
+  "kanji": "美しい",
+  "hanViet": "MĨ",
+  "meaning": "Đẹp",
+  "lesson": 31,
+  "page": 11
+ },
+ {
+  "no": 290,
+  "kana": "しぜん",
+  "kanji": "自然",
+  "hanViet": "TỰ NHIÊN",
+  "meaning": "Tự nhiên, thiên nhiên",
+  "lesson": 31,
+  "page": 11
+ },
+ {
+  "no": 291,
+  "kana": "すばらしさ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tuyệt vời",
+  "lesson": 31,
+  "page": 11
+ },
+ {
+  "no": 292,
+  "kana": "きがつきます",
+  "kanji": "気がつきます",
+  "hanViet": "KHÍ",
+  "meaning": "Để ý, nhận ra",
+  "lesson": 31,
+  "page": 11
+ },
+ {
+  "no": 293,
+  "kana": "うんどうします",
+  "kanji": "運動します",
+  "hanViet": "VẬN ĐỘNG",
+  "meaning": "Vận động, tập thể thao",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 294,
+  "kana": "せいこうします",
+  "kanji": "成功します",
+  "hanViet": "THÀNH CÔNG",
+  "meaning": "Thành công",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 295,
+  "kana": "[しけんに〜]しっぱいします",
+  "kanji": "[試験に〜]失敗します",
+  "hanViet": "THÍ NGHIỆM THẤT BẠI",
+  "meaning": "Thất bại, trượt [thi~]",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 296,
+  "kana": "[しけんに〜]ごうかくします",
+  "kanji": "[試験に〜]合格します",
+  "hanViet": "THÍ NGHIỆM HỢP CÁCH",
+  "meaning": "Đỗ [thi~]",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 297,
+  "kana": "もどります",
+  "kanji": "戻ります",
+  "hanViet": "LỆ",
+  "meaning": "Quay lại, trở lại",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 298,
+  "kana": "[あめが〜]やみます",
+  "kanji": "[雨が〜]",
+  "hanViet": "VŨ",
+  "meaning": "Tạnh, ngừng [mưa ~]",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 299,
+  "kana": "はれます",
+  "kanji": "晴れます",
+  "hanViet": "TÌNH",
+  "meaning": "Nắng, quang đãng",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 300,
+  "kana": "くもります",
+  "kanji": "曇ります",
+  "hanViet": "ĐÀM",
+  "meaning": "Có mây, mây mù",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 301,
+  "kana": "[かぜが〜]ふきます",
+  "kanji": "[風が〜]吹きます",
+  "hanViet": "PHONG XÚY",
+  "meaning": "Thổi [gió ~]",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 302,
+  "kana": "[びょうきが〜]なおります",
+  "kanji": "[病気が〜]治ります、直ります",
+  "hanViet": "BỆNH KHÍ TRỊ TRỰC",
+  "meaning": "Khỏi [bệnh]",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 303,
+  "kana": "[こしょうが〜]なおります",
+  "kanji": "[故障が〜]",
+  "hanViet": "CỐ CHƯỚNG",
+  "meaning": "Đã được sửa [chỗ hỏng ~]",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 304,
+  "kana": "[ねつが〜]つづきます",
+  "kanji": "[熱が〜]続きます",
+  "hanViet": "NHIỆT TỤC",
+  "meaning": "Tiếp tục, tiếp diễn [sốt]",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 305,
+  "kana": "[かぜを〜]ひきます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bị [cảm]",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 306,
+  "kana": "ひやします",
+  "kanji": "冷やします",
+  "hanViet": "LÃNH",
+  "meaning": "Làm lạnh",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 307,
+  "kana": "しんぱい[な]",
+  "kanji": "心配[な]",
+  "hanViet": "TÂM PHỐI",
+  "meaning": "Lo lắng",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 308,
+  "kana": "じゅうぶん[な]",
+  "kanji": "十分[な]",
+  "hanViet": "THẬP PHÂN",
+  "meaning": "Đủ",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 309,
+  "kana": "おかしい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Có vấn đề, không bình thường, buồn cười",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 310,
+  "kana": "うるさい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ồn ào, (âm thanh) to",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 311,
+  "kana": "やけど",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bỏng (〜をします: bị bỏng)",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 312,
+  "kana": "けが",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Vết thương (〜をします: bị thương)",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 313,
+  "kana": "せき",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ho (〜がでます: bị ho)",
+  "lesson": 32,
+  "page": 11
+ },
+ {
+  "no": 314,
+  "kana": "インフルエンザ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cúm dịch",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 315,
+  "kana": "たいよう",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Mặt trời",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 316,
+  "kana": "ほし",
+  "kanji": "星",
+  "hanViet": "TINH",
+  "meaning": "Sao, ngôi sao",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 317,
+  "kana": "かぜ",
+  "kanji": "風",
+  "hanViet": "PHONG",
+  "meaning": "Gió",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 318,
+  "kana": "きた",
+  "kanji": "北",
+  "hanViet": "BẮC",
+  "meaning": "Bắc",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 319,
+  "kana": "みなみ",
+  "kanji": "南",
+  "hanViet": "NAM",
+  "meaning": "Nam",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 320,
+  "kana": "にし",
+  "kanji": "西",
+  "hanViet": "TÂY",
+  "meaning": "Tây",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 321,
+  "kana": "ひがし",
+  "kanji": "東",
+  "hanViet": "ĐÔNG",
+  "meaning": "Đông",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 322,
+  "kana": "すいどう",
+  "kanji": "水道",
+  "hanViet": "THỦY ĐẠO",
+  "meaning": "Nước máy",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 323,
+  "kana": "エンジン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Động cơ",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 324,
+  "kana": "チーム",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đội",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 325,
+  "kana": "こんや",
+  "kanji": "今夜",
+  "hanViet": "KIM DẠ",
+  "meaning": "Tối nay, đêm nay",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 326,
+  "kana": "ゆうがた",
+  "kanji": "夕方",
+  "hanViet": "TỊCH PHƯƠNG",
+  "meaning": "Chiều tối",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 327,
+  "kana": "まえ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Trước",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 328,
+  "kana": "おそく",
+  "kanji": "遅く",
+  "hanViet": "TRÌ",
+  "meaning": "Muộn, khuya",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 329,
+  "kana": "こんなに",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Như thế này",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 330,
+  "kana": "そんなに",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Như thế đó (về vấn đề có quan hệ với người nghe)",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 331,
+  "kana": "あんなに",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Như thế kia (về vấn đề không có quan hệ với người nói và người nghe)",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 332,
+  "kana": "もしかしたら",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Có thể, biết đâu là, có khả năng",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 333,
+  "kana": "それはいけませんね。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế thì thật không tốt.",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 334,
+  "kana": "オリンピック",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Olympic",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 335,
+  "kana": "げんき",
+  "kanji": "元気",
+  "hanViet": "NGUYÊN KHÍ",
+  "meaning": "Khỏe, khỏe mạnh",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 336,
+  "kana": "い",
+  "kanji": "胃",
+  "hanViet": "VỊ",
+  "meaning": "Dạ dày",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 337,
+  "kana": "はたらきすぎ",
+  "kanji": "働きすぎ",
+  "hanViet": "ĐỘNG",
+  "meaning": "Làm việc quá sức, làm việc nhiều quá",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 338,
+  "kana": "ストレス",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Stress, căng thẳng tâm lý",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 339,
+  "kana": "むりをします",
+  "kanji": "無理をします",
+  "hanViet": "VÔ LÍ",
+  "meaning": "Làm quá sức, làm quá khả năng",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 340,
+  "kana": "ゆっくりします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nghỉ ngơi, thư thái, dưỡng sức",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 341,
+  "kana": "ほしうらない",
+  "kanji": "星占い",
+  "hanViet": "TINH CHIÊM",
+  "meaning": "Bói sao",
+  "lesson": 32,
+  "page": 12
+ },
+ {
+  "no": 342,
+  "kana": "おうしざ",
+  "kanji": "牡牛座",
+  "hanViet": "NGƯU TỌA",
+  "meaning": "Chòm sao Kim Ngưu",
+  "lesson": 32,
+  "page": 13
+ },
+ {
+  "no": 343,
+  "kana": "こまります",
+  "kanji": "困ります",
+  "hanViet": "KHỐN",
+  "meaning": "Rắc rối, khó xử, có vấn đề",
+  "lesson": 32,
+  "page": 13
+ },
+ {
+  "no": 344,
+  "kana": "たからくじ",
+  "kanji": "宝くじ",
+  "hanViet": "BẢO",
+  "meaning": "Xổ số",
+  "lesson": 32,
+  "page": 13
+ },
+ {
+  "no": 345,
+  "kana": "あたります",
+  "kanji": "[宝くじが〜]当たります",
+  "hanViet": "BẢO ĐÁNG",
+  "meaning": "Trúng [xổ số]",
+  "lesson": 32,
+  "page": 13
+ },
+ {
+  "no": 346,
+  "kana": "けんこう",
+  "kanji": "健康",
+  "hanViet": "KIỆN KHANG",
+  "meaning": "Sức khỏe, khỏe mạnh, an khang",
+  "lesson": 32,
+  "page": 13
+ },
+ {
+  "no": 347,
+  "kana": "れんあい",
+  "kanji": "恋愛",
+  "hanViet": "LUYẾN ÁI",
+  "meaning": "Tình yêu",
+  "lesson": 32,
+  "page": 13
+ },
+ {
+  "no": 348,
+  "kana": "こいびと",
+  "kanji": "恋人",
+  "hanViet": "LUYẾN NHÂN",
+  "meaning": "Người yêu",
+  "lesson": 32,
+  "page": 13
+ },
+ {
+  "no": 349,
+  "kana": "[お]かねもち",
+  "kanji": "[お]金持ち",
+  "hanViet": "KIM TRÌ",
+  "meaning": "Người giàu có, người có nhiều tiền",
+  "lesson": 32,
+  "page": 13
+ },
+ {
+  "no": 350,
+  "kana": "にげます",
+  "kanji": "逃げます",
+  "hanViet": "ĐÀO",
+  "meaning": "Chạy trốn, bỏ chạy",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 351,
+  "kana": "さわぎます",
+  "kanji": "騒ぎます",
+  "hanViet": "TAO",
+  "meaning": "Làm ồn, làm rùm beng",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 352,
+  "kana": "あきらめます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Từ bỏ, đầu hàng",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 353,
+  "kana": "なげます",
+  "kanji": "投げます",
+  "hanViet": "ĐẦU",
+  "meaning": "Ném",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 354,
+  "kana": "まもります",
+  "kanji": "守ります",
+  "hanViet": "THỦ",
+  "meaning": "Bảo vệ, tuân thủ, giữ",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 355,
+  "kana": "あげます",
+  "kanji": "上げます",
+  "hanViet": "THƯỢNG",
+  "meaning": "Nâng, nâng lên, tăng lên",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 356,
+  "kana": "さげます",
+  "kanji": "下げます",
+  "hanViet": "HẠ",
+  "meaning": "Hạ, hạ xuống, giảm xuống",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 357,
+  "kana": "つたえます",
+  "kanji": "伝えます",
+  "hanViet": "TRUYỀN, TRUYỆN",
+  "meaning": "Truyền, truyền đạt",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 358,
+  "kana": "[くるまに〜]ちゅういします",
+  "kanji": "[車に〜]注意します",
+  "hanViet": "XA CHÚ Ý",
+  "meaning": "Chú ý [ô tô]",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 359,
+  "kana": "[せきを〜]はずします",
+  "kanji": "[席を〜]外します",
+  "hanViet": "TỊCH NGOẠI",
+  "meaning": "Rời, không có ở [chỗ ngồi]",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 360,
+  "kana": "だめ[な]",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hỏng, không được, không thể",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 361,
+  "kana": "せき",
+  "kanji": "席",
+  "hanViet": "TỊCH",
+  "meaning": "Chỗ ngồi, ghế",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 362,
+  "kana": "ファイト",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "\"Quyết chiến\", \"cố lên\"",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 363,
+  "kana": "マーク",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ký hiệu (Mark)",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 364,
+  "kana": "ボール",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Quả bóng",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 365,
+  "kana": "せんたくき",
+  "kanji": "洗濯機",
+  "hanViet": "TIỂN TRẠC CƠ",
+  "meaning": "Máy giặt",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 366,
+  "kana": "〜き",
+  "kanji": "〜機",
+  "hanViet": "CƠ",
+  "meaning": "Máy ~",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 367,
+  "kana": "きそく",
+  "kanji": "規則",
+  "hanViet": "QUY TẮC",
+  "meaning": "Quy tắc, kỷ luật",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 368,
+  "kana": "しようきんし",
+  "kanji": "使用禁止",
+  "hanViet": "SỨ DỤNG CÂM CHỈ",
+  "meaning": "Cấm sử dụng",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 369,
+  "kana": "たちいりきんし",
+  "kanji": "立入禁止",
+  "hanViet": "LẬP NHẬP CÂM CHỈ",
+  "meaning": "Cấm vào",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 370,
+  "kana": "いりぐち",
+  "kanji": "入口",
+  "hanViet": "NHẬP KHẨU",
+  "meaning": "Cửa vào",
+  "lesson": 33,
+  "page": 13
+ },
+ {
+  "no": 371,
+  "kana": "でぐち",
+  "kanji": "出口",
+  "hanViet": "XUẤT KHẨU",
+  "meaning": "Cửa ra",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 372,
+  "kana": "ひじょうぐち",
+  "kanji": "非常口",
+  "hanViet": "PHI THƯỜNG KHẨU",
+  "meaning": "Cửa thoát hiểm",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 373,
+  "kana": "むりょう",
+  "kanji": "無料",
+  "hanViet": "VÔ LIỆU",
+  "meaning": "Miễn phí",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 374,
+  "kana": "ほんじつきゅうぎょう",
+  "kanji": "本日休業",
+  "hanViet": "BẢN NHẬT HƯU NGHIỆP",
+  "meaning": "Hôm nay đóng cửa, hôm nay nghỉ",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 375,
+  "kana": "えいぎょうちゅう",
+  "kanji": "営業中",
+  "hanViet": "DOANH NGHIỆP TRUNG",
+  "meaning": "Đang mở cửa",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 376,
+  "kana": "しようちゅう",
+  "kanji": "使用中",
+  "hanViet": "SỨ DỤNG TRUNG",
+  "meaning": "Đang sử dụng",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 377,
+  "kana": "〜ちゅう",
+  "kanji": "〜中",
+  "hanViet": "TRUNG",
+  "meaning": "Đang ~",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 378,
+  "kana": "どういう〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "~ Gì, ~ thế nào",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 379,
+  "kana": "もう",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Không ~ nữa",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 380,
+  "kana": "あと〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Còn ~",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 381,
+  "kana": "ちゅうしゃいはん",
+  "kanji": "駐車違反",
+  "hanViet": "TRÚ XA VI PHẢN",
+  "meaning": "Đỗ xe trái phép",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 382,
+  "kana": "そりゃあ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế thì, ồ",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 383,
+  "kana": "〜いない",
+  "kanji": "〜以内",
+  "hanViet": "DĨ NỘI",
+  "meaning": "Trong khoảng ~, trong vòng ~",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 384,
+  "kana": "けいさつ",
+  "kanji": "警察",
+  "hanViet": "CẢNH SÁT",
+  "meaning": "Cảnh sát",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 385,
+  "kana": "ばっきん",
+  "kanji": "罰金",
+  "hanViet": "PHẠT KIM",
+  "meaning": "Tiền phạt",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 386,
+  "kana": "でんぽう",
+  "kanji": "電報",
+  "hanViet": "ĐIỆN BÁO",
+  "meaning": "Bức điện, điện báo",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 387,
+  "kana": "ひとびと",
+  "kanji": "人々",
+  "hanViet": "NHÂN",
+  "meaning": "Người, những người",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 388,
+  "kana": "きゅうよう",
+  "kanji": "急用",
+  "hanViet": "CẤP DỤNG",
+  "meaning": "Việc gấp, việc khẩn",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 389,
+  "kana": "うちます",
+  "kanji": "[電報を〜]打ちます",
+  "hanViet": "ĐIỆN BÁO ĐẢ",
+  "meaning": "Gửi [bức điện]",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 390,
+  "kana": "でんぽうだい",
+  "kanji": "電報代",
+  "hanViet": "ĐIỆN BÁO ĐẠI",
+  "meaning": "Tiền cước điện báo",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 391,
+  "kana": "できるだけ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cố gắng, trong khả năng có thể",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 392,
+  "kana": "みじかく",
+  "kanji": "短く",
+  "hanViet": "ĐOẢN",
+  "meaning": "Ngắn gọn, đơn giản",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 393,
+  "kana": "また",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thêm nữa",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 394,
+  "kana": "たとえば",
+  "kanji": "例えば",
+  "hanViet": "LỆ",
+  "meaning": "Ví dụ",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 395,
+  "kana": "キトク",
+  "kanji": "(危篤)",
+  "hanViet": "NGUY ĐỐC",
+  "meaning": "Tình trạng hiểm nghèo",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 396,
+  "kana": "おもいびょうき",
+  "kanji": "重い病気",
+  "hanViet": "TRỌNG BỆNH KHÍ",
+  "meaning": "Bệnh nặng",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 397,
+  "kana": "あす",
+  "kanji": "明日",
+  "hanViet": "MINH NHẬT",
+  "meaning": "Ngày mai",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 398,
+  "kana": "るす",
+  "kanji": "留守",
+  "hanViet": "LƯU THỦ",
+  "meaning": "Vắng nhà",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 399,
+  "kana": "るすばん",
+  "kanji": "留守番",
+  "hanViet": "LƯU THỦ PHIÊN",
+  "meaning": "Trông nhà, giữ nhà",
+  "lesson": 33,
+  "page": 14
+ },
+ {
+  "no": 400,
+  "kana": "[お]いわい",
+  "kanji": "[お]祝い",
+  "hanViet": "CHÚC",
+  "meaning": "Việc mừng, vật mừng",
+  "lesson": 33,
+  "page": 15
+ },
+ {
+  "no": 401,
+  "kana": "なくなります",
+  "kanji": "亡くなります",
+  "hanViet": "VONG",
+  "meaning": "Chết, mất",
+  "lesson": 33,
+  "page": 15
+ },
+ {
+  "no": 402,
+  "kana": "かなしみ",
+  "kanji": "悲しみ",
+  "hanViet": "BI",
+  "meaning": "Buồn",
+  "lesson": 33,
+  "page": 15
+ },
+ {
+  "no": 403,
+  "kana": "りようします",
+  "kanji": "利用します",
+  "hanViet": "LỢI DỤNG",
+  "meaning": "Sử dụng, lợi dụng, tận dụng, dùng",
+  "lesson": 33,
+  "page": 15
+ },
+ {
+  "no": 404,
+  "kana": "[はを〜]みがきます",
+  "kanji": "[歯を〜]磨きます",
+  "hanViet": "XỈ MA",
+  "meaning": "Mài, đánh [răng]",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 405,
+  "kana": "くみたてます",
+  "kanji": "組み立てます",
+  "hanViet": "TỔ LẬP",
+  "meaning": "Lắp, lắp ráp, lắp đặt",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 406,
+  "kana": "おります",
+  "kanji": "折ります",
+  "hanViet": "CHIẾT",
+  "meaning": "Gấp, gập, bẻ gãy",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 407,
+  "kana": "[わすれものに〜]きがつきます",
+  "kanji": "[忘れ物に〜]気がつきます",
+  "hanViet": "VONG VẬT KHÍ",
+  "meaning": "Nhận thấy, phát hiện [đồ bỏ quên]",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 408,
+  "kana": "[しょうゆを〜]つけます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chấm [xì-dầu]",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 409,
+  "kana": "[かぎが〜]みつかります",
+  "kanji": "[かぎが〜]見つかります",
+  "hanViet": "KIẾN",
+  "meaning": "Được tìm thấy [chìa khóa ~]",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 410,
+  "kana": "[ネクタイを〜]します",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đeo, thắt [cà-vạt]",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 411,
+  "kana": "しつもんします",
+  "kanji": "質問します",
+  "hanViet": "CHẤT VẪN",
+  "meaning": "Hỏi",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 412,
+  "kana": "ほそい",
+  "kanji": "細い",
+  "hanViet": "TẾ",
+  "meaning": "Gầy, hẹp, thon",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 413,
+  "kana": "ふとい",
+  "kanji": "太い",
+  "hanViet": "THÁI",
+  "meaning": "Béo, to",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 414,
+  "kana": "ぼんおどり",
+  "kanji": "盆踊り",
+  "hanViet": "BỒN DŨNG",
+  "meaning": "Múa trong hội Bon",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 415,
+  "kana": "スポーツクラブ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Câu lạc bộ thể thao, câu lạc bộ thể hình",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 416,
+  "kana": "かぐ",
+  "kanji": "家具",
+  "hanViet": "GIA CỤ",
+  "meaning": "Gia cụ, đồ dùng nội thất",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 417,
+  "kana": "キー",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chìa khóa",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 418,
+  "kana": "シートベルト",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Dây an toàn (ở ghế ngồi)",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 419,
+  "kana": "せつめいしょ",
+  "kanji": "説明書",
+  "hanViet": "THUYẾT MINH THƯ",
+  "meaning": "Quyển hướng dẫn",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 420,
+  "kana": "ず",
+  "kanji": "図",
+  "hanViet": "ĐỒ",
+  "meaning": "Sơ đồ, hình vẽ",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 421,
+  "kana": "せん",
+  "kanji": "線",
+  "hanViet": "TUYẾN",
+  "meaning": "Đường",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 422,
+  "kana": "やじるし",
+  "kanji": "矢印",
+  "hanViet": "THỈ ẤN",
+  "meaning": "Dấu mũi tên",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 423,
+  "kana": "くろ",
+  "kanji": "黒",
+  "hanViet": "HẮC",
+  "meaning": "Màu đen",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 424,
+  "kana": "しろ",
+  "kanji": "白",
+  "hanViet": "BẠCH",
+  "meaning": "Màu trắng",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 425,
+  "kana": "あか",
+  "kanji": "赤",
+  "hanViet": "XÍCH",
+  "meaning": "Màu đỏ",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 426,
+  "kana": "あお",
+  "kanji": "青",
+  "hanViet": "THANH",
+  "meaning": "Màu xanh da trời",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 427,
+  "kana": "こん",
+  "kanji": "紺",
+  "hanViet": "CÁM",
+  "meaning": "Màu xanh lam",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 428,
+  "kana": "きいろ",
+  "kanji": "黄色",
+  "hanViet": "HOÀNG SẮC",
+  "meaning": "Màu vàng",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 429,
+  "kana": "しょうゆ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xì dầu",
+  "lesson": 34,
+  "page": 15
+ },
+ {
+  "no": 430,
+  "kana": "ソース",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nước chấm, nước xốt",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 431,
+  "kana": "〜か〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "~Hay~",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 432,
+  "kana": "ゆうべ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tối qua, đêm qua",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 433,
+  "kana": "さっき",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Vừa rồi, vừa lúc nãy",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 434,
+  "kana": "さどう",
+  "kanji": "茶道",
+  "hanViet": "TRÀ ĐẠO",
+  "meaning": "Trà đạo",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 435,
+  "kana": "おちゃをたてます",
+  "kanji": "お茶をたてます",
+  "hanViet": "TRÀ",
+  "meaning": "Pha trà, khuấy trà",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 436,
+  "kana": "さきに",
+  "kanji": "先に",
+  "hanViet": "TIÊN",
+  "meaning": "Trước",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 437,
+  "kana": "のせます",
+  "kanji": "載せます",
+  "hanViet": "TẢI",
+  "meaning": "Để lên, đặt lên",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 438,
+  "kana": "これでいいですか。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế này có được không?/thế này đã được chưa?",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 439,
+  "kana": "にがい",
+  "kanji": "苦い",
+  "hanViet": "KHỔ",
+  "meaning": "Đắng",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 440,
+  "kana": "おやこどんぶり",
+  "kanji": "親子どんぶり",
+  "hanViet": "THÂN TỬ",
+  "meaning": "Món oyako-don (món cơm bát tô có thịt trứng ở trên)",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 441,
+  "kana": "ざいりょう",
+  "kanji": "材料",
+  "hanViet": "TÀI LIỆU",
+  "meaning": "Nguyên liệu",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 442,
+  "kana": "ーぶん-",
+  "kanji": "一分",
+  "hanViet": "PHÂN",
+  "meaning": "-Suất, - người",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 443,
+  "kana": "とりにく",
+  "kanji": "鳥肉",
+  "hanViet": "ĐIỂU NHỤC",
+  "meaning": "Thịt gà",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 444,
+  "kana": "ーグラム",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "- Gam",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 445,
+  "kana": "ーこ-",
+  "kanji": "一個",
+  "hanViet": "CÁ",
+  "meaning": "-Cái, -quả, - miếng (dùng để đếm vật nhỏ)",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 446,
+  "kana": "たまねぎ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hành củ",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 447,
+  "kana": "よんぶんのいち",
+  "kanji": "4分の1(1/4)",
+  "hanViet": "PHÂN",
+  "meaning": "Một phần tư",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 448,
+  "kana": "ちょうみりよう",
+  "kanji": "調味料",
+  "hanViet": "ĐIỀU VỊ LIỆU",
+  "meaning": "Gia vị",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 449,
+  "kana": "なべ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái chảo, cái nồi",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 450,
+  "kana": "ひ",
+  "kanji": "火",
+  "hanViet": "HỎA",
+  "meaning": "Lửa",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 451,
+  "kana": "ひにかけます",
+  "kanji": "火にかけます",
+  "hanViet": "HỎA",
+  "meaning": "Cho qua lửa, đun",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 452,
+  "kana": "にます",
+  "kanji": "煮ます",
+  "hanViet": "CHỬ",
+  "meaning": "Nấu",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 453,
+  "kana": "にえます",
+  "kanji": "煮えます",
+  "hanViet": "CHỬ",
+  "meaning": "Chín, được nấu",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 454,
+  "kana": "どんぶり",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái bát",
+  "lesson": 34,
+  "page": 16
+ },
+ {
+  "no": 455,
+  "kana": "[はなが〜]さきます",
+  "kanji": "[花が〜]咲きます",
+  "hanViet": "HOA TIẾU",
+  "meaning": "Nở [hoa ~]",
+  "lesson": 35,
+  "page": 16
+ },
+ {
+  "no": 456,
+  "kana": "[いろが〜]かわります",
+  "kanji": "[色が〜]変わります",
+  "hanViet": "SẮC BIẾN",
+  "meaning": "Thay đổi, đổi [màu]",
+  "lesson": 35,
+  "page": 16
+ },
+ {
+  "no": 457,
+  "kana": "こまります",
+  "kanji": "困ります",
+  "hanViet": "KHỐN",
+  "meaning": "Rắc rối, khó xử, có vấn đề",
+  "lesson": 35,
+  "page": 16
+ },
+ {
+  "no": 458,
+  "kana": "[まるを〜]つけます",
+  "kanji": "[丸を〜]付けます",
+  "hanViet": "HOÀN PHỤ",
+  "meaning": "Vẽ, đánh dấu [tròn]",
+  "lesson": 35,
+  "page": 16
+ },
+ {
+  "no": 459,
+  "kana": "ひろいます",
+  "kanji": "拾います",
+  "hanViet": "THẬP",
+  "meaning": "Nhặt, nhặt lên",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 460,
+  "kana": "[でんわが〜]かかります",
+  "kanji": "[電話が〜]",
+  "hanViet": "ĐIỆN THOẠI",
+  "meaning": "Có điện thoại",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 461,
+  "kana": "らく[な]",
+  "kanji": "楽[な]",
+  "hanViet": "LẠC, NHẠC",
+  "meaning": "Thoải mái, nhàn hạ, dễ dàng",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 462,
+  "kana": "ただしい",
+  "kanji": "正しい",
+  "hanViet": "CHÍNH",
+  "meaning": "Đúng, chính xác",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 463,
+  "kana": "めずらしい",
+  "kanji": "珍しい",
+  "hanViet": "TRÂN",
+  "meaning": "Hiếm, hiếm có",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 464,
+  "kana": "かた",
+  "kanji": "方",
+  "hanViet": "PHƯƠNG",
+  "meaning": "Vị, người (cách nói kính trọng của ひと)",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 465,
+  "kana": "むこう",
+  "kanji": "向こう",
+  "hanViet": "HƯỚNG",
+  "meaning": "Bên kia, bên đấy, phía đằng kia",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 466,
+  "kana": "しま",
+  "kanji": "島",
+  "hanViet": "ĐẢO",
+  "meaning": "Đảo, hòn đảo",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 467,
+  "kana": "むら",
+  "kanji": "村",
+  "hanViet": "THÔN",
+  "meaning": "Làng",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 468,
+  "kana": "みなと",
+  "kanji": "港",
+  "hanViet": "CẢNG",
+  "meaning": "Cảng, bến cảng",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 469,
+  "kana": "きんじょ",
+  "kanji": "近所",
+  "hanViet": "CẬN SỞ",
+  "meaning": "Hàng xóm, khu vực lân cận",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 470,
+  "kana": "おくじょう",
+  "kanji": "屋上",
+  "hanViet": "ỐC THƯỢNG",
+  "meaning": "Mái nhà, nóc nhà",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 471,
+  "kana": "かいがい",
+  "kanji": "海外",
+  "hanViet": "HẢI NGOẠI",
+  "meaning": "Nước ngoài hải ngoại",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 472,
+  "kana": "やまのぼり",
+  "kanji": "山登り",
+  "hanViet": "SƠN ĐĂNG",
+  "meaning": "Leo núi",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 473,
+  "kana": "ハイキング",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Leo núi, đi bộ trên núi",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 474,
+  "kana": "きかい",
+  "kanji": "機会",
+  "hanViet": "CƠ HỘI",
+  "meaning": "Cơ hội",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 475,
+  "kana": "きょか",
+  "kanji": "許可",
+  "hanViet": "HỨA KHẢ",
+  "meaning": "Phép, giấy phép",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 476,
+  "kana": "まる",
+  "kanji": "丸",
+  "hanViet": "HOÀN",
+  "meaning": "Tròn, vòng tròn",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 477,
+  "kana": "そうさ",
+  "kanji": "操作",
+  "hanViet": "THAO TÁC",
+  "meaning": "Thao tác",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 478,
+  "kana": "ほうほう",
+  "kanji": "方法",
+  "hanViet": "PHƯƠNG PHÁP",
+  "meaning": "Phương pháp",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 479,
+  "kana": "せつび",
+  "kanji": "設備",
+  "hanViet": "THIẾT BỊ",
+  "meaning": "Thiết bị",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 480,
+  "kana": "カーテン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái rèm",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 481,
+  "kana": "ひも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Sợi dây",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 482,
+  "kana": "ふた",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái nắp",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 483,
+  "kana": "は",
+  "kanji": "葉",
+  "hanViet": "DIỆP",
+  "meaning": "Cái lá",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 484,
+  "kana": "きょく",
+  "kanji": "曲",
+  "hanViet": "KHÚC",
+  "meaning": "Bài hát, bản nhạc",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 485,
+  "kana": "たのしみ",
+  "kanji": "楽しみ",
+  "hanViet": "LẠC, NHẠC",
+  "meaning": "Niêm vui, điều vui",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 486,
+  "kana": "もっと",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hơn, nữa",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 487,
+  "kana": "はじめに",
+  "kanji": "初めに",
+  "hanViet": "SƠ",
+  "meaning": "Đầu tiên, trước hết",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 488,
+  "kana": "これでおわります。",
+  "kanji": "これで終わります。",
+  "hanViet": "CHUNG",
+  "meaning": "Đến đây là hết./ Chúng ta dừng lại ở đây.",
+  "lesson": 35,
+  "page": 17
+ },
+ {
+  "no": 489,
+  "kana": "はこね",
+  "kanji": "箱根",
+  "hanViet": "TƯƠNG CĂN",
+  "meaning": "Một địa điểm nghỉ ngơi ở tỉnh Kanagawa",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 490,
+  "kana": "にっこう",
+  "kanji": "日光",
+  "hanViet": "NHẬT QUANG",
+  "meaning": "Một địa điểm du lịch ở Tochigi",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 491,
+  "kana": "しろうま",
+  "kanji": "白馬",
+  "hanViet": "BẠCH MÃ",
+  "meaning": "Một địa điểm du lịch ở tỉnh Nagano",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 492,
+  "kana": "アフリカ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Châu phi (africa)",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 493,
+  "kana": "それなら",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nếu thế thì, vậy thì",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 494,
+  "kana": "やこうバス",
+  "kanji": "夜行バス",
+  "hanViet": "DẠ HÀNH",
+  "meaning": "(Chuyến) xe buýt chạy đêm",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 495,
+  "kana": "りょこうしゃ",
+  "kanji": "旅行社",
+  "hanViet": "LỮ HÀNH XÃ",
+  "meaning": "Công ty du lịch",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 496,
+  "kana": "くわしい",
+  "kanji": "詳しい",
+  "hanViet": "TƯỜNG",
+  "meaning": "Cụ thể, chi tiết",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 497,
+  "kana": "スキーじょう",
+  "kanji": "スキー場",
+  "hanViet": "TRƯỜNG",
+  "meaning": "Địa điểm trượt tuyết, bãi trượt tuyết",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 498,
+  "kana": "くさつ",
+  "kanji": "草津",
+  "hanViet": "THẢO TÂN",
+  "meaning": "Một địa điểm du lịch ở tỉnh Gunma",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 499,
+  "kana": "しがこうげん",
+  "kanji": "志賀高原",
+  "hanViet": "CHÍ HẠ CAO NGUYÊN",
+  "meaning": "Một công viên quốc gia ở tỉnh Nagano",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 500,
+  "kana": "しゆ",
+  "kanji": "朱",
+  "hanViet": "CHU",
+  "meaning": "Đỏ, màu đỏ",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 501,
+  "kana": "まじわります",
+  "kanji": "交わります",
+  "hanViet": "GIAO",
+  "meaning": "Giao lưu với, quan hệ với",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 502,
+  "kana": "ことわざ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ngạn ngữ, tục ngữ (proverb)",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 503,
+  "kana": "なかよくします",
+  "kanji": "仲よくします",
+  "hanViet": "TRỌNG",
+  "meaning": "Quan hệ tốt với, chơi thân với",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 504,
+  "kana": "ひつよう[な]",
+  "kanji": "必要[な]",
+  "hanViet": "TẤT YẾU",
+  "meaning": "Cần thiết",
+  "lesson": 35,
+  "page": 18
+ },
+ {
+  "no": 505,
+  "kana": "[にもつが〜]とどきます",
+  "kanji": "[荷物が〜]届きます",
+  "hanViet": "HÀ VẬT GIỚI",
+  "meaning": "Được gởi đến, được chuyển đến [hành lý ~]",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 506,
+  "kana": "[しあいに〜]でます",
+  "kanji": "[試合に〜]出ます",
+  "hanViet": "THÍ HỢP XUẤT",
+  "meaning": "Tham gia, tham dự [trận đấu]",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 507,
+  "kana": "[ワープロを〜]うちます",
+  "kanji": "[ワープロを〜]打ちます",
+  "hanViet": "ĐẢ",
+  "meaning": "Đánh [máy chữ]",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 508,
+  "kana": "ちょきんします",
+  "kanji": "貯金します",
+  "hanViet": "TRỮ KIM",
+  "meaning": "Tiết kiệm tiền, để dành tiền",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 509,
+  "kana": "ふとります",
+  "kanji": "太ります",
+  "hanViet": "THÁI",
+  "meaning": "Béo lên, tăng cân",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 510,
+  "kana": "やせます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Gầy đi, giảm cân",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 511,
+  "kana": "[7じを〜]すぎます",
+  "kanji": "[7時を〜]過ぎます",
+  "hanViet": "THỜI QUÁ",
+  "meaning": "Quá, qua [7 giờ]",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 512,
+  "kana": "[しゅうかんに〜]なれます",
+  "kanji": "[習慣に〜]慣れます",
+  "hanViet": "TẬP QUÁN QUÁN",
+  "meaning": "Làm quen với [tập quán]",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 513,
+  "kana": "かたい",
+  "kanji": "硬い",
+  "hanViet": "NGẠNH",
+  "meaning": "Cứng",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 514,
+  "kana": "やわらかい",
+  "kanji": "軟らかい",
+  "hanViet": "NHUYỄN",
+  "meaning": "Mềm",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 515,
+  "kana": "でんし〜",
+  "kanji": "電子〜",
+  "hanViet": "ĐIỆN TỬ",
+  "meaning": "~ Điện tử",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 516,
+  "kana": "こうじょう",
+  "kanji": "工場",
+  "hanViet": "CÔNG TRƯỜNG",
+  "meaning": "Nhà máy, phân xưởng",
+  "lesson": 36,
+  "page": 18
+ },
+ {
+  "no": 517,
+  "kana": "けいたい〜",
+  "kanji": "携帯〜",
+  "hanViet": "HUỀ ĐỚI",
+  "meaning": "Cầm tay",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 518,
+  "kana": "けんこう",
+  "kanji": "健康",
+  "hanViet": "KIỆN KHANG",
+  "meaning": "Sức khỏe",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 519,
+  "kana": "けんどう",
+  "kanji": "剣道",
+  "hanViet": "KIẾM ĐẠO",
+  "meaning": "Kiếm đạo",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 520,
+  "kana": "まいしゅう",
+  "kanji": "毎週",
+  "hanViet": "MỖI CHU",
+  "meaning": "Hàng tuần",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 521,
+  "kana": "まいつき",
+  "kanji": "毎月",
+  "hanViet": "MỖI NGUYỆT",
+  "meaning": "Hàng tháng",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 522,
+  "kana": "まいとし(まいねん)",
+  "kanji": "毎年",
+  "hanViet": "MỖI NIÊN",
+  "meaning": "Hàng năm",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 523,
+  "kana": "やっと",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cuối cùng thì",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 524,
+  "kana": "かなり",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Khá, tương đối",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 525,
+  "kana": "かならず",
+  "kanji": "必ず",
+  "hanViet": "TẤT",
+  "meaning": "Nhất định",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 526,
+  "kana": "ぜったいに",
+  "kanji": "絶対に",
+  "hanViet": "TUYỆT ĐÔI",
+  "meaning": "Nhất định, tuyệt đối",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 527,
+  "kana": "じょうずに",
+  "kanji": "上手に",
+  "hanViet": "THƯỢNG THỦ",
+  "meaning": "Giỏi, khéo",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 528,
+  "kana": "できるだけ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cố gắng",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 529,
+  "kana": "このごろ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Gần đây, dạo này",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 530,
+  "kana": "〜ずつ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Từng ~, ~một",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 531,
+  "kana": "そのほうが〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái đó ~ hơn, như thế ~ hơn",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 532,
+  "kana": "ショパン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Sô-panh, nhà soạn nhạc người Ba Lan (1810- 1849)",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 533,
+  "kana": "おきゃくさま",
+  "kanji": "お客様",
+  "hanViet": "KHÁCH DẠNG",
+  "meaning": "Quý khách, khách hàng",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 534,
+  "kana": "とくべつ[な]",
+  "kanji": "特別[な]",
+  "hanViet": "ĐẶC BIỆT",
+  "meaning": "Đặc biệt",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 535,
+  "kana": "していらっしゃいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đang làm (tôn kính ngữ của しています)",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 536,
+  "kana": "すいえい",
+  "kanji": "水泳",
+  "hanViet": "THỦY VỊNH",
+  "meaning": "Bơi, môn bơi",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 537,
+  "kana": "〜とか、〜とか",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "~V.v.",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 538,
+  "kana": "タンゴ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tăng-gô",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 539,
+  "kana": "チャレンジします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thử, thử thách, dám làm (challenge)",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 540,
+  "kana": "きもち",
+  "kanji": "気持ち",
+  "hanViet": "KHÍ TRÌ",
+  "meaning": "Cảm giác, tâm trạng, tinh thần",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 541,
+  "kana": "のりもの",
+  "kanji": "乗り物",
+  "hanViet": "THỪA VẬT",
+  "meaning": "Phương tiện đi lại",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 542,
+  "kana": "れきし",
+  "kanji": "歴史",
+  "hanViet": "LỊCH SỬ",
+  "meaning": "Lịch sử",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 543,
+  "kana": "ーせいき",
+  "kanji": "ー世紀",
+  "hanViet": "THẾ KỈ",
+  "meaning": "Thế kỷ -",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 544,
+  "kana": "とおく",
+  "kanji": "遠く",
+  "hanViet": "VIỄN",
+  "meaning": "Xa, ở xa",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 545,
+  "kana": "きしゃ",
+  "kanji": "汽車",
+  "hanViet": "KHÍ XA",
+  "meaning": "Tàu hỏa chạy bằng hơi nước",
+  "lesson": 36,
+  "page": 19
+ },
+ {
+  "no": 546,
+  "kana": "きせん",
+  "kanji": "汽船",
+  "hanViet": "KHÍ THUYỀN",
+  "meaning": "Thuyền chạy bằng hơi nước",
+  "lesson": 36,
+  "page": 20
+ },
+ {
+  "no": 547,
+  "kana": "おおぜいの〜",
+  "kanji": "大勢の〜",
+  "hanViet": "ĐẠI THẾ",
+  "meaning": "Nhiều (người)",
+  "lesson": 36,
+  "page": 20
+ },
+ {
+  "no": 548,
+  "kana": "はこびます",
+  "kanji": "運びます",
+  "hanViet": "VẬN",
+  "meaning": "Mang, chở, vận chuyển",
+  "lesson": 36,
+  "page": 20
+ },
+ {
+  "no": 549,
+  "kana": "とびます",
+  "kanji": "飛びます",
+  "hanViet": "PHI",
+  "meaning": "Bay",
+  "lesson": 36,
+  "page": 20
+ },
+ {
+  "no": 550,
+  "kana": "あんぜん",
+  "kanji": "安全",
+  "hanViet": "AN TOÀN",
+  "meaning": "An toàn",
+  "lesson": 36,
+  "page": 20
+ },
+ {
+  "no": 551,
+  "kana": "うちゅう",
+  "kanji": "宇宙",
+  "hanViet": "VŨ TRỤ",
+  "meaning": "Vũ trụ",
+  "lesson": 36,
+  "page": 20
+ },
+ {
+  "no": 552,
+  "kana": "ちきゅう",
+  "kanji": "地球",
+  "hanViet": "ĐỊA CẦU",
+  "meaning": "Địa cầu, trái đất",
+  "lesson": 36,
+  "page": 20
+ },
+ {
+  "no": 553,
+  "kana": "ライトきょうだい",
+  "kanji": "ライト兄弟",
+  "hanViet": "HUYNH ĐẼ",
+  "meaning": "Anh em nhà Wright, hai anh em người Mỹ đi tiên phong trong ngành hàng không",
+  "lesson": 36,
+  "page": 20
+ },
+ {
+  "no": 554,
+  "kana": "ほめます",
+  "kanji": "褒めます",
+  "hanViet": "BAO",
+  "meaning": "Khen",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 555,
+  "kana": "しかります",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Mắng",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 556,
+  "kana": "さそいます",
+  "kanji": "誘います",
+  "hanViet": "DỤ",
+  "meaning": "Mời, rủ",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 557,
+  "kana": "おこします",
+  "kanji": "起こします",
+  "hanViet": "KHỞI",
+  "meaning": "Đánh thức",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 558,
+  "kana": "しょうたいします",
+  "kanji": "招待します",
+  "hanViet": "CHIÊU ĐÃI",
+  "meaning": "Mời",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 559,
+  "kana": "たのみます",
+  "kanji": "頼みます",
+  "hanViet": "LẠI",
+  "meaning": "Nhờ",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 560,
+  "kana": "ちゅういします",
+  "kanji": "注意します",
+  "hanViet": "CHÚ Ý",
+  "meaning": "Chú ý, nhắc nhở",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 561,
+  "kana": "とります",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ăn trộm, lấy cắp",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 562,
+  "kana": "ふみます",
+  "kanji": "踏みます",
+  "hanViet": "ĐẠP",
+  "meaning": "Giẫm, giẫm lên, giẫm vào",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 563,
+  "kana": "こわします",
+  "kanji": "壊します",
+  "hanViet": "HOẠI",
+  "meaning": "Phá, làm hỏng",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 564,
+  "kana": "よごします",
+  "kanji": "汚します",
+  "hanViet": "Ô",
+  "meaning": "Làm bẩn",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 565,
+  "kana": "おこないます",
+  "kanji": "行います",
+  "hanViet": "HÀNH, HÀNG",
+  "meaning": "Thực hiện, tiến hành",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 566,
+  "kana": "ゆしゅつします",
+  "kanji": "輸出します",
+  "hanViet": "THÂU XUẤT",
+  "meaning": "Xuất khẩu",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 567,
+  "kana": "ゆにゅうします",
+  "kanji": "輸入します",
+  "hanViet": "THÂU NHẬP",
+  "meaning": "Nhập khẩu",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 568,
+  "kana": "ほんやくします",
+  "kanji": "翻訳します",
+  "hanViet": "PHIÊN DỊCH",
+  "meaning": "Dịch (sách, tài liệu)",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 569,
+  "kana": "はつめいします",
+  "kanji": "発明します",
+  "hanViet": "PHÁT MINH",
+  "meaning": "Phát minh",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 570,
+  "kana": "はっけんします",
+  "kanji": "発見します",
+  "hanViet": "PHÁT KIẾN",
+  "meaning": "Phát kiến, tìm ra, tìm thấy",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 571,
+  "kana": "せっけいします",
+  "kanji": "設計します",
+  "hanViet": "THIẾT KẾ",
+  "meaning": "Thiết kế",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 572,
+  "kana": "こめ",
+  "kanji": "米",
+  "hanViet": "MỄ",
+  "meaning": "Gạo",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 573,
+  "kana": "むぎ",
+  "kanji": "麦",
+  "hanViet": "MẠCH",
+  "meaning": "Lúa mạch",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 574,
+  "kana": "せきゆ",
+  "kanji": "石油",
+  "hanViet": "THẠCH DU",
+  "meaning": "Dầu mỏ",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 575,
+  "kana": "げんりょう",
+  "kanji": "原料",
+  "hanViet": "NGUYÊN LIỄU",
+  "meaning": "Nguyên liệu",
+  "lesson": 37,
+  "page": 20
+ },
+ {
+  "no": 576,
+  "kana": "デート",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cuộc hẹn hò (của nam nữ)",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 577,
+  "kana": "どろぼう",
+  "kanji": "泥棒",
+  "hanViet": "NÊ BỔNG",
+  "meaning": "Kẻ trộm",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 578,
+  "kana": "けいかん",
+  "kanji": "警官",
+  "hanViet": "CẢNH QUAN",
+  "meaning": "Cảnh sát",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 579,
+  "kana": "けんちくか",
+  "kanji": "建築家",
+  "hanViet": "KIẾN TRÚC GIA",
+  "meaning": "Kiến trúc sư",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 580,
+  "kana": "かがくしゃ",
+  "kanji": "科学者",
+  "hanViet": "KHOA HỌC GIẢ",
+  "meaning": "Nhà khoa học",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 581,
+  "kana": "まんが",
+  "kanji": "漫画",
+  "hanViet": "MẠN HỌA",
+  "meaning": "Truyện tranh",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 582,
+  "kana": "せかいじゅう",
+  "kanji": "世界中",
+  "hanViet": "THÊ GIỚI TRUNG",
+  "meaning": "Khắp thế giới, toàn thế giới",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 583,
+  "kana": "〜じゅう",
+  "kanji": "〜中",
+  "hanViet": "TRUNG",
+  "meaning": "Khắp ~, toàn ~",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 584,
+  "kana": "〜によって",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Do~",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 585,
+  "kana": "よかったですね。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "May nhỉ./ may cho anh/chị nhỉ.",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 586,
+  "kana": "ドミニカ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Dominica, tên một quốc gia ở Trung Mỹ",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 587,
+  "kana": "げんじものがたり",
+  "kanji": "源氏物語",
+  "hanViet": "NGUYÊN THỊ VẬT NGỮ",
+  "meaning": "\"Chuyện Genji\"",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 588,
+  "kana": "サウジアラビア",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Á-rập Xê-út (Saudi Arabia)",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 589,
+  "kana": "うめたてます",
+  "kanji": "埋め立てます",
+  "hanViet": "MAI LẬP",
+  "meaning": "Lấp (biển)",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 590,
+  "kana": "ぎじゅつ",
+  "kanji": "技術",
+  "hanViet": "KĨ THUẬT",
+  "meaning": "Kỹ thuật",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 591,
+  "kana": "とち",
+  "kanji": "土地",
+  "hanViet": "THỔ ĐỊA",
+  "meaning": "Đất,diện tích đất",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 592,
+  "kana": "そうおん",
+  "kanji": "騒音",
+  "hanViet": "TAO ÂM",
+  "meaning": "Tiếng ồn",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 593,
+  "kana": "りようします",
+  "kanji": "利用します",
+  "hanViet": "LỢI DỤNG",
+  "meaning": "Lợi dụng, sử dụng",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 594,
+  "kana": "アクセス",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nối, giao thông đi đến",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 595,
+  "kana": "ーせいき",
+  "kanji": "ー世紀",
+  "hanViet": "THẾ KỈ",
+  "meaning": "Thế kỷ-",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 596,
+  "kana": "ごうか[な]",
+  "kanji": "豪華[な]",
+  "hanViet": "HÀO HOA",
+  "meaning": "Hào hoa, sang trọng",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 597,
+  "kana": "ちょうこく",
+  "kanji": "彫刻",
+  "hanViet": "ĐIÊU KHẮC",
+  "meaning": "Điêu khắc",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 598,
+  "kana": "ねむります",
+  "kanji": "眠ります",
+  "hanViet": "MIÊN",
+  "meaning": "Ngủ",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 599,
+  "kana": "ほります",
+  "kanji": "彫ります",
+  "hanViet": "ĐIÊU",
+  "meaning": "Khắc",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 600,
+  "kana": "なかま",
+  "kanji": "仲間",
+  "hanViet": "TRỌNG GIAN",
+  "meaning": "Bạn bè, đồng nghiệp",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 601,
+  "kana": "そのあと",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Sau đó",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 602,
+  "kana": "いっしょうけんめい",
+  "kanji": "一生懸命",
+  "hanViet": "NHẤT SINH HUYỀN MỆNH",
+  "meaning": "(Cố gắng) hết sức, chăm chỉ, miệt mài",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 603,
+  "kana": "ねずみ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Con chuột",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 604,
+  "kana": "いっぴきもいません。",
+  "kanji": "一匹もいません。",
+  "hanViet": "NHẤT THẤT",
+  "meaning": "Không có con nào cả.",
+  "lesson": 37,
+  "page": 21
+ },
+ {
+  "no": 605,
+  "kana": "ねむりねこ",
+  "kanji": "眠り猫",
+  "hanViet": "MIÊN MIÊU",
+  "meaning": "\"con mèo ngủ\", tác phẩm điêu khắc của Jingoro ở Tosho-gu",
+  "lesson": 37,
+  "page": 22
+ },
+ {
+  "no": 606,
+  "kana": "そだてます",
+  "kanji": "育てます",
+  "hanViet": "DỤC",
+  "meaning": "Nuôi, trồng",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 607,
+  "kana": "はこびます",
+  "kanji": "運びます",
+  "hanViet": "VẬN",
+  "meaning": "Chở, vận chuyển",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 608,
+  "kana": "なくなります",
+  "kanji": "亡くなります",
+  "hanViet": "VONG",
+  "meaning": "Mất, qua đời (cách nói gián tiếp của しにます (bài 39))",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 609,
+  "kana": "にゅういんします",
+  "kanji": "入院します",
+  "hanViet": "NHẬP VIỄN",
+  "meaning": "Nhập viện",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 610,
+  "kana": "たいいんします",
+  "kanji": "退院します",
+  "hanViet": "THOÁI VIỄN",
+  "meaning": "Xuất viện",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 611,
+  "kana": "[でんげんを〜]いれます",
+  "kanji": "[電源を〜]入れます",
+  "hanViet": "ĐIỆN NGUYÊN NHẬP",
+  "meaning": "Bật [công tác điện, nguồn điện]",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 612,
+  "kana": "[でんげんを〜]きります",
+  "kanji": "[電源を〜]切ります",
+  "hanViet": "ĐIỆN NGUYÊN THIẾT",
+  "meaning": "Tắt [công tác điện, nguồn điện]",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 613,
+  "kana": "[かぎを〜]かけます",
+  "kanji": "[かぎを〜]掛けます",
+  "hanViet": "QUẢI",
+  "meaning": "Khóa [chìa khóa]",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 614,
+  "kana": "きもちがいい",
+  "kanji": "気持ちがいい",
+  "hanViet": "KHÍ TRÌ",
+  "meaning": "Dễ chịu, thư giãn",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 615,
+  "kana": "きもちがわるい",
+  "kanji": "気持ちが悪い",
+  "hanViet": "KHÍ TRÌ ÁC",
+  "meaning": "Khó chịu",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 616,
+  "kana": "おおきな〜",
+  "kanji": "大きな〜",
+  "hanViet": "ĐẠI",
+  "meaning": "~To, ~lớn",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 617,
+  "kana": "ちいさな〜",
+  "kanji": "小さな〜",
+  "hanViet": "TIỂU",
+  "meaning": "Nhỏ, ~ bé",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 618,
+  "kana": "あかちゃん",
+  "kanji": "赤ちゃん",
+  "hanViet": "XÍCH",
+  "meaning": "Em bé",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 619,
+  "kana": "しょうがっこう",
+  "kanji": "小学校",
+  "hanViet": "TIỂU HỌC HIỆU",
+  "meaning": "Trường tiểu học",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 620,
+  "kana": "ちゅうがっこう",
+  "kanji": "中学校",
+  "hanViet": "TRUNG HỌC HIỆU",
+  "meaning": "Trường trung học cơ sở",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 621,
+  "kana": "えきまえ",
+  "kanji": "駅前",
+  "hanViet": "DỊCH TIỀN",
+  "meaning": "Khu vực trước nhà ga",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 622,
+  "kana": "かいがん",
+  "kanji": "海岸",
+  "hanViet": "HẢI NGẠN",
+  "meaning": "Bờ biển",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 623,
+  "kana": "うそ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nói dối, lời nói dối",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 624,
+  "kana": "しょるい",
+  "kanji": "書類",
+  "hanViet": "THƯ LOẠI",
+  "meaning": "Giấy tờ, tài liệu",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 625,
+  "kana": "でんげん",
+  "kanji": "電源",
+  "hanViet": "ĐIỆN NGUYÊN",
+  "meaning": "Nguồn điện, công tắc điện",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 626,
+  "kana": "〜せい",
+  "kanji": "〜製",
+  "hanViet": "CHẾ",
+  "meaning": "Sản xuất tại ~",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 627,
+  "kana": "[あ、]いけない。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ôi, hỏng mất rồi./ ôi, trời ơi.",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 628,
+  "kana": "おさきに[しつれいします]",
+  "kanji": "お先に[失礼します]。",
+  "hanViet": "TIÊN THẤT LỄ",
+  "meaning": "Tôi xin phép về trước",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 629,
+  "kana": "げんばくドーム",
+  "kanji": "原爆ドーム",
+  "hanViet": "NGUYÊN BỘC",
+  "meaning": "Nhà vòm Bom nguyên tử, một di tích",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 630,
+  "kana": "かいらん",
+  "kanji": "回覧",
+  "hanViet": "HỒI LÃM",
+  "meaning": "Tập thông báo",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 631,
+  "kana": "けんきゅうしつ",
+  "kanji": "研究室",
+  "hanViet": "NGHIÊN CỨU THẤT",
+  "meaning": "Phòng nghiên cứu",
+  "lesson": 38,
+  "page": 22
+ },
+ {
+  "no": 632,
+  "kana": "きちんと",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nghiêm chỉnh, hắn hoi, đứng đắn",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 633,
+  "kana": "せいりします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Sắp xếp",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 634,
+  "kana": "〜という本",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Quyển sách có tên là ~",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 635,
+  "kana": "ーさつ",
+  "kanji": "一冊",
+  "hanViet": "SÁCH",
+  "meaning": "(Đơn vị đếm sách, v.v.)",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 636,
+  "kana": "はんこ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Con dấu, dấu",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 637,
+  "kana": "[はんこを〜]おします",
+  "kanji": "[はんこを〜]押します",
+  "hanViet": "ÁP",
+  "meaning": "Đóng [dấu]",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 638,
+  "kana": "ふたご",
+  "kanji": "双子",
+  "hanViet": "SONG TỬ",
+  "meaning": "Cặp sinh đôi",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 639,
+  "kana": "しまい",
+  "kanji": "姉妹",
+  "hanViet": "TỈ MUỘI",
+  "meaning": "Chị em",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 640,
+  "kana": "5ねんせい",
+  "kanji": "5年生",
+  "hanViet": "NIÊN SINH",
+  "meaning": "Học sinh năm thứ 5",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 641,
+  "kana": "にています",
+  "kanji": "似ています",
+  "hanViet": "TỰ",
+  "meaning": "Giống",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 642,
+  "kana": "せいかく",
+  "kanji": "性格",
+  "hanViet": "TÍNH CÁCH",
+  "meaning": "Tính cách, tính tình",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 643,
+  "kana": "おとなしい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hiền lành, trầm",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 644,
+  "kana": "せわをします",
+  "kanji": "世話をします",
+  "hanViet": "THẾ THOẠI",
+  "meaning": "Chăm sóc, giúp đỡ",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 645,
+  "kana": "じかんがたちます",
+  "kanji": "時間がたちます",
+  "hanViet": "THỜI GIAN",
+  "meaning": "Thời gian trôi đi",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 646,
+  "kana": "だいすき[な]",
+  "kanji": "大好き[な]",
+  "hanViet": "ĐẠI HẢO",
+  "meaning": "Rất thích",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 647,
+  "kana": "てん",
+  "kanji": "一点",
+  "hanViet": "ĐIỂM",
+  "meaning": "- Điểm",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 648,
+  "kana": "クラス",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Lớp học, lớp",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 649,
+  "kana": "けんかします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cãi nhau",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 650,
+  "kana": "ふしぎ[な]",
+  "kanji": "不思議[な]",
+  "hanViet": "BẤT TƯ NGHỊ",
+  "meaning": "Bí ẩn, kỳ thú, khó hiểu",
+  "lesson": 38,
+  "page": 23
+ },
+ {
+  "no": 651,
+  "kana": "[しつもんに〜]こたえます",
+  "kanji": "[質問に〜]答えます",
+  "hanViet": "CHẤT VẤN ĐÁP",
+  "meaning": "Trả lời [câu hỏi]",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 652,
+  "kana": "[ビルが〜]たおれます",
+  "kanji": "[ビルが〜]倒れます",
+  "hanViet": "ĐẢO",
+  "meaning": "Đổ [nhà cao tầng ~]",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 653,
+  "kana": "[うちが〜]やけます",
+  "kanji": "[うちが〜]焼けます",
+  "hanViet": "THIÊU",
+  "meaning": "Cháy [nhà ~]",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 654,
+  "kana": "[パンが〜]やけます",
+  "kanji": "[パンが〜]焼けます",
+  "hanViet": "THIÊU",
+  "meaning": "Được nướng [bánh mì ~]",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 655,
+  "kana": "[にくが〜]やけます",
+  "kanji": "[肉が〜]焼けます",
+  "hanViet": "NHỤC THIÊU",
+  "meaning": "Được nướng [thịt ~]",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 656,
+  "kana": "[みちを〜]とおります",
+  "kanji": "[道を〜]通ります",
+  "hanViet": "ĐẠO THÔNG",
+  "meaning": "Đi qua (đường)",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 657,
+  "kana": "しにます",
+  "kanji": "死にます",
+  "hanViet": "TỬ",
+  "meaning": "Chết",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 658,
+  "kana": "びっくりします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ngạc nhiên, giật mình",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 659,
+  "kana": "がっかりします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thất vọng",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 660,
+  "kana": "あんしんします",
+  "kanji": "安心します",
+  "hanViet": "AN TÂM",
+  "meaning": "Yên tâm",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 661,
+  "kana": "ちこくします",
+  "kanji": "遅刻します",
+  "hanViet": "TRÌ KHẮC",
+  "meaning": "Đến chậm, đến muộn",
+  "lesson": 39,
+  "page": 23
+ },
+ {
+  "no": 662,
+  "kana": "そうたいします",
+  "kanji": "早退します",
+  "hanViet": "TẢO THOÁI",
+  "meaning": "Về sớm, ra sớm (việc làm hay trường học)",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 663,
+  "kana": "けんかします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cãi nhau",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 664,
+  "kana": "りこんします",
+  "kanji": "離婚します",
+  "hanViet": "LI HÔN",
+  "meaning": "Ly dị, ly hôn",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 665,
+  "kana": "ふくざつ[な]",
+  "kanji": "複雑[な]",
+  "hanViet": "PHỨC TẠP",
+  "meaning": "Phức tạp",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 666,
+  "kana": "じゃま[な]",
+  "kanji": "邪魔[な]",
+  "hanViet": "TÀ MA",
+  "meaning": "Cản trở, chiếm diện tích",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 667,
+  "kana": "きたない",
+  "kanji": "汚い",
+  "hanViet": "Ô",
+  "meaning": "Bẩn",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 668,
+  "kana": "うれしい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Vui, mừng",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 669,
+  "kana": "かなしい",
+  "kanji": "悲しい",
+  "hanViet": "BI",
+  "meaning": "Buồn, đau thương",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 670,
+  "kana": "はずかしい",
+  "kanji": "恥ずかしい",
+  "hanViet": "SỈ",
+  "meaning": "Xấu hổ, thẹn, hổ thẹn",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 671,
+  "kana": "じしん",
+  "kanji": "地震",
+  "hanViet": "ĐỊA CHẤN",
+  "meaning": "Động đất",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 672,
+  "kana": "たいふう",
+  "kanji": "台風",
+  "hanViet": "ĐÀI PHONG",
+  "meaning": "Bão",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 673,
+  "kana": "かじ",
+  "kanji": "火事",
+  "hanViet": "HỎA SỰ",
+  "meaning": "Hỏa hoạn",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 674,
+  "kana": "じこ",
+  "kanji": "事故",
+  "hanViet": "SỰ CỐ",
+  "meaning": "Tai nạn, sự cố",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 675,
+  "kana": "[お]みあい",
+  "kanji": "[お]見合い",
+  "hanViet": "KIẾN HỢP",
+  "meaning": "Nam nữ làm quen qua giới thiệu, làm mối",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 676,
+  "kana": "でんわだい",
+  "kanji": "電話代",
+  "hanViet": "ĐIỆN THOẠI ĐẠI",
+  "meaning": "Tiền điện thoại, phí điện thoại",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 677,
+  "kana": "〜だい",
+  "kanji": "〜代",
+  "hanViet": "ĐẠI",
+  "meaning": "Tiền ~, phí ~",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 678,
+  "kana": "フロント",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bộ phận tiếp tân, bộ phận thường trực",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 679,
+  "kana": "ーごうしつ",
+  "kanji": "ー号室",
+  "hanViet": "HIỆU THẤT",
+  "meaning": "Phòng số -",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 680,
+  "kana": "あせ",
+  "kanji": "汗",
+  "hanViet": "HÃN",
+  "meaning": "Mồ hôi (〜をかきます: ra mồ hôi)",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 681,
+  "kana": "タオル",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Khăn lau, khăn tắm",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 682,
+  "kana": "せっけん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xà phòng",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 683,
+  "kana": "おおぜい",
+  "kanji": "大勢",
+  "hanViet": "ĐẠI THẾ",
+  "meaning": "Nhiều người",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 684,
+  "kana": "おつかれさまでした。",
+  "kanji": "お疲れ様でした。",
+  "hanViet": "BÌ DẠNG",
+  "meaning": "Chắc anh chị đã mệt vì làm việc. (câu chào dùng để nói với người đã làm xong một việc gì đó)",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 685,
+  "kana": "うかがいます。",
+  "kanji": "伺います。",
+  "hanViet": "TỨ",
+  "meaning": "Tôi đến thăm. (cách nói khiêm nhường của いきます)",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 686,
+  "kana": "とちゅうで",
+  "kanji": "途中で",
+  "hanViet": "ĐỒ TRUNG",
+  "meaning": "Giữa đường, dọc đường, giữa chừng",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 687,
+  "kana": "トラック",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xe tải",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 688,
+  "kana": "ぶつかります",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đâm, va chạm",
+  "lesson": 39,
+  "page": 24
+ },
+ {
+  "no": 689,
+  "kana": "ならびます",
+  "kanji": "並びます",
+  "hanViet": "TỊNH",
+  "meaning": "Xếp hàng",
+  "lesson": 39,
+  "page": 25
+ },
+ {
+  "no": 690,
+  "kana": "おとな",
+  "kanji": "大人",
+  "hanViet": "ĐẠI NHÂN",
+  "meaning": "Người lớn",
+  "lesson": 39,
+  "page": 25
+ },
+ {
+  "no": 691,
+  "kana": "ようふく",
+  "kanji": "洋服",
+  "hanViet": "DƯƠNG PHỤC",
+  "meaning": "Quần áo kiểu Tây Âu",
+  "lesson": 39,
+  "page": 25
+ },
+ {
+  "no": 692,
+  "kana": "せいようかします",
+  "kanji": "西洋化します",
+  "hanViet": "TÂY DƯƠNG HÓA",
+  "meaning": "Tây Âu hóa",
+  "lesson": 39,
+  "page": 25
+ },
+ {
+  "no": 693,
+  "kana": "あいます",
+  "kanji": "合います",
+  "hanViet": "HỢP",
+  "meaning": "Vừa, hợp",
+  "lesson": 39,
+  "page": 25
+ },
+ {
+  "no": 694,
+  "kana": "いまでは",
+  "kanji": "今では",
+  "hanViet": "KIM",
+  "meaning": "Bây giờ (thì)",
+  "lesson": 39,
+  "page": 25
+ },
+ {
+  "no": 695,
+  "kana": "せいじんしき",
+  "kanji": "成人式",
+  "hanViet": "THÀNH NHÂN THỨC",
+  "meaning": "Lễ trưởng thành, Lễ thành Nhân",
+  "lesson": 39,
+  "page": 25
+ },
+ {
+  "no": 696,
+  "kana": "かぞえます",
+  "kanji": "数えます",
+  "hanViet": "SỐ",
+  "meaning": "Đếm",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 697,
+  "kana": "はかります",
+  "kanji": "測ります、量ります",
+  "hanViet": "TRẮC LƯỢNG",
+  "meaning": "Đo, cân",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 698,
+  "kana": "たしかめます",
+  "kanji": "確かめます",
+  "hanViet": "XÁC",
+  "meaning": "Xác nhận",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 699,
+  "kana": "[サイズが〜]あいます",
+  "kanji": "[サイズが〜]合います",
+  "hanViet": "HỢP",
+  "meaning": "Vừa, hợp [kích thước ~]",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 700,
+  "kana": "しゅっぱつします",
+  "kanji": "出発します",
+  "hanViet": "XUẤT PHÁT",
+  "meaning": "Xuất phát, khởi hành, đi",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 701,
+  "kana": "とうちゃくします",
+  "kanji": "到着します",
+  "hanViet": "ĐÁO TRƯỚC",
+  "meaning": "Đến, đến nơi",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 702,
+  "kana": "よいます",
+  "kanji": "酔います",
+  "hanViet": "TÚY",
+  "meaning": "Say",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 703,
+  "kana": "きけん[な]",
+  "kanji": "危険[な]",
+  "hanViet": "NGUY HIỂM",
+  "meaning": "Nguy hiểm",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 704,
+  "kana": "ひつよう[な]",
+  "kanji": "必要[な]",
+  "hanViet": "TẤT YẾU",
+  "meaning": "Cần thiết",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 705,
+  "kana": "うちゅう",
+  "kanji": "宇宙",
+  "hanViet": "VŨ TRỤ",
+  "meaning": "Vũ trụ",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 706,
+  "kana": "ちきゅう",
+  "kanji": "地球",
+  "hanViet": "ĐỊA CẦU",
+  "meaning": "Trái đất",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 707,
+  "kana": "ぼうねんかい",
+  "kanji": "忘年会",
+  "hanViet": "VONG NIÊN HỘI",
+  "meaning": "Tiệc tất niên",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 708,
+  "kana": "しんねんかい",
+  "kanji": "新年会",
+  "hanViet": "TÂN NIÊN HỘI",
+  "meaning": "Tiệc tân niên",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 709,
+  "kana": "にじかい",
+  "kanji": "二次会",
+  "hanViet": "NHỊ THỨ HỘI",
+  "meaning": "Bữa tiệc thứ hai, \"tăng hai\"",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 710,
+  "kana": "たいかい",
+  "kanji": "大会",
+  "hanViet": "ĐẠI HỘI",
+  "meaning": "Đại hội, cuộc thi",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 711,
+  "kana": "マラソン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ma ra tông",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 712,
+  "kana": "コンテスト",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cuộc thi",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 713,
+  "kana": "おもて",
+  "kanji": "表",
+  "hanViet": "BIỂU",
+  "meaning": "Phía trước, mặt trước",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 714,
+  "kana": "うら",
+  "kanji": "裏",
+  "hanViet": "LÍ",
+  "meaning": "Phía sau, mặt sau",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 715,
+  "kana": "へんじ",
+  "kanji": "返事",
+  "hanViet": "PHẢN SỰ",
+  "meaning": "Hồi âm, trả lời",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 716,
+  "kana": "もうしこみ",
+  "kanji": "申し込み",
+  "hanViet": "THÂN VÀO",
+  "meaning": "Đăng ký",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 717,
+  "kana": "ほんとう",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thật",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 718,
+  "kana": "まちがい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Sai, lỗi",
+  "lesson": 40,
+  "page": 25
+ },
+ {
+  "no": 719,
+  "kana": "きず",
+  "kanji": "傷",
+  "hanViet": "THƯƠNG",
+  "meaning": "Vết thương",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 720,
+  "kana": "ズボン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái quần",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 721,
+  "kana": "ながさ",
+  "kanji": "長さ",
+  "hanViet": "TRƯỜNG, TRƯỞNG",
+  "meaning": "Chiều dài",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 722,
+  "kana": "おもさ",
+  "kanji": "重さ",
+  "hanViet": "TRỌNG, TRÙNG",
+  "meaning": "Cân nặng, trọng lượng",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 723,
+  "kana": "たかさ",
+  "kanji": "高さ",
+  "hanViet": "CAO",
+  "meaning": "Chiều cao",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 724,
+  "kana": "おおきさ",
+  "kanji": "大きさ",
+  "hanViet": "ĐẠI",
+  "meaning": "Cỡ, kích thước",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 725,
+  "kana": "[一]びん",
+  "kanji": "[一]便",
+  "hanViet": "TIỆN",
+  "meaning": "Chuyến bay [-]",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 726,
+  "kana": "ーごう",
+  "kanji": "一号",
+  "hanViet": "HIỆU",
+  "meaning": "Số [-] (số hiệu đoàn tàu, cơn bão v.v.)",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 727,
+  "kana": "ーこ",
+  "kanji": "一個",
+  "hanViet": "CÁ",
+  "meaning": "Cái, cục, viên (đơn vị đếm vật nhỏ)",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 728,
+  "kana": "ーほん(ーぽん、ーぼん)",
+  "kanji": "一本",
+  "hanViet": "BẢN",
+  "meaning": "- Cái (đơn vị đếm vật dài)",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 729,
+  "kana": "ーはい(ーぱい、ーばい)",
+  "kanji": "一杯",
+  "hanViet": "BÔI",
+  "meaning": "-Chén, - cốc",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 730,
+  "kana": "ーキロ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "-Ki-lô, -cân",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 731,
+  "kana": "ーグラム",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "-Gam",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 732,
+  "kana": "ーセンチ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "-Xăng-ti-mét",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 733,
+  "kana": "ーミリ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "~ Mi-li-mét",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 734,
+  "kana": "〜いじょう",
+  "kanji": "〜以上",
+  "hanViet": "DĨ THƯỢNG",
+  "meaning": "~ Trở lên, trên",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 735,
+  "kana": "〜いか",
+  "kanji": "〜以下",
+  "hanViet": "DĨ HẠ",
+  "meaning": "Trở xuống, dưới",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 736,
+  "kana": "さあ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "À..,Ô... (dùng khi không rõ về điều gì đó)",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 737,
+  "kana": "ゆきまつり",
+  "kanji": "雪祭り",
+  "hanViet": "TUYẾT TẾ",
+  "meaning": "Lễ hội tuyết (ở Sapporo)",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 738,
+  "kana": "どうでしょうか。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế nào? (cách nói lịch sự của どうですか)",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 739,
+  "kana": "テスト",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bài kiểm tra, bài thi",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 740,
+  "kana": "せいせき",
+  "kanji": "成績",
+  "hanViet": "THÀNH TÍCH",
+  "meaning": "Kết quả, thành tích",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 741,
+  "kana": "ところで",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nhân tiện đây",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 742,
+  "kana": "いらっしゃいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đến (tôn kính ngữ của きます)",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 743,
+  "kana": "ようす",
+  "kanji": "様子",
+  "hanViet": "DẠNG TỬ",
+  "meaning": "Vẻ, tình hình",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 744,
+  "kana": "じけん",
+  "kanji": "事件",
+  "hanViet": "SỰ KIỆN",
+  "meaning": "Vụ án",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 745,
+  "kana": "オートバイ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xe máy",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 746,
+  "kana": "ばくだん",
+  "kanji": "爆弾",
+  "hanViet": "BỘC ĐẠN",
+  "meaning": "Bom",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 747,
+  "kana": "つみます",
+  "kanji": "積みます",
+  "hanViet": "TÍCH",
+  "meaning": "Chuyển lên, xếp hàng lên",
+  "lesson": 40,
+  "page": 26
+ },
+ {
+  "no": 748,
+  "kana": "うんてんしゅ",
+  "kanji": "運転手",
+  "hanViet": "VẬN CHUYỂN THỦ",
+  "meaning": "Lái xe",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 749,
+  "kana": "はなれた",
+  "kanji": "離れた",
+  "hanViet": "LI",
+  "meaning": "Xa cách, xa",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 750,
+  "kana": "が",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nhưng",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 751,
+  "kana": "きゅうに",
+  "kanji": "急に",
+  "hanViet": "CẤP",
+  "meaning": "Gấp, đột nhiên",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 752,
+  "kana": "うごかします",
+  "kanji": "動かします",
+  "hanViet": "ĐỘNG",
+  "meaning": "Khởi động, chạy",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 753,
+  "kana": "いっしょうけんめい",
+  "kanji": "一生懸命",
+  "hanViet": "NHẤT SINH HUYỀN MỆNH/MẠNG",
+  "meaning": "Hết sức, chăm chỉ",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 754,
+  "kana": "はんにん",
+  "kanji": "犯人",
+  "hanViet": "PHẠM NHÂN",
+  "meaning": "Thủ phạm",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 755,
+  "kana": "てにいれます",
+  "kanji": "手に入れます",
+  "hanViet": "THỦ NHẬP",
+  "meaning": "Có được, lấy được, đoạt được",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 756,
+  "kana": "いまでも",
+  "kanji": "今でも",
+  "hanViet": "KIM",
+  "meaning": "Ngay cả bây giờ",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 757,
+  "kana": "うわさします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đồn đại",
+  "lesson": 40,
+  "page": 27
+ },
+ {
+  "no": 758,
+  "kana": "いただきます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nhận (khiêm nhường ngữ của もらいます)",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 759,
+  "kana": "くださいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cho, tặng (tôi) (tôn kính ngữ của くれます)",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 760,
+  "kana": "やります",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cho, tặng (dùng với người dưới hoặc bằng vai)",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 761,
+  "kana": "よびます",
+  "kanji": "呼びます",
+  "hanViet": "HÔ",
+  "meaning": "Mời",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 762,
+  "kana": "とりかえます",
+  "kanji": "取り替えます",
+  "hanViet": "THỦ THẾ",
+  "meaning": "Đổi, thay",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 763,
+  "kana": "しんせつにします",
+  "kanji": "親切にします",
+  "hanViet": "THÂN THIẾT",
+  "meaning": "Giúp đỡ, đối xử thân thiện",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 764,
+  "kana": "かわいい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xinh, đáng yêu",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 765,
+  "kana": "おいわい",
+  "kanji": "お祝い",
+  "hanViet": "CHÚC",
+  "meaning": "Mừng, quà mừng (〜をします: mừng)",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 766,
+  "kana": "おとしだま",
+  "kanji": "お年玉",
+  "hanViet": "NIÊN NGỌC",
+  "meaning": "Tiền mừng tuổi",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 767,
+  "kana": "[お]みまい",
+  "kanji": "[お]見舞い",
+  "hanViet": "KIẾN VŨ",
+  "meaning": "Thăm người ốm",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 768,
+  "kana": "きょうみ",
+  "kanji": "興味",
+  "hanViet": "HỨNG VỊ",
+  "meaning": "Sở thích, quan tâm ([コンピューターに]〜があります: quan tâm đến [máy tính])",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 769,
+  "kana": "じょうほう",
+  "kanji": "情報",
+  "hanViet": "TÌNH BÁO",
+  "meaning": "Thông tin",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 770,
+  "kana": "ぶんぽう",
+  "kanji": "文法",
+  "hanViet": "VĂN PHÁP",
+  "meaning": "Ngữ pháp",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 771,
+  "kana": "はつおん",
+  "kanji": "発音",
+  "hanViet": "PHÁT ÂM",
+  "meaning": "Phát âm",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 772,
+  "kana": "えさ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đồ ăn cho động vật, mồi",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 773,
+  "kana": "おもちゃ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đồ chơi",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 774,
+  "kana": "えはがき",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bưu ảnh",
+  "lesson": 41,
+  "page": 27
+ },
+ {
+  "no": 775,
+  "kana": "えほん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Quyển truyện tranh",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 776,
+  "kana": "ドライバー",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái tua-vít",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 777,
+  "kana": "ハンカチ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Khăn mùi xoa, khăn tay",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 778,
+  "kana": "くつした",
+  "kanji": "靴下",
+  "hanViet": "NGOA HẠ",
+  "meaning": "Cái tất",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 779,
+  "kana": "てぶくろ",
+  "kanji": "手袋",
+  "hanViet": "THỦ ĐẠI",
+  "meaning": "Cái găng tay",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 780,
+  "kana": "ゆびわ",
+  "kanji": "指輪",
+  "hanViet": "CHỈ LUÂN",
+  "meaning": "Cái nhẫn",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 781,
+  "kana": "バッグ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái túi (bag)",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 782,
+  "kana": "そふ",
+  "kanji": "祖父",
+  "hanViet": "TỔ PHỤ",
+  "meaning": "Ông (dùng với bản thân)",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 783,
+  "kana": "そぼ",
+  "kanji": "祖母",
+  "hanViet": "TỔ MẪU",
+  "meaning": "Bà (dùng với bản thân)",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 784,
+  "kana": "まご",
+  "kanji": "孫",
+  "hanViet": "TÔN",
+  "meaning": "Cháu",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 785,
+  "kana": "おじ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chú, cậu, bác (dùng với bản thân)",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 786,
+  "kana": "おじさん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chú, cậu, bác (dùng với người khác)",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 787,
+  "kana": "おば",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cô, dì, bác (dùng với bản thân)",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 788,
+  "kana": "おばさん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cô, dì, bác (dùng với người khác)",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 789,
+  "kana": "おととし",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Năm kia",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 790,
+  "kana": "はあ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "À, Ồ",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 791,
+  "kana": "もうしわけありません",
+  "kanji": "申し訳ありません。",
+  "hanViet": "THÂN DỊCH",
+  "meaning": "Xin lỗi.",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 792,
+  "kana": "あずかります",
+  "kanji": "預かります",
+  "hanViet": "DỰ",
+  "meaning": "Giữ, giữ hộ, giữ cho",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 793,
+  "kana": "せんじつ",
+  "kanji": "先日",
+  "hanViet": "TIÊN NHẬT",
+  "meaning": "Hôm trước, mấy hôm trước",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 794,
+  "kana": "たすかります",
+  "kanji": "助かります",
+  "hanViet": "TRỢ",
+  "meaning": "May có anh/ chị giúp",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 795,
+  "kana": "むかしばなし",
+  "kanji": "昔話",
+  "hanViet": "TÍCH THOẠI",
+  "meaning": "Chuyện cổ tích",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 796,
+  "kana": "ある",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "~Có ~, một ~",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 797,
+  "kana": "おとこ",
+  "kanji": "男",
+  "hanViet": "NAM",
+  "meaning": "Người đàn ông, nam giới",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 798,
+  "kana": "こどもたち",
+  "kanji": "子供たち",
+  "hanViet": "TỬ CUNG",
+  "meaning": "Trẻ em, trẻ con, bọn trẻ",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 799,
+  "kana": "いじめます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bắt nạt",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 800,
+  "kana": "かめ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Con rùa",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 801,
+  "kana": "たすけます",
+  "kanji": "助けます",
+  "hanViet": "TRỢ",
+  "meaning": "Giúp, giúp đỡ",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 802,
+  "kana": "[お]しろ",
+  "kanji": "[お]城",
+  "hanViet": "THÀNH",
+  "meaning": "Lâu đài, thành",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 803,
+  "kana": "おひめさま",
+  "kanji": "お姫様",
+  "hanViet": "CƠ DẠNG",
+  "meaning": "Công chúa",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 804,
+  "kana": "たのしく",
+  "kanji": "楽しく",
+  "hanViet": "LẠC, NHẠC",
+  "meaning": "Vui",
+  "lesson": 41,
+  "page": 28
+ },
+ {
+  "no": 805,
+  "kana": "くらします",
+  "kanji": "暮らします",
+  "hanViet": "MỘ",
+  "meaning": "Sống, sinh hoạt",
+  "lesson": 41,
+  "page": 29
+ },
+ {
+  "no": 806,
+  "kana": "りく",
+  "kanji": "陸",
+  "hanViet": "LỤC",
+  "meaning": "Đất liền, lục địa",
+  "lesson": 41,
+  "page": 29
+ },
+ {
+  "no": 807,
+  "kana": "すると",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế rồi, sau đó",
+  "lesson": 41,
+  "page": 29
+ },
+ {
+  "no": 808,
+  "kana": "けむり",
+  "kanji": "煙",
+  "hanViet": "YÊN",
+  "meaning": "Khói",
+  "lesson": 41,
+  "page": 29
+ },
+ {
+  "no": 809,
+  "kana": "まっしろ[な]",
+  "kanji": "真っ白[な]",
+  "hanViet": "CHÂN BẠCH",
+  "meaning": "Trắng toát, trắng ngần",
+  "lesson": 41,
+  "page": 29
+ },
+ {
+  "no": 810,
+  "kana": "なかみ",
+  "kanji": "中身",
+  "hanViet": "TRUNG THÂN",
+  "meaning": "Nội dung, cái ở bên trong",
+  "lesson": 41,
+  "page": 29
+ },
+ {
+  "no": 811,
+  "kana": "つつみます",
+  "kanji": "包みます",
+  "hanViet": "BAO",
+  "meaning": "Bọc, gói",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 812,
+  "kana": "わかします",
+  "kanji": "沸かします",
+  "hanViet": "PHÍ",
+  "meaning": "Đun sôi",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 813,
+  "kana": "まぜます",
+  "kanji": "混ぜます",
+  "hanViet": "HỖN",
+  "meaning": "Trộn, khuấy",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 814,
+  "kana": "けいさんします",
+  "kanji": "計算します",
+  "hanViet": "KẾ TOÁN",
+  "meaning": "Tính toán, làm tính",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 815,
+  "kana": "あつい",
+  "kanji": "厚い",
+  "hanViet": "HẬU",
+  "meaning": "Dày",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 816,
+  "kana": "うすい",
+  "kanji": "薄い",
+  "hanViet": "BẠC",
+  "meaning": "Mỏng",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 817,
+  "kana": "べんごし",
+  "kanji": "弁護士",
+  "hanViet": "BIỆN HỘ SĨ",
+  "meaning": "Luật sư",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 818,
+  "kana": "おんがくか",
+  "kanji": "音楽家",
+  "hanViet": "ÂM NHẠC GIA",
+  "meaning": "Nhạc sĩ",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 819,
+  "kana": "こどもたち",
+  "kanji": "子どもたち",
+  "hanViet": "TỬ",
+  "meaning": "Trẻ em, trẻ con, bọn trẻ",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 820,
+  "kana": "ふたり",
+  "kanji": "二人",
+  "hanViet": "NHỊ NHÂN",
+  "meaning": "Hai người, cặp, đôi",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 821,
+  "kana": "きょういく",
+  "kanji": "教育",
+  "hanViet": "GIÁO DỤC",
+  "meaning": "Giáo dục, việc học hành",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 822,
+  "kana": "れきし",
+  "kanji": "歴史",
+  "hanViet": "LỊCH SỬ",
+  "meaning": "Lịch sử",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 823,
+  "kana": "ぶんか",
+  "kanji": "文化",
+  "hanViet": "VĂN HÓA",
+  "meaning": "Văn hóa",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 824,
+  "kana": "しゃかい",
+  "kanji": "社会",
+  "hanViet": "XÃ HỘI",
+  "meaning": "Xã hội",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 825,
+  "kana": "ほうりつ",
+  "kanji": "法律",
+  "hanViet": "PHÁP LUẬT",
+  "meaning": "Pháp luật",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 826,
+  "kana": "せんそう",
+  "kanji": "戦争",
+  "hanViet": "CHIẾN TRANH",
+  "meaning": "Chiến tranh",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 827,
+  "kana": "へいわ",
+  "kanji": "平和",
+  "hanViet": "BÌNH HÒA",
+  "meaning": "Hòa bình",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 828,
+  "kana": "もくてき",
+  "kanji": "目的",
+  "hanViet": "MỤC ĐÍCH",
+  "meaning": "Mục đích",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 829,
+  "kana": "あんぜん",
+  "kanji": "安全",
+  "hanViet": "AN TOÀN",
+  "meaning": "An toàn",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 830,
+  "kana": "ろんぶん",
+  "kanji": "論文",
+  "hanViet": "LUẬN VĂN",
+  "meaning": "Luận văn, bài báo học thuật",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 831,
+  "kana": "かんけい",
+  "kanji": "関係",
+  "hanViet": "QUAN HỆ",
+  "meaning": "Quan hệ",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 832,
+  "kana": "ミキサー",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Máy trộn (mixer)",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 833,
+  "kana": "やかん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái ấm nước",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 834,
+  "kana": "せんぬき",
+  "kanji": "栓抜き",
+  "hanViet": "XUYÊN BẠT",
+  "meaning": "Cái mở nắp chai",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 835,
+  "kana": "かんきり",
+  "kanji": "缶切り",
+  "hanViet": "PHỮU THIẾT",
+  "meaning": "Cái mở đồ hộp",
+  "lesson": 42,
+  "page": 29
+ },
+ {
+  "no": 836,
+  "kana": "かんづめ",
+  "kanji": "缶詰",
+  "hanViet": "PHỮU CẬT",
+  "meaning": "Đồ hộp",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 837,
+  "kana": "ふろしき",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tấm vải để gói đồ",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 838,
+  "kana": "そろばん",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bàn tính",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 839,
+  "kana": "たいおんけい",
+  "kanji": "体温計",
+  "hanViet": "THỂ ÔN KẾ",
+  "meaning": "Máy đo nhiệt độ cơ thể",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 840,
+  "kana": "ざいりょう",
+  "kanji": "材料",
+  "hanViet": "TÀI LIỆU",
+  "meaning": "Nguyên liệu",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 841,
+  "kana": "いし",
+  "kanji": "石",
+  "hanViet": "THẠCH",
+  "meaning": "Hòn đá, đá",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 842,
+  "kana": "ピラミッド",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Kim tự tháp",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 843,
+  "kana": "データ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Số liệu, dữ liệu",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 844,
+  "kana": "ファイル",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái kẹp tài liệu (file)",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 845,
+  "kana": "ある〜",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Có ~, một ~",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 846,
+  "kana": "いっしょうけんめい",
+  "kanji": "一生懸命",
+  "hanViet": "NHẤT SINH HUYỀN MỆNH",
+  "meaning": "Hết sức, chăm chỉ",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 847,
+  "kana": "なぜ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tại sao",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 848,
+  "kana": "こくれん",
+  "kanji": "国連",
+  "hanViet": "QUỐC LIÊN",
+  "meaning": "Liên hợp Quốc",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 849,
+  "kana": "ポーランド",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ba lan",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 850,
+  "kana": "ローン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Khoản vay trả góp, tiền vay góp",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 851,
+  "kana": "セット",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bộ",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 852,
+  "kana": "あと",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Còn lại",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 853,
+  "kana": "カップラーメン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Mì ăn liền đựng trong cốc",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 854,
+  "kana": "インスタントラーメン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Mì ăn liền",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 855,
+  "kana": "なべ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái chảo, cái nồi",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 856,
+  "kana": "どんぶり",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cái bát tô",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 857,
+  "kana": "しょくひん",
+  "kanji": "食品",
+  "hanViet": "THỰC PHẨM",
+  "meaning": "Thực phẩm, đồ ăn",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 858,
+  "kana": "ちょうさ",
+  "kanji": "調査",
+  "hanViet": "ĐIỀU TRA",
+  "meaning": "Việc điều tra, cuộc điều tra",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 859,
+  "kana": "カップ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cốc (dùng để đựng đồ ăn)",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 860,
+  "kana": "また",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Và, thêm nữa",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 861,
+  "kana": "〜のかわりに",
+  "kanji": "〜の代わりに",
+  "hanViet": "ĐẠI",
+  "meaning": "Thay ~, thay thế ~",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 862,
+  "kana": "どこででも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ở đâu cũng",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 863,
+  "kana": "いまでは",
+  "kanji": "今では",
+  "hanViet": "KIM",
+  "meaning": "Bây giờ (thì)",
+  "lesson": 42,
+  "page": 30
+ },
+ {
+  "no": 864,
+  "kana": "[ゆしゅつが〜]ふえます",
+  "kanji": "[輸出が〜]増えます",
+  "hanViet": "THÂU XUẤT TĂNG",
+  "meaning": "Tăng, tăng lên [xuất khẩu ~]",
+  "lesson": 43,
+  "page": 30
+ },
+ {
+  "no": 865,
+  "kana": "[ゆしゅつが〜]へります",
+  "kanji": "[輸出が〜]減ります",
+  "hanViet": "THÂU XUẤT GIẢM",
+  "meaning": "Giảm, giảm xuống [xuất khẩu ~]",
+  "lesson": 43,
+  "page": 30
+ },
+ {
+  "no": 866,
+  "kana": "[ねだんが〜]あがります",
+  "kanji": "[値段が〜]上がります",
+  "hanViet": "TRỊ ĐOẠN THƯỢNG",
+  "meaning": "Tăng, tăng lên [giá ~]",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 867,
+  "kana": "[ねだんが〜]さがります",
+  "kanji": "[値段が〜]下がります",
+  "hanViet": "TRỊ ĐOẠN HẠ",
+  "meaning": "Giảm, giảm xuống [giá ~]",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 868,
+  "kana": "[ひもが〜]きれます",
+  "kanji": "[ひもが〜]切れます",
+  "hanViet": "THIẾT",
+  "meaning": "Đứt [sợi dây bị ~]",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 869,
+  "kana": "[ボタンが〜]とれます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tuột [cái cúc bị ~]",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 870,
+  "kana": "[にもつが〜]おちます",
+  "kanji": "[荷物が〜]落ちます",
+  "hanViet": "HÀ VẬT LẠC",
+  "meaning": "Rơi [hành lý bị ~]",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 871,
+  "kana": "[ガソリンが〜]なくなります",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Mất, hết [xăng bị ~]",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 872,
+  "kana": "じょうぶ[な]",
+  "kanji": "丈夫[な]",
+  "hanViet": "TRƯỢNG PHU",
+  "meaning": "Chắc, bền",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 873,
+  "kana": "へん[な]",
+  "kanji": "変[な]",
+  "hanViet": "BIẾN",
+  "meaning": "Lạ, kỳ quặc",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 874,
+  "kana": "しあわせ[な]",
+  "kanji": "幸せ[な]",
+  "hanViet": "HẠNH",
+  "meaning": "Hạnh phúc",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 875,
+  "kana": "うまい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ngon",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 876,
+  "kana": "まずい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Dở",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 877,
+  "kana": "つまらない",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Buồn tẻ, không hấp dẫn, không thú vị",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 878,
+  "kana": "ガソリン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xăng",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 879,
+  "kana": "だんぼう",
+  "kanji": "暖房",
+  "hanViet": "NOÃN PHÒNG",
+  "meaning": "Thiết bị làm ấm, lò sưởi, máy điều hòa",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 880,
+  "kana": "れいぼう",
+  "kanji": "冷房",
+  "hanViet": "LÃNH PHÒNG",
+  "meaning": "Thiết bị làm mát, máy điều hòa",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 881,
+  "kana": "センス",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Có khiếu, có gu ([ふくの]〜があります: có gu [ăn mặc])",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 882,
+  "kana": "いまにも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "(Có vẻ, sắp) ~ đến nơi",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 883,
+  "kana": "わあ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ôi! (câu nói dùng khi ngạc nhiên hoặc cảm thán điều gì)",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 884,
+  "kana": "かいいん",
+  "kanji": "会員",
+  "hanViet": "HỘI VIÊN",
+  "meaning": "Thành viên",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 885,
+  "kana": "てきとう[な]",
+  "kanji": "適当[な]",
+  "hanViet": "THÍCH ĐÁNG",
+  "meaning": "Thích hợp, vừa phải",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 886,
+  "kana": "ねんれい",
+  "kanji": "年齢",
+  "hanViet": "NIÊN LINH",
+  "meaning": "Tuổi",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 887,
+  "kana": "しゅうにゅう",
+  "kanji": "収入",
+  "hanViet": "THU NHẬP",
+  "meaning": "Thu nhập",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 888,
+  "kana": "ぴったり",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Vừa vặn, đúng",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 889,
+  "kana": "そのうえ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thêm vào đó, hơn thế",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 890,
+  "kana": "〜といいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "(Tên) là ~, gọi là ~",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 891,
+  "kana": "ばら",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hoa hồng",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 892,
+  "kana": "ドライブ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Lái xe (đi chơi)",
+  "lesson": 43,
+  "page": 31
+ },
+ {
+  "no": 893,
+  "kana": "なきます",
+  "kanji": "泣きます",
+  "hanViet": "KHẤP",
+  "meaning": "Khóc",
+  "lesson": 44,
+  "page": 31
+ },
+ {
+  "no": 894,
+  "kana": "わらいます",
+  "kanji": "笑います",
+  "hanViet": "TIẾU",
+  "meaning": "Cười",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 895,
+  "kana": "かわきます",
+  "kanji": "乾きます",
+  "hanViet": "CAN",
+  "meaning": "Khô",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 896,
+  "kana": "ぬれます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ướt",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 897,
+  "kana": "すべります",
+  "kanji": "滑ります",
+  "hanViet": "HOẠT",
+  "meaning": "Trượt",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 898,
+  "kana": "[じこが〜]おきます",
+  "kanji": "[事故が〜]起きます",
+  "hanViet": "SỰ CỐ KHỞI",
+  "meaning": "Xảy ra [tai nạn ~]",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 899,
+  "kana": "ちょうせつします",
+  "kanji": "調節します",
+  "hanViet": "ĐIỀU TIẾT",
+  "meaning": "Điều tiết, điều chỉnh",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 900,
+  "kana": "あんぜん[な]",
+  "kanji": "安全[な]",
+  "hanViet": "AN TOÀN",
+  "meaning": "An toàn",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 901,
+  "kana": "ていねい[な]",
+  "kanji": "丁寧[な]",
+  "hanViet": "ĐINH NINH",
+  "meaning": "Lịch sự, cẩn thận",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 902,
+  "kana": "こまかい",
+  "kanji": "細かい",
+  "hanViet": "TẾ",
+  "meaning": "Chi tiết, tỉ mỉ, nhỏ",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 903,
+  "kana": "こい",
+  "kanji": "濃い",
+  "hanViet": "NỒNG",
+  "meaning": "Nồng, đậm",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 904,
+  "kana": "うすい",
+  "kanji": "薄い",
+  "hanViet": "BẠC",
+  "meaning": "Nhạt",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 905,
+  "kana": "くうき",
+  "kanji": "空気",
+  "hanViet": "KHÔNG KHÍ",
+  "meaning": "Không khí",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 906,
+  "kana": "なみだ",
+  "kanji": "涙",
+  "hanViet": "LỆ",
+  "meaning": "Nước mắt",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 907,
+  "kana": "わしょく",
+  "kanji": "和食",
+  "hanViet": "HÒA THỰC",
+  "meaning": "Món ăn Nhật",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 908,
+  "kana": "ようしょく",
+  "kanji": "洋食",
+  "hanViet": "DƯƠNG THỰC",
+  "meaning": "Món ăn Âu Mỹ",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 909,
+  "kana": "おかず",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thức ăn",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 910,
+  "kana": "りょう",
+  "kanji": "量",
+  "hanViet": "LƯỢNG",
+  "meaning": "Lượng",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 911,
+  "kana": "ーばい",
+  "kanji": "一倍",
+  "hanViet": "BỘI",
+  "meaning": "- Lân",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 912,
+  "kana": "はんぶん",
+  "kanji": "半分",
+  "hanViet": "BÁN PHÂN",
+  "meaning": "Một nửa",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 913,
+  "kana": "シングル",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Phòng đơn (1 giường)",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 914,
+  "kana": "ツイン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Phòng đôi (2 giường)",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 915,
+  "kana": "たんす",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tủ đựng quần áo",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 916,
+  "kana": "せんたくもの",
+  "kanji": "洗濯物",
+  "hanViet": "TIỂN TRẠC VẬT",
+  "meaning": "Quần áo giặt",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 917,
+  "kana": "りゆう",
+  "kanji": "理由",
+  "hanViet": "LÍ DO",
+  "meaning": "Lý do",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 918,
+  "kana": "どうなさいますか。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Anh/chị định như thế nào?",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 919,
+  "kana": "カット",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cắt tóc",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 920,
+  "kana": "シャンプー",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Gội đầu",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 921,
+  "kana": "どういうふうになさいますか。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Anh/chị định ~ như thế nào?",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 922,
+  "kana": "ショート",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Kiểu ngắn",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 923,
+  "kana": "〜みたいにしてください。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hãy cắt như ~.",
+  "lesson": 44,
+  "page": 32
+ },
+ {
+  "no": 924,
+  "kana": "これでよろしいでしょうか。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế này đã được chưa ạ?",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 925,
+  "kana": "[どうも]おつかれさまでした。",
+  "kanji": "[どうも]お疲れ様でした。",
+  "hanViet": "BÌ DẠNG",
+  "meaning": "Cám ơn anh/chị.",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 926,
+  "kana": "いやがります",
+  "kanji": "嫌がります",
+  "hanViet": "HIỀM",
+  "meaning": "Không thích, tỏ thái độ không thích",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 927,
+  "kana": "また",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thêm nữa",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 928,
+  "kana": "じゅんじょ",
+  "kanji": "順序",
+  "hanViet": "THUẬN TỰ",
+  "meaning": "Thứ tự",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 929,
+  "kana": "ひょうげん",
+  "kanji": "表現",
+  "hanViet": "BIỂU HIỆN",
+  "meaning": "Cách nói, cách diễn đạt",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 930,
+  "kana": "たとえば",
+  "kanji": "例えば",
+  "hanViet": "LẸ",
+  "meaning": "Ví dụ",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 931,
+  "kana": "わかれます",
+  "kanji": "別れます",
+  "hanViet": "BIỆT",
+  "meaning": "Chia tay, từ biệt",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 932,
+  "kana": "これら",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Những cái này",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 933,
+  "kana": "えんぎがわるい",
+  "kanji": "縁起が悪い",
+  "hanViet": "DUYÊN KHỚI ÁC",
+  "meaning": "Không may, không lành",
+  "lesson": 44,
+  "page": 33
+ },
+ {
+  "no": 934,
+  "kana": "あやまります",
+  "kanji": "謝ります",
+  "hanViet": "TẠ",
+  "meaning": "Xin lỗi, tạ lỗi",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 935,
+  "kana": "[じこに〜]あいます",
+  "kanji": "[事故に〜]遭います",
+  "hanViet": "SỰ CỐ TAO",
+  "meaning": "Gặp [tai nạn]",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 936,
+  "kana": "しんじます",
+  "kanji": "信じます",
+  "hanViet": "TÍN",
+  "meaning": "Tin, tin tưởng",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 937,
+  "kana": "よういします",
+  "kanji": "用意します",
+  "hanViet": "DỤNG Ý",
+  "meaning": "Chuẩn bị",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 938,
+  "kana": "キャンセルします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hủy bỏ, hủy",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 939,
+  "kana": "うまくいきます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tốt, thuận lợi",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 940,
+  "kana": "ほしょうしょ",
+  "kanji": "保証書",
+  "hanViet": "BẢO CHỨNG THƯ",
+  "meaning": "Giấy bảo hành",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 941,
+  "kana": "りょうしゅうしょ",
+  "kanji": "領収書",
+  "hanViet": "LÃNH THU THƯ",
+  "meaning": "Hóa đơn",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 942,
+  "kana": "おくりもの",
+  "kanji": "贈り物",
+  "hanViet": "TẶNG VẬT",
+  "meaning": "Quà tặng (〜をします)",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 943,
+  "kana": "まちがいでんわ",
+  "kanji": "まちがい電話",
+  "hanViet": "ĐIỆN THOẠI",
+  "meaning": "Điện thoại nhầm",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 944,
+  "kana": "キャンプ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Trại",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 945,
+  "kana": "かかり",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nhân viên, người phụ trách",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 946,
+  "kana": "ちゅうし",
+  "kanji": "中止",
+  "hanViet": "TRUNG CHỈ",
+  "meaning": "Dừng, đình chỉ",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 947,
+  "kana": "てん",
+  "kanji": "点",
+  "hanViet": "ĐIỂM",
+  "meaning": "Điểm",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 948,
+  "kana": "レバー",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tay bẻ, tay số, cần gạt",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 949,
+  "kana": "[ーえん]さつ",
+  "kanji": "[一円]札",
+  "hanViet": "VIÊN TRÁT",
+  "meaning": "Tờ tiền giấy [-yên]",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 950,
+  "kana": "ちゃんと",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đúng, hẳn hoi",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 951,
+  "kana": "きゅうに",
+  "kanji": "急に",
+  "hanViet": "CẤP",
+  "meaning": "Gấp",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 952,
+  "kana": "たのしみにしています",
+  "kanji": "楽しみにしています",
+  "hanViet": "LẠC, NHẠC",
+  "meaning": "Mong đợi, lấy làm vui",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 953,
+  "kana": "いじょうです。",
+  "kanji": "以上です。",
+  "hanViet": "DĨ THƯỢNG",
+  "meaning": "Xin hết.",
+  "lesson": 45,
+  "page": 33
+ },
+ {
+  "no": 954,
+  "kana": "かかりいん",
+  "kanji": "係員",
+  "hanViet": "HỆ VIÊN",
+  "meaning": "Nhân viên",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 955,
+  "kana": "コース",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đường chạy (ma ra tông)",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 956,
+  "kana": "スタート",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xuất phát",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 957,
+  "kana": "ーい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thứ -, vị trí thứ - , giải",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 958,
+  "kana": "ゆうしょうします",
+  "kanji": "優勝します",
+  "hanViet": "ƯU THẮNG",
+  "meaning": "Vô địch, đoạt giải nhất",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 959,
+  "kana": "なやみ",
+  "kanji": "悩み",
+  "hanViet": "NÃO",
+  "meaning": "(Điều/sự) lo nghĩ, trăn trở, phiền muộn",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 960,
+  "kana": "めざまし[どけい]",
+  "kanji": "目覚まし[時計]",
+  "hanViet": "MỤC GIÁC THỜI KẾ",
+  "meaning": "Đồng hồ báo thức",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 961,
+  "kana": "ねむります",
+  "kanji": "眠ります",
+  "hanViet": "MIÊN",
+  "meaning": "Ngủ",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 962,
+  "kana": "めがさめます",
+  "kanji": "目が覚めます",
+  "hanViet": "MỤC GIÁC",
+  "meaning": "Tỉnh giấc",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 963,
+  "kana": "だいがくせい",
+  "kanji": "大学生",
+  "hanViet": "ĐẠI HỌC SINH",
+  "meaning": "Sinh viên đại học",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 964,
+  "kana": "かいとう",
+  "kanji": "回答",
+  "hanViet": "HỒI ĐÁP",
+  "meaning": "Câu trả lời, lời giải",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 965,
+  "kana": "なります",
+  "kanji": "鳴ります",
+  "hanViet": "MINH",
+  "meaning": "Reo, kêu",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 966,
+  "kana": "セットします",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Cài, đặt",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 967,
+  "kana": "それでも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tuy thế, mặc dù thế",
+  "lesson": 45,
+  "page": 34
+ },
+ {
+  "no": 968,
+  "kana": "やきます",
+  "kanji": "焼きます",
+  "hanViet": "THIÊU",
+  "meaning": "Nướng, rán",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 969,
+  "kana": "わたします",
+  "kanji": "渡します",
+  "hanViet": "ĐỘ",
+  "meaning": "Đưa cho, giao cho",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 970,
+  "kana": "かえってきます",
+  "kanji": "帰って来ます",
+  "hanViet": "QUY LAI",
+  "meaning": "Về, trở lại",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 971,
+  "kana": "[バスが〜]でます",
+  "kanji": "[バスが〜]出ます",
+  "hanViet": "XUẤT",
+  "meaning": "Xuất phát, chạy [xe buýt ~]",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 972,
+  "kana": "るす",
+  "kanji": "留守",
+  "hanViet": "LƯU THỦ",
+  "meaning": "Đi vắng",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 973,
+  "kana": "たくはいびん",
+  "kanji": "宅配便",
+  "hanViet": "TRẠCH PHỐI TIỆN",
+  "meaning": "Dịch vụ chuyển đồ đến nhà",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 974,
+  "kana": "げんいん",
+  "kanji": "原因",
+  "hanViet": "NGUYÊN NHÂN",
+  "meaning": "Nguyên nhân",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 975,
+  "kana": "ちゅうしゃ",
+  "kanji": "注射",
+  "hanViet": "CHÚ XẠ",
+  "meaning": "Tiêm",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 976,
+  "kana": "しょくよく",
+  "kanji": "食欲",
+  "hanViet": "THỰC DỤC",
+  "meaning": "Cảm giác muốn ăn, cảm giác ngon miệng",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 977,
+  "kana": "パンフレット",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tờ rơi, tờ quảng cáo",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 978,
+  "kana": "ステレオ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Stereo",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 979,
+  "kana": "こちら",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đây, đằng này",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 980,
+  "kana": "〜のところ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Quanh ~, xung quanh ~",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 981,
+  "kana": "ちょうど",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Vừa đúng",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 982,
+  "kana": "たったいま",
+  "kanji": "たった今",
+  "hanViet": "KIM",
+  "meaning": "Vừa mới rồi",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 983,
+  "kana": "いまいいでしょうか。",
+  "kanji": "今いいでしょうか。",
+  "hanViet": "KIM",
+  "meaning": "Bây giờ tôi làm phiền anh có được không ạ?",
+  "lesson": 46,
+  "page": 34
+ },
+ {
+  "no": 984,
+  "kana": "ガスサービスセンター",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Trung tâm dịch vụ ga",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 985,
+  "kana": "ガスレンジ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bếp ga",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 986,
+  "kana": "ぐあい",
+  "kanji": "具合",
+  "hanViet": "CỤ HỢP",
+  "meaning": "Trạng thái, tình hình",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 987,
+  "kana": "どちらさまでしょうか",
+  "kanji": "どちら様でしょうか。",
+  "hanViet": "DẠNG",
+  "meaning": "Ai đấy ạ?",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 988,
+  "kana": "むかいます",
+  "kanji": "向かいます",
+  "hanViet": "HƯỚNG",
+  "meaning": "Hướng đến, trên đường đến",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 989,
+  "kana": "おまたせしました",
+  "kanji": "お待たせしました",
+  "hanViet": "ĐÃI",
+  "meaning": "Xin lỗi vì để anh/ Chị phải đợi",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 990,
+  "kana": "ちしき",
+  "kanji": "知識",
+  "hanViet": "TRI THỨC",
+  "meaning": "Tri thức, kiến thức",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 991,
+  "kana": "ほうこ",
+  "kanji": "宝庫",
+  "hanViet": "BẢO KHỐ",
+  "meaning": "Kho báu",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 992,
+  "kana": "てにはいります[じょうほう]",
+  "kanji": "手に入ります[情報が〜]",
+  "hanViet": "THỦ NHẬP TÌNH BÁO",
+  "meaning": "Lấy được, thu thập được [Thông tin]",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 993,
+  "kana": "システム",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hệ thống",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 994,
+  "kana": "キーワード",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Từ khóa",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 995,
+  "kana": "いちぶぶん",
+  "kanji": "一部分",
+  "hanViet": "NHẤT BỘ PHÂN",
+  "meaning": "Một bộ phận",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 996,
+  "kana": "にゅうりょくします",
+  "kanji": "入力します",
+  "hanViet": "NHẬP LỰC",
+  "meaning": "Nhập",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 997,
+  "kana": "びょう",
+  "kanji": "秒",
+  "hanViet": "MIỂU",
+  "meaning": "Giây",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 998,
+  "kana": "でます[ほんが〜]",
+  "kanji": "でます[本が〜]",
+  "hanViet": "BẢN",
+  "meaning": "Được xuất bản [quyển sách ~]",
+  "lesson": 46,
+  "page": 35
+ },
+ {
+  "no": 999,
+  "kana": "[ひとが〜]あつまります",
+  "kanji": "[人が〜]集まります",
+  "hanViet": "NHÂN TẬP",
+  "meaning": "Tập trung, tập hợp [người ~]",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1000,
+  "kana": "[ひとが〜]わかれます",
+  "kanji": "[人が〜]別れます",
+  "hanViet": "NHÂN BIỆT",
+  "meaning": "Chia, chia nhỏ, chia ra [người ~]",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1001,
+  "kana": "ながいきします",
+  "kanji": "長生きします",
+  "hanViet": "TRƯỜNG SINH",
+  "meaning": "Sống lâu",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1002,
+  "kana": "[おと／こえが〜]します",
+  "kanji": "[音／声が〜]します",
+  "hanViet": "ÂM THANH",
+  "meaning": "Nghe thấy, có [âm thanh/ tiếng]",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1003,
+  "kana": "[あじが〜]します",
+  "kanji": "[味が〜]します",
+  "hanViet": "VỊ",
+  "meaning": "Có [vị]",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1004,
+  "kana": "[においが〜]します",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Có [mùi]",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1005,
+  "kana": "[かさを〜]さします",
+  "kanji": "[傘を〜]さします",
+  "hanViet": "TẢN",
+  "meaning": "Che [ô]",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1006,
+  "kana": "ひどい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tồi tệ, xấu",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1007,
+  "kana": "こわい",
+  "kanji": "怖い",
+  "hanViet": "BỐ",
+  "meaning": "Sợ, khiếp",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1008,
+  "kana": "てんきよほう",
+  "kanji": "天気予報",
+  "hanViet": "THIÊN KHÍ DỰ BÁO",
+  "meaning": "Dự báo thời tiết",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1009,
+  "kana": "はっぴょう",
+  "kanji": "発表",
+  "hanViet": "PHÁT BIỂU",
+  "meaning": "Phát biểu, báo cáo",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1010,
+  "kana": "じっけん",
+  "kanji": "実験",
+  "hanViet": "THỰC NGHIỆM",
+  "meaning": "Thực nghiệm, thí nghiệm",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1011,
+  "kana": "じんこう",
+  "kanji": "人口",
+  "hanViet": "NHÂN KHẨU",
+  "meaning": "Dân số",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1012,
+  "kana": "におい",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Mùi",
+  "lesson": 47,
+  "page": 35
+ },
+ {
+  "no": 1013,
+  "kana": "かがく",
+  "kanji": "科学",
+  "hanViet": "KHOA HỌC",
+  "meaning": "Khoa học",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1014,
+  "kana": "いがく",
+  "kanji": "医学",
+  "hanViet": "Y HỌC",
+  "meaning": "Y học",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1015,
+  "kana": "ぶんがく",
+  "kanji": "文学",
+  "hanViet": "VĂN HỌC",
+  "meaning": "Văn học",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1016,
+  "kana": "パトカー",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xe ô-tô cảnh sát",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1017,
+  "kana": "きゅうきゅうしゃ",
+  "kanji": "救急車",
+  "hanViet": "CỨU CẤP XA",
+  "meaning": "Xe cấp cứu",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1018,
+  "kana": "さんせい",
+  "kanji": "賛成",
+  "hanViet": "TÁN THÀNH",
+  "meaning": "Tán thành, đồng ý",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1019,
+  "kana": "はんたい",
+  "kanji": "反対",
+  "hanViet": "PHẢN ĐỐI",
+  "meaning": "Phản đối",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1020,
+  "kana": "だんせい",
+  "kanji": "男性",
+  "hanViet": "NAM TÍNH",
+  "meaning": "Nam giới, Nam",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1021,
+  "kana": "じょせい",
+  "kanji": "女性",
+  "hanViet": "NỮ TÍNH",
+  "meaning": "Nữ giới, nữ",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1022,
+  "kana": "どうも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Có vẽ như là, có lẽ là",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1023,
+  "kana": "〜によると",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Theo ~ thì, căn cứ vào ~ thì",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1024,
+  "kana": "イラン",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Iran",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1025,
+  "kana": "カリフォルニア",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "California (ở Mỹ)",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1026,
+  "kana": "こいびと",
+  "kanji": "恋人",
+  "hanViet": "LUYẾN NHÂN",
+  "meaning": "Người yêu",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1027,
+  "kana": "こんやくします",
+  "kanji": "婚約します",
+  "hanViet": "HÔN ƯỚC",
+  "meaning": "Đính hôn",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1028,
+  "kana": "あいて",
+  "kanji": "相手",
+  "hanViet": "TƯƠNG THỦ",
+  "meaning": "Đối tác, đối phương, người kia, \"nửa còn lại\"",
+  "lesson": 47,
+  "page": 36
+ },
+ {
+  "no": 1029,
+  "kana": "おろします",
+  "kanji": "降ろします、下ろします",
+  "hanViet": "GIÁNG HẠ",
+  "meaning": "Cho xuống, hạ xuống",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1030,
+  "kana": "とどけます",
+  "kanji": "届けます",
+  "hanViet": "GIỚI",
+  "meaning": "Gởi đến, chuyển đến",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1031,
+  "kana": "せわをします",
+  "kanji": "世話をします",
+  "hanViet": "THẾ THOẠI",
+  "meaning": "Chăm sóc",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1032,
+  "kana": "いや[な]",
+  "kanji": "嫌[な]",
+  "hanViet": "HIỀM",
+  "meaning": "Ngán, không thích",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1033,
+  "kana": "きびしい",
+  "kanji": "厳しい",
+  "hanViet": "NGHIÊM",
+  "meaning": "Nghiêm, nghiêm khắc, nghiêm ngặt",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1034,
+  "kana": "じゅく",
+  "kanji": "塾",
+  "hanViet": "THỤC",
+  "meaning": "Cơ sở học thêm",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1035,
+  "kana": "スケジュール",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thời khóa biểu, lịch làm việc",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1036,
+  "kana": "せいと",
+  "kanji": "生徒",
+  "hanViet": "SINH ĐỒ",
+  "meaning": "Học sinh, học trò",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1037,
+  "kana": "もの",
+  "kanji": "者",
+  "hanViet": "GIẢ",
+  "meaning": "Người (là người thân hoặc cấp dưới)",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1038,
+  "kana": "にゅうかん",
+  "kanji": "入管",
+  "hanViet": "NHẬP QUẢN",
+  "meaning": "Cục quản lý nhập cảnh",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1039,
+  "kana": "さいにゅうこくビザ",
+  "kanji": "再入国ビザ",
+  "hanViet": "TÁI NHẬP QUỐC",
+  "meaning": "Thị thực tái nhập cảnh",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1040,
+  "kana": "じゆうに",
+  "kanji": "自由に",
+  "hanViet": "TỰ DO",
+  "meaning": "Tự do",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1041,
+  "kana": "〜かん",
+  "kanji": "〜間",
+  "hanViet": "GIAN",
+  "meaning": "Trong ~ (dùng để chỉ khoảng thời gian)",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1042,
+  "kana": "いいことですね。",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Hay nhỉ./ Được đấy nhỉ.",
+  "lesson": 48,
+  "page": 36
+ },
+ {
+  "no": 1043,
+  "kana": "おいそがしいですか",
+  "kanji": "お忙しいですか。",
+  "hanViet": "MANG",
+  "meaning": "Anh/chị có bận không? (được dùng khi nói với người trên)",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1044,
+  "kana": "ひさしぶり",
+  "kanji": "久しぶり",
+  "hanViet": "CỬU",
+  "meaning": "Lâu",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1045,
+  "kana": "えいぎょう",
+  "kanji": "営業",
+  "hanViet": "DOANH NGHIỆP",
+  "meaning": "Kinh doanh, bán hàng",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1046,
+  "kana": "それまでに",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Trước thời điểm đó",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1047,
+  "kana": "かまいません",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Không sao./ Không có vấn đề gì.",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1048,
+  "kana": "たのしみます",
+  "kanji": "楽しみます",
+  "hanViet": "LẠC, NHẠC",
+  "meaning": "Vui, vui thích",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1049,
+  "kana": "もともと",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Vốn dĩ",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1050,
+  "kana": "ーせいき",
+  "kanji": "一世紀",
+  "hanViet": "THẾ KỈ",
+  "meaning": "Thế kỷ -",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1051,
+  "kana": "かわりをします",
+  "kanji": "代わりをします",
+  "hanViet": "ĐẠI",
+  "meaning": "Thay thế",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1052,
+  "kana": "スピード",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Tốc độ",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1053,
+  "kana": "きょうそうします",
+  "kanji": "競走します",
+  "hanViet": "CẠNH TẤU",
+  "meaning": "Chạy đua, thi chạy",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1054,
+  "kana": "サーカス",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Xiếc",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1055,
+  "kana": "げい",
+  "kanji": "",
+  "hanViet": "NGHỆ",
+  "meaning": "Trò diễn, tiết mục, tài năng",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1056,
+  "kana": "うつくしい",
+  "kanji": "美しい",
+  "hanViet": "MĨ",
+  "meaning": "Đẹp",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1057,
+  "kana": "すがた",
+  "kanji": "姿",
+  "hanViet": "TƯ",
+  "meaning": "Dáng điệu, tư thế",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1058,
+  "kana": "こころ",
+  "kanji": "",
+  "hanViet": "TÂM",
+  "meaning": "Trái tim, tấm lòng, cảm tình",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1059,
+  "kana": "とらえます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Giành được",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1060,
+  "kana": "〜にとって",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Đối với ~",
+  "lesson": 48,
+  "page": 37
+ },
+ {
+  "no": 1061,
+  "kana": "[かいしゃに〜]つとめます",
+  "kanji": "[会社に〜]勤めます",
+  "hanViet": "HỘI XÃ CẦN",
+  "meaning": "Làm việc ở [công ty]",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1062,
+  "kana": "やすみます",
+  "kanji": "休みます",
+  "hanViet": "HƯU",
+  "meaning": "Nghỉ",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1063,
+  "kana": "[いすに〜]かけます",
+  "kanji": "[いすに〜]掛けます",
+  "hanViet": "QUẢI",
+  "meaning": "Ngồi [ghế]",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1064,
+  "kana": "すごします",
+  "kanji": "過ごします",
+  "hanViet": "QUA, QUÁ",
+  "meaning": "Tiêu thời gian, trải qua",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1065,
+  "kana": "[ぎんこうに〜]よります",
+  "kanji": "[銀行に〜]寄ります",
+  "hanViet": "NGÂN HÀNG KÍ",
+  "meaning": "Ghé qua [ngân hàng]",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1066,
+  "kana": "いらっしゃいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ở, có, đi, đến (tôn kính ngữ của います、いきます và きます)",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1067,
+  "kana": "めしあがります",
+  "kanji": "召し上がります",
+  "hanViet": "TRIỆU THƯỢNG",
+  "meaning": "Ăn, uống (tôn kính ngữ của たべます và のみます)",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1068,
+  "kana": "おっしゃいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nói (tôn kính ngữ của いいます)",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1069,
+  "kana": "なさいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Làm (tôn kính ngữ của します)",
+  "lesson": 49,
+  "page": 37
+ },
+ {
+  "no": 1070,
+  "kana": "ごらんになります",
+  "kanji": "ご覧になります",
+  "hanViet": "LÃM",
+  "meaning": "Xem, nhìn (tôn kính ngữ của みます)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1071,
+  "kana": "ごぞんじです",
+  "kanji": "ご存じです",
+  "hanViet": "TÔN",
+  "meaning": "Biết (tôn kính ngữ của しっています)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1072,
+  "kana": "あいさつ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chào hỏi (〜をします: chào hỏi)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1073,
+  "kana": "はいざら",
+  "kanji": "灰皿",
+  "hanViet": "HÔI MÃNH",
+  "meaning": "Cái gạt tàn",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1074,
+  "kana": "りょかん",
+  "kanji": "旅館",
+  "hanViet": "LỮ QUÁN",
+  "meaning": "Khách sạn kiểu Nhật",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1075,
+  "kana": "かいじょう",
+  "kanji": "会場",
+  "hanViet": "HỘI TRƯỜNG",
+  "meaning": "Hội trường, địa điểm tổ chức",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1076,
+  "kana": "バスてい",
+  "kanji": "バス停",
+  "hanViet": "ĐÌNH",
+  "meaning": "Bến xe buýt, điểm lên xuống xe buýt",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1077,
+  "kana": "ぼうえき",
+  "kanji": "貿易",
+  "hanViet": "MẬU DỊCH",
+  "meaning": "Thương mại quốc tế, mậu dịch",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1078,
+  "kana": "〜さま",
+  "kanji": "〜様",
+  "hanViet": "DẠNG",
+  "meaning": "Ngài ~, ông ~, bà ~ (tôn kính ngữ của 〜さん)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1079,
+  "kana": "かえりに",
+  "kanji": "帰りに",
+  "hanViet": "QUY",
+  "meaning": "Trên đường về",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1080,
+  "kana": "たまに",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thỉnh thoảng (tần suất nhỏ hơn ときどき)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1081,
+  "kana": "ちっとも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chẳng ~ tí nào, không hề",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1082,
+  "kana": "えんりょなく",
+  "kanji": "遠慮なく",
+  "hanViet": "VIỄN LỰ",
+  "meaning": "Không giữ ý, không làm khách, đừng ngại ngùng",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1083,
+  "kana": "ーねんーくみ",
+  "kanji": "一年一組",
+  "hanViet": "NIÊN TỔ",
+  "meaning": "Lớp -, năm thứ -",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1084,
+  "kana": "では",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế thì, vậy thì (thể lịch sự của じゃ)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1085,
+  "kana": "[ねつ]だします",
+  "kanji": "[熱を〜]出します",
+  "hanViet": "NHIỆT XUẤT",
+  "meaning": "Bị [sốt]",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1086,
+  "kana": "よろしくおつたえください",
+  "kanji": "よろしくお伝えください。",
+  "hanViet": "TRUYỀN, TRUYỆN",
+  "meaning": "Cho tôi gởi lời hỏi thăm./hãy nhắn lại với ~.",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1087,
+  "kana": "しつれいいたします",
+  "kanji": "失礼いたします。",
+  "hanViet": "THẤT LỄ",
+  "meaning": "Xin phép anh/chị (khiêm nhường ngữ của しつれいします)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1088,
+  "kana": "ひまわりしょうがっこう",
+  "kanji": "ひまわり小学校",
+  "hanViet": "TIỂU HỌC HIỆU",
+  "meaning": "Tên một trường tiểu học (giả tưởng)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1089,
+  "kana": "こうし",
+  "kanji": "講師",
+  "hanViet": "GIẢNG SƯ",
+  "meaning": "Giảng viên, giáo viên",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1090,
+  "kana": "おおくの〜",
+  "kanji": "多くの〜",
+  "hanViet": "ĐA",
+  "meaning": "Nhiều ~",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1091,
+  "kana": "さくひん",
+  "kanji": "作品",
+  "hanViet": "TÁC PHẨM",
+  "meaning": "Tác phẩm",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1092,
+  "kana": "じゅしょうします",
+  "kanji": "受賞します",
+  "hanViet": "THỤ THƯỞNG",
+  "meaning": "Nhận giải thưởng, được giải thưởng",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1093,
+  "kana": "せかいてきに",
+  "kanji": "世界的に",
+  "hanViet": "THẾ GIỚI ĐÍCH",
+  "meaning": "Tầm cỡ thế giới, mang tính thế giới",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1094,
+  "kana": "さっか",
+  "kanji": "作家",
+  "hanViet": "TÁC GIA",
+  "meaning": "Nhà văn",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1095,
+  "kana": "〜でいらっしゃいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Là ~ (tôn kính ngữ của です)",
+  "lesson": 49,
+  "page": 38
+ },
+ {
+  "no": 1096,
+  "kana": "ちょうなん",
+  "kanji": "長男",
+  "hanViet": "TRƯỞNG NAM",
+  "meaning": "Trưởng nam",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1097,
+  "kana": "しょうがい",
+  "kanji": "障害",
+  "hanViet": "CHƯỚNG HẠI",
+  "meaning": "Khuyết tật, tàn tật",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1098,
+  "kana": "おもちです",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Có (cách nói tôn kính ngữ của もっています)",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1099,
+  "kana": "さっきょく",
+  "kanji": "作曲",
+  "hanViet": "TÁC KHÚC",
+  "meaning": "Sáng tác nhạc",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1100,
+  "kana": "かつどう",
+  "kanji": "活動",
+  "hanViet": "HOẠT ĐỘNG",
+  "meaning": "Hoạt động",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1101,
+  "kana": "それでは",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Bây giờ thì, đến đây",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1102,
+  "kana": "おおえけんざぶろう",
+  "kanji": "大江健三郎",
+  "hanViet": "ĐẠI GIANG KIỆN TAM LANG",
+  "meaning": "Một nhà văn người Nhật (1935-)",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1103,
+  "kana": "とうきょうだいがく",
+  "kanji": "東京大学",
+  "hanViet": "ĐÔNG KINH ĐẠI HỌC",
+  "meaning": "Đại học Tokyo",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1104,
+  "kana": "ノーベルぶんがくしょう",
+  "kanji": "ノーベル文学賞",
+  "hanViet": "VĂN HỌC THƯỞNG",
+  "meaning": "Giải thưởng Nobel văn học",
+  "lesson": 49,
+  "page": 39
+ },
+ {
+  "no": 1105,
+  "kana": "[かいしゃに〜]つとめます",
+  "kanji": "[会社に〜]勤めます",
+  "hanViet": "HỘI XÃ CẦN",
+  "meaning": "Làm việc ở [công ty]",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1106,
+  "kana": "やすみます",
+  "kanji": "休みます",
+  "hanViet": "HƯU",
+  "meaning": "Nghỉ",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1107,
+  "kana": "[いすに〜]かけます",
+  "kanji": "[いすに〜]掛けます",
+  "hanViet": "QUẢI",
+  "meaning": "Ngồi [ghế]",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1108,
+  "kana": "すごします",
+  "kanji": "過ごします",
+  "hanViet": "QUA, QUÁ",
+  "meaning": "Tiêu thời gian, trải qua",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1109,
+  "kana": "[ぎんこうに〜]よります",
+  "kanji": "[銀行に〜]寄ります",
+  "hanViet": "NGÂN HÀNG KÍ",
+  "meaning": "Ghé qua [ngân hàng]",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1110,
+  "kana": "いらっしゃいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Ở, có, đi, đến (tôn kính ngữ của います、いきます và きます)",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1111,
+  "kana": "めしあがります",
+  "kanji": "召し上がります",
+  "hanViet": "TRIỆU THƯỢNG",
+  "meaning": "Ăn, uống (tôn kính ngữ của たべます và のみます)",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1112,
+  "kana": "おっしゃいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Nói (tôn kính ngữ của いいます)",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1113,
+  "kana": "なさいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Làm (tôn kính ngữ của します)",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1114,
+  "kana": "ごらんになります",
+  "kanji": "ご覧になります",
+  "hanViet": "LÃM",
+  "meaning": "Xem, nhìn (tôn kính ngữ của みます)",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1115,
+  "kana": "ごぞんじです",
+  "kanji": "ご存じです",
+  "hanViet": "TÔN",
+  "meaning": "Biết (tôn kính ngữ của しっています)",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1116,
+  "kana": "あいさつ",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chào hỏi (〜をします: chào hỏi)",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1117,
+  "kana": "はいざら",
+  "kanji": "灰皿",
+  "hanViet": "HÔI MÃNH",
+  "meaning": "Cái gạt tàn",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1118,
+  "kana": "ぼうえき",
+  "kanji": "貿易",
+  "hanViet": "MẬU DỊCH",
+  "meaning": "Thương mại quốc tế, mậu dịch",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1119,
+  "kana": "かえりに",
+  "kanji": "帰りに",
+  "hanViet": "QUY",
+  "meaning": "Trên đường về",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1120,
+  "kana": "たまに",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thỉnh thoảng (tần suất nhỏ hơn ときどき)",
+  "lesson": 50,
+  "page": 39
+ },
+ {
+  "no": 1121,
+  "kana": "ちっとも",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Chăng ~ tí nào, không hề",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1122,
+  "kana": "えんりょなく",
+  "kanji": "遠慮なく",
+  "hanViet": "VIỄN LỰ",
+  "meaning": "Không giữ ý, không làm khách, đừng ngại ngùng",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1123,
+  "kana": "ーねんーくみ",
+  "kanji": "一年一組",
+  "hanViet": "NIÊN TỔ",
+  "meaning": "Lớp -, năm thứ -",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1124,
+  "kana": "では",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Thế thì, vậy thì (thể lịch sự của じゃ)",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1125,
+  "kana": "[ねつ]だします",
+  "kanji": "[熱を〜]出します",
+  "hanViet": "NHIỆT XUẤT",
+  "meaning": "Bị [sốt]",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1126,
+  "kana": "よろしくおつたえください",
+  "kanji": "よろしくお伝えください。",
+  "hanViet": "TRUYỀN, TRUYỆN",
+  "meaning": "Cho tôi gởi lời hỏi thăm./ hãy nhắn lại với ~.",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1127,
+  "kana": "しつれいいたします",
+  "kanji": "失礼いたします。",
+  "hanViet": "THẤT LỄ",
+  "meaning": "Xin phép anh/chị (khiêm nhường ngữ của しつれいします)",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1128,
+  "kana": "ひまわりしょうがっこう",
+  "kanji": "ひまわり小学校",
+  "hanViet": "TIỂU HỌC HIỆU",
+  "meaning": "Tên một trường tiểu học (giả tưởng)",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1129,
+  "kana": "じゅしょうします",
+  "kanji": "受賞します",
+  "hanViet": "THỤ THƯỞNG",
+  "meaning": "Nhận giải thưởng, được giải thưởng",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1130,
+  "kana": "せかいてきに",
+  "kanji": "世界的に",
+  "hanViet": "THẾ GIỚI ĐÍCH",
+  "meaning": "Tầm cỡ thế giới, mang tính thế giới",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1131,
+  "kana": "〜でいらっしゃいます",
+  "kanji": "",
+  "hanViet": "",
+  "meaning": "Là ~ (tôn kính ngữ của です)",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1132,
+  "kana": "しょうがい",
+  "kanji": "障害",
+  "hanViet": "CHƯỚNG HẠI",
+  "meaning": "Khuyết tật, tàn tật",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1133,
+  "kana": "おもちです",
+  "kanji": "お持ちです",
+  "hanViet": "TRÌ",
+  "meaning": "Có (cách nói tôn kính ngữ của もっています)",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1134,
+  "kana": "さっきょく",
+  "kanji": "作曲",
+  "hanViet": "TÁC KHÚC",
+  "meaning": "Sáng tác nhạc",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1135,
+  "kana": "かつどう",
+  "kanji": "活動",
+  "hanViet": "HOẠT ĐỘNG",
+  "meaning": "Hoạt động",
+  "lesson": 50,
+  "page": 40
+ },
+ {
+  "no": 1136,
+  "kana": "それでは",
+  "kanji": "それでは",
+  "hanViet": "",
+  "meaning": "Bây giờ thì, đến đây",
+  "lesson": 50,
+  "page": 40
+ }
+]
