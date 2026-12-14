@@ -2,15 +2,18 @@ import Foundation
 
 public enum PetFrame: CaseIterable, Sendable {
     case idle, blink, talk, tailFlick
+    /// Side view, facing right, carrying the sign pole (see scripts/gen_walk_sprites.py).
+    case walk1, walk2, walk3, walk4
 }
 
 public enum PetSprites {
     public static let size = 32
 
-    /// k outline · c cream · s shade · p pink · r/R scarf · e eye · w highlight
+    /// k outline · c cream · s shade · p pink · r/R scarf · e eye · w highlight · b pole
     public static let palette: [Character: UInt32] = [
         "k": 0x3B2A20, "c": 0xF6E7C8, "s": 0xE2CBA4, "p": 0xF2A7B4,
         "r": 0xD94A4A, "R": 0xA83232, "e": 0x1E1E1E, "w": 0xFFFFFF,
+        "b": 0x8B5A2B,
     ]
 
     public static let frames: [PetFrame: [[Character]]] =
@@ -70,6 +73,7 @@ public enum PetSprites {
     private static let mouthOpen = Patch(x: 14, y: 14, rows: ["kkkk", "kppk", ".kk."])
 
     private static func build(_ frame: PetFrame) -> [[Character]] {
+        if let rows = WalkSprites.rows[frame] { return rows.map(Array.init) }
         var grid = leftHalf.map { row -> [Character] in
             let left = Array(row)
             return left + left.reversed()
@@ -80,6 +84,7 @@ public enum PetSprites {
         case .blink: patches += [tailRest, eyeClosedLeft, eyeClosedRight]
         case .talk: patches += [tailRest, mouthOpen]
         case .tailFlick: patches.append(tailFlick)
+        case .walk1, .walk2, .walk3, .walk4: break // handled above
         }
         for patch in patches { apply(patch, to: &grid) }
         return grid

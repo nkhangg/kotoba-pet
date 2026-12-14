@@ -2,7 +2,12 @@ import Foundation
 
 /// Pure animation math. `t` = absolute time (seconds), `elapsed` = time since state began.
 public enum PetAnimator {
-    public static func frame(for state: PetState, t: TimeInterval) -> PetFrame {
+    public static let walkCycle: [PetFrame] = [.walk1, .walk2, .walk3, .walk4]
+
+    public static func frame(for state: PetState, t: TimeInterval, isWalking: Bool = false) -> PetFrame {
+        if isWalking && (state == .idle || state == .excited) {
+            return walkCycle[Int(t * 8) % walkCycle.count]
+        }
         switch state {
         case .idle:
             if t.truncatingRemainder(dividingBy: 4.0) < 0.15 { return .blink }
