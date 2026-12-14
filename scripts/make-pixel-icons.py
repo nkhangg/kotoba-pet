@@ -320,11 +320,87 @@ def star():
     ], p))
 
 
+def check():
+    p = {"g": rgb("4cc46a"), "l": rgb("9ee8a8"), "d": rgb("2a8a44")}
+    return outline(grid([
+        "............",
+        "............",
+        ".........gd.",
+        "........ggd.",
+        ".......ggd..",
+        ".lg...ggd...",
+        ".lgg.ggd....",
+        "..gggggd....",
+        "...gggd.....",
+        "....gd......",
+        "............",
+        "............",
+    ], p))
+
+
+def cross():
+    p = {"r": rgb("e04a4a"), "l": rgb("f6a0a0"), "d": rgb("a82a2a")}
+    return outline(grid([
+        "............",
+        "............",
+        "..lr....rd..",
+        "..rrr..rrd..",
+        "...rrrrrd...",
+        "....rrrd....",
+        "....rrrd....",
+        "...rrrrrd...",
+        "..rrd..rrd..",
+        "..rd....rd..",
+        "............",
+        "............",
+    ], p))
+
+
+def hourglass():
+    p = {"f": rgb("c8a06a"), "g": rgb("d8e4ec"), "s": rgb("f0c860")}
+    return outline(grid([
+        "............",
+        "..ffffffff..",
+        "...gggggg...",
+        "...gggggg...",
+        "....gssg....",
+        ".....sg.....",
+        ".....gs.....",
+        "....gssg....",
+        "...gssssg...",
+        "...ssssss...",
+        "..ffffffff..",
+        "............",
+    ], p))
+
+
+def clock():
+    p = {"w": rgb("f4f0e8"), "s": rgb("c8c4bc"), "h": rgb("e04a4a")}
+    im = outline(grid([
+        "............",
+        "....wwww....",
+        "...wwwwww...",
+        "..wwwwwwws..",
+        "..wwwwwwws..",
+        "..wwwwwwws..",
+        "..wwwwwwws..",
+        "..wwwwwwss..",
+        "...wssss....",
+        "....ssss....",
+        "............",
+        "............",
+    ], p))
+    for x, y in ((5, 3), (5, 4), (5, 5), (6, 5), (7, 5)):   # hands
+        im.putpixel((x, y), K)
+    return im
+
+
 ICONS = {
     "food-kibble": kibble, "food-fish": fish, "food-soup": soup,
     "mood-happy": mood_happy, "mood-normal": mood_normal, "mood-hungry": mood_hungry,
     "fx-heart": heart, "fx-sparkle": sparkle, "fx-question": question, "fx-anger": anger,
     "fx-bowl": bowl, "fx-note": note, "fx-z": zee, "fx-star": star,
+    "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
 }
 
 

@@ -20,8 +20,7 @@ struct QuizCardView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(quiz.word.word).font(.system(size: 22, weight: .bold)).lineLimit(2)
                     Spacer(minLength: 6)
-                    Text(status).font(.system(size: 11, weight: .semibold).monospacedDigit())
-                        .foregroundStyle(.white.opacity(0.85))
+                    statusView
                 }
                 if let reading = quiz.word.reading, reading != quiz.word.word {
                     Text(reading).font(.system(size: 11)).foregroundStyle(.white.opacity(0.85))
@@ -43,13 +42,20 @@ struct QuizCardView: View {
         }
     }
 
-    private var status: String {
+    /// Countdown while asking, then ✓ / ✗ / hourglass, as pixel icons.
+    @ViewBuilder
+    private var statusView: some View {
         switch cat.quizPhase {
-        case .asking?: return "⏱\(cat.quizRemaining)"
-        case .correct?: return "✅"
-        case .wrong?: return "❌"
-        case .timedOut?: return "⌛"
-        case nil: return ""
+        case .asking?:
+            HStack(spacing: 2) {
+                PixelIconView(name: "fx-clock", fallback: "⏱", scale: 1)
+                Text("\(cat.quizRemaining)").font(.system(size: 11, weight: .semibold).monospacedDigit())
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+        case .correct?: PixelIconView(name: "fx-check", fallback: "✅")
+        case .wrong?: PixelIconView(name: "fx-cross", fallback: "❌")
+        case .timedOut?: PixelIconView(name: "fx-hourglass", fallback: "⌛")
+        case nil: EmptyView()
         }
     }
 
