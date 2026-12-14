@@ -5,6 +5,8 @@ import KotobaCore
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var model: AppModel!
     private var panel: FloatingPanel!
+    private var menuBar: MenuBarController!
+    private var hotkey: HotkeyManager!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let fm = FileManager.default
@@ -24,6 +26,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } else {
             model.setPanelVisible(false)
         }
+
+        menuBar = MenuBarController(model: model) { [weak self] in self?.togglePanel() }
+        hotkey = HotkeyManager { [weak self] in self?.togglePanel() }
+        hotkey.registerOptionJ()
     }
 
     func togglePanel() {
