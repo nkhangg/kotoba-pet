@@ -110,6 +110,12 @@ private struct DisplayPane: View {
         }
         .pickerStyle(.radioGroup)
 
+        VStack(alignment: .leading, spacing: 2) {
+            Toggle("Đi qua các màn hình", isOn: Binding(get: { model.crossScreens }, set: { model.setCrossScreens($0) }))
+                .disabled(model.displayMode == .corner || NSScreen.screens.count < 2)
+            Text("Mèo đi qua cạnh chung sang màn bên cạnh.").font(.caption).foregroundStyle(.secondary)
+        }
+
         VStack(alignment: .leading, spacing: 6) {
             Text("Độ đậm nền thẻ")
             HStack {

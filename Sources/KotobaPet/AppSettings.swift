@@ -28,6 +28,12 @@ final class AppSettings {
         set { defaults.set(newValue.map(\.rawValue).sorted(), forKey: "enabledInteractions") }
     }
 
+    /// Walking modes: cats walk across all connected screens.
+    var crossScreens: Bool {
+        get { defaults.object(forKey: "crossScreens") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "crossScreens") }
+    }
+
     var interval: TimeInterval {
         get { let v = defaults.double(forKey: "interval"); return v > 0 ? v : 60 }
         set { defaults.set(newValue, forKey: "interval") }

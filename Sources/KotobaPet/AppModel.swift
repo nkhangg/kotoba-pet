@@ -16,6 +16,7 @@ final class AppModel {
     private(set) var displayMode: DisplayMode
     private(set) var enabledCats: [String]
     private(set) var enabledInteractions: Set<Interaction>
+    private(set) var crossScreens: Bool
     private(set) var interval: TimeInterval
     private(set) var order: OrderMode
     private(set) var hideKnown: Bool
@@ -48,6 +49,7 @@ final class AppModel {
         displayMode = settings.displayMode
         enabledCats = settings.enabledCats
         enabledInteractions = settings.enabledInteractions
+        crossScreens = settings.crossScreens
         interval = settings.interval
         order = settings.order
         hideKnown = settings.hideKnown
@@ -168,6 +170,13 @@ final class AppModel {
         guard mode != displayMode else { return }
         settings.displayMode = mode
         displayMode = mode
+        onLayoutChange?()
+    }
+
+    func setCrossScreens(_ on: Bool) {
+        guard on != crossScreens else { return }
+        settings.crossScreens = on
+        crossScreens = on
         onLayoutChange?()
     }
 
