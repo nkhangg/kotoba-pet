@@ -1,12 +1,6 @@
 import CoreGraphics
 import Foundation
 
-/// The three cats in the sprite pack (all sheets share one layout).
-public enum CatBreed: String, CaseIterable, Sendable {
-    case orange, black, white
-    public var resourceName: String { "cat-\(rawValue)" }
-}
-
 /// One animation row of a sprite sheet (64×64 frames, row 0 at the top).
 public struct CatClip: Equatable, Sendable {
     public let row: Int

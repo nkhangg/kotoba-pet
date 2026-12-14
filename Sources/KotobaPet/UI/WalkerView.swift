@@ -20,7 +20,7 @@ struct WalkerView: View {
             } else {
                 sign
             }
-            PetView(state: model.petState, since: model.petStateSince, breed: model.catBreed,
+            PetView(state: model.petState, since: model.petStateSince, skin: model.catSkin,
                     motion: walker.motion, facing: walker.facing, activity: model.activityClip)
                 .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())

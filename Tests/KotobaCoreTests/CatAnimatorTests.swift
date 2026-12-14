@@ -38,10 +38,6 @@ import Testing
     #expect(PetAnimator.hopOffset(for: .idle, elapsed: 0.3, t: 0) == 0)
 }
 
-@Test func breedsHaveResourceNames() {
-    #expect(CatBreed.allCases.map(\.resourceName) == ["cat-orange", "cat-black", "cat-white"])
-}
-
 @Test func motionPicksGaitAndHeadingRows() {
     func row(_ g: Gait, _ h: Heading) -> Int {
         CatAnimator.clip(for: .idle, motion: CatMotion(gait: g, heading: h), facing: .right, activity: nil).row

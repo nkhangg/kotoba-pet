@@ -8,7 +8,7 @@ import KotobaCore
 struct PetView: NSViewRepresentable {
     let state: PetState
     let since: Date
-    let breed: CatBreed
+    let skin: CatSkin
     var motion: CatMotion?
     var facing: Facing = .right
     var activity: CatClip?
@@ -16,7 +16,7 @@ struct PetView: NSViewRepresentable {
     func makeNSView(context: Context) -> PetLayerView { PetLayerView() }
 
     func updateNSView(_ view: PetLayerView, context: Context) {
-        view.update(state: state, since: since, breed: breed, motion: motion, facing: facing, activity: activity)
+        view.update(state: state, since: since, skin: skin, motion: motion, facing: facing, activity: activity)
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, nsView: PetLayerView, context: Context) -> CGSize? {
@@ -32,7 +32,7 @@ final class PetLayerView: NSView {
     private var since = Date()
     private var motion: CatMotion?
     private var facing: Facing = .right
-    private var breed: CatBreed = .orange
+    private var skin = CatSkin(id: "orange")
     private var clip = CatAnimator.idle
     private var clipStart = Date()
     private var fps: Double = 0
@@ -68,11 +68,11 @@ final class PetLayerView: NSView {
         if window == nil { timer?.invalidate(); timer = nil; fps = 0 } else { scheduleTimer() }
     }
 
-    func update(state: PetState, since: Date, breed: CatBreed, motion: CatMotion?, facing: Facing,
+    func update(state: PetState, since: Date, skin: CatSkin, motion: CatMotion?, facing: Facing,
                 activity: CatClip?) {
         self.state = state
         self.since = since
-        self.breed = breed
+        self.skin = skin
         self.motion = motion
         self.facing = facing
         let newClip = CatAnimator.clip(for: state, motion: motion, facing: facing, activity: activity)
@@ -104,7 +104,7 @@ final class PetLayerView: NSView {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         let index = CatAnimator.frameIndex(clip, elapsed: now.timeIntervalSince(clipStart))
-        sprite.contents = CatSheet.frame(breed, clip: clip, index: index)
+        sprite.contents = CatSheet.frame(skin, clip: clip, index: index)
         // Animator offsets are "negative = up" in SwiftUI terms; layers have y up.
         let hop = motion != nil ? 0 : -PetAnimator.hopOffset(for: state, elapsed: elapsed, t: t)
         sprite.transform = CATransform3DMakeTranslation(0, hop, 0)

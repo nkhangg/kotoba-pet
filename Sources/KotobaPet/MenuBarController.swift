@@ -12,10 +12,6 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         (.corner, "Ngồi ở góc"), (.bottomEdge, "Đi dọc mép dưới"), (.wander, "Đi khắp màn hình"),
     ]
 
-    private static let breeds: [(CatBreed, String)] = [
-        (.orange, "Mèo cam"), (.black, "Mèo đen"), (.white, "Mèo trắng"),
-    ]
-
     private static let intervals: [(TimeInterval, String)] = [
         (30, "30 giây"), (60, "1 phút"), (120, "2 phút"), (300, "5 phút"),
     ]
@@ -50,8 +46,8 @@ final class MenuBarController: NSObject, NSMenuDelegate {
             ActionItem(title, checked: model.settings.displayMode == mode) { [weak self] in self?.setMode(mode) }
         }))
 
-        menu.addItem(submenu("Mèo", Self.breeds.map { breed, title in
-            ActionItem(title, checked: model.catBreed == breed) { [weak self] in self?.model.setCatBreed(breed) }
+        menu.addItem(submenu("Mèo", CatSheet.skins.map { skin in
+            ActionItem(skin.name, checked: model.catSkin == skin) { [weak self] in self?.model.setCatSkin(skin) }
         }))
         menu.addItem(submenu("Bộ từ", setItems()))
         menu.addItem(submenu("Chuyển từ sau", Self.intervals.map { secs, title in

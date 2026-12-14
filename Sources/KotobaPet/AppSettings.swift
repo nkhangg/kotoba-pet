@@ -10,9 +10,13 @@ final class AppSettings {
         set { defaults.set(newValue.rawValue, forKey: "displayMode") }
     }
 
-    var catBreed: CatBreed {
-        get { CatBreed(rawValue: defaults.string(forKey: "catBreed") ?? "") ?? .orange }
-        set { defaults.set(newValue.rawValue, forKey: "catBreed") }
+    /// Skin ids of the cats shown (walking modes: all; corner: the first). Never empty.
+    var enabledCats: [String] {
+        get {
+            if let ids = defaults.stringArray(forKey: "enabledCats"), !ids.isEmpty { return ids }
+            return [defaults.string(forKey: "catBreed") ?? "orange"] // migrate the single-cat setting
+        }
+        set { defaults.set(newValue.isEmpty ? ["orange"] : newValue, forKey: "enabledCats") }
     }
 
     var interval: TimeInterval {

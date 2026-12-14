@@ -17,7 +17,7 @@ final class AppModel {
     private(set) var petStateSince = Date()
     private(set) var wordChangeID = 0
     private(set) var backgroundOpacity = 0.3
-    private(set) var catBreed: CatBreed = .orange
+    private(set) var catSkin = CatSkin(id: "orange")
 
     // MARK: Plumbing
     @ObservationIgnored let folderURL: URL
@@ -41,7 +41,7 @@ final class AppModel {
         self.folderURL = folderURL
         self.progress = ProgressStore(fileURL: progressURL)
         self.backgroundOpacity = settings.backgroundOpacity
-        self.catBreed = settings.catBreed
+        self.catSkin = Self.firstSkin(settings.enabledCats)
     }
 
     var sets: [VocabSet] { loadResult.sets }
@@ -159,9 +159,16 @@ final class AppModel {
         refresh()
     }
 
-    func setCatBreed(_ breed: CatBreed) {
-        settings.catBreed = breed
-        catBreed = breed
+    /// Corner-style choice: this cat goes first; the others stay enabled.
+    func setCatSkin(_ skin: CatSkin) {
+        settings.enabledCats = [skin.id] + settings.enabledCats.filter { $0 != skin.id }
+        catSkin = skin
+    }
+
+    /// First enabled skin that has a bundled sheet.
+    static func firstSkin(_ ids: [String]) -> CatSkin {
+        let available = CatSheet.skins
+        return ids.lazy.map(CatSkin.init).first(where: available.contains) ?? available.first ?? CatSkin(id: "orange")
     }
 
     func setPanelVisible(_ visible: Bool) {

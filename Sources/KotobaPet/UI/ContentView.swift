@@ -7,7 +7,7 @@ struct ContentView: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
-            PetView(state: model.petState, since: model.petStateSince, breed: model.catBreed,
+            PetView(state: model.petState, since: model.petStateSince, skin: model.catSkin,
                     activity: model.activityClip)
                 .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())

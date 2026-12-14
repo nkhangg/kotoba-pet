@@ -11,14 +11,18 @@ enum CatSheet {
     static let scale: CGFloat = 1.5
     static let displaySize = CGSize(width: cropSize.width * scale, height: cropSize.height * scale)
 
-    private struct Key: Hashable { let breed: CatBreed; let row: Int; let index: Int }
-    private static var sheets: [CatBreed: CGImage] = [:]
+    /// Every bundled `cat-<id>.png` sheet, in catalog order.
+    static let skins: [CatSkin] = CatSkin.catalog(fileNames:
+        (try? FileManager.default.contentsOfDirectory(atPath: Bundle.main.resourcePath ?? "")) ?? [])
+
+    private struct Key: Hashable { let skin: CatSkin; let row: Int; let index: Int }
+    private static var sheets: [CatSkin: CGImage] = [:]
     private static var frames: [Key: CGImage] = [:]
 
-    static func frame(_ breed: CatBreed, clip: CatClip, index: Int) -> CGImage? {
-        let key = Key(breed: breed, row: clip.row, index: index)
+    static func frame(_ skin: CatSkin, clip: CatClip, index: Int) -> CGImage? {
+        let key = Key(skin: skin, row: clip.row, index: index)
         if let image = frames[key] { return image }
-        guard let sheet = sheet(breed) else { return nil }
+        guard let sheet = sheet(skin) else { return nil }
         let size = CGFloat(CatAnimator.frameSize)
         let rect = CGRect(x: CGFloat(index) * size + cropX,
                           y: CGFloat(clip.row) * size + CGFloat(clip.baseline) - cropSize.height,
@@ -28,12 +32,12 @@ enum CatSheet {
         return image
     }
 
-    private static func sheet(_ breed: CatBreed) -> CGImage? {
-        if let image = sheets[breed] { return image }
-        guard let url = Bundle.main.url(forResource: breed.resourceName, withExtension: "png"),
+    private static func sheet(_ skin: CatSkin) -> CGImage? {
+        if let image = sheets[skin] { return image }
+        guard let url = Bundle.main.url(forResource: skin.resourceName, withExtension: "png"),
               let source = CGImageSourceCreateWithURL(url as CFURL, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { return nil }
-        sheets[breed] = image
+        sheets[skin] = image
         return image
     }
 }
