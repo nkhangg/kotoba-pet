@@ -573,17 +573,13 @@ final class FlockController {
 
     /// Signs of cats standing close together stack upward instead of overlapping.
     private func stackSigns(_ group: [PetActor]) {
-        let sorted = group.sorted { $0.liveOrigin.x < $1.liveOrigin.x }
-        var placed: [(minX: CGFloat, maxX: CGFloat, top: CGFloat)] = []
-        for a in sorted {
-            var lift: CGFloat = 0
-            if !a.state.isExpanded {
-                let x = a.liveOrigin.x, width = a.collapsedSize.width
-                for p in placed where p.minX < x + width && x < p.maxX {
-                    lift = max(lift, p.top + 4)
-                }
-                placed.append((x, x + width, lift + a.signHeight))
-            }
+        let shown = group.filter { !$0.state.isExpanded }
+        let lifts = SignStacker.lifts(shown.map {
+            SignStacker.Item(id: $0.slot, origin: $0.liveOrigin, width: $0.collapsedSize.width,
+                             signHeight: $0.signHeight)
+        }, catHeight: SpriteSheet.displaySize.height)
+        for a in group {
+            let lift = lifts[a.slot] ?? 0
             if abs(a.state.signLift - lift) > 0.5 { a.state.signLift = lift }
         }
     }
