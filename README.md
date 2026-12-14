@@ -10,7 +10,7 @@ scripts/build-app.sh     # tạo build/KotobaPet.app
 open build/KotobaPet.app
 ```
 
-Muốn dùng lâu dài: kéo `build/KotobaPet.app` vào `/Applications`, rồi bật "Khởi động cùng máy" trong menu 🐾.
+Muốn dùng lâu dài: kéo `build/KotobaPet.app` vào `/Applications`, rồi bật "Khởi động cùng máy" trong 🐾 › Cài đặt… › Hệ thống.
 
 ## Nạp từ vựng
 
@@ -41,14 +41,31 @@ Lúc nghỉ, mèo tự làm ngẫu nhiên: liếm chân, gãi, ngáp, meo, vồ,
 đứng hai chân, ngoảnh lưng… (hướng theo chiều vừa đi). Thỉnh thoảng nó chạy thay vì đi; ở chế độ
 đi khắp màn hình nó đi lên/xuống bằng dáng nhìn trước/sau.
 
-Menu 🐾 › **Mèo**: chọn mèo cam, đen hoặc trắng. Sprite lấy từ pack trong `PACK/`
-(bản dùng trong app nằm ở `Resources/Cats/`, được chép vào `.app` khi build).
+## Đàn mèo (🐾 › Cài đặt… › Mèo)
+
+Ở chế độ đi lại, bật bao nhiêu con thì bấy nhiêu con cùng đi. Mỗi con cầm một từ riêng, đổi từ theo
+nhịp riêng (so le nhau), và không bao giờ có hai con cùng một từ. Ở chế độ góc chỉ có một con: chọn
+con nào trong Cài đặt.
+
+Các con tự tương tác với nhau (bật/tắt từng kiểu trong Cài đặt):
+- **Chào nhau**: gặp nhau thì ngồi nhìn nhau, kêu meo
+- **Đổi từ**: chào xong thì đổi bảng từ cho nhau
+- **Đùa nghịch**: vờn nhau rồi đuổi nhau chạy
+- **Ngủ chung**: thấy bạn ngủ thì lại nằm cạnh
+- **Đi theo**: lẽo đẽo theo sau con khác
+
+Bảng từ của các con đứng gần nhau tự xếp chồng lên cho khỏi đè nhau. Rê chuột vào con nào thì con đó
+mở thẻ (mỗi lúc một con) và bỏ dở trò đang chơi.
+
+Số mèo = số sprite sheet có sẵn: thêm file `Resources/Cats/cat-<tên>.png` (cùng bố cục với pack trong
+`PACK/`) rồi build lại là có thêm con mới.
 
 ## Điều khiển
 
 - Rê chuột vào ô / mèo: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc
 - Click vào mèo để chọc nó
 - ⌥J: ẩn/hiện ô (đồng hồ tạm dừng khi ẩn)
-- Menu 🐾: chọn bộ từ, thời gian, thứ tự, reset tiến độ…
+- Menu 🐾: ẩn/hiện, chế độ, bộ từ, **Cài đặt…** (⌘,) cho mọi thứ còn lại: mèo, tương tác, độ đậm nền,
+  thời gian đổi từ, thứ tự, ẩn từ đã thuộc, tự phát âm, reset tiến độ, khởi động cùng máy
 
 Tiến độ lưu ở `~/Library/Application Support/KotobaPet/progress.json`.
