@@ -184,3 +184,44 @@ private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
     let t = p.target!
     #expect(t.x >= WalkPlanner.personalSpace)
 }
+
+@Test func bottomEdgeLegPastADoorLeavesTheScreen() {
+    let b = CGRect(x: 0, y: 0, width: 1000, height: 0)
+    let p = planner(.bottomEdge, b, start: CGPoint(x: 990, y: 0), seed: 4)
+    p.exits = [Exit(edge: .right, span: 0...0)]
+    var exited: Exit?
+    for i in 1...6000 where exited == nil {
+        exited = p.tick(now: at(Double(i) * 0.1)).exited
+    }
+    #expect(exited == Exit(edge: .right, span: 0...0))
+    #expect(p.position.x == 1000)
+}
+
+@Test func withoutExitsTheEdgeIsAWall() {
+    let b = CGRect(x: 0, y: 0, width: 1000, height: 0)
+    let p = planner(.bottomEdge, b, start: CGPoint(x: 990, y: 0), seed: 4)
+    var any = false
+    for i in 1...6000 { any = any || p.tick(now: at(Double(i) * 0.1)).exited != nil }
+    #expect(!any)
+}
+
+@Test func wanderPicksADoorPoint() {
+    let b = CGRect(x: 0, y: 0, width: 800, height: 600)
+    let p = planner(.wander, b, start: CGPoint(x: 100, y: 100), seed: 6)
+    p.exitChance = 1
+    p.exits = [Exit(edge: .left, span: 200...300)]
+    _ = p.tick(now: w0)
+    let t = p.target!
+    #expect(t.x == 0 && (200...300).contains(t.y))
+    #expect(p.exiting?.edge == .left)
+}
+
+@Test func goToCancelsAnExitLeg() {
+    let b = CGRect(x: 0, y: 0, width: 800, height: 600)
+    let p = planner(.wander, b, start: CGPoint(x: 100, y: 100), seed: 6)
+    p.exitChance = 1
+    p.exits = [Exit(edge: .left, span: 200...300)]
+    _ = p.tick(now: w0)
+    p.goTo(CGPoint(x: 400, y: 400), gait: .walk, now: w0)
+    #expect(p.exiting == nil)
+}

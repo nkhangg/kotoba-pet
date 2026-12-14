@@ -12,6 +12,19 @@ public struct WalkSnapshot: Equatable, Sendable {
     public let position: CGPoint
     public let facing: Facing
     public let isMoving: Bool
+    /// Set on the tick the cat reaches a door (the controller then moves it to the next screen).
+    public var exited: Exit? = nil
+}
+
+/// A door on one side of the walk bounds (span along that side, in origin coordinates).
+public struct Exit: Equatable, Sendable {
+    public let edge: Edge
+    public let span: ClosedRange<CGFloat>
+
+    public init(edge: Edge, span: ClosedRange<CGFloat>) {
+        self.edge = edge
+        self.span = span
+    }
 }
 
 /// Walking state machine for the pet window. `bounds` is the range of allowed window origins.
@@ -29,6 +42,12 @@ public final class WalkPlanner {
 
     /// Where the other cats are or are heading (their leg ends). Legs avoid ending near them.
     public var neighbours: (() -> [CGPoint])?
+    /// Sides that lead to another screen. Bottom-edge mode uses only left/right.
+    public var exits: [Exit] = []
+    /// Wander mode: chance that a new leg heads for a door.
+    public var exitChance: Double = 0.25
+    /// The current leg ends at this door.
+    public private(set) var exiting: Exit?
 
     public let mode: DisplayMode
     public private(set) var bounds: CGRect
@@ -83,6 +102,13 @@ public final class WalkPlanner {
             let distance = (dx * dx + dy * dy).squareRoot()
             if step >= distance {
                 position = target
+                if let door = exiting {
+                    exiting = nil
+                    phase = .resting(until: now)
+                    var snap = snapshot(moving: false)
+                    snap.exited = door
+                    return snap
+                }
                 phase = .resting(until: now.addingTimeInterval(restDuration()))
                 return snapshot(moving: false)
             }
@@ -102,6 +128,7 @@ public final class WalkPlanner {
     public func goTo(_ point: CGPoint, gait: Gait, now: Date) {
         held = false
         resumeAt = nil
+        exiting = nil
         self.gait = gait
         let target = clamp(point)
         if target.x > position.x { facing = .right } else if target.x < position.x { facing = .left }
@@ -124,6 +151,7 @@ public final class WalkPlanner {
     /// The user dragged the window somewhere else.
     public func relocate(to point: CGPoint, now: Date) {
         position = clamp(point)
+        exiting = nil
         phase = .resting(until: now)
     }
 
@@ -138,25 +166,59 @@ public final class WalkPlanner {
     // MARK: Private
 
     private func startLeg(now: Date) {
+        exiting = nil
         let others = neighbours?() ?? []
         let target: CGPoint
         switch mode {
         case .wander:
-            guard let t = wanderTarget(avoiding: others) else { return restAgain(now) }
-            target = t
+            if !exits.isEmpty, Double.random(in: 0..<1, using: &rng) < exitChance {
+                let door = exits.randomElement(using: &rng)!
+                target = doorPoint(door)
+                exiting = door
+            } else {
+                guard let t = wanderTarget(avoiding: others) else { return restAgain(now) }
+                target = t
+            }
         case .bottomEdge, .corner:
             let length = CGFloat.random(in: Self.legLength, using: &rng)
             let direction: CGFloat = facing == .right ? 1 : -1
-            guard let t = edgeTarget(direction, length, avoiding: others)
-                    ?? edgeTarget(-direction, length, avoiding: others)
-            else { return restAgain(now) }
-            target = t
+            if let (t, door) = edgeExit(direction, length) ?? edgeExit(-direction, length) {
+                target = t
+                exiting = door
+            } else {
+                guard let t = edgeTarget(direction, length, avoiding: others)
+                        ?? edgeTarget(-direction, length, avoiding: others)
+                else { return restAgain(now) }
+                target = t
+            }
         }
         if runChance > 0 {
             gait = Double.random(in: 0..<1, using: &rng) < runChance ? .run : .walk
         }
         if target.x > position.x { facing = .right } else if target.x < position.x { facing = .left }
         phase = .moving(target: target, lastTick: now)
+    }
+
+    /// A leg along the edge that runs past a side with a door ends at that side.
+    private func edgeExit(_ direction: CGFloat, _ length: CGFloat) -> (CGPoint, Exit)? {
+        let raw = position.x + direction * length
+        let side: Edge? = raw > bounds.maxX ? .right : raw < bounds.minX ? .left : nil
+        guard let side, let door = exits.first(where: { $0.edge == side }) else { return nil }
+        return (CGPoint(x: side == .right ? bounds.maxX : bounds.minX, y: bounds.minY), door)
+    }
+
+    /// A random point on a door's side, within its span.
+    private func doorPoint(_ door: Exit) -> CGPoint {
+        func along(_ lo: CGFloat, _ hi: CGFloat) -> CGFloat {
+            let a = max(lo, door.span.lowerBound), b = min(hi, door.span.upperBound)
+            return a < b ? CGFloat.random(in: a...b, using: &rng) : min(max(door.span.lowerBound, lo), hi)
+        }
+        switch door.edge {
+        case .left: return CGPoint(x: bounds.minX, y: along(bounds.minY, bounds.maxY))
+        case .right: return CGPoint(x: bounds.maxX, y: along(bounds.minY, bounds.maxY))
+        case .bottom: return CGPoint(x: along(bounds.minX, bounds.maxX), y: bounds.minY)
+        case .top: return CGPoint(x: along(bounds.minX, bounds.maxX), y: bounds.maxY)
+        }
     }
 
     /// Nowhere free to go: stay put a little longer.
