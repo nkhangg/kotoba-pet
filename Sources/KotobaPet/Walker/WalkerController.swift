@@ -9,6 +9,8 @@ final class WalkerState {
     var isMoving = false
     var facing: Facing = .right
     var isExpanded = false
+    /// Size of what is actually drawn (sign + cat, or card + cat), reported by WalkerView.
+    var contentSize: CGSize = .zero
 }
 
 /// Transparent, click-through window covering the walking area of one screen. The walker moves
@@ -34,23 +36,12 @@ final class OverlayPanel: NSPanel {
     override var canBecomeKey: Bool { true }
 }
 
-/// Hosts `WalkerView`, sizes itself to the SwiftUI content and lets the user drag it.
+/// Hosts `WalkerView` at a fixed size and lets the user drag it.
 final class WalkerHostView<Content: View>: NSHostingView<Content> {
-    var onResize: (() -> Void)?
     var onDrag: ((CGPoint) -> Void)?
     var onDragEnd: (() -> Void)?
     private var dragStart: (mouse: CGPoint, origin: CGPoint)?
     private var dragging = false
-
-    /// Called from the controller's tick: NSHostingView updates `intrinsicContentSize` when the
-    /// SwiftUI content changes, but never calls a subclass's `invalidateIntrinsicContentSize()`.
-    /// The superview is not flipped, so resizing keeps the bottom-left (the cat's feet) in place.
-    func fitToContent() {
-        let size = intrinsicContentSize
-        guard size != frame.size else { return }
-        setFrameSize(size)
-        onResize?()
-    }
 
     override func mouseDown(with event: NSEvent) {
         dragStart = (NSEvent.mouseLocation, frame.origin)
@@ -81,7 +72,8 @@ final class WalkerController {
     let state = WalkerState()
 
     private static let pollFPS: Double = 15
-    private static let stripHeight: CGFloat = 260
+    /// Tall enough for the expanded card plus the cat.
+    private static let stripHeight: CGFloat = WalkerView.hostSize.height
 
     private let model: AppModel
     private let mode: DisplayMode
@@ -103,10 +95,12 @@ final class WalkerController {
     func start(on screen: NSScreen?, visible: Bool) {
         host = WalkerHostView(rootView: WalkerView(model: model, walker: state))
         host.wantsLayer = true
+        // Fixed size, content pinned bottom-left: expanding never resizes the view, so there is
+        // no frame where new content is drawn into the old size (that showed as a jump).
+        host.frame = CGRect(origin: .zero, size: WalkerView.hostSize)
         overlay.contentView?.addSubview(host)
-        host.fitToContent()
-        collapsedSize = host.frame.size
-        host.onResize = { [weak self] in self?.contentResized() }
+        host.layoutSubtreeIfNeeded()
+        collapsedSize = host.fittingSize
         host.onDrag = { [weak self] origin in self?.dragged(to: origin) }
         host.onDragEnd = { [weak self] in self?.dragEnded() }
 
@@ -146,7 +140,11 @@ final class WalkerController {
         let now = Date()
         let mouse = NSEvent.mouseLocation
         let local = CGPoint(x: mouse.x - overlay.frame.minX, y: mouse.y - overlay.frame.minY)
-        let inside = overlay.isVisible && CGRect(origin: liveOrigin, size: host.frame.size).contains(local)
+        if !state.isExpanded, state.contentSize != .zero, state.contentSize != collapsedSize {
+            collapsedSize = state.contentSize
+            planner.updateBounds(walkBounds())
+        }
+        let inside = overlay.isVisible && CGRect(origin: liveOrigin, size: hitSize).contains(local)
 
         let shouldHold = inside || hidden || Self.petHolds(model.petState)
         if shouldHold != holding {
@@ -171,7 +169,6 @@ final class WalkerController {
             }
         }
 
-        host.fitToContent()
         let snap = planner.tick(now: now)
         if snap.isMoving, let target = planner.target, target != animatingTo {
             animate(to: target)
@@ -225,6 +222,11 @@ final class WalkerController {
         animatingTo = nil
     }
 
+    /// What the mouse can touch: the drawn content (the view itself is larger and mostly empty).
+    private var hitSize: CGSize {
+        state.contentSize == .zero ? collapsedSize : state.contentSize
+    }
+
     /// The expanded card grows up and right from the cat; keep it inside the overlay.
     private func keepInside() {
         let origin = clamped(host.frame.origin)
@@ -232,9 +234,9 @@ final class WalkerController {
     }
 
     private func clamped(_ p: CGPoint) -> CGPoint {
-        let area = overlay.frame.size
-        return CGPoint(x: min(max(0, p.x), max(0, area.width - host.frame.width)),
-                       y: min(max(0, p.y), max(0, area.height - host.frame.height)))
+        let area = overlay.frame.size, size = hitSize
+        return CGPoint(x: min(max(0, p.x), max(0, area.width - size.width)),
+                       y: min(max(0, p.y), max(0, area.height - size.height)))
     }
 
     // MARK: Geometry
@@ -254,12 +256,6 @@ final class WalkerController {
         return CGRect(x: 0, y: 0,
                       width: max(0, area.width - collapsedSize.width),
                       height: mode == .wander ? max(0, area.height - collapsedSize.height) : 0)
-    }
-
-    private func contentResized() {
-        guard !state.isExpanded else { keepInside(); return }
-        collapsedSize = host.frame.size
-        planner.updateBounds(walkBounds())
     }
 
     private func screensChanged() {

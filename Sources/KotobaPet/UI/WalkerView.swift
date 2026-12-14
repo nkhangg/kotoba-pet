@@ -7,6 +7,9 @@ struct WalkerView: View {
     let model: AppModel
     let walker: WalkerState
 
+    /// The hosting view never resizes (see WalkerController); content sits bottom-left in it.
+    static let hostSize = CGSize(width: 270, height: 320)
+
     private static let titleFont = NSFont.systemFont(ofSize: 22, weight: .bold)
     private static let subtitleFont = NSFont.systemFont(ofSize: 11)
 
@@ -24,6 +27,8 @@ struct WalkerView: View {
                 .onTapGesture { model.pokePet() }
         }
         .fixedSize()
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { walker.contentSize = $0 }
+        .frame(width: Self.hostSize.width, height: Self.hostSize.height, alignment: .bottomLeading)
         .environment(\.colorScheme, .dark)
     }
 
