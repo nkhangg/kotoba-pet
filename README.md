@@ -29,9 +29,17 @@ Thả file `.json` vào `~/Documents/KotobaPet/` (app tự nạp lại sau ~2 gi
 
 Bắt buộc: `word`, `meaning`. Tuỳ chọn: `reading`, `example`, `exampleMeaning`.
 
+## Chế độ (menu 🐾 › Chế độ)
+
+- **Đi dọc mép dưới** (mặc định): mèo cầm bảng từ vựng đi qua lại trên Dock
+- **Đi khắp màn hình**: mèo đi lang thang tới các điểm ngẫu nhiên
+- **Ngồi ở góc**: ô từ vựng cố định, kéo đi đâu cũng được
+
+Khi mèo đang đi, click xuyên qua được. Rê chuột vào mèo → mèo đứng lại và mở thẻ đầy đủ.
+
 ## Điều khiển
 
-- Rê chuột vào ô: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc
+- Rê chuột vào ô / mèo: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc
 - Click vào mèo để chọc nó
 - ⌥J: ẩn/hiện ô (đồng hồ tạm dừng khi ẩn)
 - Menu 🐾: chọn bộ từ, thời gian, thứ tự, reset tiến độ…
