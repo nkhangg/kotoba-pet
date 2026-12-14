@@ -3,7 +3,7 @@ import Testing
 
 @Test func statesPickSheetRows() {
     func row(_ s: PetState, walking: Bool = false) -> Int {
-        CatAnimator.clip(for: s, motion: walking ? CatMotion(gait: .walk, heading: .right) : nil,
+        SpriteAnimator.clip(for: s, motion: walking ? PetMotion(gait: .walk, heading: .right) : nil,
                          facing: .right, activity: nil).row
     }
     #expect(row(.idle) == 19)
@@ -15,20 +15,20 @@ import Testing
 }
 
 @Test func loopingClipWrapsAndPauses() {
-    let clip = CatClip(row: 0, frames: 3, fps: 10, pauseFrames: 2, loops: true)
-    #expect(CatAnimator.frameIndex(clip, elapsed: 0) == 0)
-    #expect(CatAnimator.frameIndex(clip, elapsed: 0.25) == 2)
-    #expect(CatAnimator.frameIndex(clip, elapsed: 0.35) == 0) // pause holds frame 0
-    #expect(CatAnimator.frameIndex(clip, elapsed: 0.45) == 0)
-    #expect(CatAnimator.frameIndex(clip, elapsed: 0.55) == 0) // next cycle
-    #expect(CatAnimator.frameIndex(clip, elapsed: 0.65) == 1)
-    #expect(CatAnimator.frameIndex(clip, elapsed: -1) == 0)
+    let clip = SpriteClip(row: 0, frames: 3, fps: 10, pauseFrames: 2, loops: true)
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: 0) == 0)
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: 0.25) == 2)
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: 0.35) == 0) // pause holds frame 0
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: 0.45) == 0)
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: 0.55) == 0) // next cycle
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: 0.65) == 1)
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: -1) == 0)
 }
 
 @Test func oneShotClipHoldsLastFrame() {
-    let clip = CatClip(row: 0, frames: 4, fps: 10, pauseFrames: 0, loops: false)
-    #expect(CatAnimator.frameIndex(clip, elapsed: 0.35) == 3)
-    #expect(CatAnimator.frameIndex(clip, elapsed: 9) == 3)
+    let clip = SpriteClip(row: 0, frames: 4, fps: 10, pauseFrames: 0, loops: false)
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: 0.35) == 3)
+    #expect(SpriteAnimator.frameIndex(clip, elapsed: 9) == 3)
 }
 
 @Test func excitedHopRisesAndLands() {
@@ -40,7 +40,7 @@ import Testing
 
 @Test func motionPicksGaitAndHeadingRows() {
     func row(_ g: Gait, _ h: Heading) -> Int {
-        CatAnimator.clip(for: .idle, motion: CatMotion(gait: g, heading: h), facing: .right, activity: nil).row
+        SpriteAnimator.clip(for: .idle, motion: PetMotion(gait: g, heading: h), facing: .right, activity: nil).row
     }
     #expect(row(.walk, .left) == 4 && row(.walk, .right) == 5)
     #expect(row(.walk, .down) == 2 && row(.walk, .up) == 3)
@@ -56,28 +56,28 @@ import Testing
 }
 
 @Test func activityShowsOnlyWhenIdleAndStill() {
-    let lick = CatAnimator.lickPaw
-    #expect(CatAnimator.clip(for: .idle, motion: nil, facing: .left, activity: lick) == lick)
-    #expect(CatAnimator.clip(for: .talking, motion: nil, facing: .left, activity: lick) == CatAnimator.meow)
-    #expect(CatAnimator.clip(for: .idle, motion: CatMotion(gait: .walk, heading: .left), facing: .left,
+    let lick = SpriteAnimator.lickPaw
+    #expect(SpriteAnimator.clip(for: .idle, motion: nil, facing: .left, activity: lick) == lick)
+    #expect(SpriteAnimator.clip(for: .talking, motion: nil, facing: .left, activity: lick) == SpriteAnimator.meow)
+    #expect(SpriteAnimator.clip(for: .idle, motion: PetMotion(gait: .walk, heading: .left), facing: .left,
                              activity: lick).row == 4)
-    #expect(CatAnimator.clip(for: .idle, motion: nil, facing: .left, activity: nil) == CatAnimator.idle)
+    #expect(SpriteAnimator.clip(for: .idle, motion: nil, facing: .left, activity: nil) == SpriteAnimator.idle)
 }
 
 @Test func sleepyFacesTheWayItWalked() {
-    #expect(CatAnimator.clip(for: .sleepy, motion: nil, facing: .left, activity: nil).row == 44)
-    #expect(CatAnimator.clip(for: .sleepy, motion: nil, facing: .right, activity: nil).row == 45)
+    #expect(SpriteAnimator.clip(for: .sleepy, motion: nil, facing: .left, activity: nil).row == 44)
+    #expect(SpriteAnimator.clip(for: .sleepy, motion: nil, facing: .right, activity: nil).row == 45)
 }
 
 @Test func verticalWalksSitLowerInTheirFrames() {
-    #expect(CatAnimator.idle.baseline == 48)
-    #expect(CatAnimator.walkDown.baseline == 55 && CatAnimator.walkUp.baseline == 53)
-    #expect(CatAnimator.runDown.baseline == 56 && CatAnimator.runUp.baseline == 54)
+    #expect(SpriteAnimator.idle.baseline == 48)
+    #expect(SpriteAnimator.walkDown.baseline == 55 && SpriteAnimator.walkUp.baseline == 53)
+    #expect(SpriteAnimator.runDown.baseline == 56 && SpriteAnimator.runUp.baseline == 54)
 }
 
 @Test func newStatesPickSheetRows() {
     func row(_ s: PetState, _ f: Facing = .right) -> Int {
-        CatAnimator.clip(for: s, motion: nil, facing: f, activity: nil).row
+        SpriteAnimator.clip(for: s, motion: nil, facing: f, activity: nil).row
     }
     #expect(row(.quizzing) == 19)
     #expect(row(.eating(treat: false), .left) == 58)

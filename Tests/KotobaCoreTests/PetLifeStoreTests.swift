@@ -33,7 +33,7 @@ private let fish = FoodCatalog.food(id: "fish")!
 @Test func unknownCatStartsAtSixtyAndIsRemembered() {
     let url = makeTempDir().appendingPathComponent("pet-life.json")
     let a = PetLifeStore(fileURL: url)
-    #expect(a.needs(for: "orange", now: l0) == CatNeeds(fullness: 60, at: l0))
+    #expect(a.needs(for: "orange", now: l0) == PetNeeds(fullness: 60, at: l0))
     // Asked later: the stored value has been decaying since l0.
     let later = l0.addingTimeInterval(3600)
     #expect(PetLifeStore(fileURL: url).needs(for: "orange", now: later).fullness(at: later) == 55)
@@ -41,7 +41,7 @@ private let fish = FoodCatalog.food(id: "fish")!
 
 @Test func setNeedsPersists() {
     let url = makeTempDir().appendingPathComponent("pet-life.json")
-    PetLifeStore(fileURL: url).setNeeds(CatNeeds(fullness: 90, at: l0), for: "white")
+    PetLifeStore(fileURL: url).setNeeds(PetNeeds(fullness: 90, at: l0), for: "white")
     #expect(PetLifeStore(fileURL: url).needs(for: "white", now: l0).fullness(at: l0) == 90)
 }
 

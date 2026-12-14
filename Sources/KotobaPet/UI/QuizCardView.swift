@@ -3,7 +3,7 @@ import KotobaCore
 
 /// The question on a cat's sign: the word, four meanings, a countdown, then the result.
 struct QuizCardView: View {
-    let cat: CatSlotModel
+    let cat: PetSlotModel
     /// Buttons only where the window takes clicks (expanded card, corner panel).
     let interactive: Bool
     let onAnswer: (Int) -> Void

@@ -4,7 +4,7 @@ import KotobaCore
 /// Opens when the cat is clicked: the shared bag, one button per food the bag has.
 struct FeedMenuView: View {
     let model: AppModel
-    let cat: CatSlotModel
+    let cat: PetSlotModel
 
     var body: some View {
         let foods = FoodCatalog.all.filter { model.bagCount($0.id) > 0 }

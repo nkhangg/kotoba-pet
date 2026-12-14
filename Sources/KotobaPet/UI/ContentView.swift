@@ -6,13 +6,13 @@ struct ContentView: View {
     @State private var hovering = false
 
     /// Corner mode shows one cat: slot 0.
-    private var cat: CatSlotModel { model.cats[0] }
+    private var cat: PetSlotModel { model.cats[0] }
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
                     activity: cat.activityClip, hungry: cat.mood == .hungry)
-                .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
+                .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
             card
@@ -92,7 +92,7 @@ struct ContentView: View {
 /// Compact controls that float over the top-right corner while hovering.
 struct ControlBar: View {
     let model: AppModel
-    let cat: CatSlotModel
+    let cat: PetSlotModel
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {

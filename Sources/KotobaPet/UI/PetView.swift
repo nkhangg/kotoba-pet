@@ -8,10 +8,10 @@ import KotobaCore
 struct PetView: NSViewRepresentable {
     let state: PetState
     let since: Date
-    let skin: CatSkin
-    var motion: CatMotion?
+    let skin: PetSkin
+    var motion: PetMotion?
     var facing: Facing = .right
-    var activity: CatClip?
+    var activity: SpriteClip?
     var hungry = false
 
     func makeNSView(context: Context) -> PetLayerView { PetLayerView() }
@@ -22,7 +22,7 @@ struct PetView: NSViewRepresentable {
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, nsView: PetLayerView, context: Context) -> CGSize? {
-        CatSheet.displaySize
+        SpriteSheet.displaySize
     }
 }
 
@@ -32,22 +32,22 @@ final class PetLayerView: NSView {
     private var timer: Timer?
     private var state: PetState = .idle
     private var since = Date()
-    private var motion: CatMotion?
+    private var motion: PetMotion?
     private var facing: Facing = .right
-    private var skin = CatSkin(id: "orange")
-    private var clip = CatAnimator.idle
+    private var skin = PetSkin(id: "orange")
+    private var clip = SpriteAnimator.idle
     private var clipStart = Date()
     private var fps: Double = 0
     private var hungry = false
-    private var width: CGFloat { CatSheet.displaySize.width }
+    private var width: CGFloat { SpriteSheet.displaySize.width }
 
     override init(frame: NSRect) {
-        super.init(frame: NSRect(origin: .zero, size: CatSheet.displaySize))
+        super.init(frame: NSRect(origin: .zero, size: SpriteSheet.displaySize))
         wantsLayer = true
         layer?.masksToBounds = false
-        sprite.frame = CGRect(origin: .zero, size: CatSheet.displaySize)
+        sprite.frame = CGRect(origin: .zero, size: SpriteSheet.displaySize)
         sprite.anchorPoint = CGPoint(x: 0.5, y: 0) // hop from the feet
-        sprite.position = CGPoint(x: CatSheet.displaySize.width / 2, y: 0)
+        sprite.position = CGPoint(x: SpriteSheet.displaySize.width / 2, y: 0)
         sprite.magnificationFilter = .nearest
         sprite.contentsGravity = .resize
         layer?.addSublayer(sprite)
@@ -71,15 +71,15 @@ final class PetLayerView: NSView {
         if window == nil { timer?.invalidate(); timer = nil; fps = 0 } else { scheduleTimer() }
     }
 
-    func update(state: PetState, since: Date, skin: CatSkin, motion: CatMotion?, facing: Facing,
-                activity: CatClip?, hungry: Bool) {
+    func update(state: PetState, since: Date, skin: PetSkin, motion: PetMotion?, facing: Facing,
+                activity: SpriteClip?, hungry: Bool) {
         self.hungry = hungry
         self.state = state
         self.since = since
         self.skin = skin
         self.motion = motion
         self.facing = facing
-        let newClip = CatAnimator.clip(for: state, motion: motion, facing: facing, activity: activity)
+        let newClip = SpriteAnimator.clip(for: state, motion: motion, facing: facing, activity: activity)
         if newClip != clip {
             clip = newClip
             clipStart = Date()
@@ -107,8 +107,8 @@ final class PetLayerView: NSView {
 
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        let index = CatAnimator.frameIndex(clip, elapsed: now.timeIntervalSince(clipStart))
-        sprite.contents = CatSheet.frame(skin, clip: clip, index: index)
+        let index = SpriteAnimator.frameIndex(clip, elapsed: now.timeIntervalSince(clipStart))
+        sprite.contents = SpriteSheet.frame(skin, clip: clip, index: index)
         // Animator offsets are "negative = up" in SwiftUI terms; layers have y up.
         let hop = motion != nil ? 0 : -PetAnimator.hopOffset(for: state, elapsed: elapsed, t: t)
         sprite.transform = CATransform3DMakeTranslation(0, hop, 0)

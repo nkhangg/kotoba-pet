@@ -4,9 +4,9 @@ import KotobaCore
 
 /// Observed state of one cat: its word, timer and mood. Slot i ↔ WordDealer slot i.
 @Observable
-final class CatSlotModel {
+final class PetSlotModel {
     let slot: Int
-    var skin: CatSkin
+    var skin: PetSkin
     private(set) var word: VocabWord?
     private(set) var isKnown = false
     private(set) var positionText = ""
@@ -14,7 +14,7 @@ final class CatSlotModel {
     private(set) var petState: PetState = .idle
     private(set) var petStateSince = Date()
     /// Random idle activity (lick, nap, eat…) while resting; nil = default sit.
-    private(set) var activityClip: CatClip?
+    private(set) var activityClip: SpriteClip?
     private(set) var wordChangeID = 0
     /// The running quiz on this cat, if any, with its phase, seconds left and the dropped food.
     private(set) var quiz: Quiz?
@@ -23,9 +23,9 @@ final class CatSlotModel {
     private(set) var quizReward: Food?
     private(set) var mood: Mood = .normal
     /// 0–100, rounded.
-    private(set) var fullness = Int(CatNeeds.startFullness)
+    private(set) var fullness = Int(PetNeeds.startFullness)
 
-    init(slot: Int, skin: CatSkin) {
+    init(slot: Int, skin: PetSkin) {
         self.slot = slot
         self.skin = skin
     }
@@ -33,7 +33,7 @@ final class CatSlotModel {
     func wordChanged() { wordChangeID += 1 }
 
     func apply(word: VocabWord?, isKnown: Bool, position: String, remaining: String,
-               petState: PetState, petStateSince: Date, activity: CatClip?) {
+               petState: PetState, petStateSince: Date, activity: SpriteClip?) {
         set(\.word, word)
         set(\.isKnown, isKnown)
         set(\.positionText, position)
@@ -56,7 +56,7 @@ final class CatSlotModel {
     }
 
     /// Assign only on change, so SwiftUI isn't invalidated 4×/s for nothing.
-    private func set<T: Equatable>(_ keyPath: ReferenceWritableKeyPath<CatSlotModel, T>, _ value: T) {
+    private func set<T: Equatable>(_ keyPath: ReferenceWritableKeyPath<PetSlotModel, T>, _ value: T) {
         if self[keyPath: keyPath] != value { self[keyPath: keyPath] = value }
     }
 }

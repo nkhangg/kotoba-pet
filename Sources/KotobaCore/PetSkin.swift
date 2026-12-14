@@ -1,7 +1,7 @@
 import Foundation
 
 /// One cat = one sprite sheet `cat-<id>.png` (pack layout). Adding a sheet adds a cat.
-public struct CatSkin: Hashable, Sendable, Identifiable {
+public struct PetSkin: Hashable, Sendable, Identifiable {
     public let id: String
     public init(id: String) { self.id = id }
 
@@ -13,7 +13,7 @@ public struct CatSkin: Hashable, Sendable, Identifiable {
     public var resourceName: String { "cat-\(id)" }
 
     /// Skins for the given file names: known ids first (in that order), then the rest A→Z.
-    public static func catalog(fileNames: [String]) -> [CatSkin] {
+    public static func catalog(fileNames: [String]) -> [PetSkin] {
         let ids = fileNames.compactMap { name -> String? in
             guard name.hasPrefix("cat-"), name.hasSuffix(".png") else { return nil }
             let id = String(name.dropFirst(4).dropLast(4))
@@ -21,6 +21,6 @@ public struct CatSkin: Hashable, Sendable, Identifiable {
         }
         let known = knownNames.map(\.0).filter(ids.contains)
         let others = Set(ids).subtracting(known).sorted()
-        return (known + others).map(CatSkin.init)
+        return (known + others).map(PetSkin.init)
     }
 }

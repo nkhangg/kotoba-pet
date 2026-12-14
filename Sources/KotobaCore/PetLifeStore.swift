@@ -4,9 +4,9 @@ public struct PetLifeData: Codable, Equatable, Sendable {
     /// Food id → how many are in the shared bag.
     public var inventory: [String: Int]
     /// Skin id → that cat's fullness.
-    public var cats: [String: CatNeeds]
+    public var cats: [String: PetNeeds]
 
-    public init(inventory: [String: Int] = [:], cats: [String: CatNeeds] = [:]) {
+    public init(inventory: [String: Int] = [:], cats: [String: PetNeeds] = [:]) {
         self.inventory = inventory
         self.cats = cats
     }
@@ -52,15 +52,15 @@ public final class PetLifeStore {
     }
 
     /// A cat seen for the first time starts at the default fullness, stored from now on.
-    public func needs(for catID: String, now: Date) -> CatNeeds {
+    public func needs(for catID: String, now: Date) -> PetNeeds {
         if let needs = data.cats[catID] { return needs }
-        let fresh = CatNeeds(at: now)
+        let fresh = PetNeeds(at: now)
         data.cats[catID] = fresh
         persist()
         return fresh
     }
 
-    public func setNeeds(_ needs: CatNeeds, for catID: String) {
+    public func setNeeds(_ needs: PetNeeds, for catID: String) {
         data.cats[catID] = needs
         persist()
     }

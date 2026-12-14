@@ -6,7 +6,7 @@ public enum Interaction: String, CaseIterable, Sendable {
 }
 
 /// What the social logic needs to know about one cat this tick (positions = walker origins).
-public struct SocialCat: Sendable {
+public struct SocialPet: Sendable {
     public var id: Int
     public var position: CGPoint
     public var facing: Facing
@@ -34,7 +34,7 @@ public struct SocialCat: Sendable {
 
 public enum ScriptStep: Equatable, Sendable {
     case face(Facing)
-    case play(CatClip, TimeInterval)
+    case play(SpriteClip, TimeInterval)
     case goTo(CGPoint, Gait)
     case wait(TimeInterval)
     case swapWords(with: Int)
@@ -78,7 +78,7 @@ public final class SocialDirector {
         self.rng = rng
     }
 
-    public func update(cats: [SocialCat], mode: DisplayMode, bounds: CGRect, now: Date) -> [Int: Script] {
+    public func update(cats: [SocialPet], mode: DisplayMode, bounds: CGRect, now: Date) -> [Int: Script] {
         var out: [Int: Script] = [:]
         var free = cats.filter(\.isFree)
         func take(_ id: Int) { free.removeAll { $0.id == id } }
@@ -86,7 +86,7 @@ public final class SocialDirector {
             CGPoint(x: min(max(p.x, bounds.minX), bounds.maxX),
                     y: mode == .wander ? min(max(p.y, bounds.minY), bounds.maxY) : bounds.minY)
         }
-        let calm = { (c: SocialCat) in !c.isMoving && c.activity == nil }
+        let calm = { (c: SocialPet) in !c.isMoving && c.activity == nil }
 
         // Nap together: once per nap, a calm cat may lie down beside the napper.
         for napper in cats where napper.activity == "nap" {
@@ -95,7 +95,7 @@ public final class SocialDirector {
             napsSeen[napper.id] = start
             let left = end.timeIntervalSince(now)
             // Only a cat that arrives with at least `minNapLeft` of the nap to share; run if needed.
-            func travel(_ c: SocialCat, _ speed: CGFloat) -> TimeInterval {
+            func travel(_ c: SocialPet, _ speed: CGFloat) -> TimeInterval {
                 TimeInterval(abs(c.position.x - napper.position.x) / speed)
             }
             guard enabled.contains(.napTogether), left >= Self.minNapLeft, roll(chances.nap),
@@ -115,7 +115,7 @@ public final class SocialDirector {
             let trip = TimeInterval(hypot(spot.x - buddy.position.x, spot.y - buddy.position.y) / speed)
             let nap = max(5, left - trip - 2)
             out[buddy.id] = Script(kind: .napTogether, partner: nil, steps: [
-                .goTo(spot, gait), .face(face), .play(CatAnimator.lie(face), 2), .play(CatAnimator.sleep(face), nap),
+                .goTo(spot, gait), .face(face), .play(SpriteAnimator.lie(face), 2), .play(SpriteAnimator.sleep(face), nap),
             ])
             take(buddy.id)
         }
@@ -148,8 +148,8 @@ public final class SocialDirector {
                 let fa: Facing = b.position.x >= a.position.x ? .right : .left
                 let fb: Facing = fa == .right ? .left : .right
                 // The pack's meow faces the viewer, so first sit sideways looking at each other.
-                var stepsA: [ScriptStep] = [.face(fa), .play(CatAnimator.sitSide(fa), 1.5), .play(CatAnimator.meow, 1.2)]
-                var stepsB: [ScriptStep] = [.face(fb), .play(CatAnimator.sitSide(fb), 1.5), .play(CatAnimator.meow, 1.2)]
+                var stepsA: [ScriptStep] = [.face(fa), .play(SpriteAnimator.sitSide(fa), 1.5), .play(SpriteAnimator.meow, 1.2)]
+                var stepsB: [ScriptStep] = [.face(fb), .play(SpriteAnimator.sitSide(fb), 1.5), .play(SpriteAnimator.meow, 1.2)]
                 if enabled.contains(.swapWords), (a.wordAge ?? 0) >= 10, (b.wordAge ?? 0) >= 10, roll(chances.swap) {
                     stepsA.append(.swapWords(with: b.id))
                 }
@@ -160,10 +160,10 @@ public final class SocialDirector {
                     if abs(away.x - b.position.x) < 80 { away = clamp(CGPoint(x: b.position.x - dir * run, y: b.position.y)) }
                     let runDir: CGFloat = away.x >= b.position.x ? 1 : -1
                     let chase = clamp(CGPoint(x: away.x - runDir * Self.chaseGap, y: away.y))
-                    let react = Bool.random(using: &rng) ? CatAnimator.hiss(fb) : CatAnimator.jump(fb)
+                    let react = Bool.random(using: &rng) ? SpriteAnimator.hiss(fb) : SpriteAnimator.jump(fb)
                     let end: Facing = runDir > 0 ? .right : .left
-                    stepsA += [.play(CatAnimator.swipe(fa), 1.2), .wait(1.2), .goTo(chase, .run), .play(CatAnimator.sitSide(end), 2)]
-                    stepsB += [.wait(0.6), .play(react, 1.2), .goTo(away, .run), .play(CatAnimator.sitSide(end == .right ? .left : .right), 2)]
+                    stepsA += [.play(SpriteAnimator.swipe(fa), 1.2), .wait(1.2), .goTo(chase, .run), .play(SpriteAnimator.sitSide(end), 2)]
+                    stepsB += [.wait(0.6), .play(react, 1.2), .goTo(away, .run), .play(SpriteAnimator.sitSide(end == .right ? .left : .right), 2)]
                 }
                 out[a.id] = Script(kind: .greet, partner: b.id, steps: stepsA)
                 out[b.id] = Script(kind: .greet, partner: a.id, steps: stepsB)
@@ -174,7 +174,7 @@ public final class SocialDirector {
 
         // Separation: standing cats on top of each other spread out, even mid-activity (that is
         // how they rest, so `calm` would almost never hold). Nappers stay: napping together is fine.
-        let still = { (c: SocialCat) in !c.isMoving && c.activity != "nap" }
+        let still = { (c: SocialPet) in !c.isMoving && c.activity != "nap" }
         for a in free.sorted(by: { $0.id < $1.id }) where !a.isMoving {
             guard let b = free.first(where: { $0.id != a.id && still($0) && distance(a, $0, mode) < Self.separation
                                               && (still(a) ? $0.id > a.id : true) })
@@ -191,7 +191,7 @@ public final class SocialDirector {
 
     private func pair(_ a: Int, _ b: Int) -> Pair { Pair(a: min(a, b), b: max(a, b)) }
 
-    private func distance(_ a: SocialCat, _ b: SocialCat, _ mode: DisplayMode) -> CGFloat {
+    private func distance(_ a: SocialPet, _ b: SocialPet, _ mode: DisplayMode) -> CGFloat {
         mode == .wander ? hypot(a.position.x - b.position.x, a.position.y - b.position.y)
                         : abs(a.position.x - b.position.x)
     }

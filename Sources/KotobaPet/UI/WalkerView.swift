@@ -5,7 +5,7 @@ import KotobaCore
 /// Walking-mode content: a small sign above the cat; the full card while hovered.
 struct WalkerView: View {
     let model: AppModel
-    let cat: CatSlotModel
+    let cat: PetSlotModel
     let walker: WalkerState
 
     /// The hosting view never resizes (see FlockController); content sits bottom-left in it.
@@ -31,7 +31,7 @@ struct WalkerView: View {
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
                     motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip,
                     hungry: cat.mood == .hungry)
-                .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
+                .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
         }

@@ -30,7 +30,7 @@ struct SettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     switch section ?? .cats {
-                    case .cats: CatsPane(model: model)
+                    case .cats: PetsPane(model: model)
                     case .display: DisplayPane(model: model)
                     case .vocab: VocabPane(model: model)
                     case .quiz: QuizPane(model: model)
@@ -47,7 +47,7 @@ struct SettingsView: View {
 
 // MARK: Panes
 
-private struct CatsPane: View {
+private struct PetsPane: View {
     let model: AppModel
 
     private static let interactionNames: [(Interaction, String, String)] = [
@@ -60,7 +60,7 @@ private struct CatsPane: View {
 
     var body: some View {
         let corner = model.displayMode == .corner
-        let skins = CatSheet.skins
+        let skins = SpriteSheet.skins
         Text(corner ? "Chế độ ngồi ở góc chỉ hiện một con. Chọn con mèo bạn muốn."
                     : "Mỗi con mèo mang một từ riêng và đổi từ theo nhịp riêng. Không có hai con cùng một từ.")
             .foregroundStyle(.secondary)
@@ -69,7 +69,7 @@ private struct CatsPane: View {
             ForEach(skins) { skin in
                 let on = corner ? model.enabledCats.first == skin.id : model.enabledCats.contains(skin.id)
                 let isLast = !corner && on && model.enabledCats.filter { id in skins.contains { $0.id == id } }.count <= 1
-                CatPreviewCard(skin: skin, selected: on, radio: corner, disabled: isLast) {
+                PetPreviewCard(skin: skin, selected: on, radio: corner, disabled: isLast) {
                     if corner { model.setOnlyCat(skin.id) } else { model.setCatEnabled(skin.id, !on) }
                 }
             }

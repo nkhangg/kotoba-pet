@@ -11,7 +11,7 @@ final class AppModel {
     private(set) var setName = ""
     private(set) var backgroundOpacity = 0.3
     /// One per shown cat (walking modes: every enabled cat; corner: one).
-    private(set) var cats: [CatSlotModel]
+    private(set) var cats: [PetSlotModel]
     // Preferences mirrored here so the Settings window updates live.
     private(set) var displayMode: DisplayMode
     private(set) var enabledCats: [String]
@@ -73,7 +73,7 @@ final class AppModel {
         quizChance = settings.quizChance
         quizTimeout = settings.quizTimeout
         let now = Date()
-        cats = [CatSlotModel(slot: 0, skin: Self.firstSkin(settings.enabledCats))]
+        cats = [PetSlotModel(slot: 0, skin: Self.firstSkin(settings.enabledCats))]
         brains = [PetBrain(now: now)]
         directors = [IdleDirector()]
         walking = [(false, .right)]
@@ -127,7 +127,7 @@ final class AppModel {
     // MARK: Cats
 
     /// Shows these cats (one slot each). Existing cats keep their words and moods.
-    func setCats(_ skins: [CatSkin]) {
+    func setCats(_ skins: [PetSkin]) {
         let skins = skins.isEmpty ? [Self.firstSkin(settings.enabledCats)] : skins
         let now = Date()
         cancelQuiz(now: now)
@@ -138,7 +138,7 @@ final class AppModel {
             walking.removeLast(walking.count - skins.count)
         }
         while cats.count < skins.count {
-            cats.append(CatSlotModel(slot: cats.count, skin: skins[cats.count]))
+            cats.append(PetSlotModel(slot: cats.count, skin: skins[cats.count]))
             brains.append(PetBrain(now: now))
             directors.append(IdleDirector())
             walking.append((false, .right))
@@ -149,16 +149,16 @@ final class AppModel {
     }
 
     /// Enabled skins that have a bundled sheet, in catalog order (never empty).
-    var enabledSkins: [CatSkin] {
+    var enabledSkins: [PetSkin] {
         let ids = Set(settings.enabledCats)
-        let skins = CatSheet.skins.filter { ids.contains($0.id) }
+        let skins = SpriteSheet.skins.filter { ids.contains($0.id) }
         return skins.isEmpty ? [Self.firstSkin(settings.enabledCats)] : skins
     }
 
     /// First enabled skin that has a bundled sheet.
-    static func firstSkin(_ ids: [String]) -> CatSkin {
-        let available = CatSheet.skins
-        return ids.lazy.map(CatSkin.init).first(where: available.contains) ?? available.first ?? CatSkin(id: "orange")
+    static func firstSkin(_ ids: [String]) -> PetSkin {
+        let available = SpriteSheet.skins
+        return ids.lazy.map(PetSkin.init).first(where: available.contains) ?? available.first ?? PetSkin(id: "orange")
     }
 
     /// Walking modes: show or hide a cat. The last cat cannot be turned off.
@@ -497,7 +497,7 @@ final class AppModel {
         progress.setPosition(index, for: file)
     }
 
-    private func updateActivity(_ slot: Int, now: Date) -> CatClip? {
+    private func updateActivity(_ slot: Int, now: Date) -> SpriteClip? {
         directors[slot].update(now: now, resting: !walking[slot].moving, facing: walking[slot].facing)
     }
 
