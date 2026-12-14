@@ -28,7 +28,7 @@ struct PetView: NSViewRepresentable {
 
 final class PetLayerView: NSView {
     private let sprite = CALayer()
-    private let particleLayers: [CATextLayer] = (0..<2).map { _ in CATextLayer() }
+    private let particleLayers: [CALayer] = (0..<2).map { _ in CALayer() }
     private var timer: Timer?
     private var state: PetState = .idle
     private var since = Date()
@@ -52,11 +52,10 @@ final class PetLayerView: NSView {
         sprite.contentsGravity = .resize
         layer?.addSublayer(sprite)
         for p in particleLayers {
-            p.fontSize = 12
-            p.alignmentMode = .center
-            p.contentsScale = NSScreen.main?.backingScaleFactor ?? 2
-            p.frame = CGRect(x: 0, y: 0, width: 24, height: 18)
-            p.foregroundColor = NSColor.secondaryLabelColor.cgColor
+            // 12×12 pixel icons at the cats' 1.5 pt per pixel.
+            p.frame = CGRect(x: 0, y: 0, width: 12 * PixelIcon.scale, height: 12 * PixelIcon.scale)
+            p.magnificationFilter = .nearest
+            p.contentsGravity = .resize
             layer?.addSublayer(p)
         }
         render()
@@ -117,23 +116,24 @@ final class PetLayerView: NSView {
     }
 
     private func renderParticles(t: Double) {
-        let specs: [(String, Double, Double, CGFloat)] // text, phase, period, x offset from centre
+        let specs: [(String, Double, Double, CGFloat)] // icon, phase, period, x offset from centre
         switch state {
-        case .talking: specs = [("♪", 0, 1.0, 22)]
-        case .happy: specs = [("✨", 0, 1.2, -20), ("❤️", 0.5, 1.2, 22)]
-        case .sleepy: specs = [("z", 0, 2.0, 20), ("Z", 1.0, 2.0, 26)]
-        case .celebrate: specs = [("🎉", 0, 1.5, 24)]
-        case .eating(let treat): specs = treat ? [("❤️", 0, 1.0, -20), ("✨", 0.5, 1.0, 22)] : [("😋", 0, 1.0, 22)]
-        case .refusing: specs = [("💢", 0, 1.2, 22)]
-        case .quizzing: specs = [("❓", 0, 1.4, 22)]
-        default: specs = hungry ? [("🍚", 0, 3.0, 24)] : []
+        case .talking: specs = [("fx-note", 0, 1.0, 22)]
+        case .happy: specs = [("fx-sparkle", 0, 1.2, -20), ("fx-heart", 0.5, 1.2, 22)]
+        case .sleepy: specs = [("fx-z", 0, 2.0, 20), ("fx-z", 1.0, 2.0, 26)]
+        case .celebrate: specs = [("fx-star", 0, 1.5, 24)]
+        case .eating(let treat):
+            specs = treat ? [("fx-heart", 0, 1.0, -20), ("fx-star", 0.5, 1.0, 22)] : [("fx-heart", 0, 1.0, 22)]
+        case .refusing: specs = [("fx-anger", 0, 1.2, 22)]
+        case .quizzing: specs = [("fx-question", 0, 1.4, 22)]
+        default: specs = hungry ? [("fx-bowl", 0, 3.0, 24)] : []
         }
         for (i, layer) in particleLayers.enumerated() {
             guard i < specs.count else { layer.isHidden = true; continue }
-            let (text, phase, period, x) = specs[i]
+            let (icon, phase, period, x) = specs[i]
             let p = (t + phase).truncatingRemainder(dividingBy: period) / period
             layer.isHidden = false
-            layer.string = text
+            layer.contents = PixelIcon.image(icon)
             layer.position = CGPoint(x: width / 2 + x, y: 46 + 22 * p)
             layer.opacity = Float(1 - p)
         }

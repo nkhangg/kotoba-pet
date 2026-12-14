@@ -224,7 +224,10 @@ private struct QuizPane: View {
         GroupBox {
             HStack(spacing: 16) {
                 ForEach(FoodCatalog.all) { food in
-                    Text("\(food.emoji) \(food.name) ×\(model.bagCount(food.id))").monospacedDigit()
+                    HStack(spacing: 4) {
+                        PixelIconView(name: PixelIcon.food(food), fallback: food.emoji)
+                        Text("\(food.name) ×\(model.bagCount(food.id))").monospacedDigit()
+                    }
                 }
             }
             .padding(6)

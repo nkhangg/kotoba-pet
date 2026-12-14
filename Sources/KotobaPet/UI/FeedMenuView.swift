@@ -12,9 +12,12 @@ struct FeedMenuView: View {
             HStack {
                 Text("Cho ăn").font(.system(size: 14, weight: .semibold))
                 Spacer(minLength: 6)
-                Text("\(moodIcon) No \(cat.fullness)/100")
-                    .font(.system(size: 11).monospacedDigit())
-                    .foregroundStyle(.white.opacity(0.85))
+                HStack(spacing: 3) {
+                    PixelIconView(name: PixelIcon.mood(cat.mood), fallback: moodIcon)
+                    Text("No \(cat.fullness)/100")
+                        .font(.system(size: 11).monospacedDigit())
+                        .foregroundStyle(.white.opacity(0.85))
+                }
             }
             if foods.isEmpty {
                 Text("Trả lời đúng để kiếm đồ ăn").font(.system(size: 12)).foregroundStyle(.white.opacity(0.85))
@@ -23,7 +26,7 @@ struct FeedMenuView: View {
                     ForEach(foods) { food in
                         Button { model.feed(cat.slot, foodID: food.id) } label: {
                             VStack(spacing: 1) {
-                                Text(food.emoji).font(.system(size: 22))
+                                PixelIconView(name: PixelIcon.food(food), fallback: food.emoji)
                                 Text("\(food.name) ×\(model.bagCount(food.id))").font(.system(size: 10))
                             }
                             .padding(4)

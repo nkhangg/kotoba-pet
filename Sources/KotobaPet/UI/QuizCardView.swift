@@ -12,7 +12,10 @@ struct QuizCardView: View {
         if let quiz = cat.quiz {
             VStack(alignment: .leading, spacing: 4) {
                 if cat.quizPhase == .asking {
-                    Text("❓ Đố nè!").font(.system(size: 11, weight: .bold)).foregroundStyle(.orange)
+                    HStack(spacing: 3) {
+                        PixelIconView(name: "fx-question", fallback: "❓", scale: 1)
+                        Text("Đố nè!").font(.system(size: 11, weight: .bold)).foregroundStyle(.orange)
+                    }
                 }
                 HStack(alignment: .firstTextBaseline) {
                     Text(quiz.word.word).font(.system(size: 22, weight: .bold)).lineLimit(2)
@@ -27,8 +30,11 @@ struct QuizCardView: View {
                     row(i, choice, quiz: quiz)
                 }
                 if let reward = cat.quizReward {
-                    Text("Đúng rồi! +1 \(reward.emoji) \(reward.name)")
-                        .font(.system(size: 12, weight: .semibold))
+                    HStack(spacing: 4) {
+                        Text("Đúng rồi! +1").font(.system(size: 12, weight: .semibold))
+                        PixelIconView(name: PixelIcon.food(reward), fallback: reward.emoji)
+                        Text(reward.name).font(.system(size: 12, weight: .semibold))
+                    }
                 } else if cat.quizPhase == .timedOut {
                     Text("Hết giờ~").font(.system(size: 12, weight: .semibold))
                 }
