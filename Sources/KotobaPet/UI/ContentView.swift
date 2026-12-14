@@ -23,6 +23,7 @@ struct ContentView: View {
         .padding(.vertical, 10)
         .frame(width: 320)
         .background(background)
+        .overlay { if cat.quizPhase == .asking { PulsingBorder(cornerRadius: 14) } }
         .overlay(alignment: .topTrailing) {
             if hovering && cat.quiz == nil {
                 ControlBar(model: model, cat: cat)

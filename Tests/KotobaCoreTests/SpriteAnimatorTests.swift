@@ -84,3 +84,10 @@ import Testing
     #expect(row(.eating(treat: true), .right) == 59)
     #expect(row(.refusing) == 20)
 }
+
+@Test func quizzingCatHopsEveryFourSeconds() {
+    func hop(_ e: Double) -> Double { PetAnimator.hopOffset(for: .quizzing, elapsed: e, t: 0) }
+    #expect(hop(0.3) < 0)
+    #expect(hop(1) == 0)
+    #expect(hop(4.3) < 0)
+}

@@ -218,6 +218,9 @@ private struct QuizPane: View {
         }
         .frame(maxWidth: 360)
         .disabled(!model.quizEnabled)
+        Toggle("Kêu \"tink\" khi mèo bắt đầu hỏi", isOn: Binding(get: { model.quizSound },
+                                                                set: { model.setQuizSound($0) }))
+            .disabled(!model.quizEnabled)
         GroupBox {
             HStack(spacing: 16) {
                 ForEach(FoodCatalog.all) { food in

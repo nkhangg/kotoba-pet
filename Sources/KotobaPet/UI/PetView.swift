@@ -91,7 +91,7 @@ final class PetLayerView: NSView {
     private func scheduleTimer() {
         guard window != nil else { return }
         // Redraw at the clip's own frame rate; the excited hop needs 24 fps while it lasts.
-        let wanted: Double = state == .excited ? 24 : clip.fps
+        let wanted: Double = state == .excited || state == .quizzing ? 24 : clip.fps
         guard wanted != fps else { return }
         fps = wanted
         timer?.invalidate()
@@ -125,6 +125,7 @@ final class PetLayerView: NSView {
         case .celebrate: specs = [("🎉", 0, 1.5, 24)]
         case .eating(let treat): specs = treat ? [("❤️", 0, 1.0, -20), ("✨", 0.5, 1.0, 22)] : [("😋", 0, 1.0, 22)]
         case .refusing: specs = [("💢", 0, 1.2, 22)]
+        case .quizzing: specs = [("❓", 0, 1.4, 22)]
         default: specs = hungry ? [("🍚", 0, 3.0, 24)] : []
         }
         for (i, layer) in particleLayers.enumerated() {

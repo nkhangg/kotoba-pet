@@ -26,6 +26,7 @@ final class AppModel {
     private(set) var quizEnabled: Bool
     private(set) var quizChance: Double
     private(set) var quizTimeout: TimeInterval
+    private(set) var quizSound: Bool
     /// Shared food bag: food id → count.
     private(set) var inventory: [String: Int] = [:]
     /// The cat whose feed menu is open (inside its expanded card / the corner card).
@@ -72,6 +73,7 @@ final class AppModel {
         quizEnabled = settings.quizEnabled
         quizChance = settings.quizChance
         quizTimeout = settings.quizTimeout
+        quizSound = settings.quizSound
         let now = Date()
         cats = [PetSlotModel(slot: 0, skin: Self.firstSkin(settings.enabledCats))]
         brains = [PetBrain(now: now)]
@@ -363,6 +365,11 @@ final class AppModel {
         quizChance = value
     }
 
+    func setQuizSound(_ on: Bool) {
+        settings.quizSound = on
+        quizSound = on
+    }
+
     func setQuizTimeout(_ value: TimeInterval) {
         settings.quizTimeout = value
         quizTimeout = value
@@ -471,6 +478,7 @@ final class AppModel {
         if feedingSlot == slot { feedingSlot = nil }
         brains[slot].setQuizzing(true, now: now)
         cats[slot].wordChanged()
+        if quizSound { NSSound(named: "Tink")?.play() }
         return true
     }
 

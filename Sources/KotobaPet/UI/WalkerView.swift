@@ -70,6 +70,7 @@ struct WalkerView: View {
             .padding(.vertical, 4)
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(Color.black.opacity(max(model.backgroundOpacity, 0.45))))
+            .overlay { if cat.quizPhase == .asking { PulsingBorder(cornerRadius: 10) } }
     }
 
     private var expandedCard: some View {

@@ -11,6 +11,9 @@ struct QuizCardView: View {
     var body: some View {
         if let quiz = cat.quiz {
             VStack(alignment: .leading, spacing: 4) {
+                if cat.quizPhase == .asking {
+                    Text("❓ Đố nè!").font(.system(size: 11, weight: .bold)).foregroundStyle(.orange)
+                }
                 HStack(alignment: .firstTextBaseline) {
                     Text(quiz.word.word).font(.system(size: 22, weight: .bold)).lineLimit(2)
                     Spacer(minLength: 6)
@@ -71,5 +74,22 @@ struct QuizCardView: View {
             if i == quiz.correctIndex { return .green.opacity(0.6) }
             return i == chosen ? .red.opacity(0.6) : .white.opacity(0.06)
         }
+    }
+}
+
+/// Orange border that pulses while a question waits for an answer. A fresh view each time it
+/// appears, so the pulse always restarts.
+struct PulsingBorder: View {
+    let cornerRadius: CGFloat
+    @State private var bright = false
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            .strokeBorder(Color.orange, lineWidth: 2)
+            .opacity(bright ? 1 : 0.3)
+            .allowsHitTesting(false)
+            .onAppear {
+                withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { bright = true }
+            }
     }
 }

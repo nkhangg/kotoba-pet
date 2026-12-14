@@ -72,6 +72,12 @@ final class AppSettings {
         set { defaults.set(newValue, forKey: "quizChance") }
     }
 
+    /// A short sound when a cat starts asking.
+    var quizSound: Bool {
+        get { defaults.object(forKey: "quizSound") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "quizSound") }
+    }
+
     /// Seconds the cat waits for an answer. Default 30.
     var quizTimeout: TimeInterval {
         get { let v = defaults.double(forKey: "quizTimeout"); return v > 0 ? v : 30 }
