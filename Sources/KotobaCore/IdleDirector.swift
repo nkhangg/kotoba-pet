@@ -86,7 +86,7 @@ public final class IdleDirector {
     public static func catalog(facing: Facing, napSeconds: TimeInterval = 20, sleepVariant: Int = 0) -> [CatActivity] {
         let left = facing == .left
         func side(_ l: Int, _ r: Int) -> Int { left ? l : r }
-        let lie = CatClip(row: side(27, 28), frames: 3, fps: 3, pauseFrames: 6)
+        let lie = CatAnimator.lie(facing)
         let sleepRows = [(44, 45), (48, 49), (50, 51), (52, 53), (54, 55)]
         let (sl, sr) = sleepRows[max(0, min(sleepVariant, sleepRows.count - 1))]
         let sleep = CatClip(row: side(sl, sr), frames: 2, fps: 1)
@@ -95,16 +95,16 @@ public final class IdleDirector {
             CatActivity("scratch", weight: 3, [(CatClip(row: 17, frames: 8, fps: 10), 2.4)]),
             CatActivity("yawn", weight: 3, [(CatClip(row: 43, frames: 7, fps: 7, loops: false), 1.6)]),
             CatActivity("meow", weight: 3, [(CatClip(row: 14, frames: 3, fps: 5), 1.8)]),
-            CatActivity("swipe", weight: 3, [(CatClip(row: side(39, 41), frames: 11, fps: 12, loops: false), 1.2)]),
+            CatActivity("swipe", weight: 3, [(CatAnimator.swipe(facing), 1.2)]),
             CatActivity("stand", weight: 2, [(CatClip(row: side(25, 26), frames: 5, fps: 6), 3)]),
             CatActivity("eat", weight: 2, [(CatClip(row: side(58, 59), frames: 10, fps: 8), 3.75)]),
             CatActivity("lie", weight: 3, [(lie, 5), (CatClip(row: 13, frames: 8, fps: 8), 2), (lie, 4)]),
             CatActivity("nap", weight: 2, [(lie, 2), (sleep, napSeconds)]),
-            CatActivity("hiss", weight: 1, [(CatClip(row: side(60, 61), frames: 2, fps: 4), 1.5)]),
-            CatActivity("jump", weight: 2, [(CatClip(row: side(63, 64), frames: 5, fps: 10, loops: false), 0.8)]),
+            CatActivity("hiss", weight: 1, [(CatAnimator.hiss(facing), 1.5)]),
+            CatActivity("jump", weight: 2, [(CatAnimator.jump(facing), 0.8)]),
             CatActivity("hindLegs", weight: 1, [(CatAnimator.hindLegs, 2)]),
             CatActivity("lookBack", weight: 2, [(CatClip(row: 20, frames: 5, fps: 6), 3)]),
-            CatActivity("sitSide", weight: 3, [(CatClip(row: side(21, 22), frames: 5, fps: 6, pauseFrames: 6), 4)]),
+            CatActivity("sitSide", weight: 3, [(CatAnimator.sitSide(facing), 4)]),
         ]
     }
 }

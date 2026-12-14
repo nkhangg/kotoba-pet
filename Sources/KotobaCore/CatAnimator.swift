@@ -51,6 +51,13 @@ public enum CatAnimator {
         CatClip(row: facing == .left ? 44 : 45, frames: 2, fps: 1)
     }
 
+    // Side-facing clips shared by idle activities and interactions.
+    public static func swipe(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 39 : 41, frames: 11, fps: 12, loops: false) }
+    public static func hiss(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 60 : 61, frames: 2, fps: 4) }
+    public static func jump(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 63 : 64, frames: 5, fps: 10, loops: false) }
+    public static func sitSide(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 21 : 22, frames: 5, fps: 6, pauseFrames: 6) }
+    public static func lie(_ f: Facing) -> CatClip { CatClip(row: f == .left ? 27 : 28, frames: 3, fps: 3, pauseFrames: 6) }
+
     /// Priority: moving (unless the pet is busy) → pet state → idle activity → default sit.
     public static func clip(for state: PetState, motion: CatMotion?, facing: Facing,
                             activity: CatClip?) -> CatClip {
