@@ -90,7 +90,10 @@ final class PetLayerView: NSView {
     private func scheduleTimer() {
         guard window != nil else { return }
         // Redraw at the clip's own frame rate; the excited hop needs 24 fps while it lasts.
-        let wanted: Double = state == .excited || state == .quizzing ? 24 : clip.fps
+        // A quizzing cat hops 0.6 s every 4 s: 24 fps only around the hop, the clip's rate otherwise.
+        let hopping = state == .quizzing
+            && Date().timeIntervalSince(since).truncatingRemainder(dividingBy: 4) < 0.7
+        let wanted: Double = state == .excited || hopping ? 24 : clip.fps
         guard wanted != fps else { return }
         fps = wanted
         timer?.invalidate()
@@ -113,6 +116,7 @@ final class PetLayerView: NSView {
         sprite.transform = CATransform3DMakeTranslation(0, hop, 0)
         renderParticles(t: t)
         CATransaction.commit()
+        if state == .quizzing { scheduleTimer() }
     }
 
     private func renderParticles(t: Double) {

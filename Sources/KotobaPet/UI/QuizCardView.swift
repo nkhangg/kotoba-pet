@@ -1,3 +1,5 @@
+import AppKit
+import QuartzCore
 import SwiftUI
 import KotobaCore
 
@@ -89,19 +91,50 @@ struct QuizCardView: View {
     }
 }
 
-/// Orange border that pulses while a question waits for an answer. A fresh view each time it
-/// appears, so the pulse always restarts.
-struct PulsingBorder: View {
+/// Orange border that pulses while a question waits for an answer. The pulse is a Core Animation
+/// animation run by the render server, so it costs the app no CPU (a SwiftUI repeating animation
+/// redraws the card every frame).
+struct PulsingBorder: NSViewRepresentable {
     let cornerRadius: CGFloat
-    @State private var bright = false
 
-    var body: some View {
-        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-            .strokeBorder(Color.orange, lineWidth: 2)
-            .opacity(bright ? 1 : 0.3)
-            .allowsHitTesting(false)
-            .onAppear {
-                withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { bright = true }
-            }
+    func makeNSView(context: Context) -> PulsingBorderView { PulsingBorderView(cornerRadius: cornerRadius) }
+    func updateNSView(_ view: PulsingBorderView, context: Context) {}
+}
+
+final class PulsingBorderView: NSView {
+    private let border = CAShapeLayer()
+    private let cornerRadius: CGFloat
+
+    init(cornerRadius: CGFloat) {
+        self.cornerRadius = cornerRadius
+        super.init(frame: .zero)
+        wantsLayer = true
+        border.fillColor = nil
+        border.strokeColor = NSColor.systemOrange.cgColor
+        border.lineWidth = 2
+        layer?.addSublayer(border)
+        let pulse = CABasicAnimation(keyPath: "opacity")
+        pulse.fromValue = 1
+        pulse.toValue = 0.3
+        pulse.duration = 0.7
+        pulse.autoreverses = true
+        pulse.repeatCount = .infinity
+        pulse.isRemovedOnCompletion = false
+        pulse.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        border.add(pulse, forKey: "pulse")
     }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    override func layout() {
+        super.layout()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        border.frame = bounds
+        border.path = CGPath(roundedRect: bounds.insetBy(dx: 1, dy: 1),
+                             cornerWidth: cornerRadius, cornerHeight: cornerRadius, transform: nil)
+        CATransaction.commit()
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }
