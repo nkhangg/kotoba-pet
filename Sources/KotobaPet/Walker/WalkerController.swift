@@ -94,7 +94,7 @@ final class WalkerController {
     }
 
     func start(on screen: NSScreen?, visible: Bool) {
-        host = WalkerHostView(rootView: WalkerView(model: model, walker: state))
+        host = WalkerHostView(rootView: WalkerView(model: model, cat: model.cats[0], walker: state))
         host.wantsLayer = true
         // Fixed size, content pinned bottom-left: expanding never resizes the view, so there is
         // no frame where new content is drawn into the old size (that showed as a jump).
@@ -128,7 +128,7 @@ final class WalkerController {
         if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
         screenObserver = nil
         overlay.orderOut(nil)
-        model.setWalker(moving: false, facing: .right) // corner mode: sit facing the card
+        model.setWalker(0, moving: false, facing: .right) // corner mode: sit facing the card
     }
 
     func setVisible(_ visible: Bool) {
@@ -148,7 +148,7 @@ final class WalkerController {
         }
         let inside = overlay.isVisible && CGRect(origin: liveOrigin, size: hitSize).contains(local)
 
-        let shouldHold = inside || hidden || Self.petHolds(model.petState) || model.activityHoldsWalk
+        let shouldHold = inside || hidden || Self.petHolds(model.cats[0].petState) || model.activityHoldsWalk(0)
         if shouldHold != holding {
             holding = shouldHold
             if shouldHold {
@@ -177,7 +177,7 @@ final class WalkerController {
         }
         if !snap.isMoving, state.motion != nil { state.motion = nil }
         if state.facing != snap.facing { state.facing = snap.facing }
-        model.setWalker(moving: snap.isMoving, facing: snap.facing)
+        model.setWalker(0, moving: snap.isMoving, facing: snap.facing)
         if state.isExpanded { keepInside() }
     }
 

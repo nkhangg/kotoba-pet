@@ -5,6 +5,7 @@ import KotobaCore
 /// Walking-mode content: a small sign above the cat; the full card while hovered.
 struct WalkerView: View {
     let model: AppModel
+    let cat: CatSlotModel
     let walker: WalkerState
 
     /// The hosting view never resizes (see WalkerController); content sits bottom-left in it.
@@ -20,11 +21,11 @@ struct WalkerView: View {
             } else {
                 sign
             }
-            PetView(state: model.petState, since: model.petStateSince, skin: model.catSkin,
-                    motion: walker.motion, facing: walker.facing, activity: model.activityClip)
+            PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
+                    motion: walker.motion, facing: walker.facing, activity: cat.activityClip)
                 .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())
-                .onTapGesture { model.pokePet() }
+                .onTapGesture { model.pokePet(cat.slot) }
         }
         .fixedSize()
         .onGeometryChange(for: CGSize.self) { $0.size } action: { walker.contentSize = $0 }
@@ -54,11 +55,11 @@ struct WalkerView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Spacer(minLength: 0)
-                ControlBar(model: model)
+                ControlBar(model: model, cat: cat)
             }
             Group {
-                if let word = model.current, !model.isAllKnown {
-                    VocabCardView(word: word, showKnownBadge: model.currentIsKnown)
+                if let word = cat.word, !model.isAllKnown {
+                    VocabCardView(word: word, showKnownBadge: cat.isKnown)
                 } else {
                     Text(signTitle).font(.system(size: 15, weight: .semibold))
                 }
@@ -73,15 +74,15 @@ struct WalkerView: View {
     }
 
     private var signTitle: String {
-        if case .poked(let phrase) = model.petState { return phrase }
+        if case .poked(let phrase) = cat.petState { return phrase }
         if !model.hasSets { return "Chưa có từ nào~" }
         if model.isAllKnown { return "Hết từ rồi!" }
-        return model.current?.word ?? ""
+        return cat.word?.word ?? ""
     }
 
     private var signSubtitle: String? {
-        if case .poked = model.petState { return nil }
-        guard model.hasSets, !model.isAllKnown, let word = model.current else { return nil }
+        if case .poked = cat.petState { return nil }
+        guard model.hasSets, !model.isAllKnown, let word = cat.word else { return nil }
         return [word.reading, word.meaning].compactMap { $0 }.joined(separator: " · ")
     }
 

@@ -5,13 +5,16 @@ struct ContentView: View {
     let model: AppModel
     @State private var hovering = false
 
+    /// Corner mode shows one cat: slot 0.
+    private var cat: CatSlotModel { model.cats[0] }
+
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
-            PetView(state: model.petState, since: model.petStateSince, skin: model.catSkin,
-                    activity: model.activityClip)
+            PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
+                    activity: cat.activityClip)
                 .frame(width: CatSheet.displaySize.width, height: CatSheet.displaySize.height)
                 .contentShape(Rectangle())
-                .onTapGesture { model.pokePet() }
+                .onTapGesture { model.pokePet(cat.slot) }
             card
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -22,7 +25,7 @@ struct ContentView: View {
         .background(background)
         .overlay(alignment: .topTrailing) {
             if hovering {
-                ControlBar(model: model)
+                ControlBar(model: model, cat: cat)
                     .padding(6)
                     .transition(.opacity)
             }
@@ -33,8 +36,8 @@ struct ContentView: View {
             if inside { model.userInteracted() }
         })
         .environment(\.colorScheme, .dark) // light text on the tinted glass
-        .animation(.easeInOut(duration: 0.3), value: model.wordChangeID)
-        .animation(.spring(duration: 0.25), value: model.petState)
+        .animation(.easeInOut(duration: 0.3), value: cat.wordChangeID)
+        .animation(.spring(duration: 0.25), value: cat.petState)
     }
 
     /// Tinted glass: see-through when idle, darker on hover so the controls are easy to hit.
@@ -57,9 +60,9 @@ struct ContentView: View {
             } else if model.isAllKnown {
                 Text("Hết từ rồi! Chọn bộ khác nhé")
                     .font(.system(size: 15, weight: .semibold))
-            } else if let word = model.current {
-                VocabCardView(word: word, showKnownBadge: model.currentIsKnown)
-                    .id(model.wordChangeID)
+            } else if let word = cat.word {
+                VocabCardView(word: word, showKnownBadge: cat.isKnown)
+                    .id(cat.wordChangeID)
                     .transition(.opacity)
             }
         }
@@ -69,7 +72,7 @@ struct ContentView: View {
 
     @ViewBuilder
     private var bubble: some View {
-        if case .poked(let phrase) = model.petState {
+        if case .poked(let phrase) = cat.petState {
             Text(phrase)
                 .font(.system(size: 13, weight: .semibold))
                 .padding(.horizontal, 10)
@@ -84,25 +87,26 @@ struct ContentView: View {
 /// Compact controls that float over the top-right corner while hovering.
 struct ControlBar: View {
     let model: AppModel
+    let cat: CatSlotModel
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
             HStack(spacing: 8) {
-                Button(action: model.prev) { Image(systemName: "chevron.left") }
-                Button(action: model.next) { Image(systemName: "chevron.right") }
-                Button(action: model.speak) { Image(systemName: "speaker.wave.2.fill") }
+                Button { model.prev(cat.slot) } label: { Image(systemName: "chevron.left") }
+                Button { model.next(cat.slot) } label: { Image(systemName: "chevron.right") }
+                Button { model.speak(cat.slot) } label: { Image(systemName: "speaker.wave.2.fill") }
                     .disabled(!model.speechAvailable)
                     .help(model.speechAvailable
                           ? "Phát âm"
                           : "Cài giọng tiếng Nhật trong System Settings › Accessibility › Spoken Content")
-                Button(action: model.toggleKnown) {
-                    Image(systemName: model.currentIsKnown ? "checkmark.circle.fill" : "checkmark.circle")
+                Button { model.toggleKnown(cat.slot) } label: {
+                    Image(systemName: cat.isKnown ? "checkmark.circle.fill" : "checkmark.circle")
                 }
             }
             .font(.system(size: 12, weight: .semibold))
             .buttonStyle(.borderless)
-            .disabled(model.current == nil && !model.isAllKnown)
-            Text("\(model.positionText)  ⏱\(model.remainingText)")
+            .disabled(cat.word == nil && !model.isAllKnown)
+            Text("\(cat.positionText)  ⏱\(cat.remainingText)")
                 .font(.system(size: 10).monospacedDigit())
                 .foregroundStyle(.secondary)
         }

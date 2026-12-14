@@ -39,6 +39,8 @@ public final class IdleDirector {
 
     public var holdsWalk: Bool { current != nil }
     public var currentName: String? { current?.activity.name }
+    public var currentStart: Date? { current?.start }
+    public var currentEnd: Date? { current.map { $0.start.addingTimeInterval($0.activity.length) } }
 
     /// The clip to show now, or nil for the default sit (or while moving).
     public func update(now: Date, resting: Bool, facing: Facing) -> CatClip? {

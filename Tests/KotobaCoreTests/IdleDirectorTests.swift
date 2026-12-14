@@ -61,3 +61,11 @@ private func at(_ s: Double) -> Date { d0.addingTimeInterval(s) }
         }
     }
 }
+
+@Test func exposesActivityTiming() {
+    let d = IdleDirector(rng: SeededRNG(seed: 2))
+    var t = 0.0
+    while d.update(now: at(t), resting: true, facing: .left) == nil { t += 0.25 }
+    #expect(d.currentStart == at(t))
+    #expect(d.currentEnd! > at(t))
+}
