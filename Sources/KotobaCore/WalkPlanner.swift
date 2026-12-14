@@ -61,6 +61,8 @@ public final class WalkPlanner {
     public var lure: (() -> Lure?)?
     /// Chance that a new leg heads for the lure.
     public var lureChance: Double = 0.5
+    /// Multiplies walk and run speed (hungry cats are slower).
+    public var speedFactor: CGFloat = 1
 
     public let mode: DisplayMode
     public private(set) var bounds: CGRect
@@ -68,7 +70,7 @@ public final class WalkPlanner {
     public private(set) var facing: Facing = .right
     /// Gait of the current/last leg; some legs are run.
     public private(set) var gait: Gait = .walk
-    public var currentSpeed: CGFloat { gait == .run ? Self.runSpeed : Self.speed }
+    public var currentSpeed: CGFloat { (gait == .run ? Self.runSpeed : Self.speed) * speedFactor }
     private let runChance: Double
 
     private enum Phase {

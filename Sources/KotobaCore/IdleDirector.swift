@@ -32,6 +32,8 @@ public final class IdleDirector {
     private var current: (activity: CatActivity, start: Date)?
     private var nextAt: Date?
     private var lastName: String?
+    /// Happy cats play more; hungry cats lie down and nap, and never jump around.
+    public var mood: Mood = .normal
 
     public init(rng: any RandomNumberGenerator = SystemRandomNumberGenerator()) {
         self.rng = rng
@@ -74,12 +76,25 @@ public final class IdleDirector {
         let options = Self.catalog(facing: facing, napSeconds: TimeInterval.random(in: Self.napLength, using: &rng),
                                    sleepVariant: Int.random(in: 0..<5, using: &rng))
             .filter { $0.name != lastName }
-        var roll = Int.random(in: 0..<options.reduce(0) { $0 + $1.weight }, using: &rng)
-        for option in options {
-            if roll < option.weight { return option }
-            roll -= option.weight
+        let weights = options.map { Self.weight(of: $0, mood: mood) }
+        var roll = Int.random(in: 0..<max(1, weights.reduce(0, +)), using: &rng)
+        for (option, weight) in zip(options, weights) {
+            if roll < weight { return option }
+            roll -= weight
         }
         return options[0]
+    }
+
+    public static func weight(of activity: CatActivity, mood: Mood) -> Int {
+        switch mood {
+        case .normal:
+            return activity.weight
+        case .happy:
+            return ["jump", "hindLegs", "meow", "swipe"].contains(activity.name) ? activity.weight * 3 : activity.weight
+        case .hungry:
+            if ["nap", "lie"].contains(activity.name) { return activity.weight * 3 }
+            return ["jump", "hindLegs", "swipe"].contains(activity.name) ? 0 : activity.weight
+        }
     }
 
     /// All activities. Rows are from the sprite pack; sideways ones face the last walk direction.

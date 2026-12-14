@@ -274,3 +274,12 @@ private func planner(_ mode: DisplayMode = .bottomEdge, _ bounds: CGRect = wide,
     _ = p.tick(now: w0)
     #expect(p.target != nil)
 }
+
+@Test func speedFactorSlowsTheWalk() {
+    let p = planner()
+    p.speedFactor = 0.5
+    #expect(p.tick(now: w0).isMoving)
+    let s = p.tick(now: at(1))
+    #expect(abs(abs(s.position.x - 5000) - 20) < 0.001)
+    #expect(p.currentSpeed == 20)
+}

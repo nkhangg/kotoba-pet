@@ -69,3 +69,32 @@ private func at(_ s: Double) -> Date { d0.addingTimeInterval(s) }
     #expect(d.currentStart == at(t))
     #expect(d.currentEnd! > at(t))
 }
+
+@Test func moodChangesActivityWeights() {
+    let all = IdleDirector.catalog(facing: .right)
+    func w(_ name: String, _ mood: Mood) -> Int {
+        IdleDirector.weight(of: all.first { $0.name == name }!, mood: mood)
+    }
+    #expect(w("jump", .normal) == 2)
+    #expect(w("jump", .happy) == 6)
+    #expect(w("jump", .hungry) == 0)
+    #expect(w("nap", .hungry) == 6)
+    #expect(w("lie", .hungry) == 9)
+    #expect(w("lick", .happy) == 4)
+    #expect(w("lick", .hungry) == 4)
+}
+
+@Test func hungryCatNapsMoreAndNeverJumps() {
+    let d = IdleDirector(rng: SeededRNG(seed: 9))
+    d.mood = .hungry
+    var names: [String] = []
+    var t = 0.0
+    while t < 3600 {
+        _ = d.update(now: at(t), resting: true, facing: .right)
+        if let n = d.currentName, names.last != n { names.append(n) }
+        t += 0.25
+    }
+    #expect(!names.contains("jump"))
+    #expect(!names.contains("hindLegs"))
+    #expect(names.filter { $0 == "nap" || $0 == "lie" }.count * 4 >= names.count) // ≥ 25 %
+}
