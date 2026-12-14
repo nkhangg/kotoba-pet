@@ -36,7 +36,8 @@ Replaces `VocabRotator`. Ordering logic (random shuffle-bag / file order, hide k
 - **No duplicates**: a new word is drawn from the shared order, skipping indices held by other
   slots. If fewer eligible words remain than slots, the extra slots hold nil (no sign).
 - `next(slot)`, `prev(slot)` (prev skips words now held by another slot), `toggleKnown(slot)`
-  (marking known replaces that slot's word immediately when known words are hidden),
+  (as today: the word stays with its ✓ badge so a second click can undo it, and is skipped
+  later; when no eligible word is left, every slot becomes empty),
   `tick(now) -> [slot]` (slots whose word changed), `pause/resume` (all slots),
   `setInterval`, `setOrder`, `setHideKnown`, `resetKnown`, `replaceSet` (keeps words still present).
 - `swap(a, b, now)`: exchanges the two words when both `assignedAt` are ≥ 10 s ago; resets both
