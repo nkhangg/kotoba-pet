@@ -40,12 +40,12 @@ struct WalkerView: View {
 
     private var sign: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(signTitle).font(.system(size: 22, weight: .bold))
-            if let subtitle = signSubtitle {
-                Text(subtitle).font(.system(size: 11)).foregroundStyle(.white.opacity(0.85))
+            Text(signTitle).font(.system(size: 22, weight: .bold)).lineLimit(2)
+            ForEach(Array(subtitleLines.enumerated()), id: \.offset) { _, line in
+                Text(line).font(.system(size: 11)).foregroundStyle(.white.opacity(0.85)).lineLimit(3)
             }
         }
-        .lineLimit(1)
+        .fixedSize(horizontal: false, vertical: true)
         .truncationMode(.tail)
         .frame(width: signWidth, alignment: .leading)
         .foregroundStyle(.white)
@@ -91,10 +91,23 @@ struct WalkerView: View {
         return [word.reading, word.meaning].compactMap { $0 }.joined(separator: " · ")
     }
 
-    /// Text width capped at 170 pt, so long words truncate with "…".
+    /// Widest the sign gets; longer text wraps onto more lines instead of being cut off.
+    private static let maxSignWidth: CGFloat = 200
+
+    private static func width(_ text: String, _ font: NSFont) -> CGFloat {
+        (text as NSString).size(withAttributes: [.font: font]).width
+    }
+
+    /// "reading · meaning" on one line when it fits; otherwise reading and meaning on their own lines.
+    private var subtitleLines: [String] {
+        guard let subtitle = signSubtitle, !subtitle.isEmpty else { return [] }
+        if Self.width(subtitle, Self.subtitleFont) <= Self.maxSignWidth { return [subtitle] }
+        guard let word = cat.word else { return [subtitle] }
+        return [word.reading, word.meaning].compactMap { $0 }.filter { !$0.isEmpty }
+    }
+
     private var signWidth: CGFloat {
-        let title = (signTitle as NSString).size(withAttributes: [.font: Self.titleFont]).width
-        let subtitle = ((signSubtitle ?? "") as NSString).size(withAttributes: [.font: Self.subtitleFont]).width
-        return min(170, ceil(max(title, subtitle)) + 2)
+        let widths = [Self.width(signTitle, Self.titleFont)] + subtitleLines.map { Self.width($0, Self.subtitleFont) }
+        return min(Self.maxSignWidth, ceil(widths.max() ?? 0) + 2)
     }
 }
