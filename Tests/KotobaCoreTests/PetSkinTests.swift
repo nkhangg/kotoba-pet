@@ -29,6 +29,7 @@ import Testing
 @Test func newCoatsHaveVietnameseNamesAndComeAfterTheOriginals() {
     #expect(PetSkin(id: "siamese").name == "Mèo Xiêm")
     #expect(PetSkin(id: "calico").name == "Mèo tam thể")
+    #expect(PetSkin(id: "british").name == "Mèo Anh lông ngắn")
     let files = ["cat-tabby.png", "cat-cream.png", "cat-white.png", "cat-zebra.png"]
     #expect(PetSkin.catalog(fileNames: files).map(\.id) == ["white", "cream", "tabby", "zebra"])
 }

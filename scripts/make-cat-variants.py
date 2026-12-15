@@ -26,6 +26,7 @@ GINGER = tones((196, 118, 48), (150, 82, 34), (226, 170, 110))
 INK = tones((52, 46, 52), (32, 28, 34), (84, 76, 82))
 SEAL = tones((92, 66, 56), (64, 44, 38), (124, 94, 80))
 SIAM_BODY = tones((232, 218, 196), (198, 180, 156), (247, 240, 226))
+BRITISH = tones((138, 143, 158), (104, 109, 126), (178, 183, 196))
 TABBY = tones((160, 148, 130), (120, 108, 94), (200, 190, 170))
 TABBY_STRIPE = tones((96, 84, 72), (72, 62, 54), (128, 114, 98))
 
@@ -66,7 +67,34 @@ COATS = {
     "calico": calico,
     "siamese": siamese,
     "tabby": tabby,
+    "british": solid(BRITISH),
 }
+# Coats with coloured eyes (the sheet's eyes are outline-dark): iris colour.
+EYES = {"british": (214, 140, 52, 255)}
+OUTLINE = (18, 14, 20, 255)
+GLINT = (211, 223, 225, 255)
+
+
+def colour_eyes(img, iris):
+    """Each eye is a 2x2 block: the white glint and three dark pixels. Paint the dark ones."""
+    px = img.load()
+    W, H = img.size
+    glints = [(x, y) for y in range(H) for x in range(W) if px[x, y] == GLINT]
+    for gx, gy in glints:
+        for ox in (-1, 0):
+            for oy in (-1, 0):
+                block = [(gx + ox + i, gy + oy + j) for i in (0, 1) for j in (0, 1)]
+                if not all(0 <= x < W and 0 <= y < H for x, y in block):
+                    continue
+                dark = [(x, y) for x, y in block if (x, y) != (gx, gy) and px[x, y] == OUTLINE]
+                if len(dark) == 3:
+                    for x, y in dark:
+                        px[x, y] = iris
+                    break
+            else:
+                continue
+            break
+
 
 
 def paint(src, coat):
@@ -95,8 +123,13 @@ def paint(src, coat):
 def main():
     src = Image.open("Resources/Pets/cat-white.png").convert("RGBA")
     made = []
+    only = sys.argv[2:]  # optional: coat names to (re)make
     for name, coat in COATS.items():
+        if only and name not in only:
+            continue
         img = paint(src, coat)
+        if name in EYES:
+            colour_eyes(img, EYES[name])
         img.save(f"Resources/Pets/cat-{name}.png")
         made.append(img)
     if len(sys.argv) > 1:  # preview: a few poses per coat, 3x
