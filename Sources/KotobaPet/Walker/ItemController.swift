@@ -16,14 +16,28 @@ final class ItemNodeView: NSView {
                           height: CGFloat(image?.height ?? 16) * scale)
         super.init(frame: CGRect(origin: .zero, size: size))
         wantsLayer = true
-        layer?.contents = image
-        layer?.magnificationFilter = .nearest
-        layer?.contentsGravity = .resize
+        // The picture lives on a sublayer so it can spin about its centre (AppKit owns the view layer's transform).
+        art.frame = CGRect(origin: .zero, size: size)
+        art.contents = image
+        art.magnificationFilter = .nearest
+        art.contentsGravity = .resize
+        art.actions = ["transform": NSNull(), "contents": NSNull()]
+        layer?.addSublayer(art)
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    func setImage(_ image: CGImage?) { layer?.contents = image }
+    private let art = CALayer()
+    private var angle: CGFloat = 0
+
+    func setImage(_ image: CGImage?) { art.contents = image }
+
+    /// Turns the picture as if it rolled `distance` points (positive: to the right, so clockwise).
+    func roll(_ distance: CGFloat) {
+        let radius = max(1, bounds.width / 2)
+        angle = (angle - distance / radius).truncatingRemainder(dividingBy: 2 * .pi)
+        art.setAffineTransform(CGAffineTransform(rotationAngle: angle))
+    }
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
@@ -114,7 +128,9 @@ final class ItemController {
         let node = ItemNodeView(image: PixelIcon.image(PixelIcon.item(kind)), scale: PixelIcon.scale(of: kind))
         node.onDrag = { [weak self, weak node] origin in
             guard let self, let node, let screen = self.screen(of: kind) else { return }
-            node.setFrameOrigin(self.clamped(origin, kind: kind, screen: screen))
+            let to = self.clamped(origin, kind: kind, screen: screen)
+            if kind == .ball { node.roll(to.x - node.frame.minX) }
+            node.setFrameOrigin(to)
             if kind == .ball {
                 self.stopBall()
                 self.ball = BallPhysics(position: node.frame.origin)
@@ -267,6 +283,9 @@ final class ItemController {
                horizontalOnly: mode != .wander)
         lastBallStep = now
         ball = b
+        let dx = b.position.x - node.frame.minX, dy = b.position.y - node.frame.minY
+        let travelled = (dx * dx + dy * dy).squareRoot()
+        node.roll(dx < 0 || (dx == 0 && dy < 0) ? -travelled : travelled)
         node.setFrameOrigin(b.position)
         if !b.isRolling {
             stopBall()
