@@ -12,13 +12,12 @@ struct SettingsView: View {
     @Bindable var nav: SettingsNavigation
 
     enum Section: String, CaseIterable, Identifiable {
-        case cats = "Mèo", profiles = "Hồ sơ", items = "Vật phẩm", display = "Hiển thị", vocab = "Từ vựng",
+        case cats = "Mèo", items = "Vật phẩm", display = "Hiển thị", vocab = "Từ vựng",
              quiz = "Đố từ", system = "Hệ thống"
         var id: String { rawValue }
         var icon: String {
             switch self {
             case .cats: "pawprint.fill"
-            case .profiles: "person.text.rectangle"
             case .items: "shippingbox"
             case .display: "macwindow"
             case .vocab: "character.book.closed.ja"
@@ -39,7 +38,6 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     switch nav.section ?? .cats {
                     case .cats: PetsPane(model: model)
-                    case .profiles: ProfilesPane(model: model)
                     case .items: ItemsView(model: model)
                     case .display: DisplayPane(model: model)
                     case .vocab: VocabPane(model: model)
@@ -59,6 +57,8 @@ struct SettingsView: View {
 
 private struct PetsPane: View {
     let model: AppModel
+    /// The cat whose profile is open; nil shows the list.
+    @State private var profileID: String?
 
     private static let interactionNames: [(Interaction, String, String)] = [
         (.greet, "Chào nhau", "Gặp nhau thì ngồi nhìn nhau, kêu meo"),
@@ -69,19 +69,32 @@ private struct PetsPane: View {
     ]
 
     var body: some View {
+        if let skin = SpriteSheet.skins.first(where: { $0.id == profileID }) {
+            Button { profileID = nil } label: { Label("Tất cả mèo", systemImage: "chevron.left") }
+                .buttonStyle(.link)
+            PetProfileView(model: model, skin: skin)
+        } else {
+            list
+        }
+    }
+
+    @ViewBuilder private var list: some View {
         let corner = model.displayMode == .corner
         let skins = SpriteSheet.skins
-        Text(corner ? "Chế độ ngồi ở góc chỉ hiện một con. Chọn con mèo bạn muốn."
-                    : "Mỗi con mèo mang một từ riêng và đổi từ theo nhịp riêng. Không có hai con cùng một từ.")
+        Text((corner ? "Chế độ ngồi ở góc chỉ hiện một con. Chọn con mèo bạn muốn."
+                     : "Mỗi con mèo mang một từ riêng và đổi từ theo nhịp riêng. Không có hai con cùng một từ.")
+             + " Bấm vào một con để xem hồ sơ.")
             .foregroundStyle(.secondary)
 
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
             ForEach(skins) { skin in
                 let on = corner ? model.enabledCats.first == skin.id : model.enabledCats.contains(skin.id)
                 let isLast = !corner && on && model.enabledCats.filter { id in skins.contains { $0.id == id } }.count <= 1
-                PetPreviewCard(skin: skin, selected: on, radio: corner, disabled: isLast) {
-                    if corner { model.setOnlyCat(skin.id) } else { model.setCatEnabled(skin.id, !on) }
-                }
+                PetPreviewCard(skin: skin, selected: on, radio: corner, disabled: isLast,
+                               onToggle: {
+                                   if corner { model.setOnlyCat(skin.id) } else { model.setCatEnabled(skin.id, !on) }
+                               },
+                               onOpen: { profileID = skin.id })
             }
         }
         Text("Thêm mèo: bỏ file sprite \"cat-<tên>.png\" vào thư mục Resources của app.")

@@ -1,23 +1,15 @@
 import SwiftUI
 import KotobaCore
 
-/// Settings › Hồ sơ: every cat, and the chosen one's needs, mood and history.
-struct ProfilesPane: View {
+/// One cat's profile, opened from Settings › Mèo: needs, mood and history.
+struct PetProfileView: View {
     let model: AppModel
-    @State private var selected: String?
+    let skin: PetSkin
 
     var body: some View {
-        let skins = SpriteSheet.skins
-        let current = skins.first { $0.id == selected } ?? skins.first
-        Picker("Con mèo", selection: Binding(get: { current?.id ?? "" }, set: { selected = $0 })) {
-            ForEach(skins) { skin in Text(skin.name).tag(skin.id) }
-        }
-        .pickerStyle(.segmented)
-        .labelsHidden()
-
-        if let skin = current {
-            // Needs change by the minute and the store isn't observed: re-read every second.
-            TimelineView(.periodic(from: .now, by: 1)) { _ in
+        // Needs change by the minute and the store isn't observed: re-read every second.
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            VStack(alignment: .leading, spacing: 18) {
                 ProfileCard(profile: model.profile(skin))
             }
         }
