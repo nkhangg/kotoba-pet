@@ -211,7 +211,7 @@ final class ItemController {
         }
     }
 
-    /// Where a cat (view origin, view width; the cat is centred in it) stands to use the item,
+    /// Where a cat (view origin; the sprite, `catWidth` wide, sits at its left edge) stands to use the item,
     /// and which way it faces.
     func approach(_ kind: ItemKind, catOrigin: CGPoint, catWidth: CGFloat) -> (point: CGPoint, facing: Facing)? {
         guard let node = nodes[kind] else { return nil }

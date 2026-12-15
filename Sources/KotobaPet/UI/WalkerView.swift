@@ -31,6 +31,9 @@ struct WalkerView: View {
                     motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip,
                     hungry: cat.isHungry)
                 .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
+                .overlay(alignment: .bottom) {
+                    if walker.inBox { PixelIconView(name: "item-box-front") }
+                }
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
         }
