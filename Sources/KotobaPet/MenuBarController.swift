@@ -6,15 +6,18 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     private let model: AppModel
     private let togglePanel: () -> Void
     private let openSettings: () -> Void
+    private let openItems: () -> Void
 
     private static let modes: [(DisplayMode, String)] = [
         (.corner, "Ngồi ở góc"), (.bottomEdge, "Đi dọc mép dưới"), (.wander, "Đi khắp màn hình"),
     ]
 
-    init(model: AppModel, togglePanel: @escaping () -> Void, openSettings: @escaping () -> Void) {
+    init(model: AppModel, togglePanel: @escaping () -> Void, openSettings: @escaping () -> Void,
+         openItems: @escaping () -> Void) {
         self.model = model
         self.togglePanel = togglePanel
         self.openSettings = openSettings
+        self.openItems = openItems
         super.init()
         statusItem.button?.title = "🐾"
         let menu = NSMenu()
@@ -38,6 +41,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         }))
         menu.addItem(submenu("Bộ từ", setItems()))
         menu.addItem(.separator())
+        menu.addItem(ActionItem("Vật phẩm…") { [weak self] in self?.openItems() })
         let settings = ActionItem("Cài đặt…") { [weak self] in self?.openSettings() }
         settings.keyEquivalent = ","
         settings.keyEquivalentModifierMask = [.command]

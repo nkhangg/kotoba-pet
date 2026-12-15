@@ -31,11 +31,17 @@ final class AppModel {
     private(set) var inventory: [String: Int] = [:]
     /// The cat whose feed menu is open (inside its expanded card / the corner card).
     private(set) var feedingSlot: Int?
+    /// Items placed on screen (walking modes).
+    private(set) var items: [Item] = []
 
     /// Mode or cat list changed: the app delegate rebuilds the corner card / flock.
     @ObservationIgnored var onLayoutChange: (() -> Void)?
     @ObservationIgnored var onInteractionsChange: ((Set<Interaction>) -> Void)?
     @ObservationIgnored var onFollowCursorChange: ((Bool) -> Void)?
+    /// Items were added, removed or a bowl changed: the flock redraws them.
+    @ObservationIgnored var onItemsChange: (() -> Void)?
+    /// "Đặt ra": the flock picks a free spot and calls `addItem`.
+    @ObservationIgnored var onPlaceItem: ((ItemKind) -> Void)?
 
     // MARK: Plumbing
     @ObservationIgnored let folderURL: URL
@@ -84,6 +90,7 @@ final class AppModel {
         directors = [IdleDirector()]
         walking = [(false, .right)]
         inventory = life.data.inventory
+        items = life.items
     }
 
     var sets: [VocabSet] { loadResult.sets }
@@ -344,6 +351,78 @@ final class AppModel {
         guard directors.indices.contains(slot) else { return (nil, nil, nil) }
         let d = directors[slot]
         return (d.currentName, d.currentStart, d.currentEnd)
+    }
+
+    // MARK: Items
+
+    func item(_ kind: ItemKind) -> Item? { items.first { $0.kind == kind } }
+    func isPlaced(_ kind: ItemKind) -> Bool { item(kind) != nil }
+
+    func requestPlace(_ kind: ItemKind) {
+        guard !isPlaced(kind), displayMode.isWalking else { return }
+        onPlaceItem?(kind)
+    }
+
+    func addItem(_ item: Item) {
+        guard !isPlaced(item.kind) else { return }
+        items.append(item)
+        saveItems()
+    }
+
+    func removeItem(_ kind: ItemKind) {
+        items.removeAll { $0.kind == kind }
+        saveItems()
+    }
+
+    /// Dragged or rolled somewhere; the view is already there, so no redraw.
+    func moveItem(_ kind: ItemKind, screen: Int, position: CGPoint) {
+        guard let i = items.firstIndex(where: { $0.kind == kind }) else { return }
+        items[i].screen = screen
+        items[i].position = position
+        life.setItems(items)
+    }
+
+    /// Why the bowl cannot take this food now; nil when it can.
+    func bowlFillProblem(_ foodID: String) -> String? {
+        guard let bowl = item(.bowl), let food = FoodCatalog.food(id: foodID) else { return "Chưa đặt bát" }
+        if bagCount(foodID) == 0 { return "Túi hết \(food.name)" }
+        var probe = bowl
+        switch probe.fill(food) {
+        case .filled: return nil
+        case .full: return "Bát đầy rồi"
+        case .otherFood:
+            let other = bowl.bowl.flatMap { FoodCatalog.food(id: $0.foodID)?.name } ?? "món khác"
+            return "Bát đang đựng \(other)"
+        }
+    }
+
+    func fillBowl(_ foodID: String) {
+        guard bowlFillProblem(foodID) == nil, let food = FoodCatalog.food(id: foodID),
+              let i = items.firstIndex(where: { $0.kind == .bowl }), life.take(food) else { return }
+        items[i].fill(food)
+        inventory = life.data.inventory
+        saveItems()
+    }
+
+    /// A cat at the bowl takes one portion: fullness and happiness go up. False when empty.
+    func eatFromBowl(_ slot: Int) -> Bool {
+        guard cats.indices.contains(slot), let i = items.firstIndex(where: { $0.kind == .bowl }),
+              let food = items[i].takePortion() else { return false }
+        let now = Date()
+        let catID = cats[slot].skin.id
+        var needs = life.needs(for: catID, now: now)
+        _ = needs.feed(food, now: now)
+        needs.apply(.ate(food), now: now)
+        life.setNeeds(needs, for: catID)
+        brain(slot)?.ate(treat: food.isTreat, now: now)
+        saveItems()
+        refresh()
+        return true
+    }
+
+    private func saveItems() {
+        life.setItems(items)
+        onItemsChange?()
     }
 
     // MARK: Settings
