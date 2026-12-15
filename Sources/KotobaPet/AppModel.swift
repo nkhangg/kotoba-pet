@@ -636,8 +636,7 @@ final class AppModel {
         return book.summary(of: set.words.map(\.id), now: Date())
     }
 
-    /// The dealer asks which word comes next: due ones first, then (once today's new words are
-    /// used up) seen ones; nil lets it take the next in its order.
+    /// The dealer asks which word comes next: a due one if any; nil lets it take the next in its order.
     private func reviewPick(excluding excluded: Set<Int>) -> Int? {
         guard let d = dealer else { return nil }
         let known = d.hideKnown ? d.known : []
@@ -647,7 +646,7 @@ final class AppModel {
             ids.append(w.id)
             index[w.id] = i
         }
-        return review.pick(from: ids, newLimit: newPerDay, now: Date()).flatMap { index[$0] }
+        return review.pick(from: ids, now: Date()).flatMap { index[$0] }
     }
 
     /// A word went up on slot `i`'s sign: remember whether it was due, and count it as seen.
@@ -655,7 +654,7 @@ final class AppModel {
         guard dealt.indices.contains(i), dealt[i].id != word?.id else { return }
         guard let word else { dealt[i] = (nil, false); return }
         dealt[i] = (word.id, review.isDue(word.id, now: now))
-        review.shown(word.id, now: now)
+        review.shown(word.id, newLimit: newPerDay, now: now)
         if let file = selectedFileName { progress.setReview(review, for: file) }
     }
 

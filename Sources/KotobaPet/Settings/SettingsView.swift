@@ -231,7 +231,7 @@ private struct VocabPane: View {
                         }
                     }
                 }
-                Text("Mèo cầm từ cần ôn trước, rồi mới tới từ mới. Từ cần ôn rời bảng thì thường bị đố: "
+                Text("Mèo cầm từ cần ôn trước, không có thì từ bất kỳ. Chỉ chừng ấy từ mới mỗi ngày được xếp lịch ôn. Từ cần ôn rời bảng thì thường bị đố: "
                      + "đúng thì lâu sau mới gặp lại (10 phút → 1 giờ → 1 ngày → 3 ngày → 1 tuần), "
                      + "sai thì vài phút sau hỏi lại. Nhìn chữ, đoán nghĩa trước khi nó hiện; rê chuột vào mèo để xem ngay.")
                     .font(.caption).foregroundStyle(.secondary)

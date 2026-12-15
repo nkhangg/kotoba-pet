@@ -40,9 +40,10 @@ public struct ReviewBook: Codable, Equatable, Sendable {
         return max(0, limit - newCount)
     }
 
-    /// The word went up on a sign. A new word enters box 1 (and counts for today); a due one is
+    /// The word went up on a sign. A new word enters box 1 (and counts for today) while today's
+    /// `newLimit` isn't used up; past it the word is only an extra and isn't scheduled. A due one is
     /// pushed back by `snooze` so it doesn't come straight back if nobody asks about it.
-    public mutating func shown(_ id: String, now: Date, calendar: Calendar = .current) {
+    public mutating func shown(_ id: String, newLimit: Int = .max, now: Date, calendar: Calendar = .current) {
         if var card = cards[id] {
             if card.due <= now {
                 card.due = now.addingTimeInterval(Self.snooze)
@@ -50,6 +51,7 @@ public struct ReviewBook: Codable, Equatable, Sendable {
             }
             return
         }
+        guard newLeft(limit: newLimit, now: now, calendar: calendar) > 0 else { return }
         cards[id] = ReviewCard(box: 1, due: now.addingTimeInterval(Self.intervals[0]))
         let today = calendar.startOfDay(for: now)
         if newDay != today {
@@ -70,16 +72,12 @@ public struct ReviewBook: Codable, Equatable, Sendable {
         }
     }
 
-    /// Which word to show next among `candidates` (word ids): the one overdue longest; when none
-    /// is due and today's new words are used up, the seen word due soonest; otherwise nil (any word).
-    public func pick(from candidates: [String], newLimit: Int, now: Date,
-                     calendar: Calendar = .current) -> String? {
-        let seen = candidates.compactMap { id in cards[id].map { (id, $0.due) } }
-        let soonest = seen.min { $0.1 < $1.1 }
-        if let s = soonest, s.1 <= now { return s.0 }
-        if newLeft(limit: newLimit, now: now, calendar: calendar) > 0,
-           candidates.contains(where: { cards[$0] == nil }) { return nil }
-        return soonest?.0
+    /// Which word to show next among `candidates` (word ids): the one overdue longest, or nil when
+    /// none is due (the dealer then takes any word, so the signs don't loop over the same few).
+    public func pick(from candidates: [String], now: Date) -> String? {
+        candidates.compactMap { id in cards[id].map { (id, $0.due) } }
+            .filter { $0.1 <= now }
+            .min { $0.1 < $1.1 }?.0
     }
 
     public struct Summary: Equatable, Sendable {

@@ -64,22 +64,26 @@ private func at(_ s: TimeInterval) -> Date { day0.addingTimeInterval(s) }
     b.shown("b", now: at(100), calendar: utc)
     b.shown("c", now: at(5000), calendar: utc)
     // a due at 600, b at 700, c at 5600; at 1000 a and b are due.
-    #expect(b.pick(from: ["c", "b", "a", "new"], newLimit: 20, now: at(1000), calendar: utc) == "a")
-    #expect(b.pick(from: ["c", "b", "new"], newLimit: 20, now: at(1000), calendar: utc) == "b")
+    #expect(b.pick(from: ["c", "b", "a", "new"], now: at(1000)) == "a")
+    #expect(b.pick(from: ["c", "b", "new"], now: at(1000)) == "b")
 }
 
-@Test func pickLeavesTheChoiceToTheDealerWhileNewWordsAreAllowed() {
-    var b = ReviewBook()
-    b.shown("a", now: at(0), calendar: utc)
-    #expect(b.pick(from: ["a", "new"], newLimit: 20, now: at(10), calendar: utc) == nil)
-}
-
-@Test func pickReviewsSeenWordsOnceTodaysNewWordsAreUsedUp() {
+@Test func pickLeavesTheChoiceToTheDealerWhenNothingIsDue() {
     var b = ReviewBook()
     b.shown("a", now: at(0), calendar: utc)
     b.shown("b", now: at(50), calendar: utc)
-    #expect(b.pick(from: ["b", "a", "new"], newLimit: 2, now: at(60), calendar: utc) == "a")  // soonest due
-    #expect(b.pick(from: ["new"], newLimit: 2, now: at(60), calendar: utc) == nil)            // nothing else
+    #expect(b.pick(from: ["a", "b", "new"], now: at(60)) == nil)
+}
+
+@Test func wordsPastTodaysNewLimitAreShownButNotScheduled() {
+    var b = ReviewBook()
+    b.shown("a", newLimit: 2, now: at(0), calendar: utc)
+    b.shown("b", newLimit: 2, now: at(10), calendar: utc)
+    b.shown("c", newLimit: 2, now: at(20), calendar: utc)      // extra
+    #expect(b.card("c") == nil)
+    #expect(b.newLeft(limit: 2, now: at(30), calendar: utc) == 0)
+    b.shown("c", newLimit: 2, now: at(86400), calendar: utc)   // next day it counts
+    #expect(b.card("c")?.box == 1)
 }
 
 @Test func summaryCountsNewLearningLearntAndDue() {
