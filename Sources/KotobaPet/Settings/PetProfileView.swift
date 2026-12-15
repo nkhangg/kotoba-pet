@@ -10,7 +10,7 @@ struct PetProfileView: View {
         // Needs change by the minute and the store isn't observed: re-read every second.
         TimelineView(.periodic(from: .now, by: 1)) { _ in
             VStack(alignment: .leading, spacing: 18) {
-                ProfileCard(profile: model.profile(skin))
+                ProfileCard(profile: model.profile(skin)) { model.setResting(skin, $0) }
             }
         }
     }
@@ -18,6 +18,7 @@ struct PetProfileView: View {
 
 private struct ProfileCard: View {
     let profile: PetProfile
+    let setResting: (Bool) -> Void
 
     var body: some View {
         HStack(alignment: .top, spacing: 18) {
@@ -28,9 +29,16 @@ private struct ProfileCard: View {
                     .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                     .frame(width: 140, height: 120)
                     .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.35)))
-                Label(profile.isOut ? "Đang dạo màn hình" : "Đang nghỉ trong nhà",
-                      systemImage: profile.isOut ? "figure.walk" : "house")
+                Label(placeText, systemImage: placeIcon)
                     .font(.caption).foregroundStyle(.secondary)
+                Picker("Hoạt động", selection: Binding(get: { profile.resting }, set: setResting)) {
+                    Text("Tự do").tag(false)
+                    Text("Ngủ").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(width: 140)
+                .help("Ngủ: nằm ngủ tại chỗ, không đi, không chơi, không đố. Vẫn vuốt ve và cho ăn được.")
             }
 
             VStack(alignment: .leading, spacing: 10) {
@@ -95,6 +103,16 @@ private struct ProfileCard: View {
              + "chơi bóng (+8), ngủ nệm hay ngồi hộp (+5), được vuốt ve (+2, mỗi phút một lần).")
             .font(.caption).foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var placeText: String {
+        if !profile.isOut { return "Đang nghỉ trong nhà" }
+        return profile.resting ? "Đang ngủ trên màn hình" : "Đang dạo màn hình"
+    }
+
+    private var placeIcon: String {
+        if !profile.isOut { return "house" }
+        return profile.resting ? "moon.zzz" : "figure.walk"
     }
 
     private var moodText: String {

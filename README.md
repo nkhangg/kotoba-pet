@@ -60,6 +60,10 @@ Lúc nghỉ, mèo tự làm ngẫu nhiên: liếm chân, gãi, ngáp, meo, vồ,
 nhịp riêng (so le nhau), và không bao giờ có hai con cùng một từ. Ở chế độ góc chỉ có một con: chọn
 con nào trong Cài đặt.
 
+Bấm vào thẻ một con để mở hồ sơ (No, Vui, thành tích). Trong hồ sơ chọn **Tự do** (đi lại, chơi, đố
+như thường) hoặc **Ngủ**: con đó nằm ngủ tại chỗ, không đi, không chơi, không đố, không nói; vuốt ve,
+chọc hay cho ăn thì nó vẫn phản ứng rồi ngủ tiếp. Lựa chọn được nhớ qua các lần mở app.
+
 Các con tự tương tác với nhau (bật/tắt từng kiểu trong Cài đặt):
 - **Chào nhau**: gặp nhau thì ngồi nhìn nhau, kêu meo
 - **Đổi từ**: chào xong thì đổi bảng từ cho nhau

@@ -400,6 +400,7 @@ final class FlockController {
 
         let cat = model.cats[a.slot]
         if cat.quiz != nil, a.script != nil { cancelScript(a) } // a quiz stops any interaction
+        if cat.petState == .sleepy, a.script != nil { cancelScript(a) } // put to sleep mid-play
         a.planner.speedFactor = cat.mood == .sluggish ? Self.sluggishSpeed : 1
         a.planner.lureChance = followCursor ? Self.lureChance(for: cat.mood) : 0
         let scriptHolds = runScript(a, now: now)

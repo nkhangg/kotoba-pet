@@ -36,6 +36,7 @@ public final class PetBrain {
     private var talking = false
     private var celebrating = false
     private var quizzing = false
+    private var resting = false
     private var lastInteraction: Date
     private let pick: (Int) -> Int
 
@@ -98,6 +99,12 @@ public final class PetBrain {
         recompute(now)
     }
 
+    /// The user put this cat to sleep (profile › Ngủ): it stays asleep, only reacting to the user.
+    public func setResting(_ on: Bool, now: Date) {
+        resting = on
+        recompute(now)
+    }
+
     public func setCelebrating(_ on: Bool, now: Date) {
         celebrating = on
         recompute(now)
@@ -116,6 +123,8 @@ public final class PetBrain {
             next = t.state
         } else if quizzing {
             next = .quizzing
+        } else if resting {
+            next = .sleepy
         } else if celebrating {
             next = .celebrate
         } else if talking {

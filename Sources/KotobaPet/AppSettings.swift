@@ -19,6 +19,12 @@ final class AppSettings {
         set { defaults.set(newValue.isEmpty ? ["orange"] : newValue, forKey: "enabledCats") }
     }
 
+    /// Skin ids of cats the user put to sleep (profile › Ngủ). Default: none, all roam free.
+    var restingCats: Set<String> {
+        get { Set(defaults.stringArray(forKey: "restingCats") ?? []) }
+        set { defaults.set(newValue.sorted(), forKey: "restingCats") }
+    }
+
     /// Which cat interactions happen (Settings › Mèo). Default: all.
     var enabledInteractions: Set<Interaction> {
         get {

@@ -28,6 +28,8 @@ final class AppModel {
     private(set) var quizTimeout: TimeInterval
     private(set) var quizSound: Bool
     private(set) var chatterEnabled: Bool
+    /// Skin ids of cats kept asleep (profile › Ngủ); the others roam free.
+    private(set) var restingCats: Set<String>
     /// Shared food bag: food id → count.
     private(set) var inventory: [String: Int] = [:]
     /// The cat whose feed menu is open (inside its expanded card / the corner card).
@@ -95,6 +97,7 @@ final class AppModel {
         quizTimeout = settings.quizTimeout
         quizSound = settings.quizSound
         chatterEnabled = settings.chatter
+        restingCats = settings.restingCats
         let now = Date()
         cats = [PetSlotModel(slot: 0, skin: Self.firstSkin(settings.enabledCats))]
         brains = [PetBrain(now: now)]
@@ -103,6 +106,7 @@ final class AppModel {
         walking = [(false, .right)]
         inventory = life.data.inventory
         items = life.items
+        applyResting(now: now)
     }
 
     var sets: [VocabSet] { loadResult.sets }
@@ -171,6 +175,7 @@ final class AppModel {
             walking.append((false, .right))
         }
         for (cat, skin) in zip(cats, skins) where cat.skin != skin { cat.skin = skin }
+        applyResting(now: now)
         dealer?.setSlotCount(skins.count, now: now)
         refresh()
     }
@@ -309,7 +314,7 @@ final class AppModel {
                           happiness: Int(needs.happiness(at: now).rounded()),
                           mood: needs.mood(at: now), hungry: needs.isHungry(at: now),
                           stats: life.stats(for: skin.id), since: life.firstSeen(skin.id),
-                          word: slot?.word, state: slot?.petState)
+                          word: slot?.word, state: slot?.petState, resting: isResting(skin))
     }
 
     /// The mouse pets the cat: it flops down and rolls. Not while it asks or eats.
@@ -556,6 +561,28 @@ final class AppModel {
         quizChance = value
     }
 
+    func isResting(_ skin: PetSkin) -> Bool { restingCats.contains(skin.id) }
+
+    /// Puts a cat to sleep where it is (it only wakes to react to the user) or lets it roam again.
+    func setResting(_ skin: PetSkin, _ on: Bool) {
+        var ids = restingCats
+        if on { ids.insert(skin.id) } else { ids.remove(skin.id) }
+        guard ids != restingCats else { return }
+        restingCats = ids
+        settings.restingCats = ids
+        let now = Date()
+        if on, let slot = cats.firstIndex(where: { $0.skin.id == skin.id }) {
+            if quizDesk.slot == slot { cancelQuiz(now: now) }
+            if feedingSlot == slot { feedingSlot = nil }
+        }
+        applyResting(now: now)
+        refresh()
+    }
+
+    private func applyResting(now: Date) {
+        for (cat, brain) in zip(cats, brains) { brain.setResting(restingCats.contains(cat.skin.id), now: now) }
+    }
+
     func setChatterEnabled(_ on: Bool) {
         settings.chatter = on
         chatterEnabled = on
@@ -775,4 +802,6 @@ struct PetProfile {
     let since: Date?
     let word: VocabWord?
     let state: PetState?
+    /// Kept asleep (profile › Ngủ) instead of roaming free.
+    let resting: Bool
 }
