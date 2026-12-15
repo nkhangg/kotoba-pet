@@ -47,6 +47,10 @@ final class AppModel {
     @ObservationIgnored private let quizDesk = QuizDesk()
     /// Food dropped by the current quiz (shown on its card until it ends).
     @ObservationIgnored private var quizReward: Food?
+    @ObservationIgnored private var lastPetted: [Int: Date] = [:]
+    /// The running quiz already cost the cat its −5 for timing out.
+    @ObservationIgnored private var quizTimeoutCounted = false
+    static let pettingCooldown: TimeInterval = 60
     @ObservationIgnored private var brains: [PetBrain]
     @ObservationIgnored private var directors: [IdleDirector]
     @ObservationIgnored private var walking: [(moving: Bool, facing: Facing)]
@@ -239,8 +243,24 @@ final class AppModel {
 
     /// Click on a cat: it reacts, and its feed menu opens (or closes). Not while it asks.
     func pokePet(_ slot: Int) {
-        brain(slot)?.poked(now: Date())
+        let now = Date()
+        brain(slot)?.poked(now: now)
+        if lastPetted[slot].map({ now.timeIntervalSince($0) >= Self.pettingCooldown }) ?? true {
+            lastPetted[slot] = now
+            cheer(slot, .petted)
+        }
         feedingSlot = feedingSlot == slot || quizDesk.slot == slot ? nil : slot
+        refresh()
+    }
+
+    /// Changes a cat's happiness (Vui) and saves it.
+    func cheer(_ slot: Int, _ event: HappinessEvent) {
+        guard cats.indices.contains(slot) else { return }
+        let now = Date()
+        let id = cats[slot].skin.id
+        var needs = life.needs(for: id, now: now)
+        needs.apply(event, now: now)
+        life.setNeeds(needs, for: id)
         refresh()
     }
 
@@ -259,6 +279,7 @@ final class AppModel {
         switch needs.feed(food, now: now) {
         case .ate:
             life.take(food)
+            needs.apply(.ate(food), now: now)
             life.setNeeds(needs, for: catID)
             inventory = life.data.inventory
             brain(slot)?.ate(treat: food.isTreat, now: now)
@@ -282,6 +303,7 @@ final class AppModel {
             quizReward = food
             brain(slot)?.markedKnown(now: now) // happy hop
         }
+        if case .wrong = phase { cheer(slot, .wrongAnswer) }
         refresh()
     }
 
@@ -475,6 +497,7 @@ final class AppModel {
                                   timeout: quizTimeout, now: now)
         else { return false }
         quizReward = nil
+        quizTimeoutCounted = false
         if feedingSlot == slot { feedingSlot = nil }
         brains[slot].setQuizzing(true, now: now)
         cats[slot].wordChanged()
@@ -485,6 +508,10 @@ final class AppModel {
     private func tickQuiz(now: Date) {
         guard let slot = quizDesk.slot, let session = quizDesk.session else { return }
         session.tick(now: now)
+        if session.phase == .timedOut, !quizTimeoutCounted {
+            quizTimeoutCounted = true
+            cheer(slot, .timedOut)
+        }
         if session.phase != .asking { brain(slot)?.setQuizzing(false, now: now) }
         if quizDesk.finishIfDone(now: now) != nil {
             quizReward = nil
