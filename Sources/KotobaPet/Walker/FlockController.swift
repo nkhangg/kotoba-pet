@@ -411,7 +411,7 @@ final class FlockController {
             a.wasAngry = true
         } else if a.wasAngry {
             a.wasAngry = false
-            if !hidden, cat.quiz == nil, a.crossing == nil {
+            if !hidden, cat.quiz == nil, a.crossing == nil, cat.petState != .sleepy {
                 a.sulkingUntil = now.addingTimeInterval(Self.sulkSeconds)
                 start(flee(a), on: a, now: now)
             }
@@ -651,7 +651,7 @@ final class FlockController {
                 model.cheer(a.slot, .rested)
             case .chaseWand(let gait):
                 guard let w = wand?.wand, elapsed < WandDirector.chaseSeconds else {
-                    a.endScript() // put away, or it got away
+                    end(a) // put away, or it got away
                     return false
                 }
                 let at = feet(a)
@@ -695,7 +695,7 @@ final class FlockController {
             a.stepStarted = now
             a.stepEntered = false
         }
-        a.endScript()
+        end(a)
         return false
     }
 
@@ -719,10 +719,18 @@ final class FlockController {
     /// Hovering a cat stops its interaction; its partner goes back to its own life.
     private func cancelScript(_ a: PetActor) {
         let partner = a.script?.partner
-        a.endScript()
+        end(a)
         if let p = partner, actors.indices.contains(p), actors[p].script?.partner == a.slot {
-            actors[p].endScript()
+            end(actors[p])
         }
+    }
+
+    /// A script's walk released the planner (goTo un-holds it) while `holding` stayed true; clearing
+    /// `holding` makes the next step hold it again if the cat should stand still (asleep, asked,
+    /// angry…), instead of letting it slide on along the script's leg.
+    private func end(_ a: PetActor) {
+        a.endScript()
+        a.holding = false
     }
 
     /// Picks up / puts away the teaser. Putting it away stops every chase.
