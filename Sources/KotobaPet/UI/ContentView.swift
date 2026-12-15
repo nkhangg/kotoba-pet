@@ -95,6 +95,10 @@ struct ContentView: View {
                 .background(Color.black.opacity(0.75), in: Capsule())
                 .offset(x: 62, y: -4)
                 .transition(.scale.combined(with: .opacity))
+        } else if let line = cat.chatter, cat.quiz == nil {
+            SpeechBubble(text: line)
+                .offset(x: 62, y: -14)
+                .transition(.scale(scale: 0.6, anchor: .bottomLeading).combined(with: .opacity))
         }
     }
 }

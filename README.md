@@ -85,6 +85,7 @@ các màn. Mèo chỉ tương tác với nhau khi ở cùng một màn. Cắm/r�
 - Rê chuột vào ô / mèo: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc
 - Click vào mèo để chọc nó
 - Vuốt ve: rê chuột qua lại trên người mèo — nó nằm lăn ra, thả tim (+2 Vui, mỗi phút một lần)
+- Mèo thỉnh thoảng nói một câu trong bong bóng (đói, buồn, vui, được ăn, được vuốt…); tắt ở Cài đặt › Mèo › Mèo nói chuyện
 - ⌥J: ẩn/hiện ô (đồng hồ tạm dừng khi ẩn)
 - Menu 🐾: ẩn/hiện, chế độ, bộ từ, **Cài đặt…** (⌘,) cho mọi thứ còn lại: mèo, tương tác, độ đậm nền,
   thời gian đổi từ, thứ tự, ẩn từ đã thuộc, tự phát âm, reset tiến độ, khởi động cùng máy

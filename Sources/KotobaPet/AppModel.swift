@@ -27,6 +27,7 @@ final class AppModel {
     private(set) var quizChance: Double
     private(set) var quizTimeout: TimeInterval
     private(set) var quizSound: Bool
+    private(set) var chatterEnabled: Bool
     /// Shared food bag: food id → count.
     private(set) var inventory: [String: Int] = [:]
     /// The cat whose feed menu is open (inside its expanded card / the corner card).
@@ -59,6 +60,8 @@ final class AppModel {
     static let pettingCooldown: TimeInterval = 60
     @ObservationIgnored private var brains: [PetBrain]
     @ObservationIgnored private var directors: [IdleDirector]
+    /// Speech bubbles, one per slot.
+    @ObservationIgnored private var chatters: [Chatter]
     @ObservationIgnored private var walking: [(moving: Bool, facing: Facing)]
     @ObservationIgnored private let speaker = Speaker()
     @ObservationIgnored private var speakingSlot = 0
@@ -84,10 +87,12 @@ final class AppModel {
         quizChance = settings.quizChance
         quizTimeout = settings.quizTimeout
         quizSound = settings.quizSound
+        chatterEnabled = settings.chatter
         let now = Date()
         cats = [PetSlotModel(slot: 0, skin: Self.firstSkin(settings.enabledCats))]
         brains = [PetBrain(now: now)]
         directors = [IdleDirector()]
+        chatters = [Chatter(now: now)]
         walking = [(false, .right)]
         inventory = life.data.inventory
         items = life.items
@@ -148,12 +153,14 @@ final class AppModel {
             cats.removeLast(cats.count - skins.count)
             brains.removeLast(brains.count - skins.count)
             directors.removeLast(directors.count - skins.count)
+            chatters.removeLast(chatters.count - skins.count)
             walking.removeLast(walking.count - skins.count)
         }
         while cats.count < skins.count {
             cats.append(PetSlotModel(slot: cats.count, skin: skins[cats.count]))
             brains.append(PetBrain(now: now))
             directors.append(IdleDirector())
+            chatters.append(Chatter(now: now))
             walking.append((false, .right))
         }
         for (cat, skin) in zip(cats, skins) where cat.skin != skin { cat.skin = skin }
@@ -271,7 +278,9 @@ final class AppModel {
         switch event {
         case .wrongAnswer: life.record(.wrong, for: id, now: now)
         case .timedOut: life.record(.timedOut, for: id, now: now)
-        case .kickedBall: life.record(.kickedBall, for: id, now: now)
+        case .kickedBall:
+            life.record(.kickedBall, for: id, now: now)
+            say(slot, .kickedBall, now: now)
         case .rested: life.record(.rested, for: id, now: now)
         case .petted: life.record(.petted, for: id, now: now)
         case .ate: break // counted where the food is given
@@ -301,6 +310,7 @@ final class AppModel {
         }
         let now = Date()
         if feedingSlot == slot { feedingSlot = nil }
+        if brain.state != .loved { say(slot, .loved, now: now) }
         brain.stroked(now: now)
         brains.forEach { $0.userInteracted(now: now) }
         if lastPetted[slot].map({ now.timeIntervalSince($0) >= Self.pettingCooldown }) ?? true {
@@ -331,8 +341,10 @@ final class AppModel {
             life.record(.fed, for: catID, now: now)
             inventory = life.data.inventory
             brain(slot)?.ate(treat: food.isTreat, now: now)
+            say(slot, .ate(treat: food.isTreat), now: now)
         case .full:
             brain(slot)?.refused(now: now)
+            say(slot, .refused, now: now)
         }
         // The menu stays open to feed again; clicking the cat or moving away closes it.
         refresh()
@@ -350,9 +362,13 @@ final class AppModel {
             inventory = life.data.inventory
             quizReward = food
             if cats.indices.contains(slot) { life.record(.correct, for: cats[slot].skin.id, now: now) }
+            say(slot, .correct, now: now)
             brain(slot)?.markedKnown(now: now) // happy hop
         }
-        if case .wrong = phase { cheer(slot, .wrongAnswer) }
+        if case .wrong = phase {
+            say(slot, .wrong, now: now)
+            cheer(slot, .wrongAnswer)
+        }
         refresh()
     }
 
@@ -458,6 +474,7 @@ final class AppModel {
         life.setNeeds(needs, for: catID)
         life.record(.ateFromBowl, for: catID, now: now)
         brain(slot)?.ate(treat: food.isTreat, now: now)
+        say(slot, .ate(treat: food.isTreat), now: now)
         saveItems()
         refresh()
         return true
@@ -509,6 +526,12 @@ final class AppModel {
         quizChance = value
     }
 
+    func setChatterEnabled(_ on: Bool) {
+        settings.chatter = on
+        chatterEnabled = on
+        refresh()
+    }
+
     func setQuizSound(_ on: Bool) {
         settings.quizSound = on
         quizSound = on
@@ -556,6 +579,21 @@ final class AppModel {
     // MARK: Private
 
     private func brain(_ slot: Int) -> PetBrain? { brains.indices.contains(slot) ? brains[slot] : nil }
+
+    /// The cat says the line for what just happened to it.
+    private func say(_ slot: Int, _ event: Chatter.Event, now: Date = Date()) {
+        guard chatters.indices.contains(slot) else { return }
+        chatters[slot].say(event, now: now)
+    }
+
+    /// Busy or asleep cats keep quiet; so do all when chatter is off or the cats are hidden.
+    private func canChat(_ slot: Int) -> Bool {
+        guard chatterEnabled, panelVisible, quizDesk.slot != slot, let brain = brain(slot) else { return false }
+        switch brain.state {
+        case .sleepy, .quizzing, .talking, .poked: return false
+        default: return true
+        }
+    }
 
     private func setCelebrating(_ on: Bool, now: Date) {
         brains.forEach { $0.setCelebrating(on, now: now) }
@@ -632,6 +670,7 @@ final class AppModel {
         session.tick(now: now)
         if session.phase == .timedOut, !quizTimeoutCounted {
             quizTimeoutCounted = true
+            say(slot, .timedOut, now: now)
             cheer(slot, .timedOut)
         }
         if session.phase != .asking { brain(slot)?.setQuizzing(false, now: now) }
@@ -673,6 +712,8 @@ final class AppModel {
             cat.applyNeeds(mood: mood, fullness: Int(needs.fullness(at: now).rounded()),
                            happiness: Int(needs.happiness(at: now).rounded()), hungry: needs.isHungry(at: now))
             directors[i].mood = mood
+            cat.setChatter(chatters[i].update(now: now, context: .init(mood: mood, hungry: needs.isHungry(at: now)),
+                                              allowed: canChat(i)))
             let session = quizDesk.session(for: i)
             cat.applyQuiz(session?.quiz, phase: session?.phase,
                           remaining: Int((session?.remaining(now: now) ?? 0).rounded(.up)),

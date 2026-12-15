@@ -100,6 +100,14 @@ private struct PetsPane: View {
         Text("Thêm mèo: bỏ file sprite \"cat-<tên>.png\" vào thư mục Resources của app.")
             .font(.caption).foregroundStyle(.secondary)
 
+        Toggle(isOn: Binding(get: { model.chatterEnabled }, set: { model.setChatterEnabled($0) })) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Mèo nói chuyện")
+                Text("Thỉnh thoảng nói một câu trong bong bóng: đói, buồn, vui, được ăn, được vuốt ve…")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+
         GroupBox {
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(Self.interactionNames, id: \.0) { kind, title, detail in

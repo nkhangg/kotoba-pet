@@ -34,6 +34,14 @@ struct WalkerView: View {
                 .overlay(alignment: .bottom) {
                     if walker.inBox { PixelIconView(name: "item-box-front") }
                 }
+                .overlay(alignment: .topLeading) {
+                    if let line = cat.chatter, cat.quiz == nil {
+                        SpeechBubble(text: line)
+                            .offset(x: 60, y: 10)
+                            .transition(.scale(scale: 0.6, anchor: .bottomLeading).combined(with: .opacity))
+                    }
+                }
+                .animation(.spring(duration: 0.3), value: cat.chatter)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
         }

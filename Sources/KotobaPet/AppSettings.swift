@@ -73,6 +73,12 @@ final class AppSettings {
     }
 
     /// A short sound when a cat starts asking.
+    /// Cats now and then say something in a speech bubble.
+    var chatter: Bool {
+        get { defaults.object(forKey: "chatter") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "chatter") }
+    }
+
     var quizSound: Bool {
         get { defaults.object(forKey: "quizSound") as? Bool ?? true }
         set { defaults.set(newValue, forKey: "quizSound") }

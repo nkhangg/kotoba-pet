@@ -54,6 +54,11 @@ final class PetSlotModel {
         set(\.quizReward, reward)
     }
 
+    /// Speech bubble line (nil: quiet).
+    private(set) var chatter: String?
+
+    func setChatter(_ line: String?) { set(\.chatter, line) }
+
     func applyNeeds(mood: Mood, fullness: Int, happiness: Int, hungry: Bool) {
         set(\.mood, mood)
         set(\.fullness, fullness)
