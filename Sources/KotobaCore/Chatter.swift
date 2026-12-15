@@ -10,7 +10,7 @@ public final class Chatter {
     }
 
     public enum Event: Equatable, Sendable {
-        case ate(treat: Bool), refused, loved, correct, wrong, timedOut, kickedBall
+        case ate(treat: Bool), refused, loved, correct, wrong, timedOut, kickedBall, caughtFeather
     }
 
     /// Time between idle lines.
@@ -43,6 +43,7 @@ public final class Chatter {
         case .wrong: return ["Sai mất rồi…", "Huhu…"]
         case .timedOut: return ["Quên mất tiêu…", "Ơ kìa…"]
         case .kickedBall: return ["Bắt được rồi!", "Hihi~"]
+        case .caughtFeather: return ["Bắt được rồi!", "Của tui!", "Nữa đi nữa đi!"]
         }
     }
 

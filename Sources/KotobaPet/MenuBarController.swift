@@ -42,6 +42,12 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(submenu("Bộ từ", setItems()))
         menu.addItem(.separator())
         menu.addItem(ActionItem("Vật phẩm…") { [weak self] in self?.openItems() })
+        let wand = ActionItem("Cầm cần câu", checked: model.holdingWand) { [weak self] in
+            guard let self else { return }
+            self.model.setHoldingWand(!self.model.holdingWand)
+        }
+        wand.isEnabled = model.displayMode.isWalking
+        menu.addItem(wand)
         let settings = ActionItem("Cài đặt…") { [weak self] in self?.openSettings() }
         settings.keyEquivalent = ","
         settings.keyEquivalentModifierMask = [.command]

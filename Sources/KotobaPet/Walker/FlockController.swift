@@ -100,6 +100,8 @@ private final class PetActor {
     var onScriptEnd: (() -> Void)?
     /// Petting: the mouse moving back and forth over the cat.
     var strokes = StrokeDetector()
+    /// Where `.chaseWand` last aimed.
+    var wandTarget: CGPoint?
 
     // Screens
     /// Index of the screen (overlay) the cat is on.
@@ -151,6 +153,7 @@ private final class PetActor {
         goToIssued = false
         if state.inBox { state.inBox = false }
         itemSpot = nil
+        wandTarget = nil
         stepEntered = false
         onScriptEnd?()
     }
@@ -191,6 +194,11 @@ final class FlockController {
     private var followCursor = true
     private var expandedSlot: Int?
     private var items: ItemController?
+    /// The cat teaser, while the user holds it.
+    private var wand: WandController?
+    private let wandDirector = WandDirector()
+    /// Waving the teaser counts as playing: it keeps the cats awake (at most this often).
+    private var wandWokeAt = Date.distantPast
     /// The screen whose overlay takes the mouse (hovered cat or item); nil: all click through.
     private var mouseScreen: Int?
     private var screenObserver: NSObjectProtocol?
@@ -218,12 +226,16 @@ final class FlockController {
         self.items = items
         model.onItemsChange = { [weak self] in self?.items?.rebuild() }
         model.onPlaceItem = { [weak self] kind in self?.items?.place(kind) }
+        model.onWandChange = { [weak self] on in self?.setWand(on) }
 
         let now = Date()
         let n = model.cats.count
         for slot in 0..<n {
             let actor = PetActor(slot: slot, model: model)
-            actor.onScriptEnd = { [weak self] in self?.items?.director.release(cat: slot) }
+            actor.onScriptEnd = { [weak self] in
+                self?.items?.director.release(cat: slot)
+                self?.wandDirector.release(cat: slot, now: Date())
+            }
             actor.screen = slot % screens.count
             overlays[actor.screen].contentView?.addSubview(actor.host)
             actor.host.onDrag = { [weak self, weak actor] origin in
@@ -261,6 +273,7 @@ final class FlockController {
         ) { [weak self] _ in self?.onScreensChanged?() }
 
         setVisible(visible)
+        setWand(model.holdingWand)
         let t = Timer(timeInterval: 1 / Self.pollFPS, repeats: true) { [weak self] _ in self?.tick() }
         RunLoop.main.add(t, forMode: .common)
         timer = t
@@ -275,8 +288,10 @@ final class FlockController {
         for o in overlays { o.orderOut(nil) }
         items?.stop()
         items = nil
+        setWand(false)
         model.onItemsChange = nil
         model.onPlaceItem = nil
+        model.onWandChange = nil
         for actor in actors { model.setWalker(actor.slot, moving: false, facing: .right) }
     }
 
@@ -302,6 +317,7 @@ final class FlockController {
         tickCount += 1
         updateHover(now: now)
         for actor in actors { step(actor, now: now) }
+        if tickCount % (Self.socialEvery / 2) == 0 { runWand(now: now) }
         if tickCount % Self.socialEvery == 0 {
             runItems(now: now)
             runSocial(now: now)
@@ -334,7 +350,9 @@ final class FlockController {
             return o.isVisible && a.crossing == nil && CGRect(origin: a.liveOrigin, size: a.hitSize).contains(local)
         }
         var target: Int?
-        if let current = expandedSlot, contains(actors[current]) {
+        if wand != nil {
+            // Playing with the teaser: waving over cats must not open their cards.
+        } else if let current = expandedSlot, contains(actors[current]) {
             target = current
         } else {
             // Topmost first: subviews are ordered back to front.
@@ -345,7 +363,7 @@ final class FlockController {
             }
         }
         // The overlay takes the mouse over a hovered cat, or else over an item (drag, click).
-        let itemScreen = target == nil ? items?.hoveredScreen(at: mouse) : nil
+        let itemScreen = target == nil && wand == nil ? items?.hoveredScreen(at: mouse) : nil
         let wanted = target.map { actors[$0].screen } ?? itemScreen
         if wanted != mouseScreen {
             mouseScreen = wanted
@@ -615,6 +633,41 @@ final class FlockController {
                 a.state.inBox = false
                 a.state.scriptClip = nil
                 model.cheer(a.slot, .rested)
+            case .chaseWand(let gait):
+                guard let w = wand?.wand, elapsed < WandDirector.chaseSeconds else {
+                    a.endScript() // put away, or it got away
+                    return false
+                }
+                let at = feet(a)
+                if WandDirector.canReach(from: at, feather: w.point, horizontalOnly: w.horizontalOnly) {
+                    if a.goToIssued || a.state.motion != nil {
+                        a.stopAnimation(at: a.liveOrigin)
+                        a.planner.relocate(to: a.host.frame.origin, now: now)
+                        a.goToIssued = false
+                    }
+                    a.faceOverride = w.point.x < at.x ? .left : .right
+                    break
+                }
+                let aim = CGPoint(x: w.point.x - SpriteSheet.displaySize.width / 2, y: max(0, w.point.y - 70))
+                // The feather moves: re-aim when it has gone a fair way from the last target.
+                if a.goToIssued, let last = a.wandTarget, hypot(aim.x - last.x, aim.y - last.y) > 30 {
+                    a.goToIssued = false
+                }
+                if !a.goToIssued { a.wandTarget = aim }
+                _ = walk(a, to: a.wandTarget ?? aim, gait: gait, now: now)
+                return false
+            case .pounceWand:
+                let f = a.faceOverride ?? a.state.facing
+                if elapsed < WandDirector.pounceAt { show(a, SpriteAnimator.jump(f)); return true }
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    if let w = wand?.wand,
+                       WandDirector.canReach(from: feet(a), feather: w.point, horizontalOnly: w.horizontalOnly) {
+                        model.wandCaught(a.slot)
+                    }
+                }
+                if elapsed < WandDirector.pounceSeconds { show(a, SpriteAnimator.swipe(f)); return true }
+                a.state.scriptClip = nil
             case .sleepOnBed(let s):
                 let f = a.faceOverride ?? a.state.facing
                 if elapsed < 2 { show(a, SpriteAnimator.lie(f)); return true }
@@ -653,6 +706,53 @@ final class FlockController {
         a.endScript()
         if let p = partner, actors.indices.contains(p), actors[p].script?.partner == a.slot {
             actors[p].endScript()
+        }
+    }
+
+    /// Picks up / puts away the teaser. Putting it away stops every chase.
+    private func setWand(_ on: Bool) {
+        if on, wand == nil, !overlays.isEmpty {
+            let w = WandController(overlays: overlays, horizontalOnly: mode != .wander)
+            w.onIdle = { [weak self] in self?.model.setHoldingWand(false) }
+            wand = w
+            w.start()
+        } else if !on, let w = wand {
+            w.stop()
+            wand = nil
+            for a in actors where a.script?.steps.contains(where: Self.isWandStep) == true { cancelScript(a) }
+        }
+    }
+
+    private static func isWandStep(_ step: ScriptStep) -> Bool {
+        switch step {
+        case .chaseWand, .pounceWand: return true
+        default: return false
+        }
+    }
+
+    /// The cat's feet (centre of the sprite, bottom), overlay coordinates.
+    private func feet(_ a: PetActor) -> CGPoint {
+        CGPoint(x: a.liveOrigin.x + SpriteSheet.displaySize.width / 2, y: a.liveOrigin.y)
+    }
+
+    /// Sends lively cats after the teaser's feather (~4 Hz).
+    private func runWand(now: Date) {
+        guard let w = wand?.wand, !hidden else { return }
+        if now.timeIntervalSince(w.movedAt) < 1, now.timeIntervalSince(wandWokeAt) > 5 {
+            wandWokeAt = now
+            model.userInteracted()
+        }
+        let cats: [ItemPet] = actors.map { a in
+            let cat = model.cats[a.slot]
+            let free = a.script == nil && cat.petState == .idle && cat.quiz == nil
+                && a.crossing == nil && a.planner.exiting == nil
+            return ItemPet(id: a.slot, screen: a.screen, position: feet(a), isFree: free,
+                           isMoving: a.state.motion != nil, fullness: Double(cat.fullness), mood: cat.mood,
+                           activity: nil, activityStartedAt: nil)
+        }
+        for (slot, script) in wandDirector.update(cats: cats, wand: w, now: now).sorted(by: { $0.key < $1.key })
+        where actors.indices.contains(slot) {
+            start(script, on: actors[slot], now: now)
         }
     }
 

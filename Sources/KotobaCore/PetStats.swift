@@ -3,7 +3,7 @@ import Foundation
 /// What one cat has done, for its profile. Counters only grow.
 public struct PetStats: Codable, Equatable, Sendable {
     public enum Event: String, Codable, CaseIterable, Sendable {
-        case fed, ateFromBowl, correct, wrong, timedOut, kickedBall, rested, petted
+        case fed, ateFromBowl, correct, wrong, timedOut, kickedBall, rested, petted, playedWand
     }
 
     public private(set) var counts: [String: Int] = [:]

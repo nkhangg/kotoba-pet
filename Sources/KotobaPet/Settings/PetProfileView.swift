@@ -76,6 +76,10 @@ private struct ProfileCard: View {
                     stat("Ngủ nệm / vào hộp", .rested, "bed.double")
                     stat("Được vuốt ve", .petted, "heart")
                 }
+                GridRow {
+                    stat("Vồ cần câu", .playedWand, "wand.and.rays")
+                    Color.clear.frame(width: 1, height: 1)
+                }
             }
             .padding(6)
             .frame(maxWidth: .infinity, alignment: .leading)

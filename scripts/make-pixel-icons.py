@@ -452,6 +452,28 @@ def item_box():
     return outline(im)
 
 
+def item_wand_feather():
+    """The teaser's tuft: a ring at the top for the string, then pink and yellow feathers."""
+    p = {"r": rgb("8a8a96"), "p": rgb("f06aa0"), "P": rgb("b8406e"), "y": rgb("f6d04a"),
+         "Y": rgb("c89a20"), "w": rgb("fff0f6")}
+    rows = [
+        "............",
+        ".....rr.....",
+        ".....rr.....",
+        "....pyyp....",
+        "...ppyypp...",
+        "..pwpyypPp..",
+        "..ppPyyPpp..",
+        ".pwp.yy.pPp.",
+        ".pp..yY..Pp.",
+        ".p..yYYy..P.",
+        "...yy..Yy...",
+        "...y....Y...",
+        "............",
+    ]
+    return outline(grid(rows, p))
+
+
 def item_box_front():
     return item_box().crop((0, 7, 30, 22))      # from the dark rim down
 
@@ -463,7 +485,7 @@ ICONS = {
     "fx-bowl": bowl, "fx-note": note, "fx-z": zee, "fx-star": star,
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
     "item-bowl-empty": lambda: item_bowl(False), "item-bowl-full": lambda: item_bowl(True),
-    "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front,
+    "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front, "item-wand-feather": item_wand_feather,
 }
 
 

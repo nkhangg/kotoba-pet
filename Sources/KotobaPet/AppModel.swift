@@ -34,6 +34,8 @@ final class AppModel {
     private(set) var feedingSlot: Int?
     /// Items placed on screen (walking modes).
     private(set) var items: [Item] = []
+    /// The user holds the cat teaser: a feather dangles under the mouse (walking modes).
+    private(set) var holdingWand = false
 
     /// Mode or cat list changed: the app delegate rebuilds the corner card / flock.
     @ObservationIgnored var onLayoutChange: (() -> Void)?
@@ -43,6 +45,11 @@ final class AppModel {
     @ObservationIgnored var onItemsChange: (() -> Void)?
     /// "Đặt ra": the flock picks a free spot and calls `addItem`.
     @ObservationIgnored var onPlaceItem: ((ItemKind) -> Void)?
+    /// The teaser was picked up or put away.
+    @ObservationIgnored var onWandChange: ((Bool) -> Void)?
+    @ObservationIgnored private var lastWandCatch: [Int: Date] = [:]
+    /// A cat earns happiness from the teaser at most this often.
+    static let wandCooldown: TimeInterval = 15
 
     // MARK: Plumbing
     @ObservationIgnored let folderURL: URL
@@ -210,6 +217,7 @@ final class AppModel {
         guard mode != displayMode else { return }
         settings.displayMode = mode
         displayMode = mode
+        if !mode.isWalking { setHoldingWand(false) }
         onLayoutChange?()
     }
 
@@ -283,6 +291,9 @@ final class AppModel {
             say(slot, .kickedBall, now: now)
         case .rested: life.record(.rested, for: id, now: now)
         case .petted: life.record(.petted, for: id, now: now)
+        case .playedWand:
+            life.record(.playedWand, for: id, now: now)
+            say(slot, .caughtFeather, now: now)
         case .ate: break // counted where the food is given
         }
         refresh()
@@ -478,6 +489,25 @@ final class AppModel {
         saveItems()
         refresh()
         return true
+    }
+
+    func setHoldingWand(_ on: Bool) {
+        let on = on && displayMode.isWalking
+        guard on != holdingWand else { return }
+        holdingWand = on
+        onWandChange?(on)
+    }
+
+    /// A cat caught the feather: happier (once per `wandCooldown`), and it says so.
+    func wandCaught(_ slot: Int) {
+        let now = Date()
+        userInteracted()
+        if lastWandCatch[slot].map({ now.timeIntervalSince($0) >= Self.wandCooldown }) ?? true {
+            lastWandCatch[slot] = now
+            cheer(slot, .playedWand)
+        } else {
+            say(slot, .caughtFeather, now: now)
+        }
     }
 
     private func saveItems() {
