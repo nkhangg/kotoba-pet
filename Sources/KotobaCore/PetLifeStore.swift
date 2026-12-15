@@ -7,14 +7,18 @@ public struct PetLifeData: Codable, Equatable, Sendable {
     public var cats: [String: PetNeeds]
     /// Items placed on screen.
     public var items: [Item]
+    /// Skin id → what that cat has done (profile).
+    public var stats: [String: PetStats]
 
-    public init(inventory: [String: Int] = [:], cats: [String: PetNeeds] = [:], items: [Item] = []) {
+    public init(inventory: [String: Int] = [:], cats: [String: PetNeeds] = [:], items: [Item] = [],
+                stats: [String: PetStats] = [:]) {
         self.inventory = inventory
         self.cats = cats
         self.items = items
+        self.stats = stats
     }
 
-    private enum CodingKeys: String, CodingKey { case inventory, cats, items }
+    private enum CodingKeys: String, CodingKey { case inventory, cats, items, stats }
 
     /// Older files have no `items`.
     public init(from decoder: Decoder) throws {
@@ -22,6 +26,7 @@ public struct PetLifeData: Codable, Equatable, Sendable {
         inventory = try c.decodeIfPresent([String: Int].self, forKey: .inventory) ?? [:]
         cats = try c.decodeIfPresent([String: PetNeeds].self, forKey: .cats) ?? [:]
         items = try c.decodeIfPresent([Item].self, forKey: .items) ?? []
+        stats = try c.decodeIfPresent([String: PetStats].self, forKey: .stats) ?? [:]
     }
 }
 
@@ -49,6 +54,25 @@ public final class PetLifeStore {
     }
 
     public var items: [Item] { data.items }
+
+    public func stats(for catID: String) -> PetStats { data.stats[catID] ?? PetStats() }
+
+    public func record(_ event: PetStats.Event, for catID: String, now: Date) {
+        var st = stats(for: catID)
+        st.record(event, now: now)
+        data.stats[catID] = st
+        persist()
+    }
+
+    /// When the cat first showed up: its stats start, else when its needs were first stored.
+    public func firstSeen(_ catID: String) -> Date? {
+        data.stats[catID]?.since ?? data.cats[catID]?.at
+    }
+
+    /// The cat's needs without creating them (read-only views like the profile).
+    public func peekNeeds(for catID: String, now: Date) -> PetNeeds {
+        data.cats[catID] ?? PetNeeds(at: now)
+    }
 
     public func setItems(_ items: [Item]) {
         data.items = items

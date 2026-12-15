@@ -1,15 +1,25 @@
 import SwiftUI
 import KotobaCore
 
+/// Which pane the Settings window shows; set from outside to open a given pane.
+@Observable
+final class SettingsNavigation {
+    var section: SettingsView.Section? = .cats
+}
+
 struct SettingsView: View {
     let model: AppModel
+    @Bindable var nav: SettingsNavigation
 
     enum Section: String, CaseIterable, Identifiable {
-        case cats = "Mèo", display = "Hiển thị", vocab = "Từ vựng", quiz = "Đố từ", system = "Hệ thống"
+        case cats = "Mèo", profiles = "Hồ sơ", items = "Vật phẩm", display = "Hiển thị", vocab = "Từ vựng",
+             quiz = "Đố từ", system = "Hệ thống"
         var id: String { rawValue }
         var icon: String {
             switch self {
             case .cats: "pawprint.fill"
+            case .profiles: "person.text.rectangle"
+            case .items: "shippingbox"
             case .display: "macwindow"
             case .vocab: "character.book.closed.ja"
             case .quiz: "questionmark.bubble"
@@ -18,19 +28,19 @@ struct SettingsView: View {
         }
     }
 
-    @State private var section: Section? = .cats
-
     var body: some View {
         NavigationSplitView {
-            List(Section.allCases, selection: $section) { s in
+            List(Section.allCases, selection: $nav.section) { s in
                 Label(s.rawValue, systemImage: s.icon).tag(s)
             }
             .navigationSplitViewColumnWidth(170)
         } detail: {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    switch section ?? .cats {
+                    switch nav.section ?? .cats {
                     case .cats: PetsPane(model: model)
+                    case .profiles: ProfilesPane(model: model)
+                    case .items: ItemsView(model: model)
                     case .display: DisplayPane(model: model)
                     case .vocab: VocabPane(model: model)
                     case .quiz: QuizPane(model: model)
@@ -40,7 +50,7 @@ struct SettingsView: View {
                 .padding(24)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .navigationTitle((section ?? .cats).rawValue)
+            .navigationTitle((nav.section ?? .cats).rawValue)
         }
     }
 }

@@ -9,7 +9,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hotkey: HotkeyManager!
     private var walker: FlockController?
     private var settingsWindow: SettingsWindowController!
-    private var itemsWindow: ItemsWindowController!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let fm = FileManager.default
@@ -28,14 +27,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.onInteractionsChange = { [weak self] in self?.walker?.setInteractions($0) }
         model.onFollowCursorChange = { [weak self] in self?.walker?.setFollowCursor($0) }
         settingsWindow = SettingsWindowController(model: model)
-        itemsWindow = ItemsWindowController(model: model)
         applyMode()
         if !model.settings.panelVisible { model.setPanelVisible(false) }
 
         menuBar = MenuBarController(model: model,
                                     togglePanel: { [weak self] in self?.togglePanel() },
                                     openSettings: { [weak self] in self?.settingsWindow.show() },
-                                    openItems: { [weak self] in self?.itemsWindow.show() })
+                                    openItems: { [weak self] in self?.settingsWindow.show(.items) })
         hotkey = HotkeyManager { [weak self] in self?.togglePanel() }
         hotkey.registerOptionJ()
     }

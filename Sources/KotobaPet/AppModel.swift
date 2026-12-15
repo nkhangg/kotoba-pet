@@ -268,7 +268,28 @@ final class AppModel {
         var needs = life.needs(for: id, now: now)
         needs.apply(event, now: now)
         life.setNeeds(needs, for: id)
+        switch event {
+        case .wrongAnswer: life.record(.wrong, for: id, now: now)
+        case .timedOut: life.record(.timedOut, for: id, now: now)
+        case .kickedBall: life.record(.kickedBall, for: id, now: now)
+        case .rested: life.record(.rested, for: id, now: now)
+        case .petted: life.record(.petted, for: id, now: now)
+        case .ate: break // counted where the food is given
+        }
         refresh()
+    }
+
+    /// Everything Settings › Hồ sơ shows about one cat (on screen or not). Read-only.
+    func profile(_ skin: PetSkin) -> PetProfile {
+        let now = Date()
+        let needs = life.peekNeeds(for: skin.id, now: now)
+        let slot = cats.first { $0.skin.id == skin.id }
+        return PetProfile(skin: skin, isOut: slot != nil,
+                          fullness: Int(needs.fullness(at: now).rounded()),
+                          happiness: Int(needs.happiness(at: now).rounded()),
+                          mood: needs.mood(at: now), hungry: needs.isHungry(at: now),
+                          stats: life.stats(for: skin.id), since: life.firstSeen(skin.id),
+                          word: slot?.word, state: slot?.petState)
     }
 
     func closeFeedMenu() {
@@ -288,6 +309,7 @@ final class AppModel {
             life.take(food)
             needs.apply(.ate(food), now: now)
             life.setNeeds(needs, for: catID)
+            life.record(.fed, for: catID, now: now)
             inventory = life.data.inventory
             brain(slot)?.ate(treat: food.isTreat, now: now)
         case .full:
@@ -308,6 +330,7 @@ final class AppModel {
             life.add(food)
             inventory = life.data.inventory
             quizReward = food
+            if cats.indices.contains(slot) { life.record(.correct, for: cats[slot].skin.id, now: now) }
             brain(slot)?.markedKnown(now: now) // happy hop
         }
         if case .wrong = phase { cheer(slot, .wrongAnswer) }
@@ -414,6 +437,7 @@ final class AppModel {
         _ = needs.feed(food, now: now)
         needs.apply(.ate(food), now: now)
         life.setNeeds(needs, for: catID)
+        life.record(.ateFromBowl, for: catID, now: now)
         brain(slot)?.ate(treat: food.isTreat, now: now)
         saveItems()
         refresh()
@@ -646,4 +670,19 @@ final class AppModel {
     private func update<T: Equatable>(_ keyPath: ReferenceWritableKeyPath<AppModel, T>, _ value: T) {
         if self[keyPath: keyPath] != value { self[keyPath: keyPath] = value }
     }
+}
+
+/// One cat's profile (Settings › Hồ sơ).
+struct PetProfile {
+    let skin: PetSkin
+    /// On screen now.
+    let isOut: Bool
+    let fullness: Int
+    let happiness: Int
+    let mood: Mood
+    let hungry: Bool
+    let stats: PetStats
+    let since: Date?
+    let word: VocabWord?
+    let state: PetState?
 }

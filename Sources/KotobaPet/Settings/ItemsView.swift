@@ -1,7 +1,7 @@
-import AppKit
 import SwiftUI
 import KotobaCore
 
+/// Settings › Vật phẩm: place, put away and check the items.
 struct ItemsView: View {
     let model: AppModel
 
@@ -36,8 +36,7 @@ struct ItemsView: View {
                 }
             }
         }
-        .padding(20)
-        .frame(width: 420)
+        .frame(maxWidth: 520, alignment: .leading)
     }
 
     private func bowlText(_ bowl: Item) -> String {
@@ -45,26 +44,5 @@ struct ItemsView: View {
             return "Bát trống: bấm vào bát trên màn hình để đổ đồ ăn"
         }
         return "Đang có \(contents.portions)/\(Item.bowlCapacity) phần \(food.name)"
-    }
-}
-
-/// "Vật phẩm…" window: one instance, brought to front when reopened.
-final class ItemsWindowController {
-    private let model: AppModel
-    private var window: NSWindow?
-
-    init(model: AppModel) { self.model = model }
-
-    func show() {
-        if window == nil {
-            let w = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            w.title = "KotobaPet – Vật phẩm"
-            w.contentViewController = NSHostingController(rootView: ItemsView(model: model))
-            w.isReleasedWhenClosed = false
-            w.center()
-            window = w
-        }
-        NSApp.activate(ignoringOtherApps: true)
-        window?.makeKeyAndOrderFront(nil)
     }
 }
