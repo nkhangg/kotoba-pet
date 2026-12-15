@@ -25,6 +25,18 @@ final class AppSettings {
         set { defaults.set(newValue.sorted(), forKey: "restingCats") }
     }
 
+    /// Spaced review: new words a day per set. Default 20.
+    var newPerDay: Int {
+        get { defaults.object(forKey: "newPerDay") as? Int ?? 20 }
+        set { defaults.set(newValue, forKey: "newPerDay") }
+    }
+
+    /// Signs show only the word for this long, then its reading and meaning (0: right away). Default 5 s.
+    var revealDelay: TimeInterval {
+        get { defaults.object(forKey: "revealDelay") as? Double ?? 5 }
+        set { defaults.set(newValue, forKey: "revealDelay") }
+    }
+
     /// Which cat interactions happen (Settings › Mèo). Default: all.
     var enabledInteractions: Set<Interaction> {
         get {

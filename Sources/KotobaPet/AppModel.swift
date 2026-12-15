@@ -30,6 +30,13 @@ final class AppModel {
     private(set) var chatterEnabled: Bool
     /// Skin ids of cats kept asleep (profile › Ngủ); the others roam free.
     private(set) var restingCats: Set<String>
+    /// Spaced review: new words a day, and how long a sign hides the meaning.
+    private(set) var newPerDay: Int
+    private(set) var revealDelay: TimeInterval
+    /// Spaced review of the active set.
+    @ObservationIgnored private var review = ReviewBook()
+    /// Per slot: the word last dealt (to notice a new one) and whether it was due for review then.
+    @ObservationIgnored private var dealt: [(id: String?, wasDue: Bool)] = [(nil, false)]
     /// Shared food bag: food id → count.
     private(set) var inventory: [String: Int] = [:]
     /// The cat whose feed menu is open (inside its expanded card / the corner card).
@@ -98,6 +105,8 @@ final class AppModel {
         quizSound = settings.quizSound
         chatterEnabled = settings.chatter
         restingCats = settings.restingCats
+        newPerDay = settings.newPerDay
+        revealDelay = settings.revealDelay
         let now = Date()
         cats = [PetSlotModel(slot: 0, skin: Self.firstSkin(settings.enabledCats))]
         brains = [PetBrain(now: now)]
@@ -166,6 +175,7 @@ final class AppModel {
             directors.removeLast(directors.count - skins.count)
             chatters.removeLast(chatters.count - skins.count)
             walking.removeLast(walking.count - skins.count)
+            dealt.removeLast(dealt.count - skins.count)
         }
         while cats.count < skins.count {
             cats.append(PetSlotModel(slot: cats.count, skin: skins[cats.count]))
@@ -173,6 +183,7 @@ final class AppModel {
             directors.append(IdleDirector())
             chatters.append(Chatter(now: now))
             walking.append((false, .right))
+            dealt.append((nil, false))
         }
         for (cat, skin) in zip(cats, skins) where cat.skin != skin { cat.skin = skin }
         applyResting(now: now)
@@ -381,6 +392,7 @@ final class AppModel {
             say(slot, .correct, now: now)
             brain(slot)?.markedKnown(now: now) // happy hop
         }
+        reviewed(session.quiz.word, correct: phase == .correct, now: now)
         if case .wrong = phase {
             say(slot, .wrong, now: now)
             cheer(slot, .wrongAnswer)
@@ -583,6 +595,56 @@ final class AppModel {
         for (cat, brain) in zip(cats, brains) { brain.setResting(restingCats.contains(cat.skin.id), now: now) }
     }
 
+    // MARK: Spaced review
+
+    /// A due word that leaves a sign is asked about this often (others: `quizChance`).
+    static let reviewQuizChance = 0.8
+
+    func setNewPerDay(_ value: Int) {
+        settings.newPerDay = value
+        newPerDay = value
+    }
+
+    func setRevealDelay(_ value: TimeInterval) {
+        settings.revealDelay = value
+        revealDelay = value
+        refresh()
+    }
+
+    /// New / learning / learnt / due counts for a set.
+    func reviewSummary(for set: VocabSet) -> ReviewBook.Summary {
+        let book = set.fileName == selectedFileName ? review : progress.review(for: set.fileName)
+        return book.summary(of: set.words.map(\.id), now: Date())
+    }
+
+    /// The dealer asks which word comes next: due ones first, then (once today's new words are
+    /// used up) seen ones; nil lets it take the next in its order.
+    private func reviewPick(excluding excluded: Set<Int>) -> Int? {
+        guard let d = dealer else { return nil }
+        let known = d.hideKnown ? d.known : []
+        var ids: [String] = []
+        var index: [String: Int] = [:]
+        for (i, w) in d.set.words.enumerated() where !excluded.contains(i) && !known.contains(w.id) {
+            ids.append(w.id)
+            index[w.id] = i
+        }
+        return review.pick(from: ids, newLimit: newPerDay, now: Date()).flatMap { index[$0] }
+    }
+
+    /// A word went up on slot `i`'s sign: remember whether it was due, and count it as seen.
+    private func noteDealt(_ i: Int, _ word: VocabWord?, now: Date) {
+        guard dealt.indices.contains(i), dealt[i].id != word?.id else { return }
+        guard let word else { dealt[i] = (nil, false); return }
+        dealt[i] = (word.id, review.isDue(word.id, now: now))
+        review.shown(word.id, now: now)
+        if let file = selectedFileName { progress.setReview(review, for: file) }
+    }
+
+    private func reviewed(_ word: VocabWord, correct: Bool, now: Date) {
+        review.answered(word.id, correct: correct, now: now)
+        if let file = selectedFileName { progress.setReview(review, for: file) }
+    }
+
     func setChatterEnabled(_ on: Bool) {
         settings.chatter = on
         chatterEnabled = on
@@ -613,6 +675,7 @@ final class AppModel {
         guard let d = dealer, let file = selectedFileName else { return }
         d.resetKnown()
         progress.reset(set: file)
+        review = progress.review(for: file)
         setCelebrating(false, now: Date())
         cats.forEach { $0.wordChanged() }
         refresh()
@@ -664,6 +727,9 @@ final class AppModel {
                            order: settings.order, hideKnown: settings.hideKnown,
                            interval: settings.interval, slotCount: cats.count,
                            startIndex: progress.position(for: set.fileName))
+        review = progress.review(for: set.fileName)
+        dealt = dealt.map { _ in (nil, false) }
+        d.preferred = { [weak self] excluded in self?.reviewPick(excluding: excluded) }
         d.start(now: now)
         if !panelVisible { d.pause(now: now) }
         dealer = d
@@ -710,7 +776,9 @@ final class AppModel {
     /// waits in the dealer and shows once the quiz ends.
     private func startQuiz(_ slot: Int, about word: VocabWord, now: Date) -> Bool {
         guard quizEnabled, let d = dealer, brains.indices.contains(slot), brains[slot].state == .idle,
-              quizDesk.maybeStart(slot: slot, word: word, in: d.set, chance: quizChance,
+              quizDesk.maybeStart(slot: slot, word: word, in: d.set,
+                                  chance: dealt.indices.contains(slot) && dealt[slot].wasDue
+                                      ? max(quizChance, Self.reviewQuizChance) : quizChance,
                                   timeout: quizTimeout, now: now)
         else { return false }
         quizReward = nil
@@ -727,6 +795,7 @@ final class AppModel {
         session.tick(now: now)
         if session.phase == .timedOut, !quizTimeoutCounted {
             quizTimeoutCounted = true
+            reviewed(session.quiz.word, correct: false, now: now)
             say(slot, .timedOut, now: now)
             cheer(slot, .timedOut)
         }
@@ -764,6 +833,9 @@ final class AppModel {
             let has = d.map { i < $0.slotCount } ?? false
             let index = has ? d?.index(i) : nil
             let secs = Int((has ? d?.remaining(slot: i, now: now) ?? 0 : 0).rounded(.up))
+            noteDealt(i, has ? d?.word(i) : nil, now: now)
+            let age = has ? d?.wordAge(i, now: now) ?? 0 : 0
+            cat.setMeaningShown(revealDelay <= 0 || age >= revealDelay || (has && d?.isKnown(i) == true))
             let needs = life.needs(for: cat.skin.id, now: now)
             let mood = needs.mood(at: now)
             cat.applyNeeds(mood: mood, fullness: Int(needs.fullness(at: now).rounded()),

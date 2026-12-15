@@ -178,6 +178,10 @@ private struct VocabPane: View {
     private static let intervals: [(TimeInterval, String)] = [
         (30, "30 giây"), (60, "1 phút"), (120, "2 phút"), (300, "5 phút"),
     ]
+    private static let reveals: [(TimeInterval, String)] = [
+        (0, "Không ẩn"), (3, "3 giây"), (5, "5 giây"), (10, "10 giây"), (20, "20 giây"),
+    ]
+    private static let newPerDay = [5, 10, 20, 30, 50]
 
     var body: some View {
         Picker("Bộ từ", selection: Binding(get: { model.selectedFileName ?? "" },
@@ -204,6 +208,41 @@ private struct VocabPane: View {
         .pickerStyle(.segmented)
         .frame(maxWidth: 360)
 
+        GroupBox {
+            VStack(alignment: .leading, spacing: 8) {
+                Picker("Ẩn cách đọc và nghĩa trong", selection: Binding(get: { model.revealDelay },
+                                                                       set: { model.setRevealDelay($0) })) {
+                    ForEach(Self.reveals, id: \.0) { Text($0.1).tag($0.0) }
+                }
+                .frame(maxWidth: 360)
+                Picker("Từ mới mỗi ngày", selection: Binding(get: { model.newPerDay },
+                                                             set: { model.setNewPerDay($0) })) {
+                    ForEach(Self.newPerDay, id: \.self) { Text("\($0) từ").tag($0) }
+                }
+                .frame(maxWidth: 360)
+                if let set = model.sets.first(where: { $0.fileName == model.selectedFileName }) {
+                    TimelineView(.periodic(from: .now, by: 5)) { _ in
+                        let s = model.reviewSummary(for: set)
+                        HStack(spacing: 14) {
+                            summary("Chưa gặp", s.new, .secondary)
+                            summary("Đang học", s.learning, .orange)
+                            summary("Đã nhớ", s.learnt, .green)
+                            summary("Cần ôn", s.due, .pink)
+                        }
+                    }
+                }
+                Text("Mèo cầm từ cần ôn trước, rồi mới tới từ mới. Từ cần ôn rời bảng thì thường bị đố: "
+                     + "đúng thì lâu sau mới gặp lại (10 phút → 1 giờ → 1 ngày → 3 ngày → 1 tuần), "
+                     + "sai thì vài phút sau hỏi lại. Nhìn chữ, đoán nghĩa trước khi nó hiện; rê chuột vào mèo để xem ngay.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Text("Ôn tập").font(.headline)
+        }
+
         Toggle("Ẩn từ đã thuộc", isOn: Binding(get: { model.hideKnown }, set: { model.setHideKnown($0) }))
         Toggle("Tự phát âm khi đổi từ", isOn: Binding(get: { model.autoSpeak }, set: { model.setAutoSpeak($0) }))
 
@@ -216,7 +255,14 @@ private struct VocabPane: View {
         .confirmationDialog("Reset tiến độ bộ \"\(model.setName)\"?", isPresented: $confirmReset) {
             Button("Reset", role: .destructive) { model.resetCurrentSet() }
         } message: {
-            Text("Tất cả từ đã đánh dấu thuộc trong bộ này sẽ bị bỏ đánh dấu.")
+            Text("Tất cả từ đã đánh dấu thuộc và tiến độ ôn tập trong bộ này sẽ bị xoá.")
+        }
+    }
+
+    private func summary(_ title: String, _ count: Int, _ tint: Color) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("\(count)").font(.title3.weight(.semibold)).monospacedDigit().foregroundStyle(tint)
+            Text(title).font(.caption).foregroundStyle(.secondary)
         }
     }
 }

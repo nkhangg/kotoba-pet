@@ -36,6 +36,11 @@ final class PetSlotModel {
 
     func wordChanged() { wordChangeID += 1 }
 
+    /// The sign shows the reading and meaning (they stay hidden for a few seconds: recall first).
+    private(set) var meaningShown = true
+
+    func setMeaningShown(_ shown: Bool) { set(\.meaningShown, shown) }
+
     func apply(word: VocabWord?, isKnown: Bool, position: String, remaining: String,
                petState: PetState, petStateSince: Date, activity: SpriteClip?) {
         set(\.word, word)

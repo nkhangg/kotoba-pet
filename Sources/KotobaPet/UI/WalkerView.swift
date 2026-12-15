@@ -118,8 +118,11 @@ struct WalkerView: View {
     private var signSubtitle: String? {
         if case .poked = cat.petState { return nil }
         guard model.hasSets, !model.isAllKnown, let word = cat.word else { return nil }
+        if !cat.meaningShown { return Self.recallPrompt } // recall first; hovering shows it all
         return [word.reading, word.meaning].compactMap { $0 }.joined(separator: " · ")
     }
+
+    static let recallPrompt = "nghĩa là gì nhỉ?"
 
     /// Widest the sign gets; longer text wraps onto more lines instead of being cut off.
     private static let maxSignWidth: CGFloat = 200
@@ -131,7 +134,7 @@ struct WalkerView: View {
     /// "reading · meaning" on one line when it fits; otherwise reading and meaning on their own lines.
     private var subtitleLines: [String] {
         guard let subtitle = signSubtitle, !subtitle.isEmpty else { return [] }
-        if Self.width(subtitle, Self.subtitleFont) <= Self.maxSignWidth { return [subtitle] }
+        if !cat.meaningShown || Self.width(subtitle, Self.subtitleFont) <= Self.maxSignWidth { return [subtitle] }
         guard let word = cat.word else { return [subtitle] }
         return [word.reading, word.meaning].compactMap { $0 }.filter { !$0.isEmpty }
     }

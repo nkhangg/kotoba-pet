@@ -238,3 +238,18 @@ private func dealer(_ n: Int, slots: Int, known: Set<String> = []) -> WordDealer
     d.setSlotCount(1, now: t0)
     #expect(d.slotCount == 1 && d.word(0)?.word == "w0")
 }
+
+@Test func preferredWordComesBeforeTheOrderButNeverOneAnotherCatHolds() {
+    let words = (0..<6).map { VocabWord(word: "w\($0)", meaning: "m\($0)") }
+    let d = WordDealer(set: VocabSet(fileName: "s.csv", name: "s", words: words), order: .sequential, slotCount: 2)
+    #expect(d.index(0) == 0 && d.index(1) == 1)
+    d.preferred = { _ in 4 }
+    d.next(slot: 0, now: Date())
+    #expect(d.index(0) == 4)
+    d.preferred = { _ in 4 }          // held by slot 0: slot 1 falls back to the order
+    d.next(slot: 1, now: Date())
+    #expect(d.index(1) == 2)
+    d.preferred = { excluded in excluded.contains(4) ? nil : 4 }
+    d.next(slot: 0, now: Date())      // the word it just had is excluded
+    #expect(d.index(0) != 4)
+}

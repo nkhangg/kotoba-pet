@@ -76,7 +76,7 @@ struct ContentView: View {
                 Text("Hết từ rồi! Chọn bộ khác nhé")
                     .font(.system(size: 15, weight: .semibold))
             } else if let word = cat.word {
-                VocabCardView(word: word, showKnownBadge: cat.isKnown)
+                VocabCardView(word: word, showKnownBadge: cat.isKnown, revealed: cat.meaningShown)
                     .id(cat.wordChangeID)
                     .transition(.opacity)
             }
