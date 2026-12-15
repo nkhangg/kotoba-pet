@@ -72,6 +72,8 @@ mở thẻ (mỗi lúc một con) và bỏ dở trò đang chơi.
 
 Số mèo = số sprite sheet có sẵn: thêm file `Resources/Pets/cat-<tên>.png` (cùng bố cục với pack trong
 `PACK/`) rồi build lại là có thêm con mới.
+Có sẵn 11 con: cam, đen, trắng, xanh xám, bò sữa, kem, socola, xám bạc, tam thể, Xiêm, mướp. Các con
+từ kem trở đi được tô lại từ mèo trắng bằng `python3 scripts/make-cat-variants.py` (chạy ở thư mục gốc).
 
 ## Nhiều màn hình
 
