@@ -395,12 +395,75 @@ def clock():
     return im
 
 
+# MARK: Items (placed on screen)
+
+def _row(s, w):
+    return s.center(w, ".")
+
+
+def item_bowl(full):
+    p = {"h": rgb("f0a080"), "b": rgb("d06a4a"), "B": rgb("9a4430"), "i": rgb("5a2a20"),
+         "k": rgb("aa6928"), "K": rgb("d1ab78"), "d": rgb("82491e")}
+    w = 20
+    top = [_row("", w), _row("", w), _row("", w)]
+    if full:
+        top = [_row("kKk", w), _row("kKkKkk", w), _row("dkKkKkkKkKkd", w)]
+    rows = top + [
+        _row("h" * 18, w),
+        _row("b" + ("k" * 16 if full else "i" * 16) + "b", w),
+        _row("b" * 17 + "B", w),
+        _row("b" * 15 + "B", w),
+        _row("b" * 13 + "B", w),
+        _row("B" * 12, w),
+        _row("", w),
+    ]
+    return outline(grid(rows, p))
+
+
+def item_ball():
+    im = Image.new("RGBA", (10, 10), CLEAR)
+    ball(im, 4.5, 4.5, 3.8, rgb("b8405a"), rgb("e0607a"), rgb("f6a0b0"))
+    for x, y in ((2, 4), (3, 3), (4, 2), (3, 6), (4, 5), (5, 4), (6, 3), (5, 7), (6, 6), (7, 5)):
+        im.putpixel((x, y), rgb("b8405a"))       # yarn lines
+    return outline(im)
+
+
+def item_bed():
+    im = Image.new("RGBA", (36, 12), CLEAR)
+    d = ImageDraw.Draw(im)
+    d.ellipse((1, 3, 34, 11), fill=rgb("5a3e8a"))     # base, in shadow
+    d.ellipse((1, 1, 34, 9), fill=rgb("7a5ab0"))      # rim
+    d.ellipse((5, 2, 30, 7), fill=rgb("c8a8f0"))      # cushion
+    d.line((8, 3, 14, 3), fill=rgb("e8d8ff"))         # highlight
+    return outline(im)
+
+
+def item_box():
+    im = Image.new("RGBA", (30, 22), CLEAR)
+    d = ImageDraw.Draw(im)
+    light, mid, dark, inside = rgb("e0b878"), rgb("c8995a"), rgb("9a6e3a"), rgb("4a3018")
+    d.polygon([(2, 7), (6, 1), (12, 1), (9, 7)], fill=mid)      # back-left flap
+    d.polygon([(20, 7), (23, 1), (28, 1), (27, 7)], fill=mid)   # back-right flap
+    d.rectangle((2, 6, 27, 8), fill=inside)                     # opening
+    d.rectangle((2, 8, 27, 20), fill=light)                     # front face
+    d.rectangle((2, 18, 27, 20), fill=mid)                      # shade at the bottom
+    d.rectangle((13, 8, 16, 20), fill=rgb("d8c8a0"))            # tape
+    d.line((27, 8, 27, 20), fill=dark)
+    return outline(im)
+
+
+def item_box_front():
+    return item_box().crop((0, 7, 30, 22))      # from the dark rim down
+
+
 ICONS = {
     "food-kibble": kibble, "food-fish": fish, "food-soup": soup,
     "mood-happy": mood_happy, "mood-normal": mood_normal, "mood-sluggish": mood_sluggish,
     "fx-heart": heart, "fx-sparkle": sparkle, "fx-question": question, "fx-anger": anger,
     "fx-bowl": bowl, "fx-note": note, "fx-z": zee, "fx-star": star,
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
+    "item-bowl-empty": lambda: item_bowl(False), "item-bowl-full": lambda: item_bowl(True),
+    "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front,
 }
 
 
@@ -412,7 +475,8 @@ def main():
         im.save(OUT / f"icon-{name}.png")
         images[name] = im
     if "--preview" in sys.argv:
-        scale, cell = 8, 18
+        scale = 8
+        cell = max(max(im.size) for im in images.values()) + 2
         sheet = Image.new("RGBA", (cell * scale * len(images), cell * scale), (60, 60, 70, 255))
         for i, im in enumerate(images.values()):
             big = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
