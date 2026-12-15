@@ -52,6 +52,8 @@ public enum SpriteAnimator {
     }
 
     // Side-facing clips shared by idle activities and interactions.
+    /// Crouched, head low: stalking a toy (played in place).
+    public static func stalk(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 32 : 34, frames: 11, fps: 10) }
     public static func swipe(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 39 : 41, frames: 11, fps: 12, loops: false) }
     public static func hiss(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 60 : 61, frames: 2, fps: 4) }
     public static func jump(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 63 : 64, frames: 5, fps: 10, loops: false) }

@@ -515,6 +515,8 @@ final class FlockController {
                 }
                 if !a.planner.isResting && now < a.goToDeadline { return false }
                 a.goToIssued = false
+            case .goToItem, .eatFromBowl, .kickBall, .sitInBox, .sleepOnBed:
+                break // items: wired in Task 9
             }
             a.stepIndex += 1
             a.stepStarted = now

@@ -38,6 +38,14 @@ public enum ScriptStep: Equatable, Sendable {
     case goTo(CGPoint, Gait)
     case wait(TimeInterval)
     case swapWords(with: Int)
+    /// Walk beside / onto an item; the spot is worked out when the step starts (the ball moves).
+    case goToItem(ItemKind, Gait)
+    /// Take a portion from the bowl and eat it (skipped when the bowl is empty).
+    case eatFromBowl
+    /// Stalk, pounce, then swipe the ball away (kicked at `ItemDirector.kickAt`).
+    case kickBall
+    case sitInBox(TimeInterval)
+    case sleepOnBed(TimeInterval)
 }
 
 /// Steps one cat performs; `partner` is released too if the script is cancelled.
