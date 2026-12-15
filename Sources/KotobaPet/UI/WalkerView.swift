@@ -32,7 +32,7 @@ struct WalkerView: View {
                     hungry: cat.isHungry)
                 .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 .overlay(alignment: .bottom) {
-                    if walker.inBox { PixelIconView(name: "item-box-front") }
+                    if walker.inBox { PixelIconView(name: "item-box-front", scale: PixelIcon.scale(of: .box)) }
                 }
                 .overlay(alignment: .topLeading) {
                     if let line = cat.chatter, cat.quiz == nil {

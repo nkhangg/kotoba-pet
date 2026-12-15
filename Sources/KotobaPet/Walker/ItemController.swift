@@ -11,9 +11,9 @@ final class ItemNodeView: NSView {
     private var dragStart: (mouse: CGPoint, origin: CGPoint)?
     private var dragging = false
 
-    init(image: CGImage?) {
-        let size = CGSize(width: CGFloat(image?.width ?? 16) * PixelIcon.scale,
-                          height: CGFloat(image?.height ?? 16) * PixelIcon.scale)
+    init(image: CGImage?, scale: CGFloat) {
+        let size = CGSize(width: CGFloat(image?.width ?? 16) * scale,
+                          height: CGFloat(image?.height ?? 16) * scale)
         super.init(frame: CGRect(origin: .zero, size: size))
         wantsLayer = true
         layer?.contents = image
@@ -111,7 +111,7 @@ final class ItemController {
     }
 
     private func makeNode(_ kind: ItemKind) -> ItemNodeView {
-        let node = ItemNodeView(image: PixelIcon.image(PixelIcon.item(kind)))
+        let node = ItemNodeView(image: PixelIcon.image(PixelIcon.item(kind)), scale: PixelIcon.scale(of: kind))
         node.onDrag = { [weak self, weak node] origin in
             guard let self, let node, let screen = self.screen(of: kind) else { return }
             node.setFrameOrigin(self.clamped(origin, kind: kind, screen: screen))
@@ -184,7 +184,7 @@ final class ItemController {
     private func defaultSpot(for kind: ItemKind) -> CGPoint {
         let width = overlays.first?.frame.width ?? 800
         let slot = CGFloat(ItemKind.allCases.firstIndex(of: kind) ?? 0)
-        return CGPoint(x: width * 0.3 + slot * 110, y: 0)
+        return CGPoint(x: width * 0.3 + slot * 120, y: 0)
     }
 
     func place(_ kind: ItemKind) {

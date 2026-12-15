@@ -17,6 +17,15 @@ enum PixelIcon {
         return image
     }
 
+    /// Items are drawn bigger than the base 1.5 pt/px so they read at a glance next to the cats.
+    static func scale(of kind: ItemKind) -> CGFloat {
+        switch kind {
+        case .ball, .bowl: return scale * 2
+        case .box: return scale * 1.5
+        case .bed: return scale
+        }
+    }
+
     static func food(_ food: Food) -> String { "food-\(food.id)" }
 
     static func mood(_ mood: Mood) -> String { "mood-\(mood.rawValue)" }
