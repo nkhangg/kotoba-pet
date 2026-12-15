@@ -158,11 +158,11 @@ final class FlockController {
         switch mood {
         case .happy: return 0.7
         case .normal: return 0.5
-        case .hungry: return 0.3
+        case .sluggish: return 0.3
         }
     }
     /// Hungry cats walk slower.
-    private static let hungrySpeed: CGFloat = 0.6
+    private static let sluggishSpeed: CGFloat = 0.6
 
     private let model: AppModel
     private let mode: DisplayMode
@@ -331,7 +331,7 @@ final class FlockController {
 
         let cat = model.cats[a.slot]
         if cat.quiz != nil, a.script != nil { cancelScript(a) } // a quiz stops any interaction
-        a.planner.speedFactor = cat.mood == .hungry ? Self.hungrySpeed : 1
+        a.planner.speedFactor = cat.mood == .sluggish ? Self.sluggishSpeed : 1
         a.planner.lureChance = followCursor ? Self.lureChance(for: cat.mood) : 0
         let scriptHolds = runScript(a, now: now)
         // A scripted cat is busy: no random idle activity may start (it would hold the walk).

@@ -14,7 +14,7 @@ struct FeedMenuView: View {
                 Spacer(minLength: 6)
                 HStack(spacing: 3) {
                     PixelIconView(name: PixelIcon.mood(cat.mood), fallback: moodIcon)
-                    Text("No \(cat.fullness)/100")
+                    Text("No \(cat.fullness) · Vui \(cat.happiness)")
                         .font(.system(size: 11).monospacedDigit())
                         .foregroundStyle(.white.opacity(0.85))
                 }
@@ -44,7 +44,7 @@ struct FeedMenuView: View {
         switch cat.mood {
         case .happy: return "😺"
         case .normal: return "🐱"
-        case .hungry: return "😿"
+        case .sluggish: return "😿"
         }
     }
 }

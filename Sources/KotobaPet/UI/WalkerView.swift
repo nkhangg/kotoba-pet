@@ -29,7 +29,7 @@ struct WalkerView: View {
             }
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
                     motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip,
-                    hungry: cat.mood == .hungry)
+                    hungry: cat.isHungry)
                 .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }

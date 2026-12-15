@@ -166,7 +166,7 @@ def mood_normal():
     return face(eyes, mouth, rgb("e9c48a"))
 
 
-def mood_hungry():
+def mood_sluggish():
     eyes = [(2, 5), (3, 6), (4, 6), (10, 6), (11, 6), (12, 5)]     # droopy
     mouth = [(6, 10), (7, 10), (8, 10)]
     tear = [(13, 7, rgb("7cc4f0")), (13, 8, rgb("7cc4f0"))]
@@ -397,7 +397,7 @@ def clock():
 
 ICONS = {
     "food-kibble": kibble, "food-fish": fish, "food-soup": soup,
-    "mood-happy": mood_happy, "mood-normal": mood_normal, "mood-hungry": mood_hungry,
+    "mood-happy": mood_happy, "mood-normal": mood_normal, "mood-sluggish": mood_sluggish,
     "fx-heart": heart, "fx-sparkle": sparkle, "fx-question": question, "fx-anger": anger,
     "fx-bowl": bowl, "fx-note": note, "fx-z": zee, "fx-star": star,
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,

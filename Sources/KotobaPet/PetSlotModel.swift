@@ -24,6 +24,10 @@ final class PetSlotModel {
     private(set) var mood: Mood = .normal
     /// 0–100, rounded.
     private(set) var fullness = Int(PetNeeds.startFullness)
+    /// Happiness (Vui) 0–100, rounded.
+    private(set) var happiness = Int(PetNeeds.maxHappiness)
+    /// Fullness below 30: shows the bowl bubble.
+    private(set) var isHungry = false
 
     init(slot: Int, skin: PetSkin) {
         self.slot = slot
@@ -50,9 +54,11 @@ final class PetSlotModel {
         set(\.quizReward, reward)
     }
 
-    func applyNeeds(mood: Mood, fullness: Int) {
+    func applyNeeds(mood: Mood, fullness: Int, happiness: Int, hungry: Bool) {
         set(\.mood, mood)
         set(\.fullness, fullness)
+        set(\.happiness, happiness)
+        set(\.isHungry, hungry)
     }
 
     /// Assign only on change, so SwiftUI isn't invalidated 4×/s for nothing.

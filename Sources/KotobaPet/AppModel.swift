@@ -521,7 +521,8 @@ final class AppModel {
             let secs = Int((has ? d?.remaining(slot: i, now: now) ?? 0 : 0).rounded(.up))
             let needs = life.needs(for: cat.skin.id, now: now)
             let mood = needs.mood(at: now)
-            cat.applyNeeds(mood: mood, fullness: Int(needs.fullness(at: now).rounded()))
+            cat.applyNeeds(mood: mood, fullness: Int(needs.fullness(at: now).rounded()),
+                           happiness: Int(needs.happiness(at: now).rounded()), hungry: needs.isHungry(at: now))
             directors[i].mood = mood
             let session = quizDesk.session(for: i)
             cat.applyQuiz(session?.quiz, phase: session?.phase,

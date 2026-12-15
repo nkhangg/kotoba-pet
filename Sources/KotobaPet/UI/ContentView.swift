@@ -11,7 +11,7 @@ struct ContentView: View {
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
-                    activity: cat.activityClip, hungry: cat.mood == .hungry)
+                    activity: cat.activityClip, hungry: cat.isHungry)
                 .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
