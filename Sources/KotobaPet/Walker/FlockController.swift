@@ -176,6 +176,9 @@ final class FlockController {
     private var hidden = false
     private var followCursor = true
     private var expandedSlot: Int?
+    private var items: ItemController?
+    /// The screen whose overlay takes the mouse (hovered cat or item); nil: all click through.
+    private var mouseScreen: Int?
     private var screenObserver: NSObjectProtocol?
 
     /// Screens were added, removed or rearranged: the owner rebuilds the flock.
@@ -197,6 +200,10 @@ final class FlockController {
             o.setFrame(overlayRect(on: s), display: false)
             return o
         }
+        let items = ItemController(model: model, mode: mode, overlays: overlays)
+        self.items = items
+        model.onItemsChange = { [weak self] in self?.items?.rebuild() }
+        model.onPlaceItem = { [weak self] kind in self?.items?.place(kind) }
 
         let now = Date()
         let n = model.cats.count
@@ -228,6 +235,8 @@ final class FlockController {
             actors.append(actor)
         }
 
+        items.rebuild()
+
         screenObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in self?.onScreensChanged?() }
@@ -245,6 +254,10 @@ final class FlockController {
         if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
         screenObserver = nil
         for o in overlays { o.orderOut(nil) }
+        items?.stop()
+        items = nil
+        model.onItemsChange = nil
+        model.onPlaceItem = nil
         for actor in actors { model.setWalker(actor.slot, moving: false, facing: .right) }
     }
 
@@ -298,6 +311,13 @@ final class FlockController {
                     .first(where: contains)?.slot
             }
         }
+        // The overlay takes the mouse over a hovered cat, or else over an item (drag, click).
+        let itemScreen = target == nil ? items?.hoveredScreen(at: mouse) : nil
+        let wanted = target.map { actors[$0].screen } ?? itemScreen
+        if wanted != mouseScreen {
+            mouseScreen = wanted
+            for (i, o) in overlays.enumerated() { o.ignoresMouseEvents = i != wanted }
+        }
         guard target != expandedSlot else { return }
         if let old = expandedSlot {
             let a = actors[old]
@@ -306,9 +326,6 @@ final class FlockController {
             a.planner.relocate(to: a.host.frame.origin, now: now) // the card may have been clamped
         }
         expandedSlot = target
-        for (i, o) in overlays.enumerated() {
-            o.ignoresMouseEvents = target.map { actors[$0].screen != i } ?? true
-        }
         if let slot = target {
             let a = actors[slot]
             a.state.isExpanded = true
