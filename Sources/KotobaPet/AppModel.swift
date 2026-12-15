@@ -282,7 +282,11 @@ final class AppModel {
     /// Click on a cat: it reacts, and its feed menu opens (or closes). Not while it asks.
     func pokePet(_ slot: Int) {
         let now = Date()
-        brain(slot)?.poked(now: now)
+        if brain(slot)?.poked(now: now) == true {   // poked once too often: it's angry
+            if feedingSlot == slot { feedingSlot = nil }
+            cheer(slot, .annoyed)
+            return
+        }
         if lastPetted[slot].map({ now.timeIntervalSince($0) >= Self.pettingCooldown }) ?? true {
             lastPetted[slot] = now
             cheer(slot, .petted)
@@ -310,6 +314,9 @@ final class AppModel {
         case .playedWand:
             life.record(.playedWand, for: id, now: now)
             say(slot, .caughtFeather, now: now)
+        case .annoyed:
+            life.record(.angered, for: id, now: now)
+            say(slot, .angry, now: now)
         case .ate: break // counted where the food is given
         }
         refresh()
@@ -332,11 +339,17 @@ final class AppModel {
     func strokePet(_ slot: Int) {
         guard let brain = brain(slot), quizDesk.slot != slot else { return }
         switch brain.state {
-        case .eating, .refusing: return
+        case .eating, .refusing, .angry: return
         default: break
         }
         let now = Date()
         if feedingSlot == slot { feedingSlot = nil }
+        if brain.isGrumpy(now) {                    // still cross: no petting
+            brain.stroked(now: now)
+            say(slot, .grumpy, now: now)
+            refresh()
+            return
+        }
         if brain.state != .loved { say(slot, .loved, now: now) }
         brain.stroked(now: now)
         brains.forEach { $0.userInteracted(now: now) }
@@ -358,6 +371,12 @@ final class AppModel {
         guard cats.indices.contains(slot), let food = FoodCatalog.food(id: foodID), life.count(food.id) > 0
         else { return }
         let now = Date()
+        if let b = brain(slot), b.isGrumpy(now) {   // still cross: turns the food down, keeps it in the bag
+            b.refused(now: now)
+            say(slot, .grumpy, now: now)
+            refresh()
+            return
+        }
         let catID = cats[slot].skin.id
         var needs = life.needs(for: catID, now: now)
         switch needs.feed(food, now: now) {

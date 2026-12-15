@@ -102,6 +102,10 @@ private final class PetActor {
     var strokes = StrokeDetector()
     /// Where `.chaseWand` last aimed.
     var wandTarget: CGPoint?
+    /// Was angry last tick: when the anger ends it stalks off away from the mouse.
+    var wasAngry = false
+    /// Running off in a huff: hovering doesn't open its card meanwhile.
+    var sulkingUntil = Date.distantPast
 
     // Screens
     /// Index of the screen (overlay) the cat is on.
@@ -347,7 +351,8 @@ final class FlockController {
         func contains(_ a: PetActor) -> Bool {
             let o = overlays[a.screen]
             let local = CGPoint(x: mouse.x - o.frame.minX, y: mouse.y - o.frame.minY)
-            return o.isVisible && a.crossing == nil && CGRect(origin: a.liveOrigin, size: a.hitSize).contains(local)
+            let cross = model.cats[a.slot].petState == .angry || now < a.sulkingUntil
+            return o.isVisible && a.crossing == nil && !cross && CGRect(origin: a.liveOrigin, size: a.hitSize).contains(local)
         }
         var target: Int?
         if wand != nil {
@@ -401,6 +406,16 @@ final class FlockController {
         let cat = model.cats[a.slot]
         if cat.quiz != nil, a.script != nil { cancelScript(a) } // a quiz stops any interaction
         if cat.petState == .sleepy, a.script != nil { cancelScript(a) } // put to sleep mid-play
+        if cat.petState == .angry {
+            if a.script != nil { cancelScript(a) }
+            a.wasAngry = true
+        } else if a.wasAngry {
+            a.wasAngry = false
+            if !hidden, cat.quiz == nil, a.crossing == nil {
+                a.sulkingUntil = now.addingTimeInterval(Self.sulkSeconds)
+                start(flee(a), on: a, now: now)
+            }
+        }
         a.planner.speedFactor = cat.mood == .sluggish ? Self.sluggishSpeed : 1
         a.planner.lureChance = followCursor ? Self.lureChance(for: cat.mood) : 0
         let scriptHolds = runScript(a, now: now)
@@ -437,7 +452,7 @@ final class FlockController {
 
     private static func petHolds(_ state: PetState) -> Bool {
         switch state {
-        case .sleepy, .celebrate, .talking, .happy, .poked, .quizzing, .eating, .refusing, .loved: return true
+        case .sleepy, .celebrate, .talking, .happy, .poked, .quizzing, .eating, .refusing, .loved, .angry: return true
         case .idle, .excited: return false
         }
     }
@@ -870,6 +885,27 @@ final class FlockController {
     }
 
     /// Allowed origins (overlay coordinates) for this cat's collapsed size on its screen.
+    /// How long an angry cat ignores the mouse (its card stays shut) while it runs off.
+    private static let sulkSeconds: TimeInterval = 4
+
+    /// Angry cat: run 200–300 pt away from the mouse (sideways; also up/down when wandering).
+    private func flee(_ a: PetActor) -> Script {
+        let o = overlays[a.screen].frame
+        let mouse = NSEvent.mouseLocation
+        let me = CGPoint(x: a.liveOrigin.x + SpriteSheet.displaySize.width / 2, y: a.liveOrigin.y)
+        let dx = me.x - (mouse.x - o.minX), dy = me.y - (mouse.y - o.minY)
+        let len = max(1, (dx * dx + dy * dy).squareRoot())
+        let dist = CGFloat.random(in: 200...300)
+        let b = walkBounds(for: a)
+        var to = CGPoint(x: a.liveOrigin.x + (dx >= 0 ? 1 : -1) * dist, y: a.liveOrigin.y)
+        if mode == .wander { to = CGPoint(x: a.liveOrigin.x + dx / len * dist, y: a.liveOrigin.y + dy / len * dist) }
+        if to.x < b.minX || to.x > b.maxX {   // a wall that way: run the other way
+            to.x = a.liveOrigin.x - (to.x - a.liveOrigin.x)
+        }
+        to = CGPoint(x: min(max(to.x, b.minX), b.maxX), y: min(max(to.y, b.minY), b.maxY))
+        return Script(kind: nil, partner: nil, steps: [.goTo(to, .run), .face(to.x >= a.liveOrigin.x ? .left : .right)])
+    }
+
     private func walkBounds(for a: PetActor) -> CGRect {
         let area = overlays[a.screen].frame.size
         return CGRect(x: 0, y: 0,

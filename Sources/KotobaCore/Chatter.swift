@@ -11,6 +11,8 @@ public final class Chatter {
 
     public enum Event: Equatable, Sendable {
         case ate(treat: Bool), refused, loved, correct, wrong, timedOut, kickedBall, caughtFeather
+        /// Got angry from being poked; also when it turns down petting or food while still cross.
+        case angry, grumpy
     }
 
     /// Time between idle lines.
@@ -44,6 +46,8 @@ public final class Chatter {
         case .timedOut: return ["Quên mất tiêu…", "Ơ kìa…"]
         case .kickedBall: return ["Bắt được rồi!", "Hihi~"]
         case .caughtFeather: return ["Bắt được rồi!", "Của tui!", "Nữa đi nữa đi!"]
+        case .angry: return ["Hứ!!", "Đừng chọc nữa!", "Grừ…!", "Phiền quá đi!"]
+        case .grumpy: return ["Đang giận đó!", "Hông chơi!", "Hứ, kệ tui"]
         }
     }
 

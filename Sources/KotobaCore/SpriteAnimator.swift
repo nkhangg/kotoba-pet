@@ -80,6 +80,7 @@ public enum SpriteAnimator {
         case .eating: return eat(facing)
         case .refusing: return refuse
         case .loved: return loved(elapsed: 0)
+        case .angry: return swipe(facing)
         }
     }
 

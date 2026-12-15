@@ -138,6 +138,7 @@ final class PetLayerView: NSView {
         case .eating(let treat):
             specs = treat ? [("fx-heart", 0, 1.0, -20), ("fx-star", 0.5, 1.0, 22)] : [("fx-heart", 0, 1.0, 22)]
         case .refusing: specs = [("fx-anger", 0, 1.2, 22)]
+        case .angry: specs = [("fx-anger", 0, 0.7, -18), ("fx-anger", 0.35, 0.7, 24)]
         case .loved: specs = [("fx-heart", 0, 1.1, -18), ("fx-heart", 0.55, 1.1, 22)]
         case .quizzing: specs = [("fx-question", 0, 1.4, 22)]
         default: specs = hungry ? [("fx-bowl", 0, 3.0, 24)] : []

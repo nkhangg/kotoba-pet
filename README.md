@@ -103,6 +103,7 @@ các màn. Mèo chỉ tương tác với nhau khi ở cùng một màn. Cắm/r�
 - Click vào mèo để chọc nó
 - Vuốt ve: rê chuột qua lại trên người mèo — nó nằm lăn ra, thả tim (+2 Vui, mỗi phút một lần)
 - Cần câu (Cài đặt › Vật phẩm › Cầm lên): túm lông đung đưa dưới chuột, mèo gần đó (không ù lì) chạy theo vồ; vồ trúng +5 Vui (mỗi con 15 giây một lần). Bấm lại để cất, hoặc để chuột yên 1 phút
+- Chọc (bấm) mèo liên tục 4 lần trong vài giây thì nó giận: xù lên vồ, 💢, bỏ chạy ra xa chuột và dỗi 30 giây (không cho vuốt, không ăn; chọc nữa là giận tiếp, Vui −5)
 - Mèo thỉnh thoảng nói một câu trong bong bóng (đói, buồn, vui, được ăn, được vuốt…); tắt ở Cài đặt › Mèo › Mèo nói chuyện
 - ⌥J: ẩn/hiện ô (đồng hồ tạm dừng khi ẩn)
 - Menu 🐾: ẩn/hiện, chế độ, bộ từ, **Cài đặt…** (⌘,) cho mọi thứ còn lại: mèo, tương tác, độ đậm nền,

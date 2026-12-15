@@ -86,7 +86,7 @@ private struct ProfileCard: View {
                 }
                 GridRow {
                     stat("Vồ cần câu", .playedWand, "wand.and.rays")
-                    Color.clear.frame(width: 1, height: 1)
+                    stat("Bị chọc giận", .angered, "flame")
                 }
             }
             .padding(6)
@@ -99,7 +99,7 @@ private struct ProfileCard: View {
             Text("Tỉ lệ trả lời đúng: \(rate)%").font(.callout).foregroundStyle(.secondary)
         }
 
-        Text("Vui giảm khi trả lời sai (−10), hết giờ (−5) hoặc đói lâu; tăng khi được ăn (+5, súp +15), "
+        Text("Vui giảm khi trả lời sai (−10), hết giờ (−5), bị chọc giận (−5) hoặc đói lâu; tăng khi được ăn (+5, súp +15), "
              + "chơi bóng (+8), ngủ nệm hay ngồi hộp (+5), được vuốt ve (+2, mỗi phút một lần).")
             .font(.caption).foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)

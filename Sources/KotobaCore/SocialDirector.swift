@@ -57,6 +57,9 @@ public struct Script: Equatable, Sendable {
     public let kind: Interaction?
     public let partner: Int?
     public let steps: [ScriptStep]
+    public init(kind: Interaction?, partner: Int?, steps: [ScriptStep]) {
+        self.kind = kind; self.partner = partner; self.steps = steps
+    }
 }
 
 /// Decides when cats interact and what each does. Pure: positions in, scripts out.
