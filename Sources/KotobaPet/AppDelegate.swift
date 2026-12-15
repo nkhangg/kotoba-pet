@@ -32,8 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menuBar = MenuBarController(model: model,
                                     togglePanel: { [weak self] in self?.togglePanel() },
-                                    openSettings: { [weak self] in self?.settingsWindow.show() },
-                                    openItems: { [weak self] in self?.settingsWindow.show(.items) })
+                                    openSettings: { [weak self] in self?.settingsWindow.show() })
         hotkey = HotkeyManager { [weak self] in self?.togglePanel() }
         hotkey.registerOptionJ()
     }

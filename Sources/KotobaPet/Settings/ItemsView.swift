@@ -15,19 +15,6 @@ struct ItemsView: View {
                 Label("Chỉ dùng được ở chế độ đi lại.", systemImage: "exclamationmark.triangle")
                     .foregroundStyle(.orange)
             }
-            HStack(spacing: 10) {
-                PixelIconView(name: "item-wand-feather")
-                    .frame(width: 56, alignment: .center)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Cần câu").font(.headline)
-                    Text("Cầm trên tay: túm lông đung đưa dưới chuột, mèo chạy theo vồ. Để chuột yên 1 phút thì tự cất.")
-                        .font(.caption).foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer()
-                Button(model.holdingWand ? "Cất đi" : "Cầm lên") { model.setHoldingWand(!model.holdingWand) }
-                    .disabled(!model.displayMode.isWalking)
-            }
             ForEach(ItemKind.allCases) { kind in
                 let placed = model.item(kind)
                 HStack(spacing: 10) {
@@ -46,6 +33,24 @@ struct ItemsView: View {
                         Button("Đặt ra") { model.requestPlace(kind) }
                             .disabled(!model.displayMode.isWalking)
                     }
+                }
+            }
+            // The teaser is held, not placed: same row, "Cầm lên" instead of "Đặt ra".
+            HStack(spacing: 10) {
+                PixelIconView(name: "item-wand-feather")
+                    .frame(width: 56, alignment: .center)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Cần câu").font(.headline)
+                    Text(model.holdingWand ? "Đang cầm: vẫy chuột cho mèo vồ (để yên 1 phút thì tự cất)"
+                                           : "Cầm trên tay, túm lông đung đưa dưới chuột")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if model.holdingWand {
+                    Button("Cất đi") { model.setHoldingWand(false) }
+                } else {
+                    Button("Cầm lên") { model.setHoldingWand(true) }
+                        .disabled(!model.displayMode.isWalking)
                 }
             }
         }

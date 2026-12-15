@@ -35,7 +35,7 @@ Thỉnh thoảng (mặc định 15% mỗi lần đổi từ) một con mèo hỏ
 
 ## Vật phẩm & thanh Vui
 
-🐾 › Vật phẩm… để đặt ra màn hình bát ăn, cuộn len, nệm và hộp (chỉ ở chế độ đi lại). Rê chuột vào đồ để kéo; bấm bát để đổ đồ ăn từ túi (tối đa 5 phần, một loại) — mèo nào No dưới 50 sẽ tự lại ăn, con đói nhất trước. Bấm cuộn len để ném, chuột phải để cất. Mèo tự tìm tới nệm khi ngủ trưa và thỉnh thoảng chui vào hộp. Chỉ mèo cùng màn hình mới dùng đồ.
+🐾 › Cài đặt… › Vật phẩm để đặt ra màn hình bát ăn, cuộn len, nệm và hộp (chỉ ở chế độ đi lại). Rê chuột vào đồ để kéo; bấm bát để đổ đồ ăn từ túi (tối đa 5 phần, một loại) — mèo nào No dưới 50 sẽ tự lại ăn, con đói nhất trước. Bấm cuộn len để ném, chuột phải để cất. Mèo tự tìm tới nệm khi ngủ trưa và thỉnh thoảng chui vào hộp. Chỉ mèo cùng màn hình mới dùng đồ.
 
 Mỗi con có thanh **Vui** (bắt đầu 100): trả lời sai −10, hết giờ −5, được ăn/chơi bóng/nằm nệm/vào hộp/vuốt ve thì tăng, đói (No dưới 30) thì mỗi giờ −4. Vui thấp (dưới 30) thì mèo ù lì: nằm nhiều, đi chậm, không chơi bóng, không chơi với mèo khác.
 
@@ -85,7 +85,7 @@ các màn. Mèo chỉ tương tác với nhau khi ở cùng một màn. Cắm/r�
 - Rê chuột vào ô / mèo: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc
 - Click vào mèo để chọc nó
 - Vuốt ve: rê chuột qua lại trên người mèo — nó nằm lăn ra, thả tim (+2 Vui, mỗi phút một lần)
-- Cần câu: 🐾 › Cầm cần câu — túm lông đung đưa dưới chuột, mèo gần đó (không ù lì) chạy theo vồ; vồ trúng +5 Vui (mỗi con 15 giây một lần). Bấm lại để cất, hoặc để chuột yên 1 phút
+- Cần câu (Cài đặt › Vật phẩm › Cầm lên): túm lông đung đưa dưới chuột, mèo gần đó (không ù lì) chạy theo vồ; vồ trúng +5 Vui (mỗi con 15 giây một lần). Bấm lại để cất, hoặc để chuột yên 1 phút
 - Mèo thỉnh thoảng nói một câu trong bong bóng (đói, buồn, vui, được ăn, được vuốt…); tắt ở Cài đặt › Mèo › Mèo nói chuyện
 - ⌥J: ẩn/hiện ô (đồng hồ tạm dừng khi ẩn)
 - Menu 🐾: ẩn/hiện, chế độ, bộ từ, **Cài đặt…** (⌘,) cho mọi thứ còn lại: mèo, tương tác, độ đậm nền,
