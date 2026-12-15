@@ -334,7 +334,7 @@ final class AppModel {
         case .full:
             brain(slot)?.refused(now: now)
         }
-        feedingSlot = nil
+        // The menu stays open to feed again; clicking the cat or moving away closes it.
         refresh()
     }
 
