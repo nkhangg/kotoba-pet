@@ -33,6 +33,12 @@ Bắt buộc: `word`, `meaning`. Tuỳ chọn: `reading`, `example`, `exampleMea
 
 Thỉnh thoảng (mặc định 15% mỗi lần đổi từ) một con mèo hỏi lại nghĩa của từ vừa hiện. Rê chuột vào mèo để chọn đáp án trong 30 giây. Trả lời đúng thì rớt đồ ăn (🌰 Hạt, 🐟 Cá khô, hiếm có 🍲 Súp thưởng) vào túi chung. Bấm vào mèo để cho ăn. Mỗi con có điểm no riêng, giảm dần theo thời gian: no thì vui và nghịch hơn, đói thì nằm nhiều và đi chậm. Chỉnh trong 🐾 › Cài đặt… › Đố từ. Dữ liệu lưu ở `~/Library/Application Support/KotobaPet/pet-life.json`.
 
+## Vật phẩm & thanh Vui
+
+🐾 › Vật phẩm… để đặt ra màn hình bát ăn, cuộn len, nệm và hộp (chỉ ở chế độ đi lại). Rê chuột vào đồ để kéo; bấm bát để đổ đồ ăn từ túi (tối đa 5 phần, một loại) — mèo nào No dưới 50 sẽ tự lại ăn, con đói nhất trước. Bấm cuộn len để ném, chuột phải để cất. Mèo tự tìm tới nệm khi ngủ trưa và thỉnh thoảng chui vào hộp. Chỉ mèo cùng màn hình mới dùng đồ.
+
+Mỗi con có thanh **Vui** (bắt đầu 100): trả lời sai −10, hết giờ −5, được ăn/chơi bóng/nằm nệm/vào hộp/vuốt ve thì tăng, đói (No dưới 30) thì mỗi giờ −4. Vui thấp (dưới 30) thì mèo ù lì: nằm nhiều, đi chậm, không chơi bóng, không chơi với mèo khác.
+
 ## Chế độ (menu 🐾 › Chế độ)
 
 - **Đi dọc mép dưới** (mặc định): mèo cầm bảng từ vựng đi qua lại trên Dock
