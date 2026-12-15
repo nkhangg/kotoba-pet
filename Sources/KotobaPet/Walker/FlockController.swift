@@ -98,6 +98,8 @@ private final class PetActor {
     var itemSpot: (point: CGPoint, facing: Facing)?
     /// Called whenever the script ends or is cancelled.
     var onScriptEnd: (() -> Void)?
+    /// Petting: the mouse moving back and forth over the cat.
+    var strokes = StrokeDetector()
 
     // Screens
     /// Index of the screen (overlay) the cat is on.
@@ -313,6 +315,17 @@ final class FlockController {
     }
 
     /// Only one cat expands at a time: the one under the mouse (the current one wins ties).
+    /// Feeds the mouse to the cat's petting detector while it is over the cat itself (not its card).
+    private func stroke(_ a: PetActor, mouse: CGPoint, now: Date) {
+        let o = overlays[a.screen].frame
+        let local = CGPoint(x: mouse.x - o.minX, y: mouse.y - o.minY)
+        guard CGRect(origin: a.liveOrigin, size: SpriteSheet.displaySize).contains(local) else {
+            a.strokes.reset()
+            return
+        }
+        if a.strokes.feed(x: local.x, now: now) { model.strokePet(a.slot) }
+    }
+
     private func updateHover(now: Date) {
         let mouse = NSEvent.mouseLocation
         func contains(_ a: PetActor) -> Bool {
@@ -338,6 +351,7 @@ final class FlockController {
             mouseScreen = wanted
             for (i, o) in overlays.enumerated() { o.ignoresMouseEvents = i != wanted }
         }
+        if let slot = target ?? expandedSlot { stroke(actors[slot], mouse: mouse, now: now) }
         guard target != expandedSlot else { return }
         if let old = expandedSlot {
             let a = actors[old]
@@ -404,7 +418,7 @@ final class FlockController {
 
     private static func petHolds(_ state: PetState) -> Bool {
         switch state {
-        case .sleepy, .celebrate, .talking, .happy, .poked, .quizzing, .eating, .refusing: return true
+        case .sleepy, .celebrate, .talking, .happy, .poked, .quizzing, .eating, .refusing, .loved: return true
         case .idle, .excited: return false
         }
     }

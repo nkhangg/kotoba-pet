@@ -292,6 +292,25 @@ final class AppModel {
                           word: slot?.word, state: slot?.petState)
     }
 
+    /// The mouse pets the cat: it flops down and rolls. Not while it asks or eats.
+    func strokePet(_ slot: Int) {
+        guard let brain = brain(slot), quizDesk.slot != slot else { return }
+        switch brain.state {
+        case .eating, .refusing: return
+        default: break
+        }
+        let now = Date()
+        if feedingSlot == slot { feedingSlot = nil }
+        brain.stroked(now: now)
+        brains.forEach { $0.userInteracted(now: now) }
+        if lastPetted[slot].map({ now.timeIntervalSince($0) >= Self.pettingCooldown }) ?? true {
+            lastPetted[slot] = now
+            cheer(slot, .petted)
+        } else {
+            refresh()
+        }
+    }
+
     func closeFeedMenu() {
         if feedingSlot != nil { feedingSlot = nil }
     }

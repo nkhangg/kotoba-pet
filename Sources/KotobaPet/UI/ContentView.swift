@@ -4,6 +4,7 @@ import KotobaCore
 struct ContentView: View {
     let model: AppModel
     @State private var hovering = false
+    @State private var strokes = StrokeDetector()
 
     /// Corner mode shows one cat: slot 0.
     private var cat: PetSlotModel { model.cats[0] }
@@ -15,6 +16,14 @@ struct ContentView: View {
                 .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
+                .onContinuousHover { phase in
+                    switch phase {
+                    case .active(let p):
+                        if strokes.feed(x: p.x, now: Date()) { model.strokePet(cat.slot) }
+                    case .ended:
+                        strokes.reset()
+                    }
+                }
             card
                 .frame(maxWidth: .infinity, alignment: .leading)
         }

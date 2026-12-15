@@ -8,11 +8,13 @@ public enum PetState: Equatable, Sendable {
     case eating(treat: Bool)
     /// Already full: turns the food down.
     case refusing
+    /// Being petted: flops down and rolls side to side.
+    case loved
 
     /// Direct reactions to the user: they win over everything else while they last.
     var isReaction: Bool {
         switch self {
-        case .poked, .eating, .refusing: return true
+        case .poked, .eating, .refusing, .loved: return true
         default: return false
         }
     }
@@ -24,6 +26,8 @@ public final class PetBrain {
     public static let phrases = ["がんばって！", "すごい！", "もう一回？", "にゃ〜"]
     public static let eatSeconds: TimeInterval = 2
     public static let refuseSeconds: TimeInterval = 1.2
+    /// How long a cat keeps rolling after the last stroke.
+    public static let lovedSeconds: TimeInterval = 4
 
     public private(set) var state: PetState = .idle
     public private(set) var stateSince: Date
@@ -73,6 +77,13 @@ public final class PetBrain {
     public func ate(treat: Bool, now: Date) {
         lastInteraction = now
         transient = (.eating(treat: treat), now.addingTimeInterval(Self.eatSeconds))
+        recompute(now)
+    }
+
+    /// The mouse strokes the cat. Stroking again while it rolls keeps it rolling.
+    public func stroked(now: Date) {
+        lastInteraction = now
+        transient = (.loved, now.addingTimeInterval(Self.lovedSeconds))
         recompute(now)
     }
 

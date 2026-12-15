@@ -93,7 +93,8 @@ final class PetLayerView: NSView {
         // A quizzing cat hops 0.6 s every 4 s: 24 fps only around the hop, the clip's rate otherwise.
         let hopping = state == .quizzing
             && Date().timeIntervalSince(since).truncatingRemainder(dividingBy: 4) < 0.7
-        let wanted: Double = state == .excited || hopping ? 24 : clip.fps
+        // Rolling changes clips over time: keep a steady rate so the change is picked up.
+        let wanted: Double = state == .excited || hopping ? 24 : state == .loved ? 6 : clip.fps
         guard wanted != fps else { return }
         fps = wanted
         timer?.invalidate()
@@ -109,6 +110,14 @@ final class PetLayerView: NSView {
 
         CATransaction.begin()
         CATransaction.setDisableActions(true)
+        if state == .loved {
+            // Lie down, then roll side to side: the clip changes with time, not with the state.
+            let rolling = SpriteAnimator.loved(elapsed: elapsed)
+            if rolling != clip {
+                clip = rolling
+                clipStart = now
+            }
+        }
         let index = SpriteAnimator.frameIndex(clip, elapsed: now.timeIntervalSince(clipStart))
         sprite.contents = SpriteSheet.frame(skin, clip: clip, index: index)
         // Animator offsets are "negative = up" in SwiftUI terms; layers have y up.
@@ -129,6 +138,7 @@ final class PetLayerView: NSView {
         case .eating(let treat):
             specs = treat ? [("fx-heart", 0, 1.0, -20), ("fx-star", 0.5, 1.0, 22)] : [("fx-heart", 0, 1.0, 22)]
         case .refusing: specs = [("fx-anger", 0, 1.2, 22)]
+        case .loved: specs = [("fx-heart", 0, 1.1, -18), ("fx-heart", 0.55, 1.1, 22)]
         case .quizzing: specs = [("fx-question", 0, 1.4, 22)]
         default: specs = hungry ? [("fx-bowl", 0, 3.0, 24)] : []
         }

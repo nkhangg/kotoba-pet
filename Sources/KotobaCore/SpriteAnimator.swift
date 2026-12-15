@@ -79,8 +79,19 @@ public enum SpriteAnimator {
         case .quizzing: return idle
         case .eating: return eat(facing)
         case .refusing: return refuse
+        case .loved: return loved(elapsed: 0)
         }
     }
+
+    /// Being petted: lies down, then rolls from side to side (sprawled, facing left / right).
+    public static func loved(elapsed: TimeInterval) -> SpriteClip {
+        if elapsed < lieDownSeconds { return lie(.right) }
+        let side = Int((elapsed - lieDownSeconds) / rollSeconds) % 2
+        return SpriteClip(row: side == 0 ? 52 : 53, frames: 2, fps: 3)
+    }
+
+    static let lieDownSeconds: TimeInterval = 0.6
+    static let rollSeconds: TimeInterval = 0.8
 
     public static func clip(for motion: PetMotion) -> SpriteClip {
         switch (motion.gait, motion.heading) {
