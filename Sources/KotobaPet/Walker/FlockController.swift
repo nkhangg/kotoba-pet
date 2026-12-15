@@ -704,11 +704,17 @@ final class FlockController {
         let shown = group.filter { !$0.state.isExpanded }
         let lifts = SignStacker.lifts(shown.map {
             SignStacker.Item(id: $0.slot, origin: $0.liveOrigin, width: $0.collapsedSize.width,
-                             signHeight: $0.signHeight)
-        }, catHeight: SpriteSheet.displaySize.height)
+                             signHeight: $0.signHeight, pinned: model.cats[$0.slot].quiz != nil)
+        }, catHeight: SpriteSheet.displaySize.height, maxHeight: WalkerView.hostSize.height)
         for a in group {
             let lift = lifts[a.slot] ?? 0
             if abs(a.state.signLift - lift) > 0.5 { a.state.signLift = lift }
+        }
+        // A quiz card stays readable on top of other signs (a hovered cat still comes first).
+        if expandedSlot.map({ slot in !group.contains { $0.slot == slot } }) ?? true,
+           let asking = group.first(where: { model.cats[$0.slot].quiz != nil }),
+           let content = asking.host.superview, content.subviews.last !== asking.host {
+            content.addSubview(asking.host, positioned: .above, relativeTo: nil)
         }
     }
 

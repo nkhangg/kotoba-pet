@@ -80,7 +80,7 @@ struct WalkerView: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Color.black.opacity(max(model.backgroundOpacity, 0.45))))
+                .fill(Color.black.opacity(max(model.backgroundOpacity, 0.8))))
             .overlay { if cat.quizPhase == .asking { PulsingBorder(cornerRadius: 10) } }
     }
 
