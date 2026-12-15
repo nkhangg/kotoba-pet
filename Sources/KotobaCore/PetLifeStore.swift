@@ -5,10 +5,23 @@ public struct PetLifeData: Codable, Equatable, Sendable {
     public var inventory: [String: Int]
     /// Skin id → that cat's fullness.
     public var cats: [String: PetNeeds]
+    /// Items placed on screen.
+    public var items: [Item]
 
-    public init(inventory: [String: Int] = [:], cats: [String: PetNeeds] = [:]) {
+    public init(inventory: [String: Int] = [:], cats: [String: PetNeeds] = [:], items: [Item] = []) {
         self.inventory = inventory
         self.cats = cats
+        self.items = items
+    }
+
+    private enum CodingKeys: String, CodingKey { case inventory, cats, items }
+
+    /// Older files have no `items`.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        inventory = try c.decodeIfPresent([String: Int].self, forKey: .inventory) ?? [:]
+        cats = try c.decodeIfPresent([String: PetNeeds].self, forKey: .cats) ?? [:]
+        items = try c.decodeIfPresent([Item].self, forKey: .items) ?? []
     }
 }
 
@@ -33,6 +46,13 @@ public final class PetLifeStore {
             try? FileManager.default.moveItem(at: fileURL, to: backup)
             data = PetLifeData()
         }
+    }
+
+    public var items: [Item] { data.items }
+
+    public func setItems(_ items: [Item]) {
+        data.items = items
+        persist()
     }
 
     public func count(_ foodID: String) -> Int { data.inventory[foodID] ?? 0 }
