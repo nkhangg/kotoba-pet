@@ -78,6 +78,7 @@ private struct ProfileCard: View {
                 }
                 GridRow {
                     stat("Tự ăn ở bát", .ateFromBowl, "fork.knife")
+                    stat("Uống nước", .drank, "drop")
                     stat("Đập bóng", .kickedBall, "circle.circle")
                 }
                 GridRow {

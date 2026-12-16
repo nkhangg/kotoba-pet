@@ -69,6 +69,29 @@ def kibble():
     return im
 
 
+def water():
+    """A water drop."""
+    p = {"w": rgb("4aa8e8"), "W": rgb("a8e0ff"), "d": rgb("2a6aa8")}
+    return outline(grid([
+        "................",
+        "................",
+        ".......w........",
+        ".......w........",
+        "......www.......",
+        "......www.......",
+        ".....wwwww......",
+        ".....Wwwww......",
+        "....wWwwwww.....",
+        "....wWwwwww.....",
+        "....wwwwwwd.....",
+        ".....wwwwd......",
+        "......ddd.......",
+        "................",
+        "................",
+        "................",
+    ], p))
+
+
 def fish():
     p = {"m": rgb("c8a06a"), "l": rgb("ecd3a2"), "d": rgb("8f6a3e"), "K": K, "e": rgb("f4f0e8")}
     return outline(grid([
@@ -401,16 +424,23 @@ def _row(s, w):
     return s.center(w, ".")
 
 
-def item_bowl(full):
+def item_bowl(full, water=False):
+    """Food bowl (terracotta); `water` draws the blue water bowl, full of water."""
     p = {"h": rgb("f0a080"), "b": rgb("d06a4a"), "B": rgb("9a4430"), "i": rgb("5a2a20"),
-         "k": rgb("aa6928"), "K": rgb("d1ab78"), "d": rgb("82491e")}
+         "k": rgb("aa6928"), "K": rgb("d1ab78"), "d": rgb("82491e"),
+         "w": rgb("4aa8e8"), "W": rgb("a8e0ff")}
+    if water:
+        p.update({"h": rgb("a8c8e0"), "b": rgb("5a86b0"), "B": rgb("3a5a80")})
     w = 20
     top = [_row("", w), _row("", w), _row("", w)]
-    if full:
+    if full and not water:
         top = [_row("kKk", w), _row("kKkKkk", w), _row("dkKkKkkKkKkd", w)]
+    inner = "i" * 16
+    if full:
+        inner = "wwWWwwwwwwWWwwww" if water else "k" * 16
     rows = top + [
         _row("h" * 18, w),
-        _row("b" + ("k" * 16 if full else "i" * 16) + "b", w),
+        _row("b" + inner + "b", w),
         _row("b" * 17 + "B", w),
         _row("b" * 15 + "B", w),
         _row("b" * 13 + "B", w),
@@ -479,12 +509,13 @@ def item_box_front():
 
 
 ICONS = {
-    "food-kibble": kibble, "food-fish": fish, "food-soup": soup,
+    "food-kibble": kibble, "food-water": water, "food-fish": fish, "food-soup": soup,
     "mood-happy": mood_happy, "mood-normal": mood_normal, "mood-sluggish": mood_sluggish,
     "fx-heart": heart, "fx-sparkle": sparkle, "fx-question": question, "fx-anger": anger,
     "fx-bowl": bowl, "fx-note": note, "fx-z": zee, "fx-star": star,
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
     "item-bowl-empty": lambda: item_bowl(False), "item-bowl-full": lambda: item_bowl(True),
+    "item-bowl-water": lambda: item_bowl(True, water=True),
     "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front, "item-wand-feather": item_wand_feather,
 }
 

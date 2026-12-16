@@ -65,11 +65,12 @@ final class ItemNodeView: NSView {
 }
 
 /// The items of the walking modes: their views on the flock's overlays, dragging and clicking,
-/// the rolling ball, and where a cat should stand to use each one.
+/// the rolling balls, and where a cat should stand to use each item. Several of a kind may be out;
+/// views and balls are keyed by item id.
 final class ItemController {
     let director = ItemDirector()
-    /// The user dragged or put away an item: scripts using it are cancelled.
-    var onUserMovedItem: ((ItemKind) -> Void)?
+    /// The user dragged or put away an item (by id): scripts using it are cancelled.
+    var onUserMovedItem: ((String) -> Void)?
 
     /// Half the visible body of a sitting cat: how far from an item's edge its centre stands.
     private static let bodyHalf: CGFloat = 18
@@ -77,8 +78,8 @@ final class ItemController {
     private let model: AppModel
     private let mode: DisplayMode
     private let overlays: [OverlayPanel]
-    private var nodes: [ItemKind: ItemNodeView] = [:]
-    private var ball: BallPhysics?
+    private var nodes: [String: ItemNodeView] = [:]
+    private var balls: [String: BallPhysics] = [:]
     private var ballTimer: Timer?
     private var lastBallStep = Date()
 
@@ -90,86 +91,88 @@ final class ItemController {
 
     // MARK: Views
 
-    /// Redraws every item from the model (cheap: at most four views).
+    /// Redraws every item from the model.
     func rebuild() {
-        for (kind, node) in nodes where !model.isPlaced(kind) {
+        let ids = Set(model.items.map(\.id))
+        for (id, node) in nodes where !ids.contains(id) {
             node.removeFromSuperview()
-            nodes[kind] = nil
-            if kind == .ball { stopBall(); ball = nil }
+            nodes[id] = nil
+            balls[id] = nil
         }
         for item in model.items {
             var item = item
             if !overlays.indices.contains(item.screen) {       // its screen is gone
                 item.screen = 0
                 item.position = defaultSpot(for: item.kind)
-                model.moveItem(item.kind, screen: 0, position: item.position)
+                model.moveItem(id: item.id, screen: 0, position: item.position)
             }
-            let node = nodes[item.kind] ?? makeNode(item.kind)
+            let node = nodes[item.id] ?? makeNode(item)
             node.setImage(PixelIcon.image(PixelIcon.item(item.kind, in: item)))
             let overlay = overlays[item.screen]
             if node.superview !== overlay.contentView {
                 node.removeFromSuperview()
                 overlay.contentView?.addSubview(node, positioned: .below, relativeTo: nil) // under the cats
             }
-            if item.kind != .ball || !isBallRolling {
-                node.setFrameOrigin(clamped(item.position, kind: item.kind, screen: item.screen))
-            }
-            if item.kind == .ball, !isBallRolling { ball = BallPhysics(position: node.frame.origin) }
+            let rolling = rollingBalls.contains(item.id)
+            if !rolling { node.setFrameOrigin(clamped(item.position, kind: item.kind, screen: item.screen)) }
+            if item.kind == .ball, !rolling { balls[item.id] = BallPhysics(position: node.frame.origin) }
         }
+        if rollingBalls.isEmpty { stopBalls() }
     }
 
     func stop() {
-        stopBall()
+        stopBalls()
         nodes.values.forEach { $0.removeFromSuperview() }
         nodes = [:]
+        balls = [:]
     }
 
-    private func makeNode(_ kind: ItemKind) -> ItemNodeView {
+    private func makeNode(_ item: Item) -> ItemNodeView {
+        let id = item.id, kind = item.kind
         let node = ItemNodeView(image: PixelIcon.image(PixelIcon.item(kind)), scale: PixelIcon.scale(of: kind))
         node.onDrag = { [weak self, weak node] origin in
-            guard let self, let node, let screen = self.screen(of: kind) else { return }
+            guard let self, let node, let screen = self.screen(of: id) else { return }
             let to = self.clamped(origin, kind: kind, screen: screen)
             if kind == .ball { node.roll(to.x - node.frame.minX) }
             node.setFrameOrigin(to)
-            if kind == .ball {
-                self.stopBall()
-                self.ball = BallPhysics(position: node.frame.origin)
-            }
+            if kind == .ball { self.balls[id] = BallPhysics(position: node.frame.origin) }
         }
         node.onDragEnd = { [weak self, weak node] in
-            guard let self, let node, let screen = self.screen(of: kind) else { return }
-            self.model.moveItem(kind, screen: screen, position: node.frame.origin)
-            self.onUserMovedItem?(kind)
+            guard let self, let node, let screen = self.screen(of: id) else { return }
+            self.model.moveItem(id: id, screen: screen, position: node.frame.origin)
+            self.onUserMovedItem?(id)
         }
         node.onClick = { [weak self] in
             guard let self else { return }
-            if kind == .ball { self.throwBall() } else { self.showMenu(kind) }
+            if kind == .ball { self.throwBall(id) } else { self.showMenu(id) }
         }
-        node.onRightClick = { [weak self] in self?.showMenu(kind) }
-        nodes[kind] = node
+        node.onRightClick = { [weak self] in self?.showMenu(id) }
+        nodes[id] = node
         return node
     }
 
-    private func showMenu(_ kind: ItemKind) {
-        guard let node = nodes[kind] else { return }
+    private func showMenu(_ id: String) {
+        guard let node = nodes[id], let item = model.item(id: id) else { return }
         let menu = NSMenu()
         menu.autoenablesItems = false
-        if kind == .bowl {
-            for food in FoodCatalog.all {
-                let problem = model.bowlFillProblem(food.id)
-                let title = "Đổ \(food.name) (còn \(model.bagCount(food.id)))" + (problem.map { " — \($0)" } ?? "")
-                let item = ActionItem(title) { [weak self] in self?.model.fillBowl(food.id) }
-                item.isEnabled = problem == nil
+        if item.kind == .bowl {
+            for food in [FoodCatalog.water] + FoodCatalog.all {
+                let problem = model.bowlFillProblem(id, food.id)
+                let title = (food.isDrink ? "Đổ \(food.name.lowercased())" : "Đổ \(food.name) (còn \(model.bagCount(food.id)))")
+                    + (problem.map { " — \($0)" } ?? "")
+                let entry = ActionItem(title) { [weak self] in self?.model.fillBowl(id, food.id) }
+                entry.isEnabled = problem == nil
                 if let image = PixelIcon.image(PixelIcon.food(food)) {
-                    item.image = NSImage(cgImage: image, size: NSSize(width: 16, height: 16))
+                    entry.image = NSImage(cgImage: image, size: NSSize(width: 16, height: 16))
                 }
-                menu.addItem(item)
+                menu.addItem(entry)
+                if food.isDrink { menu.addItem(.separator()) }
             }
             menu.addItem(.separator())
         }
-        menu.addItem(ActionItem("Cất \(kind.name.lowercased())") { [weak self] in
-            self?.onUserMovedItem?(kind)
-            self?.model.removeItem(kind)
+        menu.addItem(ActionItem("Cất \(item.kind.name.lowercased()) này") { [weak self] in
+            self?.onUserMovedItem?(id)
+            self?.model.removeItem(id: id)
         })
         menu.popUp(positioning: nil, at: CGPoint(x: node.bounds.midX, y: node.bounds.maxY), in: node)
     }
@@ -177,11 +180,13 @@ final class ItemController {
     // MARK: Geometry
 
     private func size(of kind: ItemKind) -> CGSize {
-        nodes[kind]?.frame.size ?? CGSize(width: 30, height: 15)
+        guard let image = PixelIcon.image(PixelIcon.item(kind)) else { return CGSize(width: 30, height: 15) }
+        let scale = PixelIcon.scale(of: kind)
+        return CGSize(width: CGFloat(image.width) * scale, height: CGFloat(image.height) * scale)
     }
 
-    private func screen(of kind: ItemKind) -> Int? {
-        guard let node = nodes[kind] else { return nil }
+    private func screen(of id: String) -> Int? {
+        guard let node = nodes[id] else { return nil }
         return overlays.firstIndex { $0.contentView === node.superview }
     }
 
@@ -196,15 +201,17 @@ final class ItemController {
         return CGPoint(x: min(max(p.x, a.minX), a.maxX), y: mode == .wander ? min(max(p.y, a.minY), a.maxY) : 0)
     }
 
-    /// Bottom of the home screen, spread out so items don't land on each other.
-    private func defaultSpot(for kind: ItemKind) -> CGPoint {
+    /// Bottom of the home screen, one column per kind; more of a kind step to the right.
+    private func defaultSpot(for kind: ItemKind, index: Int = 0) -> CGPoint {
         let width = overlays.first?.frame.width ?? 800
         let slot = CGFloat(ItemKind.allCases.firstIndex(of: kind) ?? 0)
-        return CGPoint(x: width * 0.3 + slot * 120, y: 0)
+        let x = width * 0.3 + slot * 120 + CGFloat(index) * 45
+        return CGPoint(x: x.truncatingRemainder(dividingBy: max(1, width - 60)), y: 0)
     }
 
     func place(_ kind: ItemKind) {
-        model.addItem(Item(kind: kind, screen: 0, position: defaultSpot(for: kind)))
+        let index = model.items(of: kind).count
+        model.addItem(Item(kind: kind, screen: 0, position: defaultSpot(for: kind, index: index)))
     }
 
     /// Screen index of the item under the mouse (global coordinates), if any.
@@ -217,20 +224,23 @@ final class ItemController {
         return nil
     }
 
-    /// The model's items, with the ball where it is right now.
+    /// The model's items, with the balls where they are right now.
     func liveItems() -> [Item] {
         model.items.map { item in
-            guard item.kind == .ball, let b = ball else { return item }
+            guard item.kind == .ball, let b = balls[item.id] else { return item }
             var live = item
             live.position = b.position
             return live
         }
     }
 
-    /// Where a cat (view origin; the sprite, `catWidth` wide, sits at its left edge) stands to use the item,
-    /// and which way it faces.
-    func approach(_ kind: ItemKind, catOrigin: CGPoint, catWidth: CGFloat) -> (point: CGPoint, facing: Facing)? {
-        guard let node = nodes[kind] else { return nil }
+    /// Where a cat (view origin; the sprite, `catWidth` wide, sits at its left edge) stands to use the
+    /// item `id` (or the first of `kind` if that one is gone), and which way it faces.
+    func approach(_ id: String?, kind: ItemKind, catOrigin: CGPoint,
+                  catWidth: CGFloat) -> (point: CGPoint, facing: Facing)? {
+        let node = id.flatMap { nodes[$0] }
+            ?? model.items(of: kind).lazy.compactMap { self.nodes[$0.id] }.first
+        guard let node else { return nil }
         let r = node.frame
         let center = catOrigin.x + catWidth / 2
         func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x - catWidth / 2, y: y) }
@@ -245,51 +255,53 @@ final class ItemController {
         }
     }
 
-    // MARK: Ball
+    // MARK: Balls
 
-    var isBallRolling: Bool { ball?.isRolling ?? false }
+    var rollingBalls: Set<String> { Set(balls.filter { $0.value.isRolling }.keys) }
 
-    func kickBall(facing: Facing) {
+    /// Kicks the ball `id` (or the first ball if that one is gone).
+    func kickBall(_ id: String?, facing: Facing) {
+        guard let id = id.flatMap({ balls[$0] != nil ? $0 : nil }) ?? model.items(of: .ball).first?.id else { return }
         let dy: CGFloat = mode == .wander ? CGFloat.random(in: -0.6...0.6) : 0
-        ball?.kick(direction: CGVector(dx: facing == .right ? 1 : -1, dy: dy), speed: CGFloat.random(in: 150...280))
-        startBall()
+        balls[id]?.kick(direction: CGVector(dx: facing == .right ? 1 : -1, dy: dy), speed: CGFloat.random(in: 150...280))
+        startBalls()
     }
 
-    private func throwBall() {
+    private func throwBall(_ id: String) {
         let angle = mode == .wander ? CGFloat.random(in: 0..<(2 * .pi)) : (Bool.random() ? 0 : .pi)
-        ball?.kick(direction: CGVector(dx: cos(angle), dy: sin(angle)), speed: 320)
-        director.ballThrown()
-        startBall()
+        balls[id]?.kick(direction: CGVector(dx: cos(angle), dy: sin(angle)), speed: 320)
+        director.ballThrown(id)
+        startBalls()
     }
 
-    /// 60 fps only while the ball rolls (≤ ~1.5 s).
-    private func startBall() {
-        guard ballTimer == nil, isBallRolling else { return }
+    /// 60 fps only while a ball rolls (≤ ~1.5 s each).
+    private func startBalls() {
+        guard ballTimer == nil, !rollingBalls.isEmpty else { return }
         lastBallStep = Date()
-        let t = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in self?.stepBall() }
+        let t = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in self?.stepBalls() }
         RunLoop.main.add(t, forMode: .common)
         ballTimer = t
     }
 
-    private func stopBall() {
+    private func stopBalls() {
         ballTimer?.invalidate()
         ballTimer = nil
     }
 
-    private func stepBall() {
-        guard var b = ball, let node = nodes[.ball], let screen = screen(of: .ball) else { return stopBall() }
+    private func stepBalls() {
         let now = Date()
-        b.step(dt: min(0.1, now.timeIntervalSince(lastBallStep)), bounds: area(.ball, screen: screen),
-               horizontalOnly: mode != .wander)
+        let dt = min(0.1, now.timeIntervalSince(lastBallStep))
         lastBallStep = now
-        ball = b
-        let dx = b.position.x - node.frame.minX, dy = b.position.y - node.frame.minY
-        let travelled = (dx * dx + dy * dy).squareRoot()
-        node.roll(dx < 0 || (dx == 0 && dy < 0) ? -travelled : travelled)
-        node.setFrameOrigin(b.position)
-        if !b.isRolling {
-            stopBall()
-            model.moveItem(.ball, screen: screen, position: b.position)
+        for (id, var b) in balls where b.isRolling {
+            guard let node = nodes[id], let screen = screen(of: id) else { balls[id] = nil; continue }
+            b.step(dt: dt, bounds: area(.ball, screen: screen), horizontalOnly: mode != .wander)
+            balls[id] = b
+            let dx = b.position.x - node.frame.minX, dy = b.position.y - node.frame.minY
+            let travelled = (dx * dx + dy * dy).squareRoot()
+            node.roll(dx < 0 || (dx == 0 && dy < 0) ? -travelled : travelled)
+            node.setFrameOrigin(b.position)
+            if !b.isRolling { model.moveItem(id: id, screen: screen, position: b.position) }
         }
+        if rollingBalls.isEmpty { stopBalls() }
     }
 }

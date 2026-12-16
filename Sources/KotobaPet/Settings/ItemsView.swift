@@ -8,7 +8,7 @@ struct ItemsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Đặt đồ ra màn hình cho mèo chơi. Rê chuột vào đồ để kéo đi chỗ khác; bấm vào đồ để cất "
-                 + "(bát: đổ đồ ăn; cuộn len: bấm để ném, chuột phải để cất).")
+                 + "(bát: đổ đồ ăn hoặc nước; cuộn len: bấm để ném, chuột phải để cất). Mỗi thứ đặt được nhiều cái.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if !model.displayMode.isWalking {
@@ -16,23 +16,24 @@ struct ItemsView: View {
                     .foregroundStyle(.orange)
             }
             ForEach(ItemKind.allCases) { kind in
-                let placed = model.item(kind)
+                let placed = model.items(of: kind)
                 HStack(spacing: 10) {
-                    PixelIconView(name: PixelIcon.item(kind, in: placed))
+                    PixelIconView(name: PixelIcon.item(kind, in: placed.first))
                         .frame(width: 56, alignment: .center)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(kind.name).font(.headline)
-                        if kind == .bowl, let bowl = placed {
-                            Text(bowlText(bowl)).font(.caption).foregroundStyle(.secondary)
+                        Text(placed.count > 1 ? "\(kind.name) ×\(placed.count)" : kind.name).font(.headline)
+                        if kind == .bowl, !placed.isEmpty {
+                            Text(placed.map(bowlText).joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     Spacer()
-                    if placed != nil {
-                        Button("Cất đi") { model.removeItem(kind) }
-                    } else {
-                        Button("Đặt ra") { model.requestPlace(kind) }
-                            .disabled(!model.displayMode.isWalking)
+                    if !placed.isEmpty {
+                        Button(placed.count > 1 ? "Cất hết" : "Cất đi") { model.removeAll(kind) }
                     }
+                    Button(placed.isEmpty ? "Đặt ra" : "Thêm") { model.requestPlace(kind) }
+                        .disabled(!model.canPlace(kind))
+                        .help(placed.count >= Item.maxPerKind ? "Tối đa \(Item.maxPerKind) cái" : "")
                 }
             }
             // The teaser is held, not placed: same row, "Cầm lên" instead of "Đặt ra".
@@ -58,9 +59,7 @@ struct ItemsView: View {
     }
 
     private func bowlText(_ bowl: Item) -> String {
-        guard let contents = bowl.bowl, let food = FoodCatalog.food(id: contents.foodID) else {
-            return "Bát trống: bấm vào bát trên màn hình để đổ đồ ăn"
-        }
-        return "Đang có \(contents.portions)/\(Item.bowlCapacity) phần \(food.name)"
+        guard let contents = bowl.bowl, let food = FoodCatalog.food(id: contents.foodID) else { return "trống" }
+        return "\(food.name) \(contents.portions)/\(Item.bowlCapacity)"
     }
 }

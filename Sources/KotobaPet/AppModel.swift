@@ -317,7 +317,7 @@ final class AppModel {
         case .annoyed:
             life.record(.angered, for: id, now: now)
             say(slot, .angry, now: now)
-        case .ate: break // counted where the food is given
+        case .ate, .drank: break // counted at the bowl or feed menu
         }
         refresh()
     }
@@ -466,68 +466,86 @@ final class AppModel {
 
     // MARK: Items
 
-    func item(_ kind: ItemKind) -> Item? { items.first { $0.kind == kind } }
-    func isPlaced(_ kind: ItemKind) -> Bool { item(kind) != nil }
+    func items(of kind: ItemKind) -> [Item] { items.filter { $0.kind == kind } }
+    func item(id: String) -> Item? { items.first { $0.id == id } }
+    func canPlace(_ kind: ItemKind) -> Bool { displayMode.isWalking && items(of: kind).count < Item.maxPerKind }
 
     func requestPlace(_ kind: ItemKind) {
-        guard !isPlaced(kind), displayMode.isWalking else { return }
+        guard canPlace(kind) else { return }
         onPlaceItem?(kind)
     }
 
     func addItem(_ item: Item) {
-        guard !isPlaced(item.kind) else { return }
+        guard items(of: item.kind).count < Item.maxPerKind, self.item(id: item.id) == nil else { return }
         items.append(item)
         saveItems()
     }
 
-    func removeItem(_ kind: ItemKind) {
+    func removeItem(id: String) {
+        items.removeAll { $0.id == id }
+        saveItems()
+    }
+
+    func removeAll(_ kind: ItemKind) {
         items.removeAll { $0.kind == kind }
         saveItems()
     }
 
     /// Dragged or rolled somewhere; the view is already there, so no redraw.
-    func moveItem(_ kind: ItemKind, screen: Int, position: CGPoint) {
-        guard let i = items.firstIndex(where: { $0.kind == kind }) else { return }
+    func moveItem(id: String, screen: Int, position: CGPoint) {
+        guard let i = items.firstIndex(where: { $0.id == id }) else { return }
         items[i].screen = screen
         items[i].position = position
         life.setItems(items)
     }
 
-    /// Why the bowl cannot take this food now; nil when it can.
-    func bowlFillProblem(_ foodID: String) -> String? {
-        guard let bowl = item(.bowl), let food = FoodCatalog.food(id: foodID) else { return "Chưa đặt bát" }
-        if bagCount(foodID) == 0 { return "Túi hết \(food.name)" }
+    /// Why this bowl cannot take this food (or water) now; nil when it can.
+    func bowlFillProblem(_ bowlID: String, _ foodID: String) -> String? {
+        guard let bowl = item(id: bowlID), let food = FoodCatalog.food(id: foodID) else { return "Chưa đặt bát" }
+        if !food.isDrink, bagCount(foodID) == 0 { return "Túi hết \(food.name)" }
         var probe = bowl
         switch probe.fill(food) {
         case .filled: return nil
         case .full: return "Bát đầy rồi"
         case .otherFood:
-            let other = bowl.bowl.flatMap { FoodCatalog.food(id: $0.foodID)?.name } ?? "món khác"
+            let other = bowl.bowl.flatMap { FoodCatalog.food(id: $0.foodID)?.name.lowercased() } ?? "món khác"
             return "Bát đang đựng \(other)"
         }
     }
 
-    func fillBowl(_ foodID: String) {
-        guard bowlFillProblem(foodID) == nil, let food = FoodCatalog.food(id: foodID),
-              let i = items.firstIndex(where: { $0.kind == .bowl }), life.take(food) else { return }
+    func fillBowl(_ bowlID: String, _ foodID: String) {
+        guard bowlFillProblem(bowlID, foodID) == nil, let food = FoodCatalog.food(id: foodID),
+              let i = items.firstIndex(where: { $0.id == bowlID }) else { return }
+        if !food.isDrink {
+            guard life.take(food) else { return }
+            inventory = life.data.inventory
+        }
         items[i].fill(food)
-        inventory = life.data.inventory
         saveItems()
     }
 
-    /// A cat at the bowl takes one portion: fullness and happiness go up. False when empty.
-    func eatFromBowl(_ slot: Int) -> Bool {
-        guard cats.indices.contains(slot), let i = items.firstIndex(where: { $0.kind == .bowl }),
+    /// A cat at the bowl takes one portion (eats or drinks): fullness and/or happiness go up. False when empty.
+    func eatFromBowl(_ slot: Int, bowl bowlID: String?) -> Bool {
+        guard cats.indices.contains(slot),
+              let i = items.firstIndex(where: { $0.id == bowlID }) ?? items.firstIndex(where: { $0.hasFood }),
               let food = items[i].takePortion() else { return false }
         let now = Date()
         let catID = cats[slot].skin.id
         var needs = life.needs(for: catID, now: now)
-        _ = needs.feed(food, now: now)
-        needs.apply(.ate(food), now: now)
-        life.setNeeds(needs, for: catID)
-        life.record(.ateFromBowl, for: catID, now: now)
-        brain(slot)?.ate(treat: food.isTreat, now: now)
-        say(slot, .ate(treat: food.isTreat), now: now)
+        if food.isDrink {
+            needs.apply(.drank, now: now)
+            life.setNeeds(needs, for: catID)
+            life.record(.drank, for: catID, now: now)
+            brain(slot)?.ate(treat: false, now: now)
+            say(slot, .drank, now: now)
+        } else {
+            _ = needs.feed(food, now: now)
+            needs.apply(.ate(food), now: now)
+            life.setNeeds(needs, for: catID)
+            life.record(.ateFromBowl, for: catID, now: now)
+            brain(slot)?.ate(treat: food.isTreat, now: now)
+            say(slot, .ate(treat: food.isTreat), now: now)
+        }
         saveItems()
         refresh()
         return true

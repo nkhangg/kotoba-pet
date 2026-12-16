@@ -267,9 +267,12 @@ final class FlockController {
         }
 
         items.rebuild()
-        items.onUserMovedItem = { [weak self] kind in
-            guard let self, let slot = self.items?.director.users[kind], self.actors.indices.contains(slot) else { return }
-            self.cancelScript(self.actors[slot])
+        items.onUserMovedItem = { [weak self] id in
+            guard let self, let director = self.items?.director else { return }
+            // The cat using it, and any cat running after it.
+            for a in self.actors where director.users[id] == a.slot || director.target(of: a.slot) == id {
+                self.cancelScript(a)
+            }
         }
 
         screenObserver = NotificationCenter.default.addObserver(
@@ -612,7 +615,8 @@ final class FlockController {
                 if walk(a, to: p, gait: gait, now: now) { return false }
             case .goToItem(let kind, let gait):
                 if !a.goToIssued {
-                    guard let spot = items?.approach(kind, catOrigin: a.liveOrigin, catWidth: SpriteSheet.displaySize.width)
+                    guard let spot = items?.approach(items?.director.target(of: a.slot), kind: kind,
+                                                    catOrigin: a.liveOrigin, catWidth: SpriteSheet.displaySize.width)
                     else { break } // item gone
                     a.itemSpot = spot
                 }
@@ -622,7 +626,7 @@ final class FlockController {
             case .eatFromBowl:
                 if !a.stepEntered {
                     a.stepEntered = true
-                    if !model.eatFromBowl(a.slot) { break } // bowl emptied meanwhile
+                    if !model.eatFromBowl(a.slot, bowl: items?.director.target(of: a.slot)) { break } // bowl emptied meanwhile
                 }
                 if elapsed < ItemDirector.eatSeconds {
                     show(a, SpriteAnimator.eat(a.faceOverride ?? a.state.facing))
@@ -635,7 +639,7 @@ final class FlockController {
                 if elapsed < ItemDirector.kickAt { show(a, SpriteAnimator.jump(f)); return true }
                 if !a.stepEntered {
                     a.stepEntered = true
-                    items?.kickBall(facing: f)
+                    items?.kickBall(items?.director.target(of: a.slot), facing: f)
                     model.cheer(a.slot, .kickedBall)
                 }
                 if elapsed < ItemDirector.kickSeconds { show(a, SpriteAnimator.swipe(f)); return true }
@@ -795,7 +799,7 @@ final class FlockController {
                            activity: info.name, activityStartedAt: info.start, isDozing: dozing)
         }
         let scripts = items.director.update(cats: cats, items: items.liveItems(),
-                                            ballRolling: items.isBallRolling, now: now)
+                                            rollingBalls: items.rollingBalls, now: now)
         for (slot, script) in scripts.sorted(by: { $0.key < $1.key }) where actors.indices.contains(slot) {
             if model.cats[slot].petState == .sleepy { model.wake(slot) } // hungry: up for the bowl
             start(script, on: actors[slot], now: now)

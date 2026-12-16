@@ -26,27 +26,53 @@ public enum FillResult: Equatable, Sendable {
 }
 
 /// A placed item: which screen (index into the flock's screens, 0 = home), and its origin
-/// (bottom-left, overlay coordinates). A bowl also holds food.
-public struct Item: Codable, Equatable, Sendable {
+/// (bottom-left, overlay coordinates). A bowl also holds food or water. Several of a kind may be out.
+public struct Item: Codable, Equatable, Sendable, Identifiable {
     public static let bowlCapacity = 5
+    /// At most this many of one kind on screen.
+    public static let maxPerKind = 10
 
+    public let id: String
     public let kind: ItemKind
     public var screen: Int
     public var position: CGPoint
     public var bowl: BowlContents?
 
-    public init(kind: ItemKind, screen: Int = 0, position: CGPoint) {
+    public init(kind: ItemKind, screen: Int = 0, position: CGPoint, id: String = UUID().uuidString) {
+        self.id = id
         self.kind = kind
         self.screen = screen
         self.position = position
     }
 
-    public var portions: Int { bowl?.portions ?? 0 }
+    private enum CodingKeys: String, CodingKey { case id, kind, screen, position, bowl }
 
-    /// One more portion; only of the food already in the bowl.
+    /// Files from before several items of a kind have no ids.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        kind = try c.decode(ItemKind.self, forKey: .kind)
+        screen = try c.decode(Int.self, forKey: .screen)
+        position = try c.decode(CGPoint.self, forKey: .position)
+        bowl = try c.decodeIfPresent(BowlContents.self, forKey: .bowl)
+    }
+
+    public var portions: Int { bowl?.portions ?? 0 }
+    /// A bowl with water in it.
+    public var hasWater: Bool { bowl?.foodID == FoodCatalog.water.id }
+    /// A bowl with something to eat in it.
+    public var hasFood: Bool { portions > 0 && !hasWater }
+
+    /// One more portion, only of the food already in the bowl. Water fills the bowl to the brim.
     @discardableResult
     public mutating func fill(_ food: Food) -> FillResult {
         guard kind == .bowl else { return .full }
+        if food.isDrink {
+            if let current = bowl, current.foodID != food.id { return .otherFood }
+            guard portions < Self.bowlCapacity else { return .full }
+            bowl = BowlContents(foodID: food.id, portions: Self.bowlCapacity)
+            return .filled
+        }
         guard let current = bowl else {
             bowl = BowlContents(foodID: food.id, portions: 1)
             return .filled

@@ -33,7 +33,9 @@ enum PixelIcon {
     /// Picture of an item; the bowl shows whether it has food.
     static func item(_ kind: ItemKind, in item: Item? = nil) -> String {
         switch kind {
-        case .bowl: return (item?.portions ?? 0) > 0 ? "item-bowl-full" : "item-bowl-empty"
+        case .bowl:
+            guard let item, item.portions > 0 else { return "item-bowl-empty" }
+            return item.hasWater ? "item-bowl-water" : "item-bowl-full"
         default: return "item-\(kind.rawValue)"
         }
     }

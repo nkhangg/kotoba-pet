@@ -47,7 +47,7 @@ và nghĩa mới hiện. Rê chuột vào mèo để xem ngay. Chỉnh ở Cài 
 
 ## Vật phẩm & thanh Vui
 
-🐾 › Cài đặt… › Vật phẩm để đặt ra màn hình bát ăn, cuộn len, nệm và hộp (chỉ ở chế độ đi lại). Rê chuột vào đồ để kéo; bấm bát để đổ đồ ăn từ túi (tối đa 5 phần, một loại) — mèo nào No dưới 50 sẽ tự lại ăn, con đói nhất trước (đang ngủ gật cũng dậy đi ăn; mèo để chế độ Ngủ thì không). Bấm cuộn len để ném, chuột phải để cất. Mèo tự tìm tới nệm khi ngủ trưa và thỉnh thoảng chui vào hộp. Chỉ mèo cùng màn hình mới dùng đồ.
+🐾 › Cài đặt… › Vật phẩm để đặt ra màn hình bát ăn, cuộn len, nệm và hộp (chỉ ở chế độ đi lại); mỗi thứ đặt được nhiều cái (tối đa 10), bấm "Thêm". Rê chuột vào đồ để kéo; bấm bát để đổ đồ ăn từ túi (tối đa 5 phần, một loại) hoặc đổ nước (miễn phí, đầy bát) — thỉnh thoảng mèo rảnh lại uống, vui thêm chút — mèo nào No dưới 50 sẽ tự lại ăn, con đói nhất trước, mỗi bát một con, tới bát gần nhất (đang ngủ gật cũng dậy đi ăn; mèo để chế độ Ngủ thì không). Bấm cuộn len để ném, chuột phải để cất (cất từng cái; Cài đặt có nút cất hết). Mèo tự tìm tới nệm khi ngủ trưa và thỉnh thoảng chui vào hộp. Chỉ mèo cùng màn hình mới dùng đồ.
 
 Mỗi con có thanh **Vui** (bắt đầu 100): trả lời sai −10, hết giờ −5, được ăn/chơi bóng/nằm nệm/vào hộp/vuốt ve thì tăng, đói (No dưới 30) thì mỗi giờ −4. Vui thấp (dưới 30) thì mèo ù lì: nằm nhiều, đi chậm, không chơi bóng, không chơi với mèo khác.
 
