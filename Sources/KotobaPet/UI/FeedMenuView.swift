@@ -1,25 +1,35 @@
 import SwiftUI
 import KotobaCore
 
-/// Opens when the cat is clicked: the shared bag, one button per food the bag has.
+/// Opens when the cat is clicked: the shared bag, one button per food the bag has. Stays open
+/// after each bite, so several can be given in a row.
 struct FeedMenuView: View {
     let model: AppModel
     let cat: PetSlotModel
 
     var body: some View {
         let foods = FoodCatalog.all.filter { model.bagCount($0.id) > 0 }
+        let full = Double(cat.fullness) >= PetNeeds.fullFrom
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text("Cho ăn").font(.system(size: 14, weight: .semibold))
                 Spacer(minLength: 6)
                 HStack(spacing: 3) {
                     PixelIconView(name: PixelIcon.mood(cat.mood), fallback: moodIcon)
-                    Text("No \(cat.fullness)/100")
+                    Text("No \(cat.fullness) · Vui \(cat.happiness)")
                         .font(.system(size: 11).monospacedDigit())
                         .foregroundStyle(.white.opacity(0.85))
                 }
+                Button { model.closeFeedMenu() } label: {
+                    Image(systemName: "xmark").font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(.white.opacity(0.7))
+                }
+                .buttonStyle(.plain)
+                .help("Đóng")
             }
-            if foods.isEmpty {
+            if full {
+                Text("No căng bụng rồi~").font(.system(size: 12)).foregroundStyle(.white.opacity(0.85))
+            } else if foods.isEmpty {
                 Text("Trả lời đúng để kiếm đồ ăn").font(.system(size: 12)).foregroundStyle(.white.opacity(0.85))
             } else {
                 HStack(spacing: 8) {
@@ -44,7 +54,7 @@ struct FeedMenuView: View {
         switch cat.mood {
         case .happy: return "😺"
         case .normal: return "🐱"
-        case .hungry: return "😿"
+        case .sluggish: return "😿"
         }
     }
 }

@@ -16,6 +16,8 @@ final class WalkerState {
     var scriptClip: SpriteClip?
     /// Extra space under the sign so signs of nearby cats stack instead of overlapping.
     var signLift: CGFloat = 0
+    /// Sitting in the box: the box's front is drawn over the cat.
+    var inBox = false
 }
 
 /// Transparent, click-through window covering the walking area of one screen. The walker moves
@@ -90,6 +92,20 @@ private final class PetActor {
     var goToIssued = false
     var goToDeadline = Date.distantPast
     var faceOverride: Facing?
+    /// The current step has done its one-off action (take a portion, kick).
+    var stepEntered = false
+    /// Where `.goToItem` is heading.
+    var itemSpot: (point: CGPoint, facing: Facing)?
+    /// Called whenever the script ends or is cancelled.
+    var onScriptEnd: (() -> Void)?
+    /// Petting: the mouse moving back and forth over the cat.
+    var strokes = StrokeDetector()
+    /// Where `.chaseWand` last aimed.
+    var wandTarget: CGPoint?
+    /// Was angry last tick: when the anger ends it stalks off away from the mouse.
+    var wasAngry = false
+    /// Running off in a huff: hovering doesn't open its card meanwhile.
+    var sulkingUntil = Date.distantPast
 
     // Screens
     /// Index of the screen (overlay) the cat is on.
@@ -139,6 +155,11 @@ private final class PetActor {
         state.scriptClip = nil
         faceOverride = nil
         goToIssued = false
+        if state.inBox { state.inBox = false }
+        itemSpot = nil
+        wandTarget = nil
+        stepEntered = false
+        onScriptEnd?()
     }
 }
 
@@ -158,11 +179,11 @@ final class FlockController {
         switch mood {
         case .happy: return 0.7
         case .normal: return 0.5
-        case .hungry: return 0.3
+        case .sluggish: return 0.3
         }
     }
     /// Hungry cats walk slower.
-    private static let hungrySpeed: CGFloat = 0.6
+    private static let sluggishSpeed: CGFloat = 0.6
 
     private let model: AppModel
     private let mode: DisplayMode
@@ -176,6 +197,14 @@ final class FlockController {
     private var hidden = false
     private var followCursor = true
     private var expandedSlot: Int?
+    private var items: ItemController?
+    /// The cat teaser, while the user holds it.
+    private var wand: WandController?
+    private let wandDirector = WandDirector()
+    /// Waving the teaser counts as playing: it keeps the cats awake (at most this often).
+    private var wandWokeAt = Date.distantPast
+    /// The screen whose overlay takes the mouse (hovered cat or item); nil: all click through.
+    private var mouseScreen: Int?
     private var screenObserver: NSObjectProtocol?
 
     /// Screens were added, removed or rearranged: the owner rebuilds the flock.
@@ -197,11 +226,20 @@ final class FlockController {
             o.setFrame(overlayRect(on: s), display: false)
             return o
         }
+        let items = ItemController(model: model, mode: mode, overlays: overlays)
+        self.items = items
+        model.onItemsChange = { [weak self] in self?.items?.rebuild() }
+        model.onPlaceItem = { [weak self] kind in self?.items?.place(kind) }
+        model.onWandChange = { [weak self] on in self?.setWand(on) }
 
         let now = Date()
         let n = model.cats.count
         for slot in 0..<n {
             let actor = PetActor(slot: slot, model: model)
+            actor.onScriptEnd = { [weak self] in
+                self?.items?.director.release(cat: slot)
+                self?.wandDirector.release(cat: slot, now: Date())
+            }
             actor.screen = slot % screens.count
             overlays[actor.screen].contentView?.addSubview(actor.host)
             actor.host.onDrag = { [weak self, weak actor] origin in
@@ -228,11 +266,21 @@ final class FlockController {
             actors.append(actor)
         }
 
+        items.rebuild()
+        items.onUserMovedItem = { [weak self] id in
+            guard let self, let director = self.items?.director else { return }
+            // The cat using it, and any cat running after it.
+            for a in self.actors where director.users[id] == a.slot || director.target(of: a.slot) == id {
+                self.cancelScript(a)
+            }
+        }
+
         screenObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in self?.onScreensChanged?() }
 
         setVisible(visible)
+        setWand(model.holdingWand)
         let t = Timer(timeInterval: 1 / Self.pollFPS, repeats: true) { [weak self] _ in self?.tick() }
         RunLoop.main.add(t, forMode: .common)
         timer = t
@@ -245,6 +293,12 @@ final class FlockController {
         if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
         screenObserver = nil
         for o in overlays { o.orderOut(nil) }
+        items?.stop()
+        items = nil
+        setWand(false)
+        model.onItemsChange = nil
+        model.onPlaceItem = nil
+        model.onWandChange = nil
         for actor in actors { model.setWalker(actor.slot, moving: false, facing: .right) }
     }
 
@@ -270,7 +324,11 @@ final class FlockController {
         tickCount += 1
         updateHover(now: now)
         for actor in actors { step(actor, now: now) }
-        if tickCount % Self.socialEvery == 0 { runSocial(now: now) }
+        if tickCount % (Self.socialEvery / 2) == 0 { runWand(now: now) }
+        if tickCount % Self.socialEvery == 0 {
+            runItems(now: now)
+            runSocial(now: now)
+        }
         for group in groups() { stackSigns(group) }
     }
 
@@ -280,15 +338,29 @@ final class FlockController {
     }
 
     /// Only one cat expands at a time: the one under the mouse (the current one wins ties).
+    /// Feeds the mouse to the cat's petting detector while it is over the cat itself (not its card).
+    private func stroke(_ a: PetActor, mouse: CGPoint, now: Date) {
+        let o = overlays[a.screen].frame
+        let local = CGPoint(x: mouse.x - o.minX, y: mouse.y - o.minY)
+        guard CGRect(origin: a.liveOrigin, size: SpriteSheet.displaySize).contains(local) else {
+            a.strokes.reset()
+            return
+        }
+        if a.strokes.feed(x: local.x, now: now) { model.strokePet(a.slot) }
+    }
+
     private func updateHover(now: Date) {
         let mouse = NSEvent.mouseLocation
         func contains(_ a: PetActor) -> Bool {
             let o = overlays[a.screen]
             let local = CGPoint(x: mouse.x - o.frame.minX, y: mouse.y - o.frame.minY)
-            return o.isVisible && a.crossing == nil && CGRect(origin: a.liveOrigin, size: a.hitSize).contains(local)
+            let cross = model.cats[a.slot].petState == .angry || now < a.sulkingUntil
+            return o.isVisible && a.crossing == nil && !cross && CGRect(origin: a.liveOrigin, size: a.hitSize).contains(local)
         }
         var target: Int?
-        if let current = expandedSlot, contains(actors[current]) {
+        if wand != nil {
+            // Playing with the teaser: waving over cats must not open their cards.
+        } else if let current = expandedSlot, contains(actors[current]) {
             target = current
         } else {
             // Topmost first: subviews are ordered back to front.
@@ -298,6 +370,14 @@ final class FlockController {
                     .first(where: contains)?.slot
             }
         }
+        // The overlay takes the mouse over a hovered cat, or else over an item (drag, click).
+        let itemScreen = target == nil && wand == nil ? items?.hoveredScreen(at: mouse) : nil
+        let wanted = target.map { actors[$0].screen } ?? itemScreen
+        if wanted != mouseScreen {
+            mouseScreen = wanted
+            for (i, o) in overlays.enumerated() { o.ignoresMouseEvents = i != wanted }
+        }
+        if let slot = target ?? expandedSlot { stroke(actors[slot], mouse: mouse, now: now) }
         guard target != expandedSlot else { return }
         if let old = expandedSlot {
             let a = actors[old]
@@ -306,9 +386,6 @@ final class FlockController {
             a.planner.relocate(to: a.host.frame.origin, now: now) // the card may have been clamped
         }
         expandedSlot = target
-        for (i, o) in overlays.enumerated() {
-            o.ignoresMouseEvents = target.map { actors[$0].screen != i } ?? true
-        }
         if let slot = target {
             let a = actors[slot]
             a.state.isExpanded = true
@@ -331,7 +408,18 @@ final class FlockController {
 
         let cat = model.cats[a.slot]
         if cat.quiz != nil, a.script != nil { cancelScript(a) } // a quiz stops any interaction
-        a.planner.speedFactor = cat.mood == .hungry ? Self.hungrySpeed : 1
+        if cat.petState == .sleepy, a.script != nil { cancelScript(a) } // put to sleep mid-play
+        if cat.petState == .angry {
+            if a.script != nil { cancelScript(a) }
+            a.wasAngry = true
+        } else if a.wasAngry {
+            a.wasAngry = false
+            if !hidden, cat.quiz == nil, a.crossing == nil, cat.petState != .sleepy {
+                a.sulkingUntil = now.addingTimeInterval(Self.sulkSeconds)
+                start(flee(a), on: a, now: now)
+            }
+        }
+        a.planner.speedFactor = cat.mood == .sluggish ? Self.sluggishSpeed : 1
         a.planner.lureChance = followCursor ? Self.lureChance(for: cat.mood) : 0
         let scriptHolds = runScript(a, now: now)
         // A scripted cat is busy: no random idle activity may start (it would hold the walk).
@@ -367,7 +455,7 @@ final class FlockController {
 
     private static func petHolds(_ state: PetState) -> Bool {
         switch state {
-        case .sleepy, .celebrate, .talking, .happy, .poked, .quizzing, .eating, .refusing: return true
+        case .sleepy, .celebrate, .talking, .happy, .poked, .quizzing, .eating, .refusing, .loved, .angry: return true
         case .idle, .excited: return false
         }
     }
@@ -483,6 +571,29 @@ final class FlockController {
     // MARK: Scripts
 
     /// Advances the actor's script; returns true while it should stand still.
+    /// Issues the walk, then follows it; true while the cat is still on its way.
+    private func walk(_ a: PetActor, to p: CGPoint, gait: Gait, now: Date) -> Bool {
+        if !a.goToIssued {
+            a.faceOverride = nil
+            a.state.scriptClip = nil
+            a.stopAnimation(at: a.liveOrigin)
+            a.planner.relocate(to: a.host.frame.origin, now: now)
+            a.planner.goTo(p, gait: gait, now: now)
+            a.goToIssued = true
+            let speed = (gait == .run ? WalkPlanner.runSpeed : WalkPlanner.speed) * a.planner.speedFactor
+            a.goToDeadline = now.addingTimeInterval(Double(hypot(p.x - a.planner.position.x,
+                                                                 p.y - a.planner.position.y) / speed) + 2)
+            return true
+        }
+        if !a.planner.isResting && now < a.goToDeadline { return true }
+        a.goToIssued = false
+        return false
+    }
+
+    private func show(_ a: PetActor, _ clip: SpriteClip) {
+        if a.state.scriptClip != clip { a.state.scriptClip = clip }
+    }
+
     private func runScript(_ a: PetActor, now: Date) -> Bool {
         guard let script = a.script else { return false }
         while a.stepIndex < script.steps.count {
@@ -501,25 +612,94 @@ final class FlockController {
                 }
                 a.state.scriptClip = nil
             case .goTo(let p, let gait):
+                if walk(a, to: p, gait: gait, now: now) { return false }
+            case .goToItem(let kind, let gait):
                 if !a.goToIssued {
-                    a.faceOverride = nil
-                    a.state.scriptClip = nil
-                    a.stopAnimation(at: a.liveOrigin)
-                    a.planner.relocate(to: a.host.frame.origin, now: now)
-                    a.planner.goTo(p, gait: gait, now: now)
-                    a.goToIssued = true
-                    let speed = gait == .run ? WalkPlanner.runSpeed : WalkPlanner.speed
-                    a.goToDeadline = now.addingTimeInterval(Double(hypot(p.x - a.planner.position.x,
-                                                                         p.y - a.planner.position.y) / speed) + 2)
+                    guard let spot = items?.approach(items?.director.target(of: a.slot), kind: kind,
+                                                    catOrigin: a.liveOrigin, catWidth: SpriteSheet.displaySize.width)
+                    else { break } // item gone
+                    a.itemSpot = spot
+                }
+                if let spot = a.itemSpot, walk(a, to: spot.point, gait: gait, now: now) { return false }
+                a.faceOverride = a.itemSpot?.facing
+                a.itemSpot = nil
+            case .eatFromBowl:
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    if !model.eatFromBowl(a.slot, bowl: items?.director.target(of: a.slot)) { break } // bowl emptied meanwhile
+                }
+                if elapsed < ItemDirector.eatSeconds {
+                    show(a, SpriteAnimator.eat(a.faceOverride ?? a.state.facing))
+                    return true
+                }
+                a.state.scriptClip = nil
+            case .kickBall:
+                let f = a.faceOverride ?? a.state.facing
+                if elapsed < 1.2 { show(a, SpriteAnimator.stalk(f)); return true }
+                if elapsed < ItemDirector.kickAt { show(a, SpriteAnimator.jump(f)); return true }
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    items?.kickBall(items?.director.target(of: a.slot), facing: f)
+                    model.cheer(a.slot, .kickedBall)
+                }
+                if elapsed < ItemDirector.kickSeconds { show(a, SpriteAnimator.swipe(f)); return true }
+                a.state.scriptClip = nil
+            case .sitInBox(let s):
+                if elapsed < s {
+                    if !a.state.inBox { a.state.inBox = true }
+                    show(a, SpriteAnimator.idle)
+                    return true
+                }
+                a.state.inBox = false
+                a.state.scriptClip = nil
+                model.cheer(a.slot, .rested)
+            case .chaseWand(let gait):
+                guard let w = wand?.wand, elapsed < WandDirector.chaseSeconds else {
+                    end(a) // put away, or it got away
                     return false
                 }
-                if !a.planner.isResting && now < a.goToDeadline { return false }
-                a.goToIssued = false
+                let at = feet(a)
+                if WandDirector.canReach(from: at, feather: w.point, horizontalOnly: w.horizontalOnly) {
+                    if a.goToIssued || a.state.motion != nil {
+                        a.stopAnimation(at: a.liveOrigin)
+                        a.planner.relocate(to: a.host.frame.origin, now: now)
+                        a.goToIssued = false
+                    }
+                    a.faceOverride = w.point.x < at.x ? .left : .right
+                    break
+                }
+                let aim = CGPoint(x: w.point.x - SpriteSheet.displaySize.width / 2, y: max(0, w.point.y - 70))
+                // The feather moves: re-aim when it has gone a fair way from the last target.
+                if a.goToIssued, let last = a.wandTarget, hypot(aim.x - last.x, aim.y - last.y) > 30 {
+                    a.goToIssued = false
+                }
+                if !a.goToIssued { a.wandTarget = aim }
+                _ = walk(a, to: a.wandTarget ?? aim, gait: gait, now: now)
+                return false
+            case .pounceWand:
+                let f = a.faceOverride ?? a.state.facing
+                if elapsed < WandDirector.pounceAt { show(a, SpriteAnimator.jump(f)); return true }
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    if let w = wand?.wand,
+                       WandDirector.canReach(from: feet(a), feather: w.point, horizontalOnly: w.horizontalOnly) {
+                        model.wandCaught(a.slot)
+                    }
+                }
+                if elapsed < WandDirector.pounceSeconds { show(a, SpriteAnimator.swipe(f)); return true }
+                a.state.scriptClip = nil
+            case .sleepOnBed(let s):
+                let f = a.faceOverride ?? a.state.facing
+                if elapsed < 2 { show(a, SpriteAnimator.lie(f)); return true }
+                if elapsed < 2 + s { show(a, SpriteAnimator.sleep(f)); return true }
+                a.state.scriptClip = nil
+                model.cheer(a.slot, .rested)
             }
             a.stepIndex += 1
             a.stepStarted = now
+            a.stepEntered = false
         }
-        a.endScript()
+        end(a)
         return false
     }
 
@@ -529,6 +709,8 @@ final class FlockController {
         a.stepStarted = now
         a.goToIssued = false
         a.faceOverride = nil
+        a.stepEntered = false
+        a.itemSpot = nil
         if !a.holding {
             a.holding = true
             let here = a.liveOrigin
@@ -541,9 +723,86 @@ final class FlockController {
     /// Hovering a cat stops its interaction; its partner goes back to its own life.
     private func cancelScript(_ a: PetActor) {
         let partner = a.script?.partner
-        a.endScript()
+        end(a)
         if let p = partner, actors.indices.contains(p), actors[p].script?.partner == a.slot {
-            actors[p].endScript()
+            end(actors[p])
+        }
+    }
+
+    /// A script's walk released the planner (goTo un-holds it) while `holding` stayed true; clearing
+    /// `holding` makes the next step hold it again if the cat should stand still (asleep, asked,
+    /// angry…), instead of letting it slide on along the script's leg.
+    private func end(_ a: PetActor) {
+        a.endScript()
+        a.holding = false
+    }
+
+    /// Picks up / puts away the teaser. Putting it away stops every chase.
+    private func setWand(_ on: Bool) {
+        if on, wand == nil, !overlays.isEmpty {
+            let w = WandController(overlays: overlays, horizontalOnly: mode != .wander)
+            w.onIdle = { [weak self] in self?.model.setHoldingWand(false) }
+            wand = w
+            w.start()
+        } else if !on, let w = wand {
+            w.stop()
+            wand = nil
+            for a in actors where a.script?.steps.contains(where: Self.isWandStep) == true { cancelScript(a) }
+        }
+    }
+
+    private static func isWandStep(_ step: ScriptStep) -> Bool {
+        switch step {
+        case .chaseWand, .pounceWand: return true
+        default: return false
+        }
+    }
+
+    /// The cat's feet (centre of the sprite, bottom), overlay coordinates.
+    private func feet(_ a: PetActor) -> CGPoint {
+        CGPoint(x: a.liveOrigin.x + SpriteSheet.displaySize.width / 2, y: a.liveOrigin.y)
+    }
+
+    /// Sends lively cats after the teaser's feather (~4 Hz).
+    private func runWand(now: Date) {
+        guard let w = wand?.wand, !hidden else { return }
+        if now.timeIntervalSince(w.movedAt) < 1, now.timeIntervalSince(wandWokeAt) > 5 {
+            wandWokeAt = now
+            model.userInteracted()
+        }
+        let cats: [ItemPet] = actors.map { a in
+            let cat = model.cats[a.slot]
+            let free = a.script == nil && cat.petState == .idle && cat.quiz == nil
+                && a.crossing == nil && a.planner.exiting == nil
+            return ItemPet(id: a.slot, screen: a.screen, position: feet(a), isFree: free,
+                           isMoving: a.state.motion != nil, fullness: Double(cat.fullness), mood: cat.mood,
+                           activity: nil, activityStartedAt: nil)
+        }
+        for (slot, script) in wandDirector.update(cats: cats, wand: w, now: now).sorted(by: { $0.key < $1.key })
+        where actors.indices.contains(slot) {
+            start(script, on: actors[slot], now: now)
+        }
+    }
+
+    /// Sends free cats to items (before social: items come first).
+    private func runItems(now: Date) {
+        guard let items, !hidden else { return }
+        let cats: [ItemPet] = actors.map { a in
+            let cat = model.cats[a.slot]
+            let info = model.activityInfo(a.slot)
+            let available = !a.state.isExpanded && a.script == nil && cat.quiz == nil
+                && a.crossing == nil && a.planner.exiting == nil
+            let dozing = available && cat.petState == .sleepy && !model.isResting(cat.skin)
+            return ItemPet(id: a.slot, screen: a.screen, position: a.liveOrigin,
+                           isFree: available && cat.petState == .idle,
+                           isMoving: a.state.motion != nil, fullness: Double(cat.fullness), mood: cat.mood,
+                           activity: info.name, activityStartedAt: info.start, isDozing: dozing)
+        }
+        let scripts = items.director.update(cats: cats, items: items.liveItems(),
+                                            rollingBalls: items.rollingBalls, now: now)
+        for (slot, script) in scripts.sorted(by: { $0.key < $1.key }) where actors.indices.contains(slot) {
+            if model.cats[slot].petState == .sleepy { model.wake(slot) } // hungry: up for the bowl
+            start(script, on: actors[slot], now: now)
         }
     }
 
@@ -554,7 +813,7 @@ final class FlockController {
                 let cat = model.cats[a.slot]
                 let info = model.activityInfo(a.slot)
                 let free = !a.state.isExpanded && !hidden && a.script == nil && cat.petState == .idle
-                    && cat.quiz == nil && a.crossing == nil && a.planner.exiting == nil
+                    && cat.quiz == nil && a.crossing == nil && a.planner.exiting == nil && cat.mood != .sluggish
                 return SocialPet(id: a.slot, position: a.liveOrigin, facing: a.state.facing,
                                  isMoving: a.state.motion != nil, gait: a.planner.gait,
                                  legTarget: a.legTarget, legStartedAt: a.legStartedAt,
@@ -576,11 +835,17 @@ final class FlockController {
         let shown = group.filter { !$0.state.isExpanded }
         let lifts = SignStacker.lifts(shown.map {
             SignStacker.Item(id: $0.slot, origin: $0.liveOrigin, width: $0.collapsedSize.width,
-                             signHeight: $0.signHeight)
-        }, catHeight: SpriteSheet.displaySize.height)
+                             signHeight: $0.signHeight, pinned: model.cats[$0.slot].quiz != nil)
+        }, catHeight: SpriteSheet.displaySize.height, maxHeight: WalkerView.hostSize.height)
         for a in group {
             let lift = lifts[a.slot] ?? 0
             if abs(a.state.signLift - lift) > 0.5 { a.state.signLift = lift }
+        }
+        // A quiz card stays readable on top of other signs (a hovered cat still comes first).
+        if expandedSlot.map({ slot in !group.contains { $0.slot == slot } }) ?? true,
+           let asking = group.first(where: { model.cats[$0.slot].quiz != nil }),
+           let content = asking.host.superview, content.subviews.last !== asking.host {
+            content.addSubview(asking.host, positioned: .above, relativeTo: nil)
         }
     }
 
@@ -635,6 +900,27 @@ final class FlockController {
     }
 
     /// Allowed origins (overlay coordinates) for this cat's collapsed size on its screen.
+    /// How long an angry cat ignores the mouse (its card stays shut) while it runs off.
+    private static let sulkSeconds: TimeInterval = 4
+
+    /// Angry cat: run 200–300 pt away from the mouse (sideways; also up/down when wandering).
+    private func flee(_ a: PetActor) -> Script {
+        let o = overlays[a.screen].frame
+        let mouse = NSEvent.mouseLocation
+        let me = CGPoint(x: a.liveOrigin.x + SpriteSheet.displaySize.width / 2, y: a.liveOrigin.y)
+        let dx = me.x - (mouse.x - o.minX), dy = me.y - (mouse.y - o.minY)
+        let len = max(1, (dx * dx + dy * dy).squareRoot())
+        let dist = CGFloat.random(in: 200...300)
+        let b = walkBounds(for: a)
+        var to = CGPoint(x: a.liveOrigin.x + (dx >= 0 ? 1 : -1) * dist, y: a.liveOrigin.y)
+        if mode == .wander { to = CGPoint(x: a.liveOrigin.x + dx / len * dist, y: a.liveOrigin.y + dy / len * dist) }
+        if to.x < b.minX || to.x > b.maxX {   // a wall that way: run the other way
+            to.x = a.liveOrigin.x - (to.x - a.liveOrigin.x)
+        }
+        to = CGPoint(x: min(max(to.x, b.minX), b.maxX), y: min(max(to.y, b.minY), b.maxY))
+        return Script(kind: nil, partner: nil, steps: [.goTo(to, .run), .face(to.x >= a.liveOrigin.x ? .left : .right)])
+    }
+
     private func walkBounds(for a: PetActor) -> CGRect {
         let area = overlays[a.screen].frame.size
         return CGRect(x: 0, y: 0,

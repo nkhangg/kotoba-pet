@@ -24,6 +24,10 @@ final class PetSlotModel {
     private(set) var mood: Mood = .normal
     /// 0–100, rounded.
     private(set) var fullness = Int(PetNeeds.startFullness)
+    /// Happiness (Vui) 0–100, rounded.
+    private(set) var happiness = Int(PetNeeds.maxHappiness)
+    /// Fullness below 30: shows the bowl bubble.
+    private(set) var isHungry = false
 
     init(slot: Int, skin: PetSkin) {
         self.slot = slot
@@ -31,6 +35,11 @@ final class PetSlotModel {
     }
 
     func wordChanged() { wordChangeID += 1 }
+
+    /// The sign shows the reading and meaning (they stay hidden for a few seconds: recall first).
+    private(set) var meaningShown = true
+
+    func setMeaningShown(_ shown: Bool) { set(\.meaningShown, shown) }
 
     func apply(word: VocabWord?, isKnown: Bool, position: String, remaining: String,
                petState: PetState, petStateSince: Date, activity: SpriteClip?) {
@@ -50,9 +59,16 @@ final class PetSlotModel {
         set(\.quizReward, reward)
     }
 
-    func applyNeeds(mood: Mood, fullness: Int) {
+    /// Speech bubble line (nil: quiet).
+    private(set) var chatter: String?
+
+    func setChatter(_ line: String?) { set(\.chatter, line) }
+
+    func applyNeeds(mood: Mood, fullness: Int, happiness: Int, hungry: Bool) {
         set(\.mood, mood)
         set(\.fullness, fullness)
+        set(\.happiness, happiness)
+        set(\.isHungry, hungry)
     }
 
     /// Assign only on change, so SwiftUI isn't invalidated 4×/s for nothing.

@@ -29,8 +29,19 @@ struct WalkerView: View {
             }
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
                     motion: walker.motion, facing: walker.facing, activity: walker.scriptClip ?? cat.activityClip,
-                    hungry: cat.mood == .hungry)
+                    hungry: cat.isHungry)
                 .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
+                .overlay(alignment: .bottom) {
+                    if walker.inBox { PixelIconView(name: "item-box-front", scale: PixelIcon.scale(of: .box)) }
+                }
+                .overlay(alignment: .topLeading) {
+                    if let line = cat.chatter, cat.quiz == nil {
+                        SpeechBubble(text: line)
+                            .offset(x: 60, y: 10)
+                            .transition(.scale(scale: 0.6, anchor: .bottomLeading).combined(with: .opacity))
+                    }
+                }
+                .animation(.spring(duration: 0.3), value: cat.chatter)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
         }
@@ -69,7 +80,7 @@ struct WalkerView: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Color.black.opacity(max(model.backgroundOpacity, 0.45))))
+                .fill(Color.black.opacity(max(model.backgroundOpacity, 0.8))))
             .overlay { if cat.quizPhase == .asking { PulsingBorder(cornerRadius: 10) } }
     }
 
@@ -107,8 +118,11 @@ struct WalkerView: View {
     private var signSubtitle: String? {
         if case .poked = cat.petState { return nil }
         guard model.hasSets, !model.isAllKnown, let word = cat.word else { return nil }
+        if !cat.meaningShown { return Self.recallPrompt } // recall first; hovering shows it all
         return [word.reading, word.meaning].compactMap { $0 }.joined(separator: " · ")
     }
+
+    static let recallPrompt = "nghĩa là gì nhỉ?"
 
     /// Widest the sign gets; longer text wraps onto more lines instead of being cut off.
     private static let maxSignWidth: CGFloat = 200
@@ -120,7 +134,7 @@ struct WalkerView: View {
     /// "reading · meaning" on one line when it fits; otherwise reading and meaning on their own lines.
     private var subtitleLines: [String] {
         guard let subtitle = signSubtitle, !subtitle.isEmpty else { return [] }
-        if Self.width(subtitle, Self.subtitleFont) <= Self.maxSignWidth { return [subtitle] }
+        if !cat.meaningShown || Self.width(subtitle, Self.subtitleFont) <= Self.maxSignWidth { return [subtitle] }
         guard let word = cat.word else { return [subtitle] }
         return [word.reading, word.meaning].compactMap { $0 }.filter { !$0.isEmpty }
     }

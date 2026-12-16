@@ -91,7 +91,7 @@ public final class IdleDirector {
             return activity.weight
         case .happy:
             return ["jump", "hindLegs", "meow", "swipe"].contains(activity.name) ? activity.weight * 3 : activity.weight
-        case .hungry:
+        case .sluggish:
             if ["nap", "lie"].contains(activity.name) { return activity.weight * 3 }
             return ["jump", "hindLegs", "swipe"].contains(activity.name) ? 0 : activity.weight
         }

@@ -69,6 +69,29 @@ def kibble():
     return im
 
 
+def water():
+    """A water drop."""
+    p = {"w": rgb("4aa8e8"), "W": rgb("a8e0ff"), "d": rgb("2a6aa8")}
+    return outline(grid([
+        "................",
+        "................",
+        ".......w........",
+        ".......w........",
+        "......www.......",
+        "......www.......",
+        ".....wwwww......",
+        ".....Wwwww......",
+        "....wWwwwww.....",
+        "....wWwwwww.....",
+        "....wwwwwwd.....",
+        ".....wwwwd......",
+        "......ddd.......",
+        "................",
+        "................",
+        "................",
+    ], p))
+
+
 def fish():
     p = {"m": rgb("c8a06a"), "l": rgb("ecd3a2"), "d": rgb("8f6a3e"), "K": K, "e": rgb("f4f0e8")}
     return outline(grid([
@@ -166,7 +189,7 @@ def mood_normal():
     return face(eyes, mouth, rgb("e9c48a"))
 
 
-def mood_hungry():
+def mood_sluggish():
     eyes = [(2, 5), (3, 6), (4, 6), (10, 6), (11, 6), (12, 5)]     # droopy
     mouth = [(6, 10), (7, 10), (8, 10)]
     tear = [(13, 7, rgb("7cc4f0")), (13, 8, rgb("7cc4f0"))]
@@ -395,12 +418,105 @@ def clock():
     return im
 
 
+# MARK: Items (placed on screen)
+
+def _row(s, w):
+    return s.center(w, ".")
+
+
+def item_bowl(full, water=False):
+    """Food bowl (terracotta); `water` draws the blue water bowl, full of water."""
+    p = {"h": rgb("f0a080"), "b": rgb("d06a4a"), "B": rgb("9a4430"), "i": rgb("5a2a20"),
+         "k": rgb("aa6928"), "K": rgb("d1ab78"), "d": rgb("82491e"),
+         "w": rgb("4aa8e8"), "W": rgb("a8e0ff")}
+    if water:
+        p.update({"h": rgb("a8c8e0"), "b": rgb("5a86b0"), "B": rgb("3a5a80")})
+    w = 20
+    top = [_row("", w), _row("", w), _row("", w)]
+    if full and not water:
+        top = [_row("kKk", w), _row("kKkKkk", w), _row("dkKkKkkKkKkd", w)]
+    inner = "i" * 16
+    if full:
+        inner = "wwWWwwwwwwWWwwww" if water else "k" * 16
+    rows = top + [
+        _row("h" * 18, w),
+        _row("b" + inner + "b", w),
+        _row("b" * 17 + "B", w),
+        _row("b" * 15 + "B", w),
+        _row("b" * 13 + "B", w),
+        _row("B" * 12, w),
+        _row("", w),
+    ]
+    return outline(grid(rows, p))
+
+
+def item_ball():
+    im = Image.new("RGBA", (10, 10), CLEAR)
+    ball(im, 4.5, 4.5, 3.8, rgb("b8405a"), rgb("e0607a"), rgb("f6a0b0"))
+    for x, y in ((2, 4), (3, 3), (4, 2), (3, 6), (4, 5), (5, 4), (6, 3), (5, 7), (6, 6), (7, 5)):
+        im.putpixel((x, y), rgb("b8405a"))       # yarn lines
+    return outline(im)
+
+
+def item_bed():
+    im = Image.new("RGBA", (36, 12), CLEAR)
+    d = ImageDraw.Draw(im)
+    d.ellipse((1, 3, 34, 11), fill=rgb("5a3e8a"))     # base, in shadow
+    d.ellipse((1, 1, 34, 9), fill=rgb("7a5ab0"))      # rim
+    d.ellipse((5, 2, 30, 7), fill=rgb("c8a8f0"))      # cushion
+    d.line((8, 3, 14, 3), fill=rgb("e8d8ff"))         # highlight
+    return outline(im)
+
+
+def item_box():
+    im = Image.new("RGBA", (30, 22), CLEAR)
+    d = ImageDraw.Draw(im)
+    light, mid, dark, inside = rgb("e0b878"), rgb("c8995a"), rgb("9a6e3a"), rgb("4a3018")
+    d.polygon([(2, 7), (6, 1), (12, 1), (9, 7)], fill=mid)      # back-left flap
+    d.polygon([(20, 7), (23, 1), (28, 1), (27, 7)], fill=mid)   # back-right flap
+    d.rectangle((2, 6, 27, 8), fill=inside)                     # opening
+    d.rectangle((2, 8, 27, 20), fill=light)                     # front face
+    d.rectangle((2, 18, 27, 20), fill=mid)                      # shade at the bottom
+    d.rectangle((13, 8, 16, 20), fill=rgb("d8c8a0"))            # tape
+    d.line((27, 8, 27, 20), fill=dark)
+    return outline(im)
+
+
+def item_wand_feather():
+    """The teaser's tuft: a ring at the top for the string, then pink and yellow feathers."""
+    p = {"r": rgb("8a8a96"), "p": rgb("f06aa0"), "P": rgb("b8406e"), "y": rgb("f6d04a"),
+         "Y": rgb("c89a20"), "w": rgb("fff0f6")}
+    rows = [
+        "............",
+        ".....rr.....",
+        ".....rr.....",
+        "....pyyp....",
+        "...ppyypp...",
+        "..pwpyypPp..",
+        "..ppPyyPpp..",
+        ".pwp.yy.pPp.",
+        ".pp..yY..Pp.",
+        ".p..yYYy..P.",
+        "...yy..Yy...",
+        "...y....Y...",
+        "............",
+    ]
+    return outline(grid(rows, p))
+
+
+def item_box_front():
+    return item_box().crop((0, 7, 30, 22))      # from the dark rim down
+
+
 ICONS = {
-    "food-kibble": kibble, "food-fish": fish, "food-soup": soup,
-    "mood-happy": mood_happy, "mood-normal": mood_normal, "mood-hungry": mood_hungry,
+    "food-kibble": kibble, "food-water": water, "food-fish": fish, "food-soup": soup,
+    "mood-happy": mood_happy, "mood-normal": mood_normal, "mood-sluggish": mood_sluggish,
     "fx-heart": heart, "fx-sparkle": sparkle, "fx-question": question, "fx-anger": anger,
     "fx-bowl": bowl, "fx-note": note, "fx-z": zee, "fx-star": star,
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
+    "item-bowl-empty": lambda: item_bowl(False), "item-bowl-full": lambda: item_bowl(True),
+    "item-bowl-water": lambda: item_bowl(True, water=True),
+    "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front, "item-wand-feather": item_wand_feather,
 }
 
 
@@ -412,7 +528,8 @@ def main():
         im.save(OUT / f"icon-{name}.png")
         images[name] = im
     if "--preview" in sys.argv:
-        scale, cell = 8, 18
+        scale = 8
+        cell = max(max(im.size) for im in images.values()) + 2
         sheet = Image.new("RGBA", (cell * scale * len(images), cell * scale), (60, 60, 70, 255))
         for i, im in enumerate(images.values()):
             big = im.resize((im.width * scale, im.height * scale), Image.NEAREST)

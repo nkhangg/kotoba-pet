@@ -1,15 +1,24 @@
 import SwiftUI
 import KotobaCore
 
+/// Which pane the Settings window shows; set from outside to open a given pane.
+@Observable
+final class SettingsNavigation {
+    var section: SettingsView.Section? = .cats
+}
+
 struct SettingsView: View {
     let model: AppModel
+    @Bindable var nav: SettingsNavigation
 
     enum Section: String, CaseIterable, Identifiable {
-        case cats = "Mèo", display = "Hiển thị", vocab = "Từ vựng", quiz = "Đố từ", system = "Hệ thống"
+        case cats = "Mèo", items = "Vật phẩm", display = "Hiển thị", vocab = "Từ vựng",
+             quiz = "Đố từ", system = "Hệ thống"
         var id: String { rawValue }
         var icon: String {
             switch self {
             case .cats: "pawprint.fill"
+            case .items: "shippingbox"
             case .display: "macwindow"
             case .vocab: "character.book.closed.ja"
             case .quiz: "questionmark.bubble"
@@ -18,19 +27,18 @@ struct SettingsView: View {
         }
     }
 
-    @State private var section: Section? = .cats
-
     var body: some View {
         NavigationSplitView {
-            List(Section.allCases, selection: $section) { s in
+            List(Section.allCases, selection: $nav.section) { s in
                 Label(s.rawValue, systemImage: s.icon).tag(s)
             }
             .navigationSplitViewColumnWidth(170)
         } detail: {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    switch section ?? .cats {
+                    switch nav.section ?? .cats {
                     case .cats: PetsPane(model: model)
+                    case .items: ItemsView(model: model)
                     case .display: DisplayPane(model: model)
                     case .vocab: VocabPane(model: model)
                     case .quiz: QuizPane(model: model)
@@ -40,7 +48,7 @@ struct SettingsView: View {
                 .padding(24)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .navigationTitle((section ?? .cats).rawValue)
+            .navigationTitle((nav.section ?? .cats).rawValue)
         }
     }
 }
@@ -49,6 +57,8 @@ struct SettingsView: View {
 
 private struct PetsPane: View {
     let model: AppModel
+    /// The cat whose profile is open; nil shows the list.
+    @State private var profileID: String?
 
     private static let interactionNames: [(Interaction, String, String)] = [
         (.greet, "Chào nhau", "Gặp nhau thì ngồi nhìn nhau, kêu meo"),
@@ -59,23 +69,44 @@ private struct PetsPane: View {
     ]
 
     var body: some View {
+        if let skin = SpriteSheet.skins.first(where: { $0.id == profileID }) {
+            Button { profileID = nil } label: { Label("Tất cả mèo", systemImage: "chevron.left") }
+                .buttonStyle(.link)
+            PetProfileView(model: model, skin: skin)
+        } else {
+            list
+        }
+    }
+
+    @ViewBuilder private var list: some View {
         let corner = model.displayMode == .corner
         let skins = SpriteSheet.skins
-        Text(corner ? "Chế độ ngồi ở góc chỉ hiện một con. Chọn con mèo bạn muốn."
-                    : "Mỗi con mèo mang một từ riêng và đổi từ theo nhịp riêng. Không có hai con cùng một từ.")
+        Text((corner ? "Chế độ ngồi ở góc chỉ hiện một con. Chọn con mèo bạn muốn."
+                     : "Mỗi con mèo mang một từ riêng và đổi từ theo nhịp riêng. Không có hai con cùng một từ.")
+             + " Bấm vào một con để xem hồ sơ.")
             .foregroundStyle(.secondary)
 
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
             ForEach(skins) { skin in
                 let on = corner ? model.enabledCats.first == skin.id : model.enabledCats.contains(skin.id)
                 let isLast = !corner && on && model.enabledCats.filter { id in skins.contains { $0.id == id } }.count <= 1
-                PetPreviewCard(skin: skin, selected: on, radio: corner, disabled: isLast) {
-                    if corner { model.setOnlyCat(skin.id) } else { model.setCatEnabled(skin.id, !on) }
-                }
+                PetPreviewCard(skin: skin, selected: on, radio: corner, disabled: isLast,
+                               onToggle: {
+                                   if corner { model.setOnlyCat(skin.id) } else { model.setCatEnabled(skin.id, !on) }
+                               },
+                               onOpen: { profileID = skin.id })
             }
         }
         Text("Thêm mèo: bỏ file sprite \"cat-<tên>.png\" vào thư mục Resources của app.")
             .font(.caption).foregroundStyle(.secondary)
+
+        Toggle(isOn: Binding(get: { model.chatterEnabled }, set: { model.setChatterEnabled($0) })) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Mèo nói chuyện")
+                Text("Thỉnh thoảng nói một câu trong bong bóng: đói, buồn, vui, được ăn, được vuốt ve…")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
 
         GroupBox {
             VStack(alignment: .leading, spacing: 10) {
@@ -147,6 +178,10 @@ private struct VocabPane: View {
     private static let intervals: [(TimeInterval, String)] = [
         (30, "30 giây"), (60, "1 phút"), (120, "2 phút"), (300, "5 phút"),
     ]
+    private static let reveals: [(TimeInterval, String)] = [
+        (0, "Không ẩn"), (3, "3 giây"), (5, "5 giây"), (10, "10 giây"), (20, "20 giây"),
+    ]
+    private static let newPerDay = [5, 10, 20, 30, 50]
 
     var body: some View {
         Picker("Bộ từ", selection: Binding(get: { model.selectedFileName ?? "" },
@@ -173,6 +208,41 @@ private struct VocabPane: View {
         .pickerStyle(.segmented)
         .frame(maxWidth: 360)
 
+        GroupBox {
+            VStack(alignment: .leading, spacing: 8) {
+                Picker("Ẩn cách đọc và nghĩa trong", selection: Binding(get: { model.revealDelay },
+                                                                       set: { model.setRevealDelay($0) })) {
+                    ForEach(Self.reveals, id: \.0) { Text($0.1).tag($0.0) }
+                }
+                .frame(maxWidth: 360)
+                Picker("Từ mới mỗi ngày", selection: Binding(get: { model.newPerDay },
+                                                             set: { model.setNewPerDay($0) })) {
+                    ForEach(Self.newPerDay, id: \.self) { Text("\($0) từ").tag($0) }
+                }
+                .frame(maxWidth: 360)
+                if let set = model.sets.first(where: { $0.fileName == model.selectedFileName }) {
+                    TimelineView(.periodic(from: .now, by: 5)) { _ in
+                        let s = model.reviewSummary(for: set)
+                        HStack(spacing: 14) {
+                            summary("Chưa gặp", s.new, .secondary)
+                            summary("Đang học", s.learning, .orange)
+                            summary("Đã nhớ", s.learnt, .green)
+                            summary("Cần ôn", s.due, .pink)
+                        }
+                    }
+                }
+                Text("Mèo cầm từ cần ôn trước, không có thì từ bất kỳ. Chỉ chừng ấy từ mới mỗi ngày được xếp lịch ôn. Từ cần ôn rời bảng thì thường bị đố: "
+                     + "đúng thì lâu sau mới gặp lại (10 phút → 1 giờ → 1 ngày → 3 ngày → 1 tuần), "
+                     + "sai thì vài phút sau hỏi lại. Nhìn chữ, đoán nghĩa trước khi nó hiện; rê chuột vào mèo để xem ngay.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Text("Ôn tập").font(.headline)
+        }
+
         Toggle("Ẩn từ đã thuộc", isOn: Binding(get: { model.hideKnown }, set: { model.setHideKnown($0) }))
         Toggle("Tự phát âm khi đổi từ", isOn: Binding(get: { model.autoSpeak }, set: { model.setAutoSpeak($0) }))
 
@@ -185,7 +255,14 @@ private struct VocabPane: View {
         .confirmationDialog("Reset tiến độ bộ \"\(model.setName)\"?", isPresented: $confirmReset) {
             Button("Reset", role: .destructive) { model.resetCurrentSet() }
         } message: {
-            Text("Tất cả từ đã đánh dấu thuộc trong bộ này sẽ bị bỏ đánh dấu.")
+            Text("Tất cả từ đã đánh dấu thuộc và tiến độ ôn tập trong bộ này sẽ bị xoá.")
+        }
+    }
+
+    private func summary(_ title: String, _ count: Int, _ tint: Color) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("\(count)").font(.title3.weight(.semibold)).monospacedDigit().foregroundStyle(tint)
+            Text(title).font(.caption).foregroundStyle(.secondary)
         }
     }
 }
