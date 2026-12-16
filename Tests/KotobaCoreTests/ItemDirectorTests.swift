@@ -32,6 +32,18 @@ private func quiet() -> ItemDirector {
     #expect(d.users[.bowl] == 1)
 }
 
+@Test func hungerWakesADozingCatForTheBowlButNothingElse() {
+    let d = ItemDirector(rng: SeededRNG(seed: 1))
+    d.chances = .init(ball: 1, box: 1, bedFromNap: 1, bedFromNapSluggish: 1)
+    var hungry = pet(0, x: 0, fullness: 20, free: false); hungry.isDozing = true
+    var full = pet(1, x: 10, fullness: 90, free: false); full.isDozing = true
+    let out = d.update(cats: [hungry, full], items: [fullBowl(), Item(kind: .ball, position: .zero),
+                                                     Item(kind: .box, position: .zero)],
+                       ballRolling: false, now: i0)
+    #expect(out.keys.sorted() == [0])
+    #expect(out[0]?.steps == [.goToItem(.bowl, .walk), .eatFromBowl])
+}
+
 @Test func emptyBowlDrawsNoOne() {
     let d = quiet()
     let out = d.update(cats: [pet(0, x: 0, fullness: 10)], items: [Item(kind: .bowl, position: .zero)],

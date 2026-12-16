@@ -13,10 +13,12 @@ public struct ItemPet: Sendable {
     public var mood: Mood
     public var activity: String?
     public var activityStartedAt: Date?
+    /// Dozing off for lack of attention (not put to sleep by the user): hunger wakes it for the bowl.
+    public var isDozing: Bool
 
     public init(id: Int, screen: Int, position: CGPoint, isFree: Bool, isMoving: Bool, fullness: Double,
-                mood: Mood, activity: String?, activityStartedAt: Date?) {
-        self.id = id; self.screen = screen; self.position = position; self.isFree = isFree
+                mood: Mood, activity: String?, activityStartedAt: Date?, isDozing: Bool = false) {
+        self.id = id; self.screen = screen; self.position = position; self.isFree = isFree; self.isDozing = isDozing
         self.isMoving = isMoving; self.fullness = fullness; self.mood = mood
         self.activity = activity; self.activityStartedAt = activityStartedAt
     }
@@ -82,9 +84,9 @@ public final class ItemDirector {
         }
         let calm = { (c: ItemPet) in !c.isMoving && c.activity == nil }
 
-        // Bowl: the hungriest cat below 50.
+        // Bowl: the hungriest cat below 50, dozing ones included (hunger wakes them).
         if let bowl = item(.bowl), bowl.portions > 0, users[.bowl] == nil,
-           let cat = near(bowl).filter({ $0.fullness < Self.hungryBelow }).min(by: { $0.fullness < $1.fullness }) {
+           let cat = cats.filter({ ($0.isFree || $0.isDozing) && $0.screen == bowl.screen && $0.fullness < Self.hungryBelow }).min(by: { $0.fullness < $1.fullness }) {
             take(cat.id, .bowl, [.goToItem(.bowl, .walk), .eatFromBowl])
         }
 

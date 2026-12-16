@@ -420,6 +420,12 @@ final class AppModel {
     }
 
     /// Hover, clicks… keep every cat awake.
+    /// One cat wakes from a doze (hunger took it to the bowl).
+    func wake(_ slot: Int) {
+        brain(slot)?.userInteracted(now: Date())
+        refresh()
+    }
+
     func userInteracted() {
         let now = Date()
         brains.forEach { $0.userInteracted(now: now) }

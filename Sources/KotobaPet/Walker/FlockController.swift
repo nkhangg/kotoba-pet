@@ -786,15 +786,18 @@ final class FlockController {
         let cats: [ItemPet] = actors.map { a in
             let cat = model.cats[a.slot]
             let info = model.activityInfo(a.slot)
-            let free = !a.state.isExpanded && a.script == nil && cat.petState == .idle
-                && cat.quiz == nil && a.crossing == nil && a.planner.exiting == nil
-            return ItemPet(id: a.slot, screen: a.screen, position: a.liveOrigin, isFree: free,
+            let available = !a.state.isExpanded && a.script == nil && cat.quiz == nil
+                && a.crossing == nil && a.planner.exiting == nil
+            let dozing = available && cat.petState == .sleepy && !model.isResting(cat.skin)
+            return ItemPet(id: a.slot, screen: a.screen, position: a.liveOrigin,
+                           isFree: available && cat.petState == .idle,
                            isMoving: a.state.motion != nil, fullness: Double(cat.fullness), mood: cat.mood,
-                           activity: info.name, activityStartedAt: info.start)
+                           activity: info.name, activityStartedAt: info.start, isDozing: dozing)
         }
         let scripts = items.director.update(cats: cats, items: items.liveItems(),
                                             ballRolling: items.isBallRolling, now: now)
         for (slot, script) in scripts.sorted(by: { $0.key < $1.key }) where actors.indices.contains(slot) {
+            if model.cats[slot].petState == .sleepy { model.wake(slot) } // hungry: up for the bowl
             start(script, on: actors[slot], now: now)
         }
     }
