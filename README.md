@@ -36,7 +36,7 @@ Thỉnh thoảng (mặc định 15% mỗi lần đổi từ) một con mèo hỏ
 ## Ôn tập (lặp lại ngắt quãng)
 
 Mỗi từ đã gặp nằm trong một hộp 1–5. Trả lời đúng thì lên hộp và lâu sau mới gặp lại (10 phút → 1 giờ →
-1 ngày → 3 ngày → 1 tuần); sai hoặc hết giờ thì về hộp 1, vài phút sau hỏi lại. Mèo cầm **từ đến hạn ôn**
+1 ngày → 3 ngày → 1 tuần); sai thì về hộp 1, vài phút sau hỏi lại; hết giờ (không ai trả lời) thì giữ hộp, 10 phút sau hỏi lại. Mèo cầm **từ đến hạn ôn**
 trước; không có từ nào đến hạn thì cầm từ bất kỳ trong bộ. Mỗi ngày chỉ 20 từ mới (chỉnh được) được đưa vào
 lịch ôn; hết suất thì từ mới vẫn hiện nhưng chỉ để xem, không bị nhắc lại. Từ đến hạn rời
 bảng thì 80% bị đố.

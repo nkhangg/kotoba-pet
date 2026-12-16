@@ -101,3 +101,15 @@ private func at(_ s: TimeInterval) -> Date { day0.addingTimeInterval(s) }
     let back = try JSONDecoder().decode(ReviewBook.self, from: JSONEncoder().encode(b))
     #expect(back == b)
 }
+
+@Test func aTimedOutQuizKeepsTheBoxAndOnlyPutsTheWordOff() {
+    var b = ReviewBook()
+    b.shown("a", now: at(0), calendar: utc)
+    b.answered("a", correct: true, now: at(0))              // box 2, due at 3600
+    b.unanswered("a", now: at(4000))                        // due, nobody answered
+    #expect(b.card("a") == ReviewCard(box: 2, due: at(4000 + ReviewBook.snooze)))
+    b.unanswered("a", now: at(100))                         // not due yet: stays later
+    #expect(b.card("a")?.due == at(4000 + ReviewBook.snooze))
+    b.unanswered("never", now: at(0))
+    #expect(b.card("never") == nil)
+}

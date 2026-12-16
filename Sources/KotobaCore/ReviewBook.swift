@@ -61,7 +61,7 @@ public struct ReviewBook: Codable, Equatable, Sendable {
         newCount += 1
     }
 
-    /// A quiz about the word ended: right moves it up a box, wrong or timed out back to box 1.
+    /// A quiz about the word was answered: right moves it up a box, wrong sends it back to box 1.
     public mutating func answered(_ id: String, correct: Bool, now: Date) {
         let box = cards[id]?.box ?? 0
         if correct {
@@ -70,6 +70,14 @@ public struct ReviewBook: Codable, Equatable, Sendable {
         } else {
             cards[id] = ReviewCard(box: 1, due: now.addingTimeInterval(Self.retryAfter))
         }
+    }
+
+    /// A quiz about the word timed out: nobody answered, which says nothing about whether it is
+    /// remembered. The box stays; a due word comes back after `snooze`.
+    public mutating func unanswered(_ id: String, now: Date) {
+        guard var card = cards[id] else { return }
+        card.due = max(card.due, now.addingTimeInterval(Self.snooze))
+        cards[id] = card
     }
 
     /// Which word to show next among `candidates` (word ids): the one overdue longest, or nil when

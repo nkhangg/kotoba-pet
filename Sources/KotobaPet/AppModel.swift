@@ -837,7 +837,8 @@ final class AppModel {
         session.tick(now: now)
         if session.phase == .timedOut, !quizTimeoutCounted {
             quizTimeoutCounted = true
-            reviewed(session.quiz.word, correct: false, now: now)
+            review.unanswered(session.quiz.word.id, now: now)   // not seen ≠ forgotten
+            if let file = selectedFileName { progress.setReview(review, for: file) }
             say(slot, .timedOut, now: now)
             cheer(slot, .timedOut)
         }
