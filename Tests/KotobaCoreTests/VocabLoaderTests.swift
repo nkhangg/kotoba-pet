@@ -81,3 +81,12 @@ private func parse(_ json: String, file: String = "a.json") -> Result<VocabSet, 
     try "{\"words\":[]}".write(to: file, atomically: true, encoding: .utf8)
     #expect(before != VocabLoader.fingerprint(folder: dir))
 }
+
+@Test func aWordListedTwiceIsKeptOnce() throws {
+    let set = try parse("""
+    {"words":[{"word":"〜でいらっしゃいます","meaning":"là"},{"word":"水","meaning":"nước"},
+              {"word":"〜でいらっしゃいます","meaning":"là (bài 50)"}]}
+    """).get()
+    #expect(set.words.map(\.word) == ["〜でいらっしゃいます", "水"])
+    #expect(set.words[0].meaning == "là")
+}
