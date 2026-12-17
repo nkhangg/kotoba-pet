@@ -450,6 +450,38 @@ def item_bowl(full, water=False):
     return outline(grid(rows, p))
 
 
+def item_feeder(full):
+    """Automatic feeder: a hopper with a window (food level) over a tray."""
+    p = {"g": rgb("e8e4ee"), "G": rgb("b8b2c4"), "D": rgb("8a8296"), "c": rgb("5a86b0"),
+         "w": rgb("c8e8f8"), "W": rgb("f0fbff"),
+         "k": rgb("aa6928"), "K": rgb("d1ab78"), "d": rgb("82491e"), "t": rgb("d06a4a"), "T": rgb("9a4430"),
+         "r": rgb("e04a4a"), "l": rgb("6ad06a")}
+    level = ["wWwwwwww", "wwwwwwww", "kKkKkkKk", "kkKkkKkk", "dkkKkkKd", "kKkkKkkk"] if full else \
+            ["wWwwwwww", "wwwwwwww", "wwwwwwww", "wwwwwwww", "wwwwwwww", "wwwwwwww"]
+    rows = [
+        "....................",
+        "....GGGGGGGGGGGG....",
+        "...GggggggggggggG...",
+        "...GgggggggggggDG...",
+        "...Ggg" + level[0] + "gDG...",
+        "...Ggg" + level[1] + "gDG...",
+        "...Ggg" + level[2] + "gDG...",
+        "...Ggg" + level[3] + "gDG...",
+        "...Ggg" + level[4] + "gDG...",
+        "...Ggg" + level[5] + "gDG...",
+        "...GgggggggggggDG...",
+        "...Ggg" + ("l" if full else "r") + "ggcccgggDG...",
+        "...GDDDDDDDDDDDDG...",
+        "....GgggGGGGgggG....",
+        ".....GggG..GggG.....",
+        "..tttttttttttttttt..",
+        ".t" + ("kKkkKkkKkkKkkKkk" if full else "TTTTTTTTTTTTTTTT") + "t.",
+        ".tttttttttttttttttt.",
+        "..TTTTTTTTTTTTTTTT..",
+    ]
+    return outline(grid(rows, p))
+
+
 def item_ball():
     im = Image.new("RGBA", (10, 10), CLEAR)
     ball(im, 4.5, 4.5, 3.8, rgb("b8405a"), rgb("e0607a"), rgb("f6a0b0"))
@@ -516,6 +548,7 @@ ICONS = {
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
     "item-bowl-empty": lambda: item_bowl(False), "item-bowl-full": lambda: item_bowl(True),
     "item-bowl-water": lambda: item_bowl(True, water=True),
+    "item-feeder-full": lambda: item_feeder(True), "item-feeder-empty": lambda: item_feeder(False),
     "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front, "item-wand-feather": item_wand_feather,
 }
 

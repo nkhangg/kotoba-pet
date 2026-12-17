@@ -787,6 +787,7 @@ final class FlockController {
     /// Sends free cats to items (before social: items come first).
     private func runItems(now: Date) {
         guard let items, !hidden else { return }
+        items.tickBubbles(now: now)
         let cats: [ItemPet] = actors.map { a in
             let cat = model.cats[a.slot]
             let info = model.activityInfo(a.slot)

@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 
 public enum ItemKind: String, Codable, CaseIterable, Identifiable, Sendable {
-    case bowl, ball, bed, box
+    case bowl, ball, bed, box, feeder
 
     public var id: String { rawValue }
 
@@ -12,8 +12,12 @@ public enum ItemKind: String, Codable, CaseIterable, Identifiable, Sendable {
         case .ball: return "Cuộn len"
         case .bed: return "Nệm"
         case .box: return "Hộp"
+        case .feeder: return "Máy cho ăn"
         }
     }
+
+    /// Cats eat from it (bowl, feeder); it also talks in a bubble.
+    public var holdsFood: Bool { self == .bowl || self == .feeder }
 }
 
 public struct BowlContents: Codable, Equatable, Sendable {
@@ -37,6 +41,8 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
     public var screen: Int
     public var position: CGPoint
     public var bowl: BowlContents?
+    /// Feeder: the food it refills itself with from the bag (nil: switched off).
+    public var feederFood: String?
 
     public init(kind: ItemKind, screen: Int = 0, position: CGPoint, id: String = UUID().uuidString) {
         self.id = id
@@ -45,7 +51,7 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
         self.position = position
     }
 
-    private enum CodingKeys: String, CodingKey { case id, kind, screen, position, bowl }
+    private enum CodingKeys: String, CodingKey { case id, kind, screen, position, bowl, feederFood }
 
     /// Files from before several items of a kind have no ids.
     public init(from decoder: Decoder) throws {
@@ -55,6 +61,14 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
         screen = try c.decode(Int.self, forKey: .screen)
         position = try c.decode(CGPoint.self, forKey: .position)
         bowl = try c.decodeIfPresent(BowlContents.self, forKey: .bowl)
+        feederFood = try c.decodeIfPresent(String.self, forKey: .feederFood)
+    }
+
+    /// Feeder: how many portions of its food it takes from the bag now: to the brim once it is
+    /// empty, none while it still has some (or no food is chosen).
+    public var feederWants: Int {
+        guard kind == .feeder, feederFood != nil, portions == 0 else { return 0 }
+        return Self.bowlCapacity
     }
 
     public var portions: Int { bowl?.portions ?? 0 }
@@ -66,7 +80,7 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
     /// One more portion, only of the food already in the bowl. Water fills the bowl to the brim.
     @discardableResult
     public mutating func fill(_ food: Food) -> FillResult {
-        guard kind == .bowl else { return .full }
+        guard kind.holdsFood else { return .full }
         if food.isDrink {
             if let current = bowl, current.foodID != food.id { return .otherFood }
             guard portions < Self.bowlCapacity else { return .full }

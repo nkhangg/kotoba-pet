@@ -157,3 +157,13 @@ private func quiet() -> ItemDirector {
     guard case .sitInBox(let s)? = out[0]?.steps.last else { Issue.record("no box script"); return }
     #expect(ItemDirector.boxSeconds.contains(s))
 }
+
+@Test func hungryCatsEatFromAFeederToo() {
+    let d = quiet()
+    var feeder = Item(kind: .feeder, position: CGPoint(x: 100, y: 0))
+    feeder.feederFood = "kibble"
+    feeder.fill(FoodCatalog.food(id: "kibble")!)
+    let out = d.update(cats: [pet(0, x: 0, fullness: 20)], items: [feeder], rollingBalls: [], now: i0)
+    #expect(out[0]?.steps == [.goToItem(.feeder, .walk), .eatFromBowl])
+    #expect(d.target(of: 0) == feeder.id)
+}

@@ -1,6 +1,12 @@
 import AppKit
 import QuartzCore
+import SwiftUI
 import KotobaCore
+
+/// A bowl's or feeder's speech bubble; never takes the mouse.
+private final class ItemBubbleView: NSHostingView<SpeechBubble> {
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+}
 
 /// One placed item on an overlay: a pixel picture the user can drag, click and right-click.
 final class ItemNodeView: NSView {
@@ -82,11 +88,56 @@ final class ItemController {
     private var balls: [String: BallPhysics] = [:]
     private var ballTimer: Timer?
     private var lastBallStep = Date()
+    private var bubbles: [String: (view: ItemBubbleView, until: Date)] = [:]
+    /// When each bowl / feeder last spoke (for reminders).
+    private var lastSaid: [String: Date] = [:]
 
     init(model: AppModel, mode: DisplayMode, overlays: [OverlayPanel]) {
         self.model = model
         self.mode = mode
         self.overlays = overlays
+        model.onItemSay = { [weak self] id, line in self?.say(id, line) }
+    }
+
+    // MARK: Bubbles
+
+    /// Shows `line` over the item for `ItemChatter.bubbleSeconds`.
+    func say(_ id: String, _ line: String, now: Date = Date()) {
+        guard let node = nodes[id], let overlay = node.superview else { return }
+        bubbles[id]?.view.removeFromSuperview()
+        let view = ItemBubbleView(rootView: SpeechBubble(text: line))
+        view.setFrameSize(view.fittingSize)
+        overlay.addSubview(view, positioned: .above, relativeTo: nil)
+        bubbles[id] = (view, now.addingTimeInterval(ItemChatter.bubbleSeconds))
+        lastSaid[id] = now
+        placeBubble(id)
+    }
+
+    private func placeBubble(_ id: String) {
+        guard let b = bubbles[id], let node = nodes[id], let overlay = node.superview else { return }
+        let size = b.view.frame.size
+        let x = min(max(0, node.frame.midX - 12), max(0, overlay.bounds.width - size.width))
+        let y = min(node.frame.maxY + 6, max(0, overlay.bounds.height - size.height))
+        b.view.setFrameOrigin(CGPoint(x: x, y: y))
+    }
+
+    /// Called ~2 Hz: drops old bubbles; empty bowls and feeders remind now and then.
+    func tickBubbles(now: Date) {
+        for (id, b) in bubbles where now >= b.until {
+            b.view.removeFromSuperview()
+            bubbles[id] = nil
+        }
+        for item in model.items where item.kind.holdsFood && item.portions == 0 && bubbles[item.id] == nil {
+            guard now.timeIntervalSince(lastSaid[item.id] ?? .distantPast) >= ItemChatter.remindEvery else { continue }
+            if lastSaid[item.id] == nil { lastSaid[item.id] = now; continue }   // not right at launch
+            let event: ItemChatter.Event
+            if item.kind == .feeder {
+                if let f = item.feederFood.flatMap(FoodCatalog.food(id:)) { event = .bagEmpty(food: f.name) } else { event = .feederOff }
+            } else {
+                event = .empty(water: false)
+            }
+            say(item.id, ItemChatter.line(event), now: now)
+        }
     }
 
     // MARK: Views
@@ -98,6 +149,8 @@ final class ItemController {
             node.removeFromSuperview()
             nodes[id] = nil
             balls[id] = nil
+            bubbles[id]?.view.removeFromSuperview()
+            bubbles[id] = nil
         }
         for item in model.items {
             var item = item
@@ -115,6 +168,11 @@ final class ItemController {
             }
             let rolling = rollingBalls.contains(item.id)
             if !rolling { node.setFrameOrigin(clamped(item.position, kind: item.kind, screen: item.screen)) }
+            if let b = bubbles[item.id], b.view.superview !== node.superview {
+                b.view.removeFromSuperview()
+                node.superview?.addSubview(b.view, positioned: .above, relativeTo: nil)
+            }
+            placeBubble(item.id)
             if item.kind == .ball, !rolling { balls[item.id] = BallPhysics(position: node.frame.origin) }
         }
         if rollingBalls.isEmpty { stopBalls() }
@@ -123,8 +181,10 @@ final class ItemController {
     func stop() {
         stopBalls()
         nodes.values.forEach { $0.removeFromSuperview() }
+        bubbles.values.forEach { $0.view.removeFromSuperview() }
         nodes = [:]
         balls = [:]
+        bubbles = [:]
     }
 
     private func makeNode(_ item: Item) -> ItemNodeView {
@@ -135,6 +195,7 @@ final class ItemController {
             let to = self.clamped(origin, kind: kind, screen: screen)
             if kind == .ball { node.roll(to.x - node.frame.minX) }
             node.setFrameOrigin(to)
+            self.placeBubble(id)
             if kind == .ball { self.balls[id] = BallPhysics(position: node.frame.origin) }
         }
         node.onDragEnd = { [weak self, weak node] in
@@ -167,6 +228,29 @@ final class ItemController {
                 }
                 menu.addItem(entry)
                 if food.isDrink { menu.addItem(.separator()) }
+            }
+            menu.addItem(.separator())
+        }
+        if item.kind == .feeder {
+            let header = NSMenuItem(title: "Tự đổ món:", action: nil, keyEquivalent: "")
+            header.isEnabled = false
+            menu.addItem(header)
+            for food in FoodCatalog.all {
+                let chosen = item.feederFood == food.id
+                let entry = ActionItem("\(food.name) (túi còn \(model.bagCount(food.id)))") { [weak self] in
+                    self?.model.setFeederFood(id, food.id)
+                }
+                entry.state = chosen ? .on : .off
+                entry.isEnabled = chosen || model.bagCount(food.id) > 0
+                if let image = PixelIcon.image(PixelIcon.food(food)) {
+                    entry.image = NSImage(cgImage: image, size: NSSize(width: 16, height: 16))
+                }
+                menu.addItem(entry)
+            }
+            if item.feederFood != nil {
+                menu.addItem(ActionItem("Tắt máy (trả đồ ăn còn lại vào túi)") { [weak self] in
+                    self?.model.setFeederFood(id, nil)
+                })
             }
             menu.addItem(.separator())
         }
@@ -245,7 +329,7 @@ final class ItemController {
         let center = catOrigin.x + catWidth / 2
         func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x - catWidth / 2, y: y) }
         switch kind {
-        case .bowl, .ball:
+        case .bowl, .ball, .feeder:
             let fromLeft = center < r.midX
             return (at(fromLeft ? r.minX - Self.bodyHalf : r.maxX + Self.bodyHalf, r.minY), fromLeft ? .right : .left)
         case .bed:
