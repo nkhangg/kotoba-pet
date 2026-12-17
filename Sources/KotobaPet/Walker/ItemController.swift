@@ -128,6 +128,7 @@ final class ItemController {
             bubbles[id] = nil
         }
         for item in model.items where item.kind.holdsFood && item.portions == 0 && bubbles[item.id] == nil {
+            // (a fountain never runs dry, so it never reminds)
             guard now.timeIntervalSince(lastSaid[item.id] ?? .distantPast) >= ItemChatter.remindEvery else { continue }
             if lastSaid[item.id] == nil { lastSaid[item.id] = now; continue }   // not right at launch
             let event: ItemChatter.Event
@@ -329,7 +330,7 @@ final class ItemController {
         let center = catOrigin.x + catWidth / 2
         func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x - catWidth / 2, y: y) }
         switch kind {
-        case .bowl, .ball, .feeder:
+        case .bowl, .ball, .feeder, .fountain:
             let fromLeft = center < r.midX
             return (at(fromLeft ? r.minX - Self.bodyHalf : r.maxX + Self.bodyHalf, r.minY), fromLeft ? .right : .left)
         case .bed:

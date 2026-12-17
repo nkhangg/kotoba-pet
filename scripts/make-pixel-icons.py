@@ -482,6 +482,36 @@ def item_feeder(full):
     return outline(grid(rows, p))
 
 
+def item_fountain():
+    """Water fountain: an upside-down jug over a basin, a stream running down into it."""
+    p = {"g": rgb("e8e4ee"), "G": rgb("b8b2c4"), "D": rgb("8a8296"),
+         "j": rgb("9ad4f4"), "J": rgb("5aa8e0"), "W": rgb("e8f8ff"), "w": rgb("4aa8e8"), "s": rgb("c8ecff")}
+    rows = [
+        "..................",
+        "......jjjjjj......",
+        ".....jWjjjjJj.....",
+        "....jWjjjjjjJj....",
+        "....jWjjjjjjJj....",
+        "....jjjjjjjjJj....",
+        "....jjjjjjjjJj....",
+        "....jjjjjjjjJj....",
+        ".....jjjjjjJj.....",
+        "......JjjjJJ......",
+        ".......JJJJ.......",
+        "......GGGGGG......",
+        ".....GgggggDG.....",
+        ".....Ggg.sDDG.....",
+        ".....Ggg.sgDG.....",
+        ".GGGGGGGGsGGGGGGG.",
+        ".GwwwwwwsSwwwwwwG.",
+        ".GwwWWwwwwwwWWwwG.",
+        "..GgggggggggggDG..",
+        "...GDDDDDDDDDDG...",
+    ]
+    p["S"] = rgb("ffffff")
+    return outline(grid(rows, p))
+
+
 def item_ball():
     im = Image.new("RGBA", (10, 10), CLEAR)
     ball(im, 4.5, 4.5, 3.8, rgb("b8405a"), rgb("e0607a"), rgb("f6a0b0"))
@@ -548,6 +578,7 @@ ICONS = {
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
     "item-bowl-empty": lambda: item_bowl(False), "item-bowl-full": lambda: item_bowl(True),
     "item-bowl-water": lambda: item_bowl(True, water=True),
+    "item-fountain": item_fountain,
     "item-feeder-full": lambda: item_feeder(True), "item-feeder-empty": lambda: item_feeder(False),
     "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front, "item-wand-feather": item_wand_feather,
 }

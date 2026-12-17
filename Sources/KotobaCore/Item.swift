@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 
 public enum ItemKind: String, Codable, CaseIterable, Identifiable, Sendable {
-    case bowl, ball, bed, box, feeder
+    case bowl, ball, bed, box, feeder, fountain
 
     public var id: String { rawValue }
 
@@ -13,11 +13,14 @@ public enum ItemKind: String, Codable, CaseIterable, Identifiable, Sendable {
         case .bed: return "Nệm"
         case .box: return "Hộp"
         case .feeder: return "Máy cho ăn"
+        case .fountain: return "Tháp nước"
         }
     }
 
     /// Cats eat from it (bowl, feeder); it also talks in a bubble.
     public var holdsFood: Bool { self == .bowl || self == .feeder }
+    /// Talks in a bubble (bowls, feeder, fountain).
+    public var talks: Bool { holdsFood || self == .fountain }
 }
 
 public struct BowlContents: Codable, Equatable, Sendable {
@@ -71,9 +74,10 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
         return Self.bowlCapacity
     }
 
-    public var portions: Int { bowl?.portions ?? 0 }
-    /// A bowl with water in it.
-    public var hasWater: Bool { bowl?.foodID == FoodCatalog.water.id }
+    /// A fountain is always full.
+    public var portions: Int { kind == .fountain ? Self.bowlCapacity : bowl?.portions ?? 0 }
+    /// A bowl with water in it, or a fountain.
+    public var hasWater: Bool { kind == .fountain || bowl?.foodID == FoodCatalog.water.id }
     /// A bowl with something to eat in it.
     public var hasFood: Bool { portions > 0 && !hasWater }
 
@@ -99,6 +103,7 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
 
     /// Takes one portion out; the bowl is empty (nil) after the last.
     public mutating func takePortion() -> Food? {
+        if kind == .fountain { return FoodCatalog.water }      // never runs dry
         guard let current = bowl, current.portions > 0, let food = FoodCatalog.food(id: current.foodID) else { return nil }
         bowl = current.portions > 1 ? BowlContents(foodID: current.foodID, portions: current.portions - 1) : nil
         return food

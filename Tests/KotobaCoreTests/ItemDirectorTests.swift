@@ -167,3 +167,12 @@ private func quiet() -> ItemDirector {
     #expect(out[0]?.steps == [.goToItem(.feeder, .walk), .eatFromBowl])
     #expect(d.target(of: 0) == feeder.id)
 }
+
+@Test func catsDrinkFromAFountainButHungerIgnoresIt() {
+    let d = quiet()
+    let fountain = Item(kind: .fountain, position: CGPoint(x: 100, y: 0))
+    #expect(d.update(cats: [pet(0, x: 0, fullness: 10)], items: [fountain], rollingBalls: [], now: i0).isEmpty)
+    d.chances.drink = 1
+    let out = d.update(cats: [pet(1, x: 0)], items: [fountain], rollingBalls: [], now: i0)
+    #expect(out[1]?.steps == [.goToItem(.fountain, .walk), .eatFromBowl])
+}

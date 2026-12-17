@@ -24,7 +24,7 @@ public struct ItemPet: Sendable {
     }
 }
 
-/// Sends cats to items: hungry cats to a bowl or feeder with food, now and then one to a water bowl, nappers to
+/// Sends cats to items: hungry cats to a bowl or feeder with food, now and then one to a water bowl or fountain, nappers to
 /// a bed, now and then one into a box or after a ball. Several items of a kind may be out; one cat per
 /// item until `release`. Pure: cats and items in, scripts out.
 public final class ItemDirector {
@@ -109,10 +109,10 @@ public final class ItemDirector {
 
         // Water: now and then a calm cat goes for a drink at the nearest water bowl.
         if roll(chances.drink) {
-            let water = unused(.bowl).filter { $0.hasWater && $0.portions > 0 }
+            let water = items.filter { $0.hasWater && $0.portions > 0 && self.users[$0.id] == nil }
             let drinkers = free.filter { calm($0) && nearest(water, to: $0) != nil }
             if let cat = drinkers.randomElement(using: &rng), let bowl = nearest(water, to: cat) {
-                take(cat.id, bowl, [.goToItem(.bowl, .walk), .eatFromBowl])
+                take(cat.id, bowl, [.goToItem(bowl.kind, .walk), .eatFromBowl])
             }
         }
 

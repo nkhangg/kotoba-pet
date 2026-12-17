@@ -15,6 +15,10 @@ public enum ItemChatter {
         case bagEmpty(food: String)
         /// The feeder has no food chosen.
         case feederOff
+        /// The fountain was put out.
+        case fountainPlaced
+        /// A cat drank from the fountain.
+        case fountainDrunk
     }
 
     /// Seconds between reminders from an empty bowl or feeder.
@@ -35,6 +39,10 @@ public enum ItemChatter {
             lines = water ? ["Hết nước rồi!", "Khô queo…"] : ["Trống trơn rồi~", "Hết sạch!", "Đổ đồ ăn đi~"]
         case .bagEmpty(let food):
             lines = ["Túi hết \(food.lowercased()) rồi!", "Không còn \(food.lowercased()) để đổ…"]
+        case .fountainPlaced:
+            lines = ["Róc rách~ nước sạch đây!", "Nước mát luôn đầy nè~"]
+        case .fountainDrunk:
+            lines = ["Mát lạnh chưa~", "Uống nhiều nước nha!", "Róc rách~"]
         case .feederOff:
             lines = ["Chọn món cho tui đi~", "Bấm vào tui để chọn món nè"]
         }

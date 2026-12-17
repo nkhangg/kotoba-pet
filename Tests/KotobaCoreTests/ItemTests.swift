@@ -105,3 +105,14 @@ private let fish = FoodCatalog.food(id: "fish")!
     #expect(ItemChatter.line(.eaten(left: 0, water: false), pick: first) == "")
     #expect(ItemChatter.line(.bagEmpty(food: "Cá khô"), pick: first).contains("cá khô"))
 }
+
+@Test func fountainIsAlwaysFullOfWater() {
+    var fountain = Item(kind: .fountain, position: .zero)
+    #expect(fountain.hasWater && !fountain.hasFood)
+    #expect(fountain.portions == Item.bowlCapacity)
+    for _ in 0..<20 { #expect(fountain.takePortion() == FoodCatalog.water) }
+    #expect(fountain.portions == Item.bowlCapacity)
+    #expect(fountain.fill(kibble) == .full)
+    #expect(fountain.feederWants == 0)
+    #expect(ItemKind.fountain.talks && !ItemKind.fountain.holdsFood && !ItemKind.ball.talks)
+}

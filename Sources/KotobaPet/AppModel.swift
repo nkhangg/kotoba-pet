@@ -484,6 +484,7 @@ final class AppModel {
         items.append(item)
         saveItems()
         if item.kind == .feeder { itemSay(item.id, .feederOff) }
+        if item.kind == .fountain { itemSay(item.id, .fountainPlaced) }
     }
 
     func removeItem(id: String) {
@@ -592,7 +593,9 @@ final class AppModel {
         let now = Date()
         let bowlID = items[i].id
         let wait = ItemDirector.eatSeconds + 0.3
-        if items[i].portions > 0 {
+        if items[i].kind == .fountain {
+            itemSay(bowlID, .fountainDrunk, after: wait)
+        } else if items[i].portions > 0 {
             itemSay(bowlID, .eaten(left: items[i].portions, water: food.isDrink), after: wait)
         } else if !topUp(i, after: wait), items[i].kind != .feeder {      // a feeder says why itself
             itemSay(bowlID, .empty(water: food.isDrink), after: wait)

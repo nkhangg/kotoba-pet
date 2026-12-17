@@ -23,6 +23,9 @@ struct ItemsView: View {
                         .frame(width: 56, alignment: .center)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(placed.count > 1 ? "\(kind.name) ×\(placed.count)" : kind.name).font(.headline)
+                        if kind == .fountain {
+                            Text("Nước sạch luôn đầy, không cần đổ; mèo tự lại uống").font(.caption).foregroundStyle(.secondary)
+                        }
                         if kind.holdsFood, !placed.isEmpty {
                             Text(placed.map(bowlText).joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)

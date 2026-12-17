@@ -21,7 +21,7 @@ enum PixelIcon {
     static func scale(of kind: ItemKind) -> CGFloat {
         switch kind {
         case .ball: return scale * 2
-        case .bowl, .box, .feeder: return scale * 1.5
+        case .bowl, .box, .feeder, .fountain: return scale * 1.5
         case .bed: return scale
         }
     }
@@ -37,6 +37,7 @@ enum PixelIcon {
             guard let item, item.portions > 0 else { return "item-bowl-empty" }
             return item.hasWater ? "item-bowl-water" : "item-bowl-full"
         case .feeder: return (item?.portions ?? 0) > 0 ? "item-feeder-full" : "item-feeder-empty"
+        case .fountain: return "item-fountain"
         default: return "item-\(kind.rawValue)"
         }
     }
