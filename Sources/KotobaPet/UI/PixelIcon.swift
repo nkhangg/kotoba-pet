@@ -20,8 +20,8 @@ enum PixelIcon {
     /// Items are drawn bigger than the base 1.5 pt/px so they read at a glance next to the cats.
     static func scale(of kind: ItemKind) -> CGFloat {
         switch kind {
-        case .ball, .bowl: return scale * 2
-        case .box, .feeder: return scale * 1.5
+        case .ball: return scale * 2
+        case .bowl, .box, .feeder: return scale * 1.5
         case .bed: return scale
         }
     }
