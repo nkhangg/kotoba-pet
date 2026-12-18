@@ -11,14 +11,15 @@ private final class ItemBubbleView: NSHostingView<SpeechBubble> {
 /// A ball hanging on a string under the cat tree's shelf. The string and ball swing together about
 /// the top of the string; never takes the mouse.
 private final class YarnHangerView: NSView {
-    static let stringLength: CGFloat = 20
     static let ballScale: CGFloat = PixelIcon.scale * 1.5
+    let stringLength: CGFloat
     private let pendulum = CALayer()
 
-    init() {
+    init(stringLength: CGFloat) {
+        self.stringLength = stringLength
         let ball = PixelIcon.image(PixelIcon.item(.ball))
         let side = CGFloat(ball?.width ?? 10) * Self.ballScale
-        let height = Self.stringLength + side
+        let height = stringLength + side
         // Wide enough that the swing never leaves the view.
         super.init(frame: CGRect(x: 0, y: 0, width: height * 2, height: height))
         wantsLayer = true
@@ -27,7 +28,7 @@ private final class YarnHangerView: NSView {
         pendulum.position = CGPoint(x: bounds.midX, y: bounds.maxY)
         let string = CALayer()
         string.backgroundColor = NSColor(red: 0.54, green: 0.44, blue: 0.38, alpha: 1).cgColor
-        string.frame = CGRect(x: side / 2 - 0.75, y: side - 2, width: 1.5, height: Self.stringLength + 2)
+        string.frame = CGRect(x: side / 2 - 0.75, y: side - 2, width: 1.5, height: stringLength + 2)
         let art = CALayer()
         art.contents = ball
         art.magnificationFilter = .nearest
@@ -46,8 +47,8 @@ private final class YarnHangerView: NSView {
     func hang(at anchor: CGPoint) { setFrameOrigin(CGPoint(x: anchor.x - bounds.midX, y: anchor.y - bounds.height)) }
 
     /// Centre of the ball, in the superview's coordinates.
-    var ballCenter: CGPoint { CGPoint(x: frame.midX, y: frame.minY + (bounds.height - Self.stringLength) / 2) }
-    var ballSide: CGFloat { bounds.height - Self.stringLength }
+    var ballCenter: CGPoint { CGPoint(x: frame.midX, y: frame.minY + ballSide / 2) }
+    var ballSide: CGFloat { bounds.height - stringLength }
 
     /// Swings away from a paw coming from the left (`toRight`) or the right, and settles.
     func swing(toRight: Bool) {
@@ -142,7 +143,7 @@ final class ItemController {
     private var ballTimer: Timer?
     private var lastBallStep = Date()
     private var bubbles: [String: (view: ItemBubbleView, until: Date)] = [:]
-    /// Balls hanging from cat trees, by tree id.
+    /// Balls hanging from cat trees, by ball id.
     private var hangers: [String: YarnHangerView] = [:]
     /// When each bowl / feeder last spoke (for reminders).
     private var lastSaid: [String: Date] = [:]
@@ -216,7 +217,8 @@ final class ItemController {
                 model.moveItem(id: item.id, screen: 0, position: item.position)
             }
             let node = nodes[item.id] ?? makeNode(item)
-            let bare = item.kind == .catTree && model.hangingBall(on: item.id) != nil
+            // The pom-pom makes way for a ball hung under the shelf.
+            let bare = item.kind == .catTree && model.hangingBalls(on: item.id).contains { $0.hangSpot == .underShelf }
             node.setImage(PixelIcon.image(bare ? "item-catTree-bare" : PixelIcon.item(item.kind, in: item)))
             node.isHidden = item.hangsFrom != nil
             let overlay = overlays[item.screen]
@@ -238,34 +240,59 @@ final class ItemController {
     }
 
     private func rebuildHangers() {
-        let hanging = Set(model.items.compactMap(\.hangsFrom))
-        for (tree, view) in hangers where !hanging.contains(tree) || nodes[tree] == nil {
-            view.removeFromSuperview()
-            hangers[tree] = nil
+        let hanging = model.items.filter { $0.hangsFrom != nil }
+        let wanted = Dictionary(uniqueKeysWithValues: hanging.map { ($0.id, $0) })
+        for (ball, view) in hangers {
+            guard let item = wanted[ball], let tree = item.hangsFrom, nodes[tree] != nil,
+                  view.stringLength == Self.hook(item.hangSpot).string else {
+                view.removeFromSuperview()
+                hangers[ball] = nil
+                continue
+            }
         }
-        for tree in hanging {
-            guard let node = nodes[tree], let overlay = node.superview else { continue }
-            let view = hangers[tree] ?? YarnHangerView()
-            hangers[tree] = view
+        for ball in hanging {
+            guard let tree = ball.hangsFrom, let node = nodes[tree], let overlay = node.superview else { continue }
+            let view = hangers[ball.id] ?? YarnHangerView(stringLength: Self.hook(ball.hangSpot).string)
+            hangers[ball.id] = view
             if view.superview !== overlay { view.removeFromSuperview() }
             overlay.addSubview(view, positioned: .above, relativeTo: node) // over its tree, under the cats
-            placeHanger(tree)
+        }
+        placeHangers()
+    }
+
+    /// Where each hook is on the cat tree icon (60 px tall; x, y in its pixels from the top-left) and
+    /// how long its string is in points: under the shelf's left end; under the perch, right of the
+    /// post (a long string, down to where cats on the floor reach); left of it (short: above the shelf).
+    private static func hook(_ spot: HangSpot) -> (x: CGFloat, y: CGFloat, string: CGFloat) {
+        switch spot {
+        case .underShelf: return (7.5, 34, 20)
+        case .perchRight: return (25.5, 8, 62)
+        case .perchLeft: return (5.5, 8, 12)
         }
     }
 
-    /// Cat tree icon (60 px tall): the string hangs from under the shelf's left end.
-    private static let hangX: CGFloat = 7.5, hangY: CGFloat = 34
-
-    private func placeHanger(_ tree: String) {
-        guard let view = hangers[tree], let node = nodes[tree] else { return }
-        let s = PixelIcon.scale(of: .catTree), r = node.frame
-        view.hang(at: CGPoint(x: r.minX + Self.hangX * s, y: r.maxY - Self.hangY * s))
+    /// Puts the hanging balls of every tree (or just `tree`'s) under their hooks.
+    private func placeHangers(of tree: String? = nil) {
+        let s = PixelIcon.scale(of: .catTree)
+        for (id, view) in hangers {
+            guard let ball = model.item(id: id), let t = ball.hangsFrom, tree == nil || t == tree,
+                  let node = nodes[t] else { continue }
+            let h = Self.hook(ball.hangSpot), r = node.frame
+            view.hang(at: CGPoint(x: r.minX + h.x * s, y: r.maxY - h.y * s))
+        }
     }
 
     /// The hanging ball's tree and view.
     private func hanger(ofBall id: String) -> (tree: String, view: YarnHangerView)? {
-        guard let tree = model.item(id: id)?.hangsFrom, let view = hangers[tree] else { return nil }
+        guard let tree = model.item(id: id)?.hangsFrom, let view = hangers[id] else { return nil }
         return (tree, view)
+    }
+
+    /// The tree's node for a tree id, or for the id of a ball hanging from it.
+    private func treeNode(_ id: String?) -> ItemNodeView? {
+        guard let id else { return nil }
+        if let tree = model.item(id: id)?.hangsFrom { return nodes[tree] }
+        return nodes[id]
     }
 
     /// A paw hits the ball hanging from a cat tree: it swings, or the string snaps and it flies off
@@ -309,7 +336,7 @@ final class ItemController {
             node.setFrameOrigin(to)
             self.placeBubble(id)
             if kind == .ball { self.balls[id] = BallPhysics(position: node.frame.origin) }
-            if kind == .catTree { self.placeHanger(id) }
+            if kind == .catTree { self.placeHangers(of: id) }
         }
         node.onDragEnd = { [weak self, weak node] in
             guard let self, let node, let screen = self.screen(of: id) else { return }
@@ -373,16 +400,21 @@ final class ItemController {
             menu.addItem(.separator())
         }
         if item.kind == .catTree {
-            if let ball = model.hangingBall(on: id) {
-                menu.addItem(ActionItem("Gỡ cuộn len") { [weak self] in
+            let hanging = model.hangingBalls(on: id).sorted {
+                HangSpot.allCases.firstIndex(of: $0.hangSpot)! < HangSpot.allCases.firstIndex(of: $1.hangSpot)!
+            }
+            for (k, ball) in hanging.enumerated() {
+                menu.addItem(ActionItem("Gỡ cuộn len \(ball.hangSpot.name)") { [weak self] in
                     guard let self, let node = self.nodes[id], let screen = self.screen(of: id) else { return }
                     self.onUserMovedItem?(id)
                     self.onUserMovedItem?(ball.id)
-                    let beside = CGPoint(x: node.frame.minX - self.size(of: .ball).width - 4, y: node.frame.minY)
+                    let step = self.size(of: .ball).width + 4
+                    let beside = CGPoint(x: node.frame.minX - step * CGFloat(k + 1), y: node.frame.minY)
                     self.model.unhangBall(ball.id, at: self.clamped(beside, kind: .ball, screen: screen))
                 })
-            } else {
-                let entry = ActionItem("Gắn cuộn len") { [weak self] in
+            }
+            if model.freeHangSpot(on: id) != nil {
+                let entry = ActionItem("Gắn cuộn len (\(hanging.count)/\(HangSpot.allCases.count))") { [weak self] in
                     guard let self, let ball = self.nearestLooseBall(to: id) else { return }
                     self.onUserMovedItem?(id)
                     self.onUserMovedItem?(ball)
@@ -401,10 +433,10 @@ final class ItemController {
         menu.popUp(positioning: nil, at: CGPoint(x: node.bounds.midX, y: node.bounds.maxY), in: node)
     }
 
-    /// A cat tree on `screen` touching `frame` with no ball hanging from it.
+    /// A cat tree on `screen` touching `frame` with a free hook.
     private func freeTree(touching frame: CGRect, screen: Int) -> String? {
         model.items(of: .catTree).first { tree in
-            tree.screen == screen && model.hangingBall(on: tree.id) == nil
+            tree.screen == screen && model.freeHangSpot(on: tree.id) != nil
                 && (nodes[tree.id]?.frame.intersects(frame) ?? false)
         }?.id
     }
@@ -477,7 +509,7 @@ final class ItemController {
     /// item `id` (or the first of `kind` if that one is gone), and which way it faces.
     func approach(_ id: String?, kind: ItemKind, catOrigin: CGPoint,
                   catWidth: CGFloat) -> (point: CGPoint, facing: Facing)? {
-        let node = id.flatMap { nodes[$0] }
+        let node = (kind == .catTree ? treeNode(id) : id.flatMap { nodes[$0] })
             ?? model.items(of: kind).lazy.compactMap { self.nodes[$0.id] }.first
         guard let node else { return nil }
         let center = catOrigin.x + catWidth / 2
@@ -509,7 +541,7 @@ final class ItemController {
 
     /// Where a cat stands (its origin) on the cat tree: on the floor at the post, on the shelf, on top.
     func treeSpots(_ id: String?, catWidth: CGFloat) -> (floor: CGPoint, shelf: CGPoint, top: CGPoint)? {
-        guard let node = id.flatMap({ nodes[$0] }) else { return nil }
+        guard let node = treeNode(id) else { return nil }
         let r = node.frame, s = PixelIcon.scale(of: .catTree)
         let x = r.minX + Self.treePostX * s - catWidth / 2
         // Feet sink a pixel into the board so the cat sits on it rather than floats.

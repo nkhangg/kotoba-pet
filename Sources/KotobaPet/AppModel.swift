@@ -502,15 +502,22 @@ final class AppModel {
         saveItems()
     }
 
-    /// The ball hanging from this cat tree, if any.
-    func hangingBall(on treeID: String) -> Item? { items.first { $0.hangsFrom == treeID } }
+    /// The balls hanging from this cat tree.
+    func hangingBalls(on treeID: String) -> [Item] { items.filter { $0.hangsFrom == treeID } }
 
-    /// Hangs a loose ball from a cat tree that has none.
+    /// The first free hook on the tree (under the shelf, then the perch's right, then its left).
+    func freeHangSpot(on treeID: String) -> HangSpot? {
+        let used = Set(hangingBalls(on: treeID).map(\.hangSpot))
+        return HangSpot.allCases.first { !used.contains($0) }
+    }
+
+    /// Hangs a loose ball on the tree's first free hook.
     @discardableResult
     func hangBall(_ ballID: String, on treeID: String) -> Bool {
         guard let b = items.firstIndex(where: { $0.id == ballID && $0.kind == .ball && $0.hangsFrom == nil }),
-              let tree = item(id: treeID), tree.kind == .catTree, hangingBall(on: treeID) == nil else { return false }
+              let tree = item(id: treeID), tree.kind == .catTree, let spot = freeHangSpot(on: treeID) else { return false }
         items[b].hangsFrom = treeID
+        items[b].hangSpot = spot
         items[b].tugs = 0
         items[b].screen = tree.screen
         items[b].position = tree.position

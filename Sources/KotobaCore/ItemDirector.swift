@@ -170,7 +170,13 @@ public final class ItemDirector {
             guard let tree = ball.hangsFrom, items.contains(where: { $0.id == tree }), users[tree] == nil,
                   let cat = free.filter({ $0.screen == ball.screen && calm($0) && $0.mood != .sluggish })
                     .randomElement(using: &rng) else { continue }
-            take(cat.id, ball, [.goToItem(.ball, .walk), .batYarn(Int.random(in: Self.yarnBats, using: &rng))])
+            let bats = ScriptStep.batYarn(Int.random(in: Self.yarnBats, using: &rng))
+            if ball.hangSpot.batFromShelf {
+                // Up on the shelf, facing the ball on its left; back down after.
+                take(cat.id, ball, [.goToItem(.catTree, .walk), .climb(.upToShelf), .face(.left), bats, .climb(.down)])
+            } else {
+                take(cat.id, ball, [.goToItem(.ball, .walk), bats])
+            }
             users[tree] = cat.id
         }
 

@@ -64,3 +64,25 @@ private func cat(_ id: Int, x: CGFloat, mood: Mood = .happy) -> ItemPet {
     d.ballThrown(ball.id)
     #expect(d.update(cats: [cat(0, x: 10)], items: [ball], rollingBalls: [], now: Date()).isEmpty)
 }
+
+@Test func theBallOnTheLeftOfThePerchIsBattedFromTheShelf() {
+    let d = ItemDirector(rng: SeededRNG(seed: 5))
+    d.chances = .init(ball: 0, box: 0, bedFromNap: 0, bedFromNapSluggish: 0, drink: 0, tree: 0, yarn: 1)
+    let tree = Item(kind: .catTree, position: CGPoint(x: 300, y: 0))
+    var ball = Item(kind: .ball, position: CGPoint(x: 300, y: 0))
+    ball.hangsFrom = tree.id
+    ball.hangSpot = .perchLeft
+    let steps = d.update(cats: [cat(1, x: 0)], items: [tree, ball], rollingBalls: [], now: Date())[1]?.steps ?? []
+    #expect(steps.prefix(3) == [.goToItem(.catTree, .walk), .climb(.upToShelf), .face(.left)])
+    #expect(steps.last == .climb(.down))
+    #expect(steps.contains { if case .batYarn = $0 { return true }; return false })
+}
+
+@Test func theHookIsSavedAndOldFilesHangUnderTheShelf() throws {
+    var ball = Item(kind: .ball, position: .zero)
+    ball.hangsFrom = "tree"
+    ball.hangSpot = .perchRight
+    #expect(try JSONDecoder().decode(Item.self, from: JSONEncoder().encode(ball)).hangSpot == .perchRight)
+    let old = try JSONDecoder().decode(Item.self, from: Data(#"{"kind":"ball","screen":0,"position":[1,0],"hangsFrom":"t"}"#.utf8))
+    #expect(old.hangSpot == .underShelf)
+}

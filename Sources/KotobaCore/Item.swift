@@ -24,6 +24,22 @@ public enum ItemKind: String, Codable, CaseIterable, Identifiable, Sendable {
     public var talks: Bool { holdsFood || self == .fountain }
 }
 
+/// Where on the cat tree a ball hangs: under the shelf, or under the perch on either side of the
+/// post. The one on the left hangs above the shelf: cats bat it from up there.
+public enum HangSpot: String, Codable, CaseIterable, Sendable {
+    case underShelf, perchRight, perchLeft
+
+    public var batFromShelf: Bool { self == .perchLeft }
+
+    public var name: String {
+        switch self {
+        case .underShelf: return "dưới tầng giữa"
+        case .perchRight: return "trên, bên phải"
+        case .perchLeft: return "trên, bên trái"
+        }
+    }
+}
+
 public struct BowlContents: Codable, Equatable, Sendable {
     public var foodID: String
     public var portions: Int
@@ -49,6 +65,8 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
     public var feederFood: String?
     /// Ball: the cat tree it hangs from (nil: loose on the floor).
     public var hangsFrom: String?
+    /// Ball: which hook on the tree it hangs from.
+    public var hangSpot: HangSpot = .underShelf
     /// Ball: bats taken while hanging; past `tugsBeforeLoose` each one may snap the string.
     public var tugs = 0
 
@@ -62,7 +80,7 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
         self.position = position
     }
 
-    private enum CodingKeys: String, CodingKey { case id, kind, screen, position, bowl, feederFood, hangsFrom, tugs }
+    private enum CodingKeys: String, CodingKey { case id, kind, screen, position, bowl, feederFood, hangsFrom, hangSpot, tugs }
 
     /// Files from before several items of a kind have no ids.
     public init(from decoder: Decoder) throws {
@@ -75,6 +93,7 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
         feederFood = try c.decodeIfPresent(String.self, forKey: .feederFood)
         hangsFrom = try c.decodeIfPresent(String.self, forKey: .hangsFrom)
         tugs = try c.decodeIfPresent(Int.self, forKey: .tugs) ?? 0
+        hangSpot = (try? c.decodeIfPresent(HangSpot.self, forKey: .hangSpot)) ?? .underShelf
     }
 
     /// Feeder: how many portions of its food it takes from the bag now: to the brim once it is
