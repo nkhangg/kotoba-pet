@@ -7,6 +7,8 @@ public struct PetSkin: Hashable, Sendable, Identifiable {
 
     private static let knownNames: [(String, String)] = [
         ("orange", "Mèo cam"), ("black", "Mèo đen"), ("white", "Mèo trắng"), ("blue-gray", "Mèo xanh xám"), ("cow", "Mèo bò sữa"),
+        ("cream", "Mèo kem"), ("chocolate", "Mèo socola"), ("silver", "Mèo xám bạc"),
+        ("calico", "Mèo tam thể"), ("siamese", "Mèo Xiêm"), ("tabby", "Mèo mướp"), ("british", "Mèo Anh lông ngắn"),
     ]
 
     public var name: String { Self.knownNames.first { $0.0 == id }?.1 ?? "Mèo \(id)" }

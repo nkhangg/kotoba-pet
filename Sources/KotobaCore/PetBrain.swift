@@ -8,11 +8,15 @@ public enum PetState: Equatable, Sendable {
     case eating(treat: Bool)
     /// Already full: turns the food down.
     case refusing
+    /// Being petted: flops down and rolls side to side.
+    case loved
+    /// Poked too often: hisses and swipes.
+    case angry
 
     /// Direct reactions to the user: they win over everything else while they last.
     var isReaction: Bool {
         switch self {
-        case .poked, .eating, .refusing: return true
+        case .poked, .eating, .refusing, .loved, .angry: return true
         default: return false
         }
     }
@@ -24,6 +28,14 @@ public final class PetBrain {
     public static let phrases = ["がんばって！", "すごい！", "もう一回？", "にゃ〜"]
     public static let eatSeconds: TimeInterval = 2
     public static let refuseSeconds: TimeInterval = 1.2
+    /// How long a cat keeps rolling after the last stroke.
+    public static let lovedSeconds: TimeInterval = 4
+    /// This many pokes within `angerWindow` make the cat angry.
+    public static let angerPokes = 4
+    public static let angerWindow: TimeInterval = 4
+    public static let angrySeconds: TimeInterval = 2.5
+    /// After getting angry it stays cross this long: no petting, no food, a poke angers it again.
+    public static let grumpySeconds: TimeInterval = 30
 
     public private(set) var state: PetState = .idle
     public private(set) var stateSince: Date
@@ -32,7 +44,10 @@ public final class PetBrain {
     private var talking = false
     private var celebrating = false
     private var quizzing = false
+    private var resting = false
     private var lastInteraction: Date
+    private var pokes: [Date] = []
+    private var grumpyUntil = Date.distantPast
     private let pick: (Int) -> Int
 
     public init(now: Date, pick: @escaping (Int) -> Int = { Int.random(in: 0..<$0) }) {
@@ -56,11 +71,26 @@ public final class PetBrain {
         recompute(now)
     }
 
-    public func poked(now: Date) {
+    /// Still cross after getting angry.
+    public func isGrumpy(_ now: Date) -> Bool { now < grumpyUntil }
+
+    /// A click on the cat. Returns true when this poke made it angry (too many in a row, or any
+    /// while it is still cross).
+    @discardableResult
+    public func poked(now: Date) -> Bool {
         lastInteraction = now
+        pokes = pokes.filter { now.timeIntervalSince($0) < Self.angerWindow } + [now]
+        if isGrumpy(now) || pokes.count >= Self.angerPokes {
+            pokes.removeAll()
+            grumpyUntil = now.addingTimeInterval(Self.grumpySeconds)
+            transient = (.angry, now.addingTimeInterval(Self.angrySeconds))
+            recompute(now)
+            return true
+        }
         let phrase = Self.phrases[pick(Self.phrases.count)]
         transient = (.poked(phrase), now.addingTimeInterval(2))
         recompute(now)
+        return false
     }
 
     /// A quiz is waiting on this cat. Starting one counts as interaction (wakes the cat).
@@ -76,6 +106,20 @@ public final class PetBrain {
         recompute(now)
     }
 
+    /// The mouse strokes the cat. Stroking again while it rolls keeps it rolling.
+    /// Returns false when the cat is still cross and turns the petting down.
+    @discardableResult
+    public func stroked(now: Date) -> Bool {
+        lastInteraction = now
+        if isGrumpy(now) {
+            if state != .refusing { refused(now: now) }
+            return false
+        }
+        transient = (.loved, now.addingTimeInterval(Self.lovedSeconds))
+        recompute(now)
+        return true
+    }
+
     public func refused(now: Date) {
         lastInteraction = now
         transient = (.refusing, now.addingTimeInterval(Self.refuseSeconds))
@@ -84,6 +128,12 @@ public final class PetBrain {
 
     public func userInteracted(now: Date) {
         lastInteraction = now
+        recompute(now)
+    }
+
+    /// The user put this cat to sleep (profile › Ngủ): it stays asleep, only reacting to the user.
+    public func setResting(_ on: Bool, now: Date) {
+        resting = on
         recompute(now)
     }
 
@@ -105,6 +155,8 @@ public final class PetBrain {
             next = t.state
         } else if quizzing {
             next = .quizzing
+        } else if resting {
+            next = .sleepy
         } else if celebrating {
             next = .celebrate
         } else if talking {

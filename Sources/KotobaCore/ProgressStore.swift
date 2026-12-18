@@ -3,9 +3,12 @@ import Foundation
 public struct SetProgress: Codable, Equatable, Sendable {
     public var known: [String]
     public var position: Int?
-    public init(known: [String] = [], position: Int? = nil) {
+    /// Spaced review of the set's words (absent in files from before it existed).
+    public var review: ReviewBook?
+    public init(known: [String] = [], position: Int? = nil, review: ReviewBook? = nil) {
         self.known = known
         self.position = position
+        self.review = review
     }
 }
 
@@ -58,8 +61,16 @@ public final class ProgressStore {
         persist()
     }
 
+    public func review(for set: String) -> ReviewBook { data.sets[set]?.review ?? ReviewBook() }
+
+    public func setReview(_ review: ReviewBook, for set: String) {
+        data.sets[set, default: SetProgress()].review = review
+        persist()
+    }
+
     public func reset(set: String) {
         data.sets[set]?.known = []
+        data.sets[set]?.review = nil
         persist()
     }
 

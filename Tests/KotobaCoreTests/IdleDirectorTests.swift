@@ -77,16 +77,16 @@ private func at(_ s: Double) -> Date { d0.addingTimeInterval(s) }
     }
     #expect(w("jump", .normal) == 2)
     #expect(w("jump", .happy) == 6)
-    #expect(w("jump", .hungry) == 0)
-    #expect(w("nap", .hungry) == 6)
-    #expect(w("lie", .hungry) == 9)
+    #expect(w("jump", .sluggish) == 0)
+    #expect(w("nap", .sluggish) == 6)
+    #expect(w("lie", .sluggish) == 9)
     #expect(w("lick", .happy) == 4)
-    #expect(w("lick", .hungry) == 4)
+    #expect(w("lick", .sluggish) == 4)
 }
 
-@Test func hungryCatNapsMoreAndNeverJumps() {
+@Test func sluggishCatNapsMoreAndNeverJumps() {
     let d = IdleDirector(rng: SeededRNG(seed: 9))
-    d.mood = .hungry
+    d.mood = .sluggish
     var names: [String] = []
     var t = 0.0
     while t < 3600 {

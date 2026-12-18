@@ -17,9 +17,30 @@ enum PixelIcon {
         return image
     }
 
+    /// Items are drawn bigger than the base 1.5 pt/px so they read at a glance next to the cats.
+    static func scale(of kind: ItemKind) -> CGFloat {
+        switch kind {
+        case .ball: return scale * 2
+        case .bowl, .box, .feeder, .fountain, .catTree: return scale * 1.5
+        case .bed: return scale
+        }
+    }
+
     static func food(_ food: Food) -> String { "food-\(food.id)" }
 
     static func mood(_ mood: Mood) -> String { "mood-\(mood.rawValue)" }
+
+    /// Picture of an item; the bowl shows whether it has food.
+    static func item(_ kind: ItemKind, in item: Item? = nil) -> String {
+        switch kind {
+        case .bowl:
+            guard let item, item.portions > 0 else { return "item-bowl-empty" }
+            return item.hasWater ? "item-bowl-water" : "item-bowl-full"
+        case .feeder: return (item?.portions ?? 0) > 0 ? "item-feeder-full" : "item-feeder-empty"
+        case .fountain: return "item-fountain"
+        default: return "item-\(kind.rawValue)"
+        }
+    }
 }
 
 /// One pixel icon; falls back to `fallback` text when the PNG is not bundled (e.g. `swift run`).

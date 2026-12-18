@@ -52,6 +52,8 @@ public enum SpriteAnimator {
     }
 
     // Side-facing clips shared by idle activities and interactions.
+    /// Crouched, head low: stalking a toy (played in place).
+    public static func stalk(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 32 : 34, frames: 11, fps: 10) }
     public static func swipe(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 39 : 41, frames: 11, fps: 12, loops: false) }
     public static func hiss(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 60 : 61, frames: 2, fps: 4) }
     public static func jump(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 63 : 64, frames: 5, fps: 10, loops: false) }
@@ -60,6 +62,28 @@ public enum SpriteAnimator {
     /// Looks away: "no thanks".
     public static let refuse = SpriteClip(row: 20, frames: 5, fps: 8)
     public static func lie(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 27 : 28, frames: 3, fps: 3, pauseFrames: 6) }
+
+    /// Standing up against the cat tree's post, from behind: scratching it, or climbing it.
+    public static let scratchPost = SpriteClip(row: 62, frames: 2, fps: 6)
+    public static let climbPost = SpriteClip(row: 62, frames: 2, fps: 4)
+
+    /// Swiping up at a ball hanging from the cat tree, over and over.
+    public static func bat(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 39 : 41, frames: 11, fps: 12) }
+
+    /// Poses on a bed (see `BedPose`). The curled ball sits 4 px higher in its frame.
+    public static func bed(_ pose: BedPose, _ f: Facing) -> SpriteClip {
+        let left = f == .left
+        switch pose {
+        case .lieDown: return lie(f)
+        case .loaf: return SpriteClip(row: 15, frames: 3, fps: 4, pauseFrames: 10)
+        case .groom: return SpriteClip(row: 13, frames: 8, fps: 8, pauseFrames: 4)
+        case .sleep: return sleep(f)
+        case .curl: return SpriteClip(row: left ? 48 : 49, frames: 2, fps: 1, baseline: 44)
+        case .tuck: return SpriteClip(row: left ? 46 : 47, frames: 2, fps: 1, baseline: 47)
+        case .sprawl: return SpriteClip(row: left ? 54 : 55, frames: 2, fps: 1, baseline: 47)
+        case .yawn: return SpriteClip(row: 43, frames: 7, fps: 6, loops: false)
+        }
+    }
 
     /// Priority: moving (unless the pet is busy) → pet state → idle activity → default sit.
     public static func clip(for state: PetState, motion: PetMotion?, facing: Facing,
@@ -77,8 +101,20 @@ public enum SpriteAnimator {
         case .quizzing: return idle
         case .eating: return eat(facing)
         case .refusing: return refuse
+        case .loved: return loved(elapsed: 0)
+        case .angry: return swipe(facing)
         }
     }
+
+    /// Being petted: lies down, then rolls from side to side (sprawled, facing left / right).
+    public static func loved(elapsed: TimeInterval) -> SpriteClip {
+        if elapsed < lieDownSeconds { return lie(.right) }
+        let side = Int((elapsed - lieDownSeconds) / rollSeconds) % 2
+        return SpriteClip(row: side == 0 ? 52 : 53, frames: 2, fps: 3)
+    }
+
+    static let lieDownSeconds: TimeInterval = 0.6
+    static let rollSeconds: TimeInterval = 0.8
 
     public static func clip(for motion: PetMotion) -> SpriteClip {
         switch (motion.gait, motion.heading) {

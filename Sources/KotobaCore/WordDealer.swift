@@ -18,6 +18,9 @@ public final class WordDealer {
     public private(set) var hideKnown: Bool
     public private(set) var interval: TimeInterval
     public private(set) var isPaused = false
+    /// Chooses the next word before the shared order does (spaced review): given the indices that
+    /// must not be dealt, returns a word index or nil to fall back to the order.
+    public var preferred: ((Set<Int>) -> Int?)?
 
     private struct Slot {
         var index: Int?
@@ -233,6 +236,10 @@ public final class WordDealer {
 
     /// Next word in the shared order that is eligible and not held by another slot.
     private func draw(excluding others: Set<Int>, avoid: Int? = nil) -> Int? {
+        if let p = preferred?(others.union(avoid.map { [$0] } ?? [])),
+           self.set.words.indices.contains(p), isEligible(p), !others.contains(p), p != avoid {
+            return p
+        }
         guard self.set.words.indices.contains(where: { isEligible($0) && !others.contains($0) }) else { return nil }
         repeat {
             cursor += 1

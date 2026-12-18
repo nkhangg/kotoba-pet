@@ -19,6 +19,24 @@ final class AppSettings {
         set { defaults.set(newValue.isEmpty ? ["orange"] : newValue, forKey: "enabledCats") }
     }
 
+    /// Skin ids of cats the user put to sleep (profile › Ngủ). Default: none, all roam free.
+    var restingCats: Set<String> {
+        get { Set(defaults.stringArray(forKey: "restingCats") ?? []) }
+        set { defaults.set(newValue.sorted(), forKey: "restingCats") }
+    }
+
+    /// Spaced review: new words a day per set. Default 20.
+    var newPerDay: Int {
+        get { defaults.object(forKey: "newPerDay") as? Int ?? 20 }
+        set { defaults.set(newValue, forKey: "newPerDay") }
+    }
+
+    /// Signs show only the word for this long, then its reading and meaning (0: right away). Default 5 s.
+    var revealDelay: TimeInterval {
+        get { defaults.object(forKey: "revealDelay") as? Double ?? 5 }
+        set { defaults.set(newValue, forKey: "revealDelay") }
+    }
+
     /// Which cat interactions happen (Settings › Mèo). Default: all.
     var enabledInteractions: Set<Interaction> {
         get {
@@ -73,6 +91,12 @@ final class AppSettings {
     }
 
     /// A short sound when a cat starts asking.
+    /// Cats now and then say something in a speech bubble.
+    var chatter: Bool {
+        get { defaults.object(forKey: "chatter") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "chatter") }
+    }
+
     var quizSound: Bool {
         get { defaults.object(forKey: "quizSound") as? Bool ?? true }
         set { defaults.set(newValue, forKey: "quizSound") }

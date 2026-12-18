@@ -38,6 +38,25 @@ public enum ScriptStep: Equatable, Sendable {
     case goTo(CGPoint, Gait)
     case wait(TimeInterval)
     case swapWords(with: Int)
+    /// Walk beside / onto an item; the spot is worked out when the step starts (the ball moves).
+    case goToItem(ItemKind, Gait)
+    /// Take a portion from the bowl and eat it (skipped when the bowl is empty).
+    case eatFromBowl
+    /// Stalk, pounce, then swipe the ball away (kicked at `ItemDirector.kickAt`).
+    case kickBall
+    case sitInBox(TimeInterval)
+    /// Scratch the cat tree's post, standing up against it.
+    case scratchPost(TimeInterval)
+    /// Climb or jump between the cat tree's levels (`TreeRoutine`).
+    case climb(TreeMove)
+    /// Bat the ball hanging from the cat tree this many times (it may snap loose).
+    case batYarn(Int)
+    /// One pose of a rest on a bed (`BedRoutine`), or up on the cat tree.
+    case onBed(BedStep)
+    /// Run after the teaser's feather (it moves: the target is followed) until close enough.
+    case chaseWand(Gait)
+    /// Jump at the feather, then swipe (the catch is checked at `WandDirector.pounceAt`).
+    case pounceWand
 }
 
 /// Steps one cat performs; `partner` is released too if the script is cancelled.
@@ -45,6 +64,9 @@ public struct Script: Equatable, Sendable {
     public let kind: Interaction?
     public let partner: Int?
     public let steps: [ScriptStep]
+    public init(kind: Interaction?, partner: Int?, steps: [ScriptStep]) {
+        self.kind = kind; self.partner = partner; self.steps = steps
+    }
 }
 
 /// Decides when cats interact and what each does. Pure: positions in, scripts out.

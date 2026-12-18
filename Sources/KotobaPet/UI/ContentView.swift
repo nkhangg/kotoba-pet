@@ -4,6 +4,7 @@ import KotobaCore
 struct ContentView: View {
     let model: AppModel
     @State private var hovering = false
+    @State private var strokes = StrokeDetector()
 
     /// Corner mode shows one cat: slot 0.
     private var cat: PetSlotModel { model.cats[0] }
@@ -11,10 +12,18 @@ struct ContentView: View {
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
             PetView(state: cat.petState, since: cat.petStateSince, skin: cat.skin,
-                    activity: cat.activityClip, hungry: cat.mood == .hungry)
+                    activity: cat.activityClip, hungry: cat.isHungry)
                 .frame(width: SpriteSheet.displaySize.width, height: SpriteSheet.displaySize.height)
                 .contentShape(Rectangle())
                 .onTapGesture { model.pokePet(cat.slot) }
+                .onContinuousHover { phase in
+                    switch phase {
+                    case .active(let p):
+                        if strokes.feed(x: p.x, now: Date()) { model.strokePet(cat.slot) }
+                    case .ended:
+                        strokes.reset()
+                    }
+                }
             card
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -67,7 +76,7 @@ struct ContentView: View {
                 Text("Hết từ rồi! Chọn bộ khác nhé")
                     .font(.system(size: 15, weight: .semibold))
             } else if let word = cat.word {
-                VocabCardView(word: word, showKnownBadge: cat.isKnown)
+                VocabCardView(word: word, showKnownBadge: cat.isKnown, revealed: cat.meaningShown)
                     .id(cat.wordChangeID)
                     .transition(.opacity)
             }
@@ -86,6 +95,10 @@ struct ContentView: View {
                 .background(Color.black.opacity(0.75), in: Capsule())
                 .offset(x: 62, y: -4)
                 .transition(.scale.combined(with: .opacity))
+        } else if let line = cat.chatter, cat.quiz == nil {
+            SpeechBubble(text: line)
+                .offset(x: 62, y: -14)
+                .transition(.scale(scale: 0.6, anchor: .bottomLeading).combined(with: .opacity))
         }
     }
 }
