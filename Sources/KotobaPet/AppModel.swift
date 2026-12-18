@@ -492,12 +492,61 @@ final class AppModel {
 
     func removeItem(id: String) {
         items.removeAll { $0.id == id }
+        dropOrphanedBalls()
         saveItems()
     }
 
     func removeAll(_ kind: ItemKind) {
         items.removeAll { $0.kind == kind }
+        dropOrphanedBalls()
         saveItems()
+    }
+
+    /// The ball hanging from this cat tree, if any.
+    func hangingBall(on treeID: String) -> Item? { items.first { $0.hangsFrom == treeID } }
+
+    /// Hangs a loose ball from a cat tree that has none.
+    @discardableResult
+    func hangBall(_ ballID: String, on treeID: String) -> Bool {
+        guard let b = items.firstIndex(where: { $0.id == ballID && $0.kind == .ball && $0.hangsFrom == nil }),
+              let tree = item(id: treeID), tree.kind == .catTree, hangingBall(on: treeID) == nil else { return false }
+        items[b].hangsFrom = treeID
+        items[b].tugs = 0
+        items[b].screen = tree.screen
+        items[b].position = tree.position
+        saveItems()
+        return true
+    }
+
+    /// Takes the ball down (or it came loose) and puts it at `position`.
+    func unhangBall(_ ballID: String, at position: CGPoint) {
+        guard let b = items.firstIndex(where: { $0.id == ballID }) else { return }
+        items[b].hangsFrom = nil
+        items[b].tugs = 0
+        items[b].position = position
+        saveItems()
+    }
+
+    /// A cat bats the hanging ball. Returns true when the string snapped: the ball is loose at `loose`.
+    func batHangingBall(_ ballID: String, looseAt loose: CGPoint) -> Bool {
+        guard let b = items.firstIndex(where: { $0.id == ballID }) else { return false }
+        let snapped = items[b].tug(roll: Double.random(in: 0..<1))
+        if snapped {
+            items[b].position = loose
+            saveItems()
+        } else {
+            life.setItems(items)
+        }
+        return snapped
+    }
+
+    /// A ball whose cat tree was put away falls where the tree stood.
+    private func dropOrphanedBalls() {
+        let trees = Set(items(of: .catTree).map(\.id))
+        for i in items.indices where items[i].hangsFrom.map({ !trees.contains($0) }) == true {
+            items[i].hangsFrom = nil
+            items[i].tugs = 0
+        }
     }
 
     /// Dragged or rolled somewhere; the view is already there, so no redraw.

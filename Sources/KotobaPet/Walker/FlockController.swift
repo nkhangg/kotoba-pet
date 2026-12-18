@@ -106,6 +106,8 @@ private final class PetActor {
     var aloftFloor: CGPoint?
     /// Where the current tree move ends.
     var climbTo: CGPoint?
+    /// `.batYarn`: swipes that have landed so far.
+    var batsDone = 0
     /// Was angry last tick: when the anger ends it stalks off away from the mouse.
     var wasAngry = false
     /// Running off in a huff: hovering doesn't open its card meanwhile.
@@ -727,6 +729,34 @@ final class FlockController {
                     a.aloftFloor = nil
                     a.planner.relocate(to: landed, now: now)
                 }
+            case .batYarn(let bats):
+                guard let id = items?.director.target(of: a.slot), model.item(id: id)?.hangsFrom != nil else {
+                    a.state.scriptClip = nil // came loose, or taken down
+                    break
+                }
+                let f = a.faceOverride ?? a.state.facing
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    a.batsDone = 0
+                    if Bool.random() { model.talk(a.slot, .swatting) }
+                }
+                let i = Int(elapsed / ItemDirector.batSeconds)
+                if i < bats {
+                    show(a, SpriteAnimator.bat(f))
+                    let into = elapsed - Double(i) * ItemDirector.batSeconds
+                    if a.batsDone == i, into >= ItemDirector.batHitAt * ItemDirector.batSeconds {
+                        a.batsDone = i + 1
+                        if items?.batYarn(id, facing: f) == true {
+                            a.state.scriptClip = nil
+                            model.cheer(a.slot, .kickedBall)
+                            model.talk(a.slot, .yarnFell)
+                            break
+                        }
+                    }
+                    return true
+                }
+                a.state.scriptClip = nil
+                model.cheer(a.slot, .kickedBall)
             case .onBed(let step):
                 let f = a.faceOverride ?? a.state.facing
                 if !a.stepEntered {

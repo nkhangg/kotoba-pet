@@ -47,6 +47,13 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
     public var bowl: BowlContents?
     /// Feeder: the food it refills itself with from the bag (nil: switched off).
     public var feederFood: String?
+    /// Ball: the cat tree it hangs from (nil: loose on the floor).
+    public var hangsFrom: String?
+    /// Ball: bats taken while hanging; past `tugsBeforeLoose` each one may snap the string.
+    public var tugs = 0
+
+    public static let tugsBeforeLoose = 8
+    public static let snapChance = 0.15
 
     public init(kind: ItemKind, screen: Int = 0, position: CGPoint, id: String = UUID().uuidString) {
         self.id = id
@@ -55,7 +62,7 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
         self.position = position
     }
 
-    private enum CodingKeys: String, CodingKey { case id, kind, screen, position, bowl, feederFood }
+    private enum CodingKeys: String, CodingKey { case id, kind, screen, position, bowl, feederFood, hangsFrom, tugs }
 
     /// Files from before several items of a kind have no ids.
     public init(from decoder: Decoder) throws {
@@ -66,6 +73,8 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
         position = try c.decode(CGPoint.self, forKey: .position)
         bowl = try c.decodeIfPresent(BowlContents.self, forKey: .bowl)
         feederFood = try c.decodeIfPresent(String.self, forKey: .feederFood)
+        hangsFrom = try c.decodeIfPresent(String.self, forKey: .hangsFrom)
+        tugs = try c.decodeIfPresent(Int.self, forKey: .tugs) ?? 0
     }
 
     /// Feeder: how many portions of its food it takes from the bag now: to the brim once it is
@@ -73,6 +82,17 @@ public struct Item: Codable, Equatable, Sendable, Identifiable {
     public var feederWants: Int {
         guard kind == .feeder, feederFood != nil, portions == 0 else { return 0 }
         return Self.bowlCapacity
+    }
+
+    /// A cat bats the hanging ball (`roll` in 0..<1). Returns true when the string snaps: the
+    /// ball is loose again.
+    public mutating func tug(roll: Double) -> Bool {
+        guard hangsFrom != nil else { return false }
+        tugs += 1
+        guard tugs >= Self.tugsBeforeLoose, roll < Self.snapChance else { return false }
+        hangsFrom = nil
+        tugs = 0
+        return true
     }
 
     /// A fountain is always full.

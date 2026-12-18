@@ -512,7 +512,7 @@ def item_fountain():
     return outline(grid(rows, p))
 
 
-def item_cat_tree():
+def item_cat_tree(pompom=True):
     """Cat tree: carpeted base, a sisal post, a side shelf with a dangling pom-pom, a top perch.
     32×60; the perch's top is row 3 and the shelf's row 30 (FlockController climbs to them)."""
     im = Image.new("RGBA", (32, 60), CLEAR)
@@ -524,9 +524,10 @@ def item_cat_tree():
     for y in range(8, 54, 2):
         d.line((13, y, 18, y), fill=ropeDark)
     d.line((18, 7, 18, 53), fill=ropeDark)                # shade on the right
-    # Pom-pom on a string under the shelf.
-    d.line((7, 34, 7, 41), fill=rgb("8a7060"))
-    ball(im, 7, 43, 2.3, rgb("b8405a"), rgb("e0607a"), rgb("f6a0b0"))
+    # Pom-pom on a string under the shelf (a yarn ball hung there by the user replaces it).
+    if pompom:
+        d.line((7, 34, 7, 41), fill=rgb("8a7060"))
+        ball(im, 7, 43, 2.3, rgb("b8405a"), rgb("e0607a"), rgb("f6a0b0"))
     # Shelf (left side), top at row 30.
     d.rectangle((3, 30, 18, 33), fill=mid)
     d.line((3, 30, 18, 30), fill=light)
@@ -610,7 +611,7 @@ ICONS = {
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
     "item-bowl-empty": lambda: item_bowl(False), "item-bowl-full": lambda: item_bowl(True),
     "item-bowl-water": lambda: item_bowl(True, water=True),
-    "item-fountain": item_fountain, "item-catTree": item_cat_tree,
+    "item-fountain": item_fountain, "item-catTree": item_cat_tree, "item-catTree-bare": lambda: item_cat_tree(False),
     "item-feeder-full": lambda: item_feeder(True), "item-feeder-empty": lambda: item_feeder(False),
     "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front, "item-wand-feather": item_wand_feather,
 }

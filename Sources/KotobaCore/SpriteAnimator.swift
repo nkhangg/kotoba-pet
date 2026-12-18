@@ -67,6 +67,9 @@ public enum SpriteAnimator {
     public static let scratchPost = SpriteClip(row: 62, frames: 2, fps: 6)
     public static let climbPost = SpriteClip(row: 62, frames: 2, fps: 4)
 
+    /// Swiping up at a ball hanging from the cat tree, over and over.
+    public static func bat(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 39 : 41, frames: 11, fps: 12) }
+
     /// Poses on a bed (see `BedPose`). The curled ball sits 4 px higher in its frame.
     public static func bed(_ pose: BedPose, _ f: Facing) -> SpriteClip {
         let left = f == .left

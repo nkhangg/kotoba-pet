@@ -10,7 +10,7 @@ public final class Chatter {
     }
 
     public enum Event: Equatable, Sendable {
-        case ate(treat: Bool), drank, refused, purring, wokeUp, climbed, scratched, loved, correct, wrong, timedOut, kickedBall, caughtFeather
+        case ate(treat: Bool), drank, refused, purring, wokeUp, climbed, scratched, swatting, yarnFell, loved, correct, wrong, timedOut, kickedBall, caughtFeather
         /// Got angry from being poked; also when it turns down petting or food while still cross.
         case angry, grumpy
     }
@@ -44,6 +44,8 @@ public final class Chatter {
         case .wokeUp: return ["Oáp~", "Ngủ đã ghê~", "Ưm… mấy giờ rồi?"]
         case .climbed: return ["Cao quá trời~", "Thấy hết luôn nè!", "Tui là vua~"]
         case .scratched: return ["Cào cào~", "Sướng móng ghê~", "Mài móng tí~"]
+        case .swatting: return ["Lủng lẳng kìa~", "Đánh nè!", "Bắt được hông ta?"]
+        case .yarnFell: return ["Ối, rớt rồi!", "Ủa, nó chạy đâu rồi?", "Đuổi theo nào!"]
         case .refused: return ["No rồi mà!", "Hết nổi rồi~"]
         case .loved: return ["Gừ gừ~", "Sướng ghê~", "Vuốt nữa đi~"]
         case .correct: return ["Giỏi quá!", "Đúng rồi nè!"]
