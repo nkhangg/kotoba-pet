@@ -1,20 +1,50 @@
 # KotobaPet 🐾
 
-Ô từ vựng tiếng Nhật nổi ở góc màn hình macOS, tự đổi từ sau mỗi khoảng thời gian, kèm một con mèo pixel.
+**Học từ vựng tiếng Nhật cùng đàn mèo pixel đi dạo trên màn hình macOS.**
 
-## Build & chạy
+Mỗi con mèo cầm một tấm bảng ghi một từ. Chúng đi qua đi lại dọc mép dưới màn hình, đổi từ sau mỗi
+khoảng thời gian, thỉnh thoảng hỏi lại nghĩa. Trả lời đúng thì kiếm được đồ ăn để nuôi mèo; các từ
+được ôn lại theo lịch lặp lại ngắt quãng, nên học mà không cần mở app nào.
+
+![Đàn mèo cầm bảng từ vựng đi dọc mép dưới màn hình, bên cạnh trụ cào, nệm, bát ăn, tháp nước và máy cho ăn](docs/images/hero.png)
+
+## Tính năng
+
+- **Từ vựng luôn trong tầm mắt**: bảng chỉ hiện chữ Nhật trước để bạn đoán, vài giây sau mới hiện cách
+  đọc và nghĩa. Rê chuột vào mèo để xem đủ, nghe phát âm, đổi từ, đánh dấu đã thuộc.
+- **Đố từ và ôn tập**: mèo hỏi lại nghĩa bằng câu trắc nghiệm; mỗi từ nằm trong một hộp Leitner (5 hộp,
+  từ 10 phút tới 1 tuần) và quay lại đúng lúc sắp quên.
+- **Nuôi mèo**: trả lời đúng rớt đồ ăn; mỗi con có điểm No và Vui, đói hay buồn thì đi chậm, nằm nhiều.
+- **Vật phẩm**: bát ăn, máy cho ăn tự động, tháp nước, nệm, hộp, cuộn len, trụ cào. Mèo tự tìm tới ăn,
+  uống, ngủ, chơi, leo trèo.
+- **Đàn mèo có tính cách**: 12 con, mỗi con cầm một từ riêng; chúng chào nhau, đổi từ, đuổi nhau, ngủ
+  chung, nói chuyện trong bong bóng.
+- **Không vướng việc**: click xuyên qua mèo khi đang làm việc; chạy được trên nhiều màn hình; ⌥J để ẩn.
+
+| Đố từ | Trụ cào và cuộn len |
+| --- | --- |
+| ![Mèo hỏi nghĩa của một từ bằng thẻ trắc nghiệm bốn đáp án](docs/images/quiz.png) | ![Mèo cam trèo dọc thân trụ cào, hai cuộn len treo bên dưới](docs/images/cat-tree.png) |
+
+| Chọn mèo | Vật phẩm |
+| --- | --- |
+| ![Cài đặt, tab Mèo: lưới 12 con mèo, tích chọn con nào cùng đi](docs/images/settings-cats.png) | ![Cài đặt, tab Vật phẩm: danh sách đồ đặt ra màn hình](docs/images/settings-items.png) |
+
+## Cài đặt
+
+Cần macOS 14 trở lên và Swift 6 (Xcode 16 hoặc Command Line Tools tương ứng).
 
 ```bash
-scripts/test.sh          # unit tests
+scripts/test.sh          # chạy unit test
 scripts/build-app.sh     # tạo build/KotobaPet.app
 open build/KotobaPet.app
 ```
 
-Muốn dùng lâu dài: kéo `build/KotobaPet.app` vào `/Applications`, rồi bật "Khởi động cùng máy" trong 🐾 › Cài đặt… › Hệ thống.
+App nằm trên thanh menu (biểu tượng 🐾), không có icon ở Dock. Muốn dùng lâu dài: kéo
+`build/KotobaPet.app` vào `/Applications`, rồi bật **Khởi động cùng máy** trong 🐾 › Cài đặt… › Hệ thống.
 
 ## Nạp từ vựng
 
-Thả file `.json` vào `~/Documents/KotobaPet/` (app tự nạp lại sau ~2 giây):
+Thả file `.json` vào `~/Documents/KotobaPet/`; app tự nạp lại sau khoảng 2 giây. Chọn bộ từ ở menu 🐾.
 
 ```json
 {
@@ -27,87 +57,159 @@ Thả file `.json` vào `~/Documents/KotobaPet/` (app tự nạp lại sau ~2 gi
 }
 ```
 
-Bắt buộc: `word`, `meaning`. Tuỳ chọn: `reading`, `example`, `exampleMeaning`.
+| Trường | Bắt buộc | Ý nghĩa |
+| --- | --- | --- |
+| `word` | có | Từ (kanji hoặc kana) |
+| `meaning` | có | Nghĩa |
+| `reading` | không | Cách đọc; dùng để phát âm |
+| `example`, `exampleMeaning` | không | Câu ví dụ và nghĩa |
 
-## Đố từ & cho ăn
+Từ trùng nhau (cùng `word` và `reading`) trong một file chỉ tính một lần.
 
-Thỉnh thoảng (mặc định 15% mỗi lần đổi từ) một con mèo hỏi lại nghĩa của từ vừa hiện. Rê chuột vào mèo để chọn đáp án trong 30 giây. Trả lời đúng thì rớt đồ ăn (🌰 Hạt, 🐟 Cá khô, hiếm có 🍲 Súp thưởng) vào túi chung. Bấm vào mèo để cho ăn. Mỗi con có điểm no riêng, giảm dần theo thời gian: no thì vui và nghịch hơn, đói thì nằm nhiều và đi chậm. Chỉnh trong 🐾 › Cài đặt… › Đố từ. Dữ liệu lưu ở `~/Library/Application Support/KotobaPet/pet-life.json`.
+## Học
 
-## Ôn tập (lặp lại ngắt quãng)
+### Bảng từ
 
-Mỗi từ đã gặp nằm trong một hộp 1–5. Trả lời đúng thì lên hộp và lâu sau mới gặp lại (10 phút → 1 giờ →
-1 ngày → 3 ngày → 1 tuần); sai thì về hộp 1, vài phút sau hỏi lại; hết giờ (không ai trả lời) thì giữ hộp, 10 phút sau hỏi lại. Mèo cầm **từ đến hạn ôn**
-trước; không có từ nào đến hạn thì cầm từ bất kỳ trong bộ. Mỗi ngày chỉ 20 từ mới (chỉnh được) được đưa vào
-lịch ôn; hết suất thì từ mới vẫn hiện nhưng chỉ để xem, không bị nhắc lại. Từ đến hạn rời
-bảng thì 80% bị đố.
+Bảng lúc đầu chỉ hiện chữ Nhật kèm "nghĩa là gì nhỉ?". Sau vài giây (mặc định 5) cách đọc và nghĩa
+mới hiện. Rê chuột vào mèo để mở thẻ đầy đủ: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc (từ đã thuộc
+được ẩn đi nếu bật trong Cài đặt).
 
-Bảng lúc đầu chỉ hiện chữ Nhật ("nghĩa là gì nhỉ?"): đoán trước, vài giây sau (mặc định 5 giây) cách đọc
-và nghĩa mới hiện. Rê chuột vào mèo để xem ngay. Chỉnh ở Cài đặt › Bộ từ › Ôn tập, kèm số từ chưa gặp /
-đang học / đã nhớ / cần ôn. Tiến độ lưu trong `progress.json`, theo từng bộ.
+### Đố từ
 
-## Vật phẩm & thanh Vui
+Mỗi lần đổi từ, có xác suất (mặc định 15%) một con mèo hỏi lại nghĩa của từ vừa cầm. Rê chuột vào mèo
+để chọn một trong bốn đáp án, trong 30 giây. Đúng thì rớt đồ ăn vào túi chung: 🌰 Hạt, 🐟 Cá khô, hiếm
+khi có 🍲 Súp thưởng. Chỉnh xác suất, thời gian và âm báo ở Cài đặt › Đố từ.
 
-🐾 › Cài đặt… › Vật phẩm để đặt ra màn hình bát ăn, cuộn len, nệm, hộp, máy cho ăn, tháp nước và trụ cào (chỉ ở chế độ đi lại); mỗi thứ đặt được nhiều cái (tối đa 10), bấm "Thêm". Rê chuột vào đồ để kéo; bấm bát để đổ đồ ăn từ túi (tối đa 5 phần, một loại) hoặc đổ nước (miễn phí, đầy bát) — thỉnh thoảng mèo rảnh lại uống, vui thêm chút — mèo nào No dưới 50 sẽ tự lại ăn, con đói nhất trước, mỗi bát một con, tới bát gần nhất (đang ngủ gật cũng dậy đi ăn; mèo để chế độ Ngủ thì không). **Tháp nước**: nước sạch luôn đầy, không cần đổ; mèo rảnh thỉnh thoảng lại uống. **Máy cho ăn**: bấm vào máy chọn một món trong túi; máy đổ đầy 5 phần, mèo ăn hết thì máy tự lấy trong túi đổ thêm, túi hết món đó thì dừng (có lại thì tự đổ tiếp). Bát và máy có bong bóng chat: báo đổ đầy, còn mấy phần, hết sạch, túi hết món, và nhắc mỗi 3 phút khi trống. Bấm cuộn len để ném, chuột phải để cất (cất từng cái; Cài đặt có nút cất hết). Mèo tự tìm tới nệm khi ngủ trưa: nằm xuống, nằm ổ bánh mì chớp mắt hoặc liếm lông, rồi ngủ (nằm nghiêng, cuộn tròn, rúc mình hay duỗi dài, có khi trở mình đổi tư thế), thỉnh thoảng kêu "Gừ gừ~", cuối cùng ngáp dậy; mèo uể oải ngủ lâu hơn. Thỉnh thoảng mèo chui vào hộp. **Trụ cào**: mèo rảnh (không uể oải) thỉnh thoảng lại cào trụ, hoặc trèo lên tầng giữa rồi nhảy lên đỉnh, ngồi ngắm hay ngủ một giấc trên đó rồi nhảy xuống; rê chuột vào mèo đang ở trên trụ thì nó vẫn ngồi yên trên đó. **Cuộn len treo trụ cào**: kéo cuộn len thả lên trụ cào (hoặc bấm trụ › Gắn cuộn len) để treo nó lên; mỗi trụ treo được 3 cuộn: dưới tầng giữa, dưới tầng đỉnh bên phải (dây dài) và bên trái (dây ngắn, mèo trèo lên tầng giữa mới vả tới). Mèo rảnh thỉnh thoảng lại vả cho đung đưa. Sau khoảng 8 cú vả, mỗi cú có thể làm đứt dây: cuộn len văng ra lăn trên sàn, mèo gần đó đuổi theo; gắn lại như cũ. Bấm trụ › Gỡ cuộn len … để lấy từng cuộn xuống; cất trụ thì cuộn len rơi xuống chỗ trụ. Chỉ mèo cùng màn hình mới dùng đồ.
+### Ôn tập (lặp lại ngắt quãng)
 
-Mỗi con có thanh **Vui** (bắt đầu 100): trả lời sai −10, hết giờ −5, được ăn/chơi bóng/nằm nệm/vào hộp/vuốt ve thì tăng, đói (No dưới 30) thì mỗi giờ −4. Vui thấp (dưới 30) thì mèo ù lì: nằm nhiều, đi chậm, không chơi bóng, không chơi với mèo khác.
+Mỗi từ đã gặp nằm trong một hộp từ 1 đến 5:
 
-## Chế độ (menu 🐾 › Chế độ)
+| Trả lời | Kết quả |
+| --- | --- |
+| Đúng | Lên một hộp; gặp lại sau 10 phút → 1 giờ → 1 ngày → 3 ngày → 1 tuần |
+| Sai | Về hộp 1, vài phút sau hỏi lại |
+| Hết giờ (không ai trả lời) | Giữ nguyên hộp, 10 phút sau hỏi lại |
 
-- **Đi dọc mép dưới** (mặc định): mèo cầm bảng từ vựng đi qua lại trên Dock
-- **Đi khắp màn hình**: mèo đi lang thang tới các điểm ngẫu nhiên
-- **Ngồi ở góc**: ô từ vựng cố định, kéo đi đâu cũng được
+Mèo cầm **từ đến hạn ôn** trước; không có từ nào đến hạn thì cầm từ bất kỳ trong bộ. Từ đến hạn rời
+bảng thì 80% bị đố. Mỗi ngày chỉ 20 từ mới (chỉnh được) được đưa vào lịch ôn; hết suất thì từ mới vẫn
+hiện để xem nhưng không bị nhắc lại. Cài đặt › Từ vựng hiện số từ chưa gặp / đang học / đã nhớ / cần ôn
+của từng bộ.
 
-Khi mèo đang đi, click xuyên qua được. Rê chuột vào mèo → mèo đứng lại và mở thẻ đầy đủ.
+## Nuôi mèo
 
-**Quấn chủ** (Cài đặt › Hiển thị, mặc định bật): khoảng một nửa số lần chọn chỗ đi, mèo đi về phía con trỏ chuột (vị trí mới nhất) và dừng cách nó
-chừng 100 pt; chuột ở màn bên cạnh thì mèo đi sang màn đó. Nửa còn lại nó đi lang thang ngẫu nhiên. Tắt đi thì mèo chỉ đi lang thang.
+### No và Vui
 
-Lúc nghỉ, mèo tự làm ngẫu nhiên: liếm chân, gãi, ngáp, meo, vồ, ăn, nằm, ngủ trưa, xù lông, nhảy,
-đứng hai chân, ngoảnh lưng… (hướng theo chiều vừa đi). Thỉnh thoảng nó chạy thay vì đi; ở chế độ
-đi khắp màn hình nó đi lên/xuống bằng dáng nhìn trước/sau.
+Mỗi con có điểm **No** riêng, giảm 5 mỗi giờ (cả khi tắt app). Bấm vào thẻ mèo để cho ăn từ túi, hoặc
+để đồ ăn trong bát cho nó tự ăn.
 
-## Đàn mèo (🐾 › Cài đặt… › Mèo)
+Thanh **Vui** bắt đầu ở 100:
 
-Ở chế độ đi lại, bật bao nhiêu con thì bấy nhiêu con cùng đi. Mỗi con cầm một từ riêng, đổi từ theo
-nhịp riêng (so le nhau), và không bao giờ có hai con cùng một từ. Ở chế độ góc chỉ có một con: chọn
-con nào trong Cài đặt.
+| Tăng | Giảm |
+| --- | --- |
+| Được ăn, uống nước, chơi cuộn len, nằm nệm, vào hộp, leo trụ cào, được vuốt ve, vồ cần câu | Trả lời sai −10, hết giờ −5, bị chọc giận −5, đói (No dưới 30) −4 mỗi giờ |
 
-Bấm vào thẻ một con để mở hồ sơ (No, Vui, thành tích). Trong hồ sơ chọn **Tự do** (đi lại, chơi, đố
-như thường) hoặc **Ngủ**: con đó nằm ngủ tại chỗ, không đi, không chơi, không đố, không nói; vuốt ve,
-chọc hay cho ăn thì nó vẫn phản ứng rồi ngủ tiếp. Lựa chọn được nhớ qua các lần mở app.
+Vui dưới 30 thì mèo ù lì: nằm nhiều, đi chậm, không chơi bóng, không leo trèo, không chơi với mèo khác.
 
-Các con tự tương tác với nhau (bật/tắt từng kiểu trong Cài đặt):
+### Vật phẩm
+
+Đặt ra ở 🐾 › Cài đặt… › Vật phẩm (chỉ ở chế độ đi lại). Mỗi loại đặt được tối đa 10 cái. Rê chuột vào
+đồ để kéo đi chỗ khác; bấm vào đồ để mở menu; chuột phải để cất.
+
+| Vật phẩm | Dùng thế nào |
+| --- | --- |
+| **Bát ăn** | Bấm để đổ đồ ăn từ túi (tối đa 5 phần, một loại) hoặc đổ nước (miễn phí, đầy bát). Mèo No dưới 50 tự lại ăn, con đói nhất trước, mỗi bát một con; đang ngủ gật cũng dậy đi ăn. |
+| **Máy cho ăn** | Chọn một món trong túi; máy đổ đầy 5 phần, mèo ăn hết thì tự lấy thêm trong túi cho tới khi túi hết món đó. |
+| **Tháp nước** | Nước sạch luôn đầy, không cần đổ; mèo rảnh thỉnh thoảng lại uống. |
+| **Nệm** | Mèo ngủ trưa thì tìm tới: nằm xuống, nằm ổ bánh mì hoặc liếm lông, rồi ngủ (nằm nghiêng, cuộn tròn, rúc mình, duỗi dài, có khi trở mình), kêu "Gừ gừ~", cuối cùng ngáp dậy. |
+| **Hộp** | Thỉnh thoảng mèo chui vào ngồi. |
+| **Cuộn len** | Bấm để ném, mèo gần đó chạy theo đá. |
+| **Trụ cào** | Mèo cào trụ, hoặc trèo lên tầng giữa rồi nhảy lên đỉnh, ngồi ngắm hay ngủ một giấc rồi nhảy xuống. |
+| **Cần câu** | Cầm lên (không đặt): túm lông đung đưa dưới chuột, mèo chạy theo vồ. Bấm lại để cất, hoặc để chuột yên 1 phút. |
+
+Bát, máy cho ăn và tháp nước có bong bóng chat: báo đổ đầy, còn mấy phần, hết sạch, túi hết món, và
+nhắc mỗi 3 phút khi trống. Mèo chỉ dùng đồ ở cùng màn hình với nó.
+
+### Treo cuộn len lên trụ cào
+
+Kéo một cuộn len thả lên trụ cào (hoặc bấm trụ › **Gắn cuộn len**) để treo nó lên. Mỗi trụ có 3 móc:
+
+- dưới tầng giữa;
+- dưới tầng đỉnh, bên phải: dây dài, mèo đứng dưới đất vả;
+- dưới tầng đỉnh, bên trái: dây ngắn, mèo trèo lên tầng giữa mới vả tới.
+
+Mèo rảnh thỉnh thoảng lại vả cho cuộn len đung đưa. Sau khoảng 8 cú, mỗi cú có thể làm đứt dây: cuộn
+len văng ra lăn trên sàn, mèo gần đó đuổi theo. Gắn lại như cũ, hoặc bấm trụ › **Gỡ cuộn len …** để lấy
+từng cuộn xuống.
+
+## Đàn mèo
+
+Có sẵn 12 con: cam, đen, trắng, xanh xám, bò sữa, kem, socola, xám bạc, tam thể, Xiêm, mướp, Anh lông
+ngắn. Ở chế độ đi lại, tích bao nhiêu con trong Cài đặt › Mèo thì bấy nhiêu con cùng đi. Mỗi con cầm
+một từ riêng, đổi từ so le với nhau, không bao giờ hai con cùng một từ.
+
+Bấm vào một con trong Cài đặt để mở hồ sơ (No, Vui, thành tích) và chọn **Tự do** (đi lại, chơi, đố
+như thường) hoặc **Ngủ** (nằm ngủ tại chỗ, không đi, không đố, không nói).
+
+Các con tự tương tác với nhau, bật/tắt từng kiểu ở Cài đặt › Mèo:
+
 - **Chào nhau**: gặp nhau thì ngồi nhìn nhau, kêu meo
 - **Đổi từ**: chào xong thì đổi bảng từ cho nhau
 - **Đùa nghịch**: vờn nhau rồi đuổi nhau chạy
 - **Ngủ chung**: thấy bạn ngủ thì lại nằm cạnh
 - **Đi theo**: lẽo đẽo theo sau con khác
 
-Bảng từ của các con đứng gần nhau tự xếp chồng lên cho khỏi đè nhau. Rê chuột vào con nào thì con đó
-mở thẻ (mỗi lúc một con) và bỏ dở trò đang chơi.
+Lúc rảnh mèo tự liếm chân, gãi, ngáp, meo, vồ, ngủ trưa, xù lông, nhảy, đứng hai chân…, và thỉnh
+thoảng nói một câu trong bong bóng (tắt ở Cài đặt › Mèo › Mèo nói chuyện). Bảng từ của các con đứng
+gần nhau tự xếp chồng cho khỏi đè nhau.
 
-Số mèo = số sprite sheet có sẵn: thêm file `Resources/Pets/cat-<tên>.png` (cùng bố cục với pack trong
-`PACK/`) rồi build lại là có thêm con mới.
-Có sẵn 12 con: cam, đen, trắng, xanh xám, bò sữa, kem, socola, xám bạc, tam thể, Xiêm, mướp, Anh lông ngắn (mắt đồng). Các con
-từ kem trở đi được tô lại từ mèo trắng bằng `python3 scripts/make-cat-variants.py` (chạy ở thư mục gốc).
+## Chế độ và điều khiển
 
-## Nhiều màn hình
+Chọn ở menu 🐾 › Chế độ:
 
-Mèo đi qua cạnh chung giữa các màn hình đặt sát nhau (Cài đặt › Hiển thị › "Đi qua các màn hình",
-mặc định bật). Ở mép dưới, mèo đi hết đáy màn này thì trượt sang đáy màn bên cạnh; ở chế độ đi khắp
-màn hình, thỉnh thoảng nó chọn đi sang màn kia ở cùng độ cao. Lúc mở app, các con được chia đều cho
-các màn. Mèo chỉ tương tác với nhau khi ở cùng một màn. Cắm/rút màn hình thì đàn mèo được dựng lại.
+- **Đi dọc mép dưới** (mặc định): mèo đi qua lại phía trên Dock.
+- **Đi khắp màn hình**: mèo đi lang thang tới các điểm ngẫu nhiên, đi lên/xuống bằng dáng nhìn trước/sau.
+- **Ngồi ở góc**: một ô từ vựng cố định với một con mèo, kéo đi đâu cũng được.
 
-## Điều khiển
+| Thao tác | Kết quả |
+| --- | --- |
+| Rê chuột vào mèo | Mèo đứng lại, mở thẻ đầy đủ (và trả lời câu đố) |
+| Bấm vào mèo | Chọc nó; chọc 4 lần liền thì nó giận, bỏ chạy và dỗi 30 giây |
+| Rê chuột qua lại trên người mèo | Vuốt ve: nó nằm lăn ra, thả tim |
+| ⌥J | Ẩn/hiện mèo (đồng hồ đổi từ tạm dừng khi ẩn) |
+| Menu 🐾 | Ẩn/hiện, chế độ, bộ từ, **Cài đặt…** (⌘,) |
 
-- Rê chuột vào ô / mèo: ◀ ▶ đổi từ, 🔊 phát âm, ✓ đánh dấu đã thuộc
-- Click vào mèo để chọc nó
-- Vuốt ve: rê chuột qua lại trên người mèo — nó nằm lăn ra, thả tim (+2 Vui, mỗi phút một lần)
-- Cần câu (Cài đặt › Vật phẩm › Cầm lên): túm lông đung đưa dưới chuột, mèo gần đó (không ù lì) chạy theo vồ; vồ trúng +5 Vui (mỗi con 15 giây một lần). Bấm lại để cất, hoặc để chuột yên 1 phút
-- Chọc (bấm) mèo liên tục 4 lần trong vài giây thì nó giận: xù lên vồ, 💢, bỏ chạy ra xa chuột và dỗi 30 giây (không cho vuốt, không ăn; chọc nữa là giận tiếp, Vui −5)
-- Mèo thỉnh thoảng nói một câu trong bong bóng (đói, buồn, vui, được ăn, được vuốt…); tắt ở Cài đặt › Mèo › Mèo nói chuyện
-- ⌥J: ẩn/hiện ô (đồng hồ tạm dừng khi ẩn)
-- Menu 🐾: ẩn/hiện, chế độ, bộ từ, **Cài đặt…** (⌘,) cho mọi thứ còn lại: mèo, tương tác, độ đậm nền,
-  thời gian đổi từ, thứ tự, ẩn từ đã thuộc, tự phát âm, reset tiến độ, khởi động cùng máy
+Khi mèo đang đi, chuột click xuyên qua chúng xuống cửa sổ bên dưới. **Quấn chủ** (Cài đặt › Hiển thị):
+khoảng một nửa số lần, mèo đi về phía con trỏ chuột và dừng cách nó chừng 100 pt.
 
-Tiến độ lưu ở `~/Library/Application Support/KotobaPet/progress.json`.
+### Nhiều màn hình
+
+Bật Cài đặt › Hiển thị › **Đi qua các màn hình** thì mèo đi qua cạnh chung giữa các màn hình đặt sát
+nhau. Lúc mở app, các con được chia đều cho các màn; cắm/rút màn hình thì đàn mèo được dựng lại. Mèo
+chỉ tương tác với nhau và với đồ ở cùng một màn.
+
+## Dữ liệu
+
+| File | Nội dung |
+| --- | --- |
+| `~/Documents/KotobaPet/*.json` | Bộ từ vựng của bạn |
+| `~/Library/Application Support/KotobaPet/progress.json` | Tiến độ ôn tập, từ đã thuộc, theo từng bộ |
+| `~/Library/Application Support/KotobaPet/pet-life.json` | No/Vui, túi đồ ăn, vật phẩm, thành tích của mèo |
+
+Nên thoát app trước khi sửa tay các file này.
+
+## Phát triển
+
+```
+Sources/KotobaCore/   Logic thuần, không phụ thuộc AppKit: chia từ, ôn tập, nhu cầu mèo,
+                      đi lại, tương tác, vật phẩm. Có unit test.
+Sources/KotobaPet/    App: thanh menu, overlay, vẽ sprite, Cài đặt (SwiftUI + AppKit).
+Tests/KotobaCoreTests/ Swift Testing.
+Resources/Pets/       Sprite sheet mèo: cat-<tên>.png
+Resources/Icons/      Icon pixel, sinh bởi scripts/make-pixel-icons.py
+```
+
+- Thêm mèo: thêm `Resources/Pets/cat-<tên>.png` (bố cục giống các sheet có sẵn: khung 64×64, cùng thứ
+  tự dòng) rồi build lại. Các con từ kem trở đi được tô lại từ mèo trắng bằng
+  `python3 scripts/make-cat-variants.py`.
+- Vẽ lại icon vật phẩm và đồ ăn: `python3 scripts/make-pixel-icons.py` (thêm `--preview` để xem tất cả
+  trên một tấm).

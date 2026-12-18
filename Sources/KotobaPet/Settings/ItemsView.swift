@@ -19,10 +19,14 @@ struct ItemsView: View {
             ForEach(ItemKind.allCases) { kind in
                 let placed = model.items(of: kind)
                 HStack(spacing: 10) {
-                    PixelIconView(name: PixelIcon.item(kind, in: placed.first))
+                    let icon = PixelIcon.item(kind, in: placed.first)
+                    PixelIconView(name: icon, scale: Self.listScale(icon))
                         .frame(width: 56, alignment: .center)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(placed.count > 1 ? "\(kind.name) ×\(placed.count)" : kind.name).font(.headline)
+                        if kind == .catTree {
+                            Text("Mèo cào, leo lên ngồi; kéo cuộn len thả lên để treo (3 cuộn)").font(.caption).foregroundStyle(.secondary)
+                        }
                         if kind == .fountain {
                             Text("Nước sạch luôn đầy, không cần đổ; mèo tự lại uống").font(.caption).foregroundStyle(.secondary)
                         }
@@ -60,6 +64,12 @@ struct ItemsView: View {
             }
         }
         .frame(maxWidth: 520, alignment: .leading)
+    }
+
+    /// Tall pictures (the cat tree) are shrunk to fit a row.
+    private static func listScale(_ name: String) -> CGFloat {
+        guard let image = PixelIcon.image(name) else { return PixelIcon.scale }
+        return min(PixelIcon.scale, 36 / CGFloat(image.height))
     }
 
     private func bowlText(_ bowl: Item) -> String {
