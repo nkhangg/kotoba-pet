@@ -217,9 +217,7 @@ final class ItemController {
                 model.moveItem(id: item.id, screen: 0, position: item.position)
             }
             let node = nodes[item.id] ?? makeNode(item)
-            // The pom-pom makes way for a ball hung under the shelf.
-            let bare = item.kind == .catTree && model.hangingBalls(on: item.id).contains { $0.hangSpot == .underShelf }
-            node.setImage(PixelIcon.image(bare ? "item-catTree-bare" : PixelIcon.item(item.kind, in: item)))
+            node.setImage(PixelIcon.image(PixelIcon.item(item.kind, in: item)))
             node.isHidden = item.hangsFrom != nil
             let overlay = overlays[item.screen]
             if node.superview !== overlay.contentView {
