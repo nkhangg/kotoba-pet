@@ -450,6 +450,97 @@ def item_bowl(full, water=False):
     return outline(grid(rows, p))
 
 
+def item_feeder(full):
+    """Automatic feeder: a hopper with a window (food level) over a tray."""
+    p = {"g": rgb("e8e4ee"), "G": rgb("b8b2c4"), "D": rgb("8a8296"), "c": rgb("5a86b0"),
+         "w": rgb("c8e8f8"), "W": rgb("f0fbff"),
+         "k": rgb("aa6928"), "K": rgb("d1ab78"), "d": rgb("82491e"), "t": rgb("d06a4a"), "T": rgb("9a4430"),
+         "r": rgb("e04a4a"), "l": rgb("6ad06a")}
+    level = ["wWwwwwww", "wwwwwwww", "kKkKkkKk", "kkKkkKkk", "dkkKkkKd", "kKkkKkkk"] if full else \
+            ["wWwwwwww", "wwwwwwww", "wwwwwwww", "wwwwwwww", "wwwwwwww", "wwwwwwww"]
+    rows = [
+        "....................",
+        "....GGGGGGGGGGGG....",
+        "...GggggggggggggG...",
+        "...GgggggggggggDG...",
+        "...Ggg" + level[0] + "gDG...",
+        "...Ggg" + level[1] + "gDG...",
+        "...Ggg" + level[2] + "gDG...",
+        "...Ggg" + level[3] + "gDG...",
+        "...Ggg" + level[4] + "gDG...",
+        "...Ggg" + level[5] + "gDG...",
+        "...GgggggggggggDG...",
+        "...Ggg" + ("l" if full else "r") + "ggcccgggDG...",
+        "...GDDDDDDDDDDDDG...",
+        "....GgggGGGGgggG....",
+        ".....GggG..GggG.....",
+        "..tttttttttttttttt..",
+        ".t" + ("kKkkKkkKkkKkkKkk" if full else "TTTTTTTTTTTTTTTT") + "t.",
+        ".tttttttttttttttttt.",
+        "..TTTTTTTTTTTTTTTT..",
+    ]
+    return outline(grid(rows, p))
+
+
+def item_fountain():
+    """Water fountain: an upside-down jug over a basin, a stream running down into it."""
+    p = {"g": rgb("e8e4ee"), "G": rgb("b8b2c4"), "D": rgb("8a8296"),
+         "j": rgb("9ad4f4"), "J": rgb("5aa8e0"), "W": rgb("e8f8ff"), "w": rgb("4aa8e8"), "s": rgb("c8ecff")}
+    rows = [
+        "..................",
+        "......jjjjjj......",
+        ".....jWjjjjJj.....",
+        "....jWjjjjjjJj....",
+        "....jWjjjjjjJj....",
+        "....jjjjjjjjJj....",
+        "....jjjjjjjjJj....",
+        "....jjjjjjjjJj....",
+        ".....jjjjjjJj.....",
+        "......JjjjJJ......",
+        ".......JJJJ.......",
+        "......GGGGGG......",
+        ".....GgggggDG.....",
+        ".....Ggg.sDDG.....",
+        ".....Ggg.sgDG.....",
+        ".GGGGGGGGsGGGGGGG.",
+        ".GwwwwwwsSwwwwwwG.",
+        ".GwwWWwwwwwwWWwwG.",
+        "..GgggggggggggDG..",
+        "...GDDDDDDDDDDG...",
+    ]
+    p["S"] = rgb("ffffff")
+    return outline(grid(rows, p))
+
+
+def item_cat_tree():
+    """Cat tree: carpeted base, a sisal post, a side shelf, a top perch (yarn balls hang from hooks).
+    32×60; the perch's top is row 3 and the shelf's row 30 (FlockController climbs to them)."""
+    im = Image.new("RGBA", (32, 60), CLEAR)
+    d = ImageDraw.Draw(im)
+    light, mid, dark = rgb("efe4d0"), rgb("d2c2a4"), rgb("a8957a")
+    rope, ropeDark = rgb("dcb878"), rgb("b08a48")
+    # Post (behind the platforms), sisal stripes every other row.
+    d.rectangle((13, 7, 18, 53), fill=rope)
+    for y in range(8, 54, 2):
+        d.line((13, y, 18, y), fill=ropeDark)
+    d.line((18, 7, 18, 53), fill=ropeDark)                # shade on the right
+    # Shelf (left side), top at row 30.
+    d.rectangle((3, 30, 18, 33), fill=mid)
+    d.line((3, 30, 18, 30), fill=light)
+    d.line((3, 33, 18, 33), fill=dark)
+    # Top perch, a shallow tray: top at row 3, lip at both ends.
+    d.rectangle((2, 3, 29, 7), fill=mid)
+    d.line((4, 3, 27, 3), fill=light)
+    d.line((2, 2, 3, 2), fill=mid)
+    d.line((28, 2, 29, 2), fill=mid)
+    d.line((2, 7, 29, 7), fill=dark)
+    # Base.
+    d.rectangle((1, 54, 30, 58), fill=mid)
+    d.line((1, 54, 30, 54), fill=light)
+    d.line((1, 58, 30, 58), fill=dark)
+    return outline(im)
+
+
 def item_ball():
     im = Image.new("RGBA", (10, 10), CLEAR)
     ball(im, 4.5, 4.5, 3.8, rgb("b8405a"), rgb("e0607a"), rgb("f6a0b0"))
@@ -516,6 +607,8 @@ ICONS = {
     "fx-check": check, "fx-cross": cross, "fx-hourglass": hourglass, "fx-clock": clock,
     "item-bowl-empty": lambda: item_bowl(False), "item-bowl-full": lambda: item_bowl(True),
     "item-bowl-water": lambda: item_bowl(True, water=True),
+    "item-fountain": item_fountain, "item-catTree": item_cat_tree,
+    "item-feeder-full": lambda: item_feeder(True), "item-feeder-empty": lambda: item_feeder(False),
     "item-ball": item_ball, "item-bed": item_bed, "item-box": item_box, "item-box-front": item_box_front, "item-wand-feather": item_wand_feather,
 }
 

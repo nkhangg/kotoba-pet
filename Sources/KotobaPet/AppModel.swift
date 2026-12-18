@@ -52,6 +52,8 @@ final class AppModel {
     @ObservationIgnored var onFollowCursorChange: ((Bool) -> Void)?
     /// Items were added, removed or a bowl changed: the flock redraws them.
     @ObservationIgnored var onItemsChange: (() -> Void)?
+    /// A bowl or feeder says something in its bubble (item id, line).
+    @ObservationIgnored var onItemSay: ((String, String) -> Void)?
     /// "Đặt ra": the flock picks a free spot and calls `addItem`.
     @ObservationIgnored var onPlaceItem: ((ItemKind) -> Void)?
     /// The teaser was picked up or put away.
@@ -115,6 +117,7 @@ final class AppModel {
         walking = [(false, .right)]
         inventory = life.data.inventory
         items = life.items
+        for i in items.indices where items[i].kind == .feeder { topUp(i, announce: false) }
         applyResting(now: now)
     }
 
@@ -317,6 +320,9 @@ final class AppModel {
         case .annoyed:
             life.record(.angered, for: id, now: now)
             say(slot, .angry, now: now)
+        case .climbed:
+            life.record(.climbed, for: id, now: now)
+            say(slot, .climbed, now: now)
         case .ate, .drank: break // counted at the bowl or feed menu
         }
         refresh()
@@ -405,6 +411,7 @@ final class AppModel {
         if phase == .correct {
             let food = FoodCatalog.roll()
             life.add(food)
+            topUpFeeders(waiting: food.id)
             inventory = life.data.inventory
             quizReward = food
             if cats.indices.contains(slot) { life.record(.correct, for: cats[slot].skin.id, now: now) }
@@ -479,16 +486,74 @@ final class AppModel {
         guard items(of: item.kind).count < Item.maxPerKind, self.item(id: item.id) == nil else { return }
         items.append(item)
         saveItems()
+        if item.kind == .feeder { itemSay(item.id, .feederOff) }
+        if item.kind == .fountain { itemSay(item.id, .fountainPlaced) }
     }
 
     func removeItem(id: String) {
         items.removeAll { $0.id == id }
+        dropOrphanedBalls()
         saveItems()
     }
 
     func removeAll(_ kind: ItemKind) {
         items.removeAll { $0.kind == kind }
+        dropOrphanedBalls()
         saveItems()
+    }
+
+    /// The balls hanging from this cat tree.
+    func hangingBalls(on treeID: String) -> [Item] { items.filter { $0.hangsFrom == treeID } }
+
+    /// The first free hook on the tree (under the shelf, then the perch's right, then its left).
+    func freeHangSpot(on treeID: String) -> HangSpot? {
+        let used = Set(hangingBalls(on: treeID).map(\.hangSpot))
+        return HangSpot.allCases.first { !used.contains($0) }
+    }
+
+    /// Hangs a loose ball on the tree's first free hook.
+    @discardableResult
+    func hangBall(_ ballID: String, on treeID: String) -> Bool {
+        guard let b = items.firstIndex(where: { $0.id == ballID && $0.kind == .ball && $0.hangsFrom == nil }),
+              let tree = item(id: treeID), tree.kind == .catTree, let spot = freeHangSpot(on: treeID) else { return false }
+        items[b].hangsFrom = treeID
+        items[b].hangSpot = spot
+        items[b].tugs = 0
+        items[b].screen = tree.screen
+        items[b].position = tree.position
+        saveItems()
+        return true
+    }
+
+    /// Takes the ball down (or it came loose) and puts it at `position`.
+    func unhangBall(_ ballID: String, at position: CGPoint) {
+        guard let b = items.firstIndex(where: { $0.id == ballID }) else { return }
+        items[b].hangsFrom = nil
+        items[b].tugs = 0
+        items[b].position = position
+        saveItems()
+    }
+
+    /// A cat bats the hanging ball. Returns true when the string snapped: the ball is loose at `loose`.
+    func batHangingBall(_ ballID: String, looseAt loose: CGPoint) -> Bool {
+        guard let b = items.firstIndex(where: { $0.id == ballID }) else { return false }
+        let snapped = items[b].tug(roll: Double.random(in: 0..<1))
+        if snapped {
+            items[b].position = loose
+            saveItems()
+        } else {
+            life.setItems(items)
+        }
+        return snapped
+    }
+
+    /// A ball whose cat tree was put away falls where the tree stood.
+    private func dropOrphanedBalls() {
+        let trees = Set(items(of: .catTree).map(\.id))
+        for i in items.indices where items[i].hangsFrom.map({ !trees.contains($0) }) == true {
+            items[i].hangsFrom = nil
+            items[i].tugs = 0
+        }
     }
 
     /// Dragged or rolled somewhere; the view is already there, so no redraw.
@@ -522,6 +587,61 @@ final class AppModel {
         }
         items[i].fill(food)
         saveItems()
+        itemSay(bowlID, .filled(food: food.name, portions: items[i].portions))
+    }
+
+    /// The feeder's food (nil: off). What it holds of another food goes back into the bag; then it
+    /// fills itself from the bag.
+    func setFeederFood(_ id: String, _ foodID: String?) {
+        guard let i = items.firstIndex(where: { $0.id == id }), items[i].kind == .feeder,
+              items[i].feederFood != foodID else { return }
+        if let held = items[i].bowl, held.foodID != foodID, let food = FoodCatalog.food(id: held.foodID) {
+            for _ in 0..<held.portions { life.add(food) }
+            items[i].bowl = nil
+            inventory = life.data.inventory
+        }
+        items[i].feederFood = foodID
+        if foodID == nil { saveItems(); itemSay(id, .feederOff); return }
+        if !topUp(i, announce: false) { saveItems() }
+        if let f = FoodCatalog.food(id: foodID ?? ""), items[i].portions > 0 {
+            itemSay(id, .filled(food: f.name, portions: items[i].portions))
+        }
+    }
+
+    /// An empty feeder takes its food from the bag (to the brim). True when it took some.
+    @discardableResult
+    private func topUp(_ i: Int, announce: Bool = true, after wait: TimeInterval = 0) -> Bool {
+        guard items.indices.contains(i), items[i].feederWants > 0, let foodID = items[i].feederFood,
+              let food = FoodCatalog.food(id: foodID) else { return false }
+        let wanted = items[i].feederWants        // drops to 0 after the first portion
+        var taken = 0
+        while taken < wanted, life.take(food) {
+            items[i].fill(food)
+            taken += 1
+        }
+        guard taken > 0 else {
+            itemSay(items[i].id, .bagEmpty(food: food.name), after: wait)
+            return false
+        }
+        inventory = life.data.inventory
+        saveItems()
+        if announce {
+            itemSay(items[i].id, .refilled(food: food.name, portions: taken, bagLeft: life.count(food.id)), after: wait)
+        }
+        return true
+    }
+
+    /// Food came into the bag: empty feeders waiting for it fill up again.
+    private func topUpFeeders(waiting foodID: String) {
+        for i in items.indices where items[i].feederFood == foodID && items[i].portions == 0 { topUp(i) }
+    }
+
+    /// `after`: wait so the bubble doesn't cover the eating cat's own.
+    func itemSay(_ id: String, _ event: ItemChatter.Event, after delay: TimeInterval = 0) {
+        let line = ItemChatter.line(event)
+        guard !line.isEmpty else { return }
+        guard delay > 0 else { onItemSay?(id, line); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.onItemSay?(id, line) }
     }
 
     /// A cat at the bowl takes one portion (eats or drinks): fullness and/or happiness go up. False when empty.
@@ -530,6 +650,15 @@ final class AppModel {
               let i = items.firstIndex(where: { $0.id == bowlID }) ?? items.firstIndex(where: { $0.hasFood }),
               let food = items[i].takePortion() else { return false }
         let now = Date()
+        let bowlID = items[i].id
+        let wait = ItemDirector.eatSeconds + 0.3
+        if items[i].kind == .fountain {
+            itemSay(bowlID, .fountainDrunk, after: wait)
+        } else if items[i].portions > 0 {
+            itemSay(bowlID, .eaten(left: items[i].portions, water: food.isDrink), after: wait)
+        } else if !topUp(i, after: wait), items[i].kind != .feeder {      // a feeder says why itself
+            itemSay(bowlID, .empty(water: food.isDrink), after: wait)
+        }
         let catID = cats[slot].skin.id
         var needs = life.needs(for: catID, now: now)
         if food.isDrink {
@@ -742,6 +871,9 @@ final class AppModel {
 
     private func brain(_ slot: Int) -> PetBrain? { brains.indices.contains(slot) ? brains[slot] : nil }
 
+    /// A line from a cat busy with an item (purring on the bed, scratching the post…).
+    func talk(_ slot: Int, _ event: Chatter.Event) { say(slot, event) }
+
     /// The cat says the line for what just happened to it.
     private func say(_ slot: Int, _ event: Chatter.Event, now: Date = Date()) {
         guard chatters.indices.contains(slot) else { return }
@@ -837,7 +969,8 @@ final class AppModel {
         session.tick(now: now)
         if session.phase == .timedOut, !quizTimeoutCounted {
             quizTimeoutCounted = true
-            reviewed(session.quiz.word, correct: false, now: now)
+            review.unanswered(session.quiz.word.id, now: now)   // not seen ≠ forgotten
+            if let file = selectedFileName { progress.setReview(review, for: file) }
             say(slot, .timedOut, now: now)
             cheer(slot, .timedOut)
         }

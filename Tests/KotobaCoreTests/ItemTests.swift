@@ -78,3 +78,41 @@ private let fish = FoodCatalog.food(id: "fish")!
     let back = try JSONDecoder().decode([Item].self, from: JSONEncoder().encode(items))
     #expect(back == items)
 }
+
+@Test func feederRefillsToTheBrimOnlyOnceEmpty() {
+    var feeder = Item(kind: .feeder, position: .zero)
+    #expect(feeder.feederWants == 0)                    // no food chosen
+    feeder.feederFood = "kibble"
+    #expect(feeder.feederWants == Item.bowlCapacity)
+    #expect(feeder.fill(kibble) == .filled)               // feeders hold food like bowls
+    #expect(feeder.feederWants == 0)                      // still has some
+    #expect(feeder.takePortion() == kibble)
+    #expect(feeder.feederWants == Item.bowlCapacity)
+    #expect(ItemKind.feeder.holdsFood && ItemKind.bowl.holdsFood && !ItemKind.ball.holdsFood)
+}
+
+@Test func feederChoiceSurvivesSaving() throws {
+    var feeder = Item(kind: .feeder, position: .zero)
+    feeder.feederFood = "fish"
+    let back = try JSONDecoder().decode(Item.self, from: JSONEncoder().encode(feeder))
+    #expect(back == feeder)
+}
+
+@Test func itemLinesFillInTheirNumbers() {
+    let first = { (_: Int) in 0 }
+    #expect(ItemChatter.line(.refilled(food: "Hạt", portions: 5, bagLeft: 12), pick: first).contains("túi còn 12"))
+    #expect(ItemChatter.line(.eaten(left: 3, water: false), pick: first) == "Còn 3 phần")
+    #expect(ItemChatter.line(.eaten(left: 0, water: false), pick: first) == "")
+    #expect(ItemChatter.line(.bagEmpty(food: "Cá khô"), pick: first).contains("cá khô"))
+}
+
+@Test func fountainIsAlwaysFullOfWater() {
+    var fountain = Item(kind: .fountain, position: .zero)
+    #expect(fountain.hasWater && !fountain.hasFood)
+    #expect(fountain.portions == Item.bowlCapacity)
+    for _ in 0..<20 { #expect(fountain.takePortion() == FoodCatalog.water) }
+    #expect(fountain.portions == Item.bowlCapacity)
+    #expect(fountain.fill(kibble) == .full)
+    #expect(fountain.feederWants == 0)
+    #expect(ItemKind.fountain.talks && !ItemKind.fountain.holdsFood && !ItemKind.ball.talks)
+}

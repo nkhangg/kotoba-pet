@@ -24,7 +24,7 @@ public struct ItemPet: Sendable {
     }
 }
 
-/// Sends cats to items: hungry cats to a bowl with food, now and then one to a water bowl, nappers to
+/// Sends cats to items: hungry cats to a bowl or feeder with food, now and then one to a water bowl or fountain, nappers to
 /// a bed, now and then one into a box or after a ball. Several items of a kind may be out; one cat per
 /// item until `release`. Pure: cats and items in, scripts out.
 public final class ItemDirector {
@@ -37,8 +37,13 @@ public final class ItemDirector {
         public var bedFromNapSluggish: Double
         /// Per update: a calm cat goes for a drink (needs a water bowl).
         public var drink: Double
+        /// Per update, per cat tree: a calm, lively cat scratches it or climbs it.
+        public var tree: Double
+        /// Per update, per ball hanging from a cat tree: a calm, lively cat bats it.
+        public var yarn: Double
         public init(ball: Double = 0.02, box: Double = 0.01, bedFromNap: Double = 0.6, bedFromNapSluggish: Double = 0.9,
-                    drink: Double = 0.01) {
+                    drink: Double = 0.01, tree: Double = 0.008, yarn: Double = 0.015) {
+            self.tree = tree; self.yarn = yarn
             self.ball = ball; self.box = box; self.bedFromNap = bedFromNap; self.bedFromNapSluggish = bedFromNapSluggish
             self.drink = drink
         }
@@ -49,8 +54,11 @@ public final class ItemDirector {
     /// `.kickBall`: stalk until 1.2 s, pounce until `kickAt`, kick, swipe until `kickSeconds`.
     public static let kickAt: TimeInterval = 2.0
     public static let kickSeconds: TimeInterval = 3.2
+    /// `.batYarn`: one swipe takes `batSeconds` (the clip's length); the paw hits at `batHitAt` of it.
+    public static let batSeconds: TimeInterval = 11.0 / 12
+    public static let batHitAt = 0.55
+    public static let yarnBats: ClosedRange<Int> = 4...8
     public static let boxSeconds: ClosedRange<TimeInterval> = 8...15
-    public static let bedSeconds: ClosedRange<TimeInterval> = 15...25
     /// A fresh nap counts for this long.
     static let napWindow: TimeInterval = 2
 
@@ -89,7 +97,9 @@ public final class ItemDirector {
             targets[cat] = item.id
             free.removeAll { $0.id == cat }
         }
-        func unused(_ kind: ItemKind) -> [Item] { items.filter { $0.kind == kind && users[$0.id] == nil } }
+        func unused(_ kind: ItemKind) -> [Item] {
+            items.filter { $0.kind == kind && users[$0.id] == nil && $0.hangsFrom == nil }
+        }
         func distance(_ c: ItemPet, _ it: Item) -> CGFloat {
             hypot(c.position.x - it.position.x, c.position.y - it.position.y)
         }
@@ -101,24 +111,25 @@ public final class ItemDirector {
         // Bowls: hungriest cat first (below 50, dozing ones included: hunger wakes them), nearest bowl with food.
         let hungry = cats.filter { ($0.isFree || $0.isDozing) && $0.fullness < Self.hungryBelow }
             .sorted { $0.fullness < $1.fullness }
+        let food = { items.filter { $0.kind.holdsFood && $0.hasFood && self.users[$0.id] == nil } }
         for cat in hungry {
-            guard let bowl = nearest(unused(.bowl).filter(\.hasFood), to: cat) else { continue }
-            take(cat.id, bowl, [.goToItem(.bowl, .walk), .eatFromBowl])
+            guard let bowl = nearest(food(), to: cat) else { continue }
+            take(cat.id, bowl, [.goToItem(bowl.kind, .walk), .eatFromBowl])
         }
 
         // Water: now and then a calm cat goes for a drink at the nearest water bowl.
         if roll(chances.drink) {
-            let water = unused(.bowl).filter { $0.hasWater && $0.portions > 0 }
+            let water = items.filter { $0.hasWater && $0.portions > 0 && self.users[$0.id] == nil }
             let drinkers = free.filter { calm($0) && nearest(water, to: $0) != nil }
             if let cat = drinkers.randomElement(using: &rng), let bowl = nearest(water, to: cat) {
-                take(cat.id, bowl, [.goToItem(.bowl, .walk), .eatFromBowl])
+                take(cat.id, bowl, [.goToItem(bowl.kind, .walk), .eatFromBowl])
             }
         }
 
         // Thrown balls: the two nearest lively cats run after each; the nearest kicks it.
         let wasThrown = thrown
         thrown = []
-        for ball in items where ball.kind == .ball && wasThrown.contains(ball.id) {
+        for ball in items where ball.kind == .ball && ball.hangsFrom == nil && wasThrown.contains(ball.id) {
             let chasers = free.filter { $0.screen == ball.screen && $0.mood != .sluggish }
                 .sorted { distance($0, ball) < distance($1, ball) }.prefix(2)
             for (i, cat) in chasers.enumerated() {
@@ -150,8 +161,31 @@ public final class ItemDirector {
             napsSeen[cat.id] = start
             guard let bed = nearest(unused(.bed), to: cat),
                   roll(cat.mood == .sluggish ? chances.bedFromNapSluggish : chances.bedFromNap) else { continue }
-            take(cat.id, bed, [.goToItem(.bed, .walk),
-                               .sleepOnBed(TimeInterval.random(in: Self.bedSeconds, using: &rng))])
+            let rest = BedRoutine.plan(sluggish: cat.mood == .sluggish, using: &rng)
+            take(cat.id, bed, [.goToItem(.bed, .walk)] + rest.map(ScriptStep.onBed))
+        }
+
+        // A ball hanging from a cat tree: now and then a calm, lively cat bats at it.
+        for ball in items where ball.kind == .ball && users[ball.id] == nil && roll(chances.yarn) {
+            guard let tree = ball.hangsFrom, items.contains(where: { $0.id == tree }), users[tree] == nil,
+                  let cat = free.filter({ $0.screen == ball.screen && calm($0) && $0.mood != .sluggish })
+                    .randomElement(using: &rng) else { continue }
+            let bats = ScriptStep.batYarn(Int.random(in: Self.yarnBats, using: &rng))
+            if ball.hangSpot.batFromShelf {
+                // Up on the shelf, facing the ball on its left; back down after.
+                take(cat.id, ball, [.goToItem(.catTree, .walk), .climb(.upToShelf), .face(.left), bats, .climb(.down)])
+            } else {
+                take(cat.id, ball, [.goToItem(.ball, .walk), bats])
+            }
+            users[tree] = cat.id
+        }
+
+        // Cat trees: now and then a calm cat that isn't sluggish scratches one or climbs it.
+        for tree in unused(.catTree) where roll(chances.tree) {
+            if let cat = free.filter({ $0.screen == tree.screen && calm($0) && $0.mood != .sluggish })
+                .randomElement(using: &rng) {
+                take(cat.id, tree, TreeRoutine.plan(using: &rng))
+            }
         }
 
         // Boxes: now and then a calm cat sits in one.

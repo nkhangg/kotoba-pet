@@ -102,6 +102,12 @@ private final class PetActor {
     var strokes = StrokeDetector()
     /// Where `.chaseWand` last aimed.
     var wandTarget: CGPoint?
+    /// Up the cat tree: the floor spot it came from (it is put back there if the script stops).
+    var aloftFloor: CGPoint?
+    /// Where the current tree move ends.
+    var climbTo: CGPoint?
+    /// `.batYarn`: swipes that have landed so far.
+    var batsDone = 0
     /// Was angry last tick: when the anger ends it stalks off away from the mouse.
     var wasAngry = false
     /// Running off in a huff: hovering doesn't open its card meanwhile.
@@ -390,7 +396,7 @@ final class FlockController {
             let a = actors[slot]
             a.state.isExpanded = true
             overlays[a.screen].contentView?.addSubview(a.host, positioned: .above, relativeTo: nil)
-            cancelScript(a)
+            if a.aloftFloor == nil { cancelScript(a) } // up the cat tree it stays put while hovered
             model.userInteracted()
         }
     }
@@ -688,12 +694,82 @@ final class FlockController {
                 }
                 if elapsed < WandDirector.pounceSeconds { show(a, SpriteAnimator.swipe(f)); return true }
                 a.state.scriptClip = nil
-            case .sleepOnBed(let s):
-                let f = a.faceOverride ?? a.state.facing
-                if elapsed < 2 { show(a, SpriteAnimator.lie(f)); return true }
-                if elapsed < 2 + s { show(a, SpriteAnimator.sleep(f)); return true }
+            case .scratchPost(let s):
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    if Bool.random() { model.talk(a.slot, .scratched) }
+                }
+                if elapsed < s { show(a, SpriteAnimator.scratchPost); return true }
                 a.state.scriptClip = nil
-                model.cheer(a.slot, .rested)
+            case .climb(let move):
+                guard let spots = items?.treeSpots(items?.director.target(of: a.slot),
+                                                   catWidth: SpriteSheet.displaySize.width) else {
+                    end(a) // the tree was put away: back on the floor
+                    return false
+                }
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    if a.aloftFloor == nil { a.aloftFloor = spots.floor }
+                    if move != .upToShelf { a.faceOverride = Bool.random() ? .left : .right }
+                    a.climbTo = target(of: move, spots, facing: a.faceOverride ?? .right, for: a)
+                    lift(a, to: a.climbTo!, duration: move.seconds, easeOut: move != .upToShelf)
+                }
+                if elapsed < move.seconds {
+                    show(a, move == .upToShelf ? SpriteAnimator.climbPost
+                                               : SpriteAnimator.jump(a.faceOverride ?? a.state.facing))
+                    return true
+                }
+                let landed = a.climbTo ?? spots.floor
+                a.stopAnimation(at: landed)
+                a.state.scriptClip = nil
+                switch move {
+                case .upToShelf: break
+                case .upToTop: model.cheer(a.slot, .climbed)
+                case .down:
+                    a.aloftFloor = nil
+                    a.planner.relocate(to: landed, now: now)
+                }
+            case .batYarn(let bats):
+                guard let id = items?.director.target(of: a.slot), model.item(id: id)?.hangsFrom != nil else {
+                    a.state.scriptClip = nil // came loose, or taken down
+                    break
+                }
+                let f = a.faceOverride ?? a.state.facing
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    a.batsDone = 0
+                    if Bool.random() { model.talk(a.slot, .swatting) }
+                }
+                let i = Int(elapsed / ItemDirector.batSeconds)
+                if i < bats {
+                    show(a, SpriteAnimator.bat(f))
+                    let into = elapsed - Double(i) * ItemDirector.batSeconds
+                    if a.batsDone == i, into >= ItemDirector.batHitAt * ItemDirector.batSeconds {
+                        a.batsDone = i + 1
+                        if items?.batYarn(id, facing: f) == true {
+                            a.state.scriptClip = nil
+                            model.cheer(a.slot, .kickedBall)
+                            model.talk(a.slot, .yarnFell)
+                            break
+                        }
+                    }
+                    return true
+                }
+                a.state.scriptClip = nil
+                model.cheer(a.slot, .kickedBall)
+            case .onBed(let step):
+                let f = a.faceOverride ?? a.state.facing
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    // Purrs on settling into its first sleep now and then; says so when it wakes.
+                    let before = a.stepIndex > 0 ? a.script.flatMap { Self.bedPose($0.steps[a.stepIndex - 1]) } : nil
+                    let firstSleep = BedPose.sleeping.contains(step.pose) && !BedPose.sleeping.contains(before ?? .lieDown)
+                    if firstSleep, Bool.random() { model.talk(a.slot, .purring) }
+                    if step.pose == .yawn { model.talk(a.slot, .wokeUp) }
+                }
+                if elapsed < step.seconds { show(a, SpriteAnimator.bed(step.pose, f)); return true }
+                a.state.scriptClip = nil
+                if step.pose == .yawn { model.cheer(a.slot, .rested) }
             }
             a.stepIndex += 1
             a.stepStarted = now
@@ -701,6 +777,40 @@ final class FlockController {
         }
         end(a)
         return false
+    }
+
+    /// Where a tree move ends; jumping down lands a little to the side it faces.
+    private func target(of move: TreeMove, _ spots: (floor: CGPoint, shelf: CGPoint, top: CGPoint),
+                        facing: Facing, for a: PetActor) -> CGPoint {
+        switch move {
+        case .upToShelf: return spots.shelf
+        case .upToTop: return spots.top
+        case .down:
+            return clamped(a, CGPoint(x: spots.floor.x + (facing == .left ? -40 : 40), y: spots.floor.y))
+        }
+    }
+
+    /// Moves the cat (not walking: climbing or jumping) over `duration`.
+    private func lift(_ a: PetActor, to target: CGPoint, duration: TimeInterval, easeOut: Bool) {
+        guard let layer = a.host.layer else { a.stopAnimation(at: target); return }
+        let fromPosition = layer.presentation()?.position ?? layer.position
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        layer.removeAnimation(forKey: "walk")
+        a.host.setFrameOrigin(target)
+        let slide = CABasicAnimation(keyPath: "position")
+        slide.fromValue = NSValue(point: fromPosition)
+        slide.toValue = NSValue(point: layer.position)
+        slide.duration = duration
+        slide.timingFunction = CAMediaTimingFunction(name: easeOut ? .easeOut : .linear)
+        layer.add(slide, forKey: "walk")
+        CATransaction.commit()
+        a.animatingTo = nil
+    }
+
+    private static func bedPose(_ step: ScriptStep) -> BedPose? {
+        if case .onBed(let b) = step { return b.pose }
+        return nil
     }
 
     private func start(_ script: Script, on a: PetActor, now: Date) {
@@ -733,6 +843,11 @@ final class FlockController {
     /// `holding` makes the next step hold it again if the cat should stand still (asleep, asked,
     /// angry…), instead of letting it slide on along the script's leg.
     private func end(_ a: PetActor) {
+        if let floor = a.aloftFloor { // stopped up the cat tree: hop back down
+            a.aloftFloor = nil
+            a.stopAnimation(at: floor)
+            a.planner.relocate(to: floor, now: Date())
+        }
         a.endScript()
         a.holding = false
     }
@@ -787,6 +902,7 @@ final class FlockController {
     /// Sends free cats to items (before social: items come first).
     private func runItems(now: Date) {
         guard let items, !hidden else { return }
+        items.tickBubbles(now: now)
         let cats: [ItemPet] = actors.map { a in
             let cat = model.cats[a.slot]
             let info = model.activityInfo(a.slot)

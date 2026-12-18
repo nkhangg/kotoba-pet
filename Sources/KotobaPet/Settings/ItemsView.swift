@@ -8,7 +8,8 @@ struct ItemsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Đặt đồ ra màn hình cho mèo chơi. Rê chuột vào đồ để kéo đi chỗ khác; bấm vào đồ để cất "
-                 + "(bát: đổ đồ ăn hoặc nước; cuộn len: bấm để ném, chuột phải để cất). Mỗi thứ đặt được nhiều cái.")
+                 + "(bát: đổ đồ ăn hoặc nước; máy cho ăn: chọn món, hết thì máy tự lấy trong túi đổ thêm; "
+                 + "cuộn len: bấm để ném, chuột phải để cất). Mỗi thứ đặt được nhiều cái.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if !model.displayMode.isWalking {
@@ -22,7 +23,10 @@ struct ItemsView: View {
                         .frame(width: 56, alignment: .center)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(placed.count > 1 ? "\(kind.name) ×\(placed.count)" : kind.name).font(.headline)
-                        if kind == .bowl, !placed.isEmpty {
+                        if kind == .fountain {
+                            Text("Nước sạch luôn đầy, không cần đổ; mèo tự lại uống").font(.caption).foregroundStyle(.secondary)
+                        }
+                        if kind.holdsFood, !placed.isEmpty {
                             Text(placed.map(bowlText).joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -59,6 +63,10 @@ struct ItemsView: View {
     }
 
     private func bowlText(_ bowl: Item) -> String {
+        if bowl.kind == .feeder {
+            guard let food = bowl.feederFood.flatMap(FoodCatalog.food(id:)) else { return "chưa chọn món" }
+            return "\(food.name) \(bowl.portions)/\(Item.bowlCapacity), túi còn \(model.bagCount(food.id))"
+        }
         guard let contents = bowl.bowl, let food = FoodCatalog.food(id: contents.foodID) else { return "trống" }
         return "\(food.name) \(contents.portions)/\(Item.bowlCapacity)"
     }

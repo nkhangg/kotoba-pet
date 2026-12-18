@@ -42,7 +42,10 @@ public enum VocabLoader {
         } catch {
             return .failure(LoadError(fileName: fileName, reason: describe(error)))
         }
-        let words = raw.words.compactMap(\.value).compactMap(makeWord)
+        // A word listed twice (same text and reading) is one word: keep the first, so two cats
+        // never hold the same word and its review progress is counted once.
+        var seen = Set<String>()
+        let words = raw.words.compactMap(\.value).compactMap(makeWord).filter { seen.insert($0.id).inserted }
         guard !words.isEmpty else {
             return .failure(LoadError(fileName: fileName, reason: "không có từ hợp lệ"))
         }
