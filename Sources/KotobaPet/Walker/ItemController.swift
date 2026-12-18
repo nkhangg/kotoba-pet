@@ -337,7 +337,25 @@ final class ItemController {
             return (at(r.midX, r.minY + 2), center < r.midX ? .right : .left)
         case .box:
             return (at(r.midX, r.minY), .right)
+        case .catTree:
+            return (at(r.minX + Self.treePostX * PixelIcon.scale(of: .catTree), r.minY + 1), .right)
         }
+    }
+
+    /// Cat tree icon rows (see make-pixel-icons.py, 60 px tall): the post's centre column and the
+    /// tops of the shelf and the perch.
+    private static let treePostX: CGFloat = 16, treeHeight: CGFloat = 60
+    private static let treeShelfTop: CGFloat = 30, treePerchTop: CGFloat = 3
+
+    /// Where a cat stands (its origin) on the cat tree: on the floor at the post, on the shelf, on top.
+    func treeSpots(_ id: String?, catWidth: CGFloat) -> (floor: CGPoint, shelf: CGPoint, top: CGPoint)? {
+        guard let node = id.flatMap({ nodes[$0] }) else { return nil }
+        let r = node.frame, s = PixelIcon.scale(of: .catTree)
+        let x = r.minX + Self.treePostX * s - catWidth / 2
+        // Feet sink a pixel into the board so the cat sits on it rather than floats.
+        func level(_ top: CGFloat) -> CGFloat { r.minY + (Self.treeHeight - top - 1.5) * s }
+        return (CGPoint(x: x, y: r.minY + 1), CGPoint(x: x, y: level(Self.treeShelfTop)),
+                CGPoint(x: x, y: level(Self.treePerchTop)))
     }
 
     // MARK: Balls

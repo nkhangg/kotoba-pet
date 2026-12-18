@@ -37,8 +37,11 @@ public final class ItemDirector {
         public var bedFromNapSluggish: Double
         /// Per update: a calm cat goes for a drink (needs a water bowl).
         public var drink: Double
+        /// Per update, per cat tree: a calm, lively cat scratches it or climbs it.
+        public var tree: Double
         public init(ball: Double = 0.02, box: Double = 0.01, bedFromNap: Double = 0.6, bedFromNapSluggish: Double = 0.9,
-                    drink: Double = 0.01) {
+                    drink: Double = 0.01, tree: Double = 0.008) {
+            self.tree = tree
             self.ball = ball; self.box = box; self.bedFromNap = bedFromNap; self.bedFromNapSluggish = bedFromNapSluggish
             self.drink = drink
         }
@@ -152,6 +155,14 @@ public final class ItemDirector {
                   roll(cat.mood == .sluggish ? chances.bedFromNapSluggish : chances.bedFromNap) else { continue }
             let rest = BedRoutine.plan(sluggish: cat.mood == .sluggish, using: &rng)
             take(cat.id, bed, [.goToItem(.bed, .walk)] + rest.map(ScriptStep.onBed))
+        }
+
+        // Cat trees: now and then a calm cat that isn't sluggish scratches one or climbs it.
+        for tree in unused(.catTree) where roll(chances.tree) {
+            if let cat = free.filter({ $0.screen == tree.screen && calm($0) && $0.mood != .sluggish })
+                .randomElement(using: &rng) {
+                take(cat.id, tree, TreeRoutine.plan(using: &rng))
+            }
         }
 
         // Boxes: now and then a calm cat sits in one.

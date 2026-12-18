@@ -63,6 +63,10 @@ public enum SpriteAnimator {
     public static let refuse = SpriteClip(row: 20, frames: 5, fps: 8)
     public static func lie(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 27 : 28, frames: 3, fps: 3, pauseFrames: 6) }
 
+    /// Standing up against the cat tree's post, from behind: scratching it, or climbing it.
+    public static let scratchPost = SpriteClip(row: 62, frames: 2, fps: 6)
+    public static let climbPost = SpriteClip(row: 62, frames: 2, fps: 4)
+
     /// Poses on a bed (see `BedPose`). The curled ball sits 4 px higher in its frame.
     public static func bed(_ pose: BedPose, _ f: Facing) -> SpriteClip {
         let left = f == .left

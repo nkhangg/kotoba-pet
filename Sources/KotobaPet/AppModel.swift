@@ -320,6 +320,9 @@ final class AppModel {
         case .annoyed:
             life.record(.angered, for: id, now: now)
             say(slot, .angry, now: now)
+        case .climbed:
+            life.record(.climbed, for: id, now: now)
+            say(slot, .climbed, now: now)
         case .ate, .drank: break // counted at the bowl or feed menu
         }
         refresh()
@@ -812,8 +815,8 @@ final class AppModel {
 
     private func brain(_ slot: Int) -> PetBrain? { brains.indices.contains(slot) ? brains[slot] : nil }
 
-    /// A line from a cat resting on a bed (purring, waking up).
-    func bedTalk(_ slot: Int, _ event: Chatter.Event) { say(slot, event) }
+    /// A line from a cat busy with an item (purring on the bed, scratching the post…).
+    func talk(_ slot: Int, _ event: Chatter.Event) { say(slot, event) }
 
     /// The cat says the line for what just happened to it.
     private func say(_ slot: Int, _ event: Chatter.Event, now: Date = Date()) {

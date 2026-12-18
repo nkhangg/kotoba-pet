@@ -21,7 +21,7 @@ enum PixelIcon {
     static func scale(of kind: ItemKind) -> CGFloat {
         switch kind {
         case .ball: return scale * 2
-        case .bowl, .box, .feeder, .fountain: return scale * 1.5
+        case .bowl, .box, .feeder, .fountain, .catTree: return scale * 1.5
         case .bed: return scale
         }
     }

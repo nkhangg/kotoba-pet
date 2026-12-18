@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 
 public enum ItemKind: String, Codable, CaseIterable, Identifiable, Sendable {
-    case bowl, ball, bed, box, feeder, fountain
+    case bowl, ball, bed, box, feeder, fountain, catTree
 
     public var id: String { rawValue }
 
@@ -14,6 +14,7 @@ public enum ItemKind: String, Codable, CaseIterable, Identifiable, Sendable {
         case .box: return "Hộp"
         case .feeder: return "Máy cho ăn"
         case .fountain: return "Tháp nước"
+        case .catTree: return "Trụ cào"
         }
     }
 

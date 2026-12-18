@@ -11,7 +11,7 @@ public enum FeedResult: Equatable, Sendable {
 
 /// Things that change a cat's happiness.
 public enum HappinessEvent: Equatable, Sendable {
-    case wrongAnswer, timedOut, ate(Food), drank, kickedBall, rested, petted, playedWand
+    case wrongAnswer, timedOut, ate(Food), drank, kickedBall, rested, petted, playedWand, climbed
     /// Poked over and over until it got angry.
     case annoyed
 
@@ -25,6 +25,7 @@ public enum HappinessEvent: Equatable, Sendable {
         case .rested: return 5
         case .petted: return 2
         case .playedWand: return 5
+        case .climbed: return 6
         case .annoyed: return -5
         }
     }

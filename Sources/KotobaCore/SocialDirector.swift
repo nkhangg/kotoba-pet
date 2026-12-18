@@ -45,7 +45,11 @@ public enum ScriptStep: Equatable, Sendable {
     /// Stalk, pounce, then swipe the ball away (kicked at `ItemDirector.kickAt`).
     case kickBall
     case sitInBox(TimeInterval)
-    /// One pose of a rest on a bed (`BedRoutine`).
+    /// Scratch the cat tree's post, standing up against it.
+    case scratchPost(TimeInterval)
+    /// Climb or jump between the cat tree's levels (`TreeRoutine`).
+    case climb(TreeMove)
+    /// One pose of a rest on a bed (`BedRoutine`), or up on the cat tree.
     case onBed(BedStep)
     /// Run after the teaser's feather (it moves: the target is followed) until close enough.
     case chaseWand(Gait)

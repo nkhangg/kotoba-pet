@@ -83,6 +83,7 @@ private struct ProfileCard: View {
                 }
                 GridRow {
                     stat("Ngủ nệm / vào hộp", .rested, "bed.double")
+                    stat("Leo trụ cào", .climbed, "arrow.up.to.line")
                     stat("Được vuốt ve", .petted, "heart")
                 }
                 GridRow {
