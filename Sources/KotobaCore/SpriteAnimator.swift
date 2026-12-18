@@ -63,6 +63,21 @@ public enum SpriteAnimator {
     public static let refuse = SpriteClip(row: 20, frames: 5, fps: 8)
     public static func lie(_ f: Facing) -> SpriteClip { SpriteClip(row: f == .left ? 27 : 28, frames: 3, fps: 3, pauseFrames: 6) }
 
+    /// Poses on a bed (see `BedPose`). The curled ball sits 4 px higher in its frame.
+    public static func bed(_ pose: BedPose, _ f: Facing) -> SpriteClip {
+        let left = f == .left
+        switch pose {
+        case .lieDown: return lie(f)
+        case .loaf: return SpriteClip(row: 15, frames: 3, fps: 4, pauseFrames: 10)
+        case .groom: return SpriteClip(row: 13, frames: 8, fps: 8, pauseFrames: 4)
+        case .sleep: return sleep(f)
+        case .curl: return SpriteClip(row: left ? 48 : 49, frames: 2, fps: 1, baseline: 44)
+        case .tuck: return SpriteClip(row: left ? 46 : 47, frames: 2, fps: 1, baseline: 47)
+        case .sprawl: return SpriteClip(row: left ? 54 : 55, frames: 2, fps: 1, baseline: 47)
+        case .yawn: return SpriteClip(row: 43, frames: 7, fps: 6, loops: false)
+        }
+    }
+
     /// Priority: moving (unless the pet is busy) → pet state → idle activity → default sit.
     public static func clip(for state: PetState, motion: PetMotion?, facing: Facing,
                             activity: SpriteClip?) -> SpriteClip {

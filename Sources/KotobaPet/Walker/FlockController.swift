@@ -688,12 +688,19 @@ final class FlockController {
                 }
                 if elapsed < WandDirector.pounceSeconds { show(a, SpriteAnimator.swipe(f)); return true }
                 a.state.scriptClip = nil
-            case .sleepOnBed(let s):
+            case .onBed(let step):
                 let f = a.faceOverride ?? a.state.facing
-                if elapsed < 2 { show(a, SpriteAnimator.lie(f)); return true }
-                if elapsed < 2 + s { show(a, SpriteAnimator.sleep(f)); return true }
+                if !a.stepEntered {
+                    a.stepEntered = true
+                    // Purrs on settling into its first sleep now and then; says so when it wakes.
+                    let before = a.stepIndex > 0 ? a.script.flatMap { Self.bedPose($0.steps[a.stepIndex - 1]) } : nil
+                    let firstSleep = BedPose.sleeping.contains(step.pose) && !BedPose.sleeping.contains(before ?? .lieDown)
+                    if firstSleep, Bool.random() { model.bedTalk(a.slot, .purring) }
+                    if step.pose == .yawn { model.bedTalk(a.slot, .wokeUp) }
+                }
+                if elapsed < step.seconds { show(a, SpriteAnimator.bed(step.pose, f)); return true }
                 a.state.scriptClip = nil
-                model.cheer(a.slot, .rested)
+                if step.pose == .yawn { model.cheer(a.slot, .rested) }
             }
             a.stepIndex += 1
             a.stepStarted = now
@@ -701,6 +708,11 @@ final class FlockController {
         }
         end(a)
         return false
+    }
+
+    private static func bedPose(_ step: ScriptStep) -> BedPose? {
+        if case .onBed(let b) = step { return b.pose }
+        return nil
     }
 
     private func start(_ script: Script, on a: PetActor, now: Date) {

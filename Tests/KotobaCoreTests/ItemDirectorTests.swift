@@ -140,9 +140,10 @@ private func quiet() -> ItemDirector {
     let bed = Item(kind: .bed, position: CGPoint(x: 600, y: 0))
     let out = d.update(cats: [pet(0, x: 0, activity: "nap", startedAt: i0)], items: [bed], rollingBalls: [],
                        now: i0.addingTimeInterval(0.5))
-    guard case .sleepOnBed(let s)? = out[0]?.steps.last else { Issue.record("no bed script"); return }
-    #expect(out[0]?.steps.first == .goToItem(.bed, .walk))
-    #expect(ItemDirector.bedSeconds.contains(s))
+    let steps = out[0]?.steps ?? []
+    #expect(steps.first == .goToItem(.bed, .walk))
+    #expect(steps.dropFirst().first == .onBed(BedStep(.lieDown, BedRoutine.lieDownSeconds)))
+    guard case .onBed(let last)? = steps.last, last.pose == .yawn else { Issue.record("no bed routine"); return }
     // The same nap is not sent twice.
     d.release(cat: 0)
     #expect(d.update(cats: [pet(0, x: 0, activity: "nap", startedAt: i0)], items: [bed], rollingBalls: [],

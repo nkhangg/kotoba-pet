@@ -812,6 +812,9 @@ final class AppModel {
 
     private func brain(_ slot: Int) -> PetBrain? { brains.indices.contains(slot) ? brains[slot] : nil }
 
+    /// A line from a cat resting on a bed (purring, waking up).
+    func bedTalk(_ slot: Int, _ event: Chatter.Event) { say(slot, event) }
+
     /// The cat says the line for what just happened to it.
     private func say(_ slot: Int, _ event: Chatter.Event, now: Date = Date()) {
         guard chatters.indices.contains(slot) else { return }

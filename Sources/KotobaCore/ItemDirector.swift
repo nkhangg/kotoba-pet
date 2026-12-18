@@ -50,7 +50,6 @@ public final class ItemDirector {
     public static let kickAt: TimeInterval = 2.0
     public static let kickSeconds: TimeInterval = 3.2
     public static let boxSeconds: ClosedRange<TimeInterval> = 8...15
-    public static let bedSeconds: ClosedRange<TimeInterval> = 15...25
     /// A fresh nap counts for this long.
     static let napWindow: TimeInterval = 2
 
@@ -151,8 +150,8 @@ public final class ItemDirector {
             napsSeen[cat.id] = start
             guard let bed = nearest(unused(.bed), to: cat),
                   roll(cat.mood == .sluggish ? chances.bedFromNapSluggish : chances.bedFromNap) else { continue }
-            take(cat.id, bed, [.goToItem(.bed, .walk),
-                               .sleepOnBed(TimeInterval.random(in: Self.bedSeconds, using: &rng))])
+            let rest = BedRoutine.plan(sluggish: cat.mood == .sluggish, using: &rng)
+            take(cat.id, bed, [.goToItem(.bed, .walk)] + rest.map(ScriptStep.onBed))
         }
 
         // Boxes: now and then a calm cat sits in one.
